@@ -1,0 +1,3 @@
+
+{"ok":true,"value":{"title":"是否处于客户端环境","visibility":"public","params":[],"returns":{"type":"boolean","description":"是否处于客户端环境"},"example":"```javascript\n// 1. 判断当前是否为客户端环境（同步返回布尔值）\nconst isClient = eda.sys_Environment.isClient();\n\n// 2. 输出判断结果（桌面客户端为 true，网页版为 false）\nconsole.log('是否客户端环境：', isClient);\n```","isAsync":false},"logs":[],"durationMs":171}
+

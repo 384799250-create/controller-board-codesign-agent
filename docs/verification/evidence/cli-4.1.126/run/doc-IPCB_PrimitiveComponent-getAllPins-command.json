@@ -1,0 +1,12 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "IPCB_PrimitiveComponent",
+    "--method-name",
+    "getAllPins"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:11:11.2933384+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:10:44.2139994+00:00",
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "IPCB_PrimitivePad"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_PrimitiveLine"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:08:42.7122525+00:00"
+}

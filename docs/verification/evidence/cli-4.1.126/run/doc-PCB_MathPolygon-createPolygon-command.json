@@ -1,0 +1,12 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_MathPolygon",
+    "--method-name",
+    "createPolygon"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:11:10.3713192+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-05T15:05:42.0496475+00:00",
+  "exitCode": 0,
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "LIB_Device",
+    "--method-name",
+    "getByLcscIds"
+  ]
+}

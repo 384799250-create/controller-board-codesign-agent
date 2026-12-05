@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:05:44.0732040+00:00",
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "DMT_EditorControl",
+    "--method-name",
+    "openDocument"
+  ]
+}

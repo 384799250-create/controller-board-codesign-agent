@@ -1,0 +1,15 @@
+{
+  "exitCode": 0,
+  "recordedAt": "2026-12-05T15:23:09.1507527+00:00",
+  "arguments": [
+    "invoke",
+    "--session",
+    "80293a18-7e39-4c4b-90c7-37b3b19cb705",
+    "--ext-uuid",
+    "eda",
+    "--args",
+    "{\"projectPath\":\"C:/Users/Administrator/Documents/LCEDA-Pro/projects/Codesign CLI Snapshot Replay 20261205/Codesign CLI Capability Probe 20261205.eprj3\",\"pcbId\":\"8c1f45320b6e47d8\",\"pageId\":\"400c445431e52a8d\"}",
+    "--code",
+    "return await eda.dmt_Project.waitForReady(__CLI__.args.projectPath,5000);"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "IPCB_PrimitivePad",
+    "--method-name",
+    "getState_Net"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:11:13.9733530+00:00"
+}

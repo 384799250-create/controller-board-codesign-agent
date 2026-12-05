@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-05T15:16:57.6031814+00:00",
+  "exitCode": 0,
+  "arguments": [
+    "invoke",
+    "--session",
+    "5954d0ce-ca32-463f-9c4c-f043854a0fba",
+    "--ext-uuid",
+    "eda",
+    "--code-file",
+    "C:/Users/Administrator/Documents/Codex/2026-12-05/k-l-k/work/eda-reopen-verify.js",
+    "--args",
+    "{\"pageId\":\"400c445431e52a8d\",\"pcbId\":\"8c1f45320b6e47d8\"}",
+    "--timeout",
+    "90000"
+  ]
+}

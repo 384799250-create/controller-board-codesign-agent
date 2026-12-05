@@ -1,0 +1,10 @@
+{
+  "startedAt": "2026-12-05T15:07:33.3249031+00:00",
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "ISCH_SourceDocumentWaitPersistOptions"
+  ],
+  "exitCode": 0
+}

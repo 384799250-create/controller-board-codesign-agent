@@ -1,0 +1,3 @@
+
+{"ok":true,"value":{"title":"获取属性状态：图元 ID","visibility":"public","params":[],"returns":{"type":"string","description":"图元 ID"},"example":"```javascript\n// 1. 放置一个测试器件\nconst devices = await eda.lib_Device.search('C0402');\nconst comp = await eda.pcb_PrimitiveComponent.create(devices[0], 1, 5000, 5000);\n\n// 2. 读取图元 ID\nconst primitiveId = comp.getState_PrimitiveId();\n\n// 3. 清理测试器件\nawait eda.pcb_PrimitiveComponent.delete([primitiveId]);\n\nconsole.log('primitiveId:', primitiveId);\n```","isAsync":false},"logs":[],"durationMs":160}
+

@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "recordedAt": "2026-12-05T15:23:16.2917582+00:00",
+  "arguments": [
+    "session",
+    "close",
+    "--session",
+    "80293a18-7e39-4c4b-90c7-37b3b19cb705",
+    "--destroy",
+    "true"
+  ]
+}

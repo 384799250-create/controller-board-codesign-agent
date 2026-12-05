@@ -1,0 +1,87 @@
+[
+  {
+    "path": "project/Codesign CLI Capability Probe 20261205.eprj3",
+    "bytes": 3423,
+    "sha256": "be2740684da150febdf491b1692ae4015d6de89d4549213687a1971b79ffda53"
+  },
+  {
+    "path": "project/eprj3-intro.md",
+    "bytes": 5831,
+    "sha256": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f"
+  },
+  {
+    "path": "project/exports/changed-bom.csv",
+    "bytes": 338,
+    "sha256": "9334fccfd8e684170c25e257b2fc8d42f7096db4c437fa61be7a462c0d16db27"
+  },
+  {
+    "path": "project/exports/changed-gerber.zip",
+    "bytes": 9830,
+    "sha256": "d20c4e090b3d2f3f40b042d38317c48e5ded6ca25810ab6a615a157ebde83f6a"
+  },
+  {
+    "path": "project/exports/changed-netlist.enet",
+    "bytes": 6445,
+    "sha256": "d50bb4f51bd5260b18dd5ceca7fe4bec8bd9add167713afc1537a6089a7d45b2"
+  },
+  {
+    "path": "project/exports/changed-schematic.png",
+    "bytes": 269184,
+    "sha256": "07f0a4946d7df3eaeaa5a445008167ea6f724c23bdabc33c2752146bdc4280ff"
+  },
+  {
+    "path": "project/exports/probe-bom.csv",
+    "bytes": 336,
+    "sha256": "1860473002fbc895d6e5171d2b419325c44ecb5f1131ff8901f177424ede88ca"
+  },
+  {
+    "path": "project/exports/probe-gerber.zip",
+    "bytes": 9732,
+    "sha256": "896791586704ea968588051cfc42607fbe6224a0ffd60ad982591ccdeddfcc66"
+  },
+  {
+    "path": "project/exports/probe-netlist.enet",
+    "bytes": 6444,
+    "sha256": "de9ec9f4c87d927493d6773ff70bea3aa92a19a292470a1b3b40eb9e64f838b1"
+  },
+  {
+    "path": "project/exports/probe-schematic.png",
+    "bytes": 266698,
+    "sha256": "15bce22c30220b1378a050e421b473e9b239ff8899ec5ff5116372e703e2c8ff"
+  },
+  {
+    "path": "project/panel/Panel1.epan2",
+    "bytes": 269,
+    "sha256": "9762205094a55a120a7305f918c8ba8eaac834e31d8d405f543f1efe038db66c"
+  },
+  {
+    "path": "project/pcb/PCB1.epcb2",
+    "bytes": 314,
+    "sha256": "b7f54f7bc36b09350565b05a02617c60f6d0a851961761af249d5d35843d7426"
+  },
+  {
+    "path": "project/pcb/PCB2.epcb2",
+    "bytes": 55517,
+    "sha256": "d8d7fdbb02bac078321e739997d2d95bf9596c5c6bc6f6940b1d8aa4b93525c8"
+  },
+  {
+    "path": "project/sch/Schematic1_1/P1.esch2",
+    "bytes": 78179,
+    "sha256": "2ef2be0efe1ecb5fb5d1cf7929bf9997ce961f1aad4bf1a683526a8a95807bcd"
+  },
+  {
+    "path": "project/sch/Schematic1_1/Schematic1_1.ecfg",
+    "bytes": 308,
+    "sha256": "c52119fcf46444970dfae0a8fa9640c5ef8ecd586f306158716959371abdb607"
+  },
+  {
+    "path": "project/sch/Schematic1/P1.esch2",
+    "bytes": 118752,
+    "sha256": "a7f0265385457487fdd6adf7b63a9b8a205df7a2f87f28254a529ef2f2f48527"
+  },
+  {
+    "path": "project/sch/Schematic1/Schematic1.ecfg",
+    "bytes": 308,
+    "sha256": "cae70ab78628632e858e15e5328a73d5f28fb1c2ccca2bdc01cdc8a97f1359e1"
+  }
+]

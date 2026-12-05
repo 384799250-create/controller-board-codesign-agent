@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "DMT_Board",
+    "--method-name",
+    "getAllBoardsInfo"
+  ],
+  "startedAt": "2026-12-05T15:12:20.2913364+00:00"
+}

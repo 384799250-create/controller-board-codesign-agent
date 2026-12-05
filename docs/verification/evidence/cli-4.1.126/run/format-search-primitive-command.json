@@ -1,0 +1,10 @@
+{
+  "arguments": [
+    "doc",
+    "format",
+    "--search",
+    "TPrimitive"
+  ],
+  "startedAt": "2026-12-05T15:17:36.6917935+00:00",
+  "exitCode": 0
+}

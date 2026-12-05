@@ -1,0 +1,17 @@
+{
+  "exitCode": 1,
+  "recordedAt": "2026-12-05T15:21:29.1256776+00:00",
+  "arguments": [
+    "invoke",
+    "--session",
+    "d4ebf740-dc85-4129-94b5-73215705a6da",
+    "--ext-uuid",
+    "eda",
+    "--code-file",
+    "C:/Users/Administrator/Documents/Codex/2026-12-05/k-l-k/outputs/esp32s3-codesign-agent/tools/cli-probe/reopen-verify.js",
+    "--args",
+    "{\"projectPath\":\"C:/Users/Administrator/Documents/LCEDA-Pro/projects/Codesign CLI Capability Probe 20261205/Codesign CLI Capability Probe 20261205.eprj3\",\"pageId\":\"400c445431e52a8d\",\"pcbId\":\"8c1f45320b6e47d8\"}",
+    "--timeout",
+    "90000"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-05T15:14:45.4594433+00:00",
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_ManufactureData",
+    "--method-name",
+    "getPcbInfoFile"
+  ],
+  "exitCode": 0
+}

@@ -1,0 +1,3 @@
+
+{"ok":true,"value":{"title":"获取工程内所有板子的详细属性","remarks":"**工程树异步更新**：创建、修改、删除、复制或移动文档后读取得到旧数据时，先调用 {@link DMT_Project.waitForReady | waitForReady} 等待后重试","visibility":"public","params":[],"returns":{"type":"Array<IDMT_BoardItem>","description":"所有板子的详细属性的数组"},"example":"```javascript\n// 1. 获取工程内所有板子\nconst boards = await eda.dmt_Board.getAllBoardsInfo();\n\n// 2. 输出每块板子的名称与下属文档\nboards.forEach((board, i) => {\n  console.log(`board[${i}]:`, board.name, 'schematic:', board.schematic?.uuid, 'pcb:', board.pcb?.uuid);\n});\n\nconsole.log('total:', boards.length);\n```","isAsync":true},"logs":[],"durationMs":162}
+

@@ -1,0 +1,15 @@
+{
+  "exitCode": 0,
+  "arguments": [
+    "invoke",
+    "--session",
+    "de995801-0b20-49fe-9490-03cc4a174f49",
+    "--ext-uuid",
+    "eda",
+    "--code",
+    "const name=await eda.dmt_Board.createBoard(__CLI__.args.schematicId); if(!name)throw new Error(\"Board create failed\"); if(!(await eda.dmt_Project.waitForReady()))throw new Error(\"Tree not ready\"); return {createdBoard:name,boards:await eda.dmt_Board.getAllBoardsInfo()};",
+    "--args",
+    "{\"schematicId\":\"f15eea13225129d7\"}"
+  ],
+  "startedAt": "2026-12-05T15:12:22.1872149+00:00"
+}

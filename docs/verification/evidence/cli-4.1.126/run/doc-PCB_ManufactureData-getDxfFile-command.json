@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-05T15:14:44.5757018+00:00",
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_ManufactureData",
+    "--method-name",
+    "getDxfFile"
+  ],
+  "exitCode": 0
+}

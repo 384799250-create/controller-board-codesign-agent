@@ -1,0 +1,13 @@
+{
+  "arguments": [
+    "invoke",
+    "--session",
+    "de995801-0b20-49fe-9490-03cc4a174f49",
+    "--ext-uuid",
+    "eda",
+    "--code",
+    "return await eda.lib_Device.getByLcscIds(\"C21190\");"
+  ],
+  "startedAt": "2026-12-05T15:07:31.3693213+00:00",
+  "exitCode": 0
+}

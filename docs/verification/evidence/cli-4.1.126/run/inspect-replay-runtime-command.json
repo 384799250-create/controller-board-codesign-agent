@@ -1,0 +1,13 @@
+{
+  "arguments": [
+    "invoke",
+    "--session",
+    "96dbbe29-0afe-455f-ab1e-1c2400731a53",
+    "--ext-uuid",
+    "eda",
+    "--code",
+    "return {state:await eda.dmt_Project.getReadyState(),project:await eda.dmt_Project.getCurrentProjectInfo(),schematics:await eda.dmt_Schematic.getAllSchematicsInfo()};"
+  ],
+  "startedAt": "2026-12-05T15:20:25.1063894+00:00",
+  "exitCode": 0
+}

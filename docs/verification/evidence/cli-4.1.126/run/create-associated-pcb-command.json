@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-12-05T15:13:10.2725589+00:00",
+  "exitCode": 0,
+  "arguments": [
+    "invoke",
+    "--session",
+    "de995801-0b20-49fe-9490-03cc4a174f49",
+    "--ext-uuid",
+    "eda",
+    "--code",
+    "const board=(await eda.dmt_Board.getAllBoardsInfo()).find(b=>b.name===\"Board1_1\"); if(!board?.schematic)throw new Error(\"Expected test board missing\"); const pcbId=await eda.dmt_Pcb.createPcb(board.name); if(!pcbId)throw new Error(\"PCB create failed\"); if(!(await eda.dmt_Project.waitForReady()))throw new Error(\"Tree not ready\"); return {pcb:await eda.dmt_Pcb.getPcbInfo(pcbId),boards:(await eda.dmt_Board.getAllBoardsInfo()).map(b=>({name:b.name,sch:b.schematic?.uuid,pcb:b.pcb?.uuid}))};"
+  ]
+}

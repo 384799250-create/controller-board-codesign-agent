@@ -1,0 +1,12 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "DMT_Schematic",
+    "--method-name",
+    "createSchematicPage"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:05:00.1976936+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "DMT_Project",
+    "--method-name",
+    "createProject"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:04:56.5638553+00:00"
+}

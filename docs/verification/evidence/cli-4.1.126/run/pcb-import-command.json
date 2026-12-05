@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-05T15:11:47.3492182+00:00",
+  "arguments": [
+    "invoke",
+    "--session",
+    "de995801-0b20-49fe-9490-03cc4a174f49",
+    "--ext-uuid",
+    "eda",
+    "--code-file",
+    "C:/Users/Administrator/Documents/Codex/2026-12-05/k-l-k/work/eda-pcb-import.js",
+    "--args",
+    "{\"schematicId\":\"f15eea13225129d7\",\"pcbId\":\"6a421061f516b035\"}",
+    "--timeout",
+    "90000"
+  ],
+  "exitCode": 1
+}

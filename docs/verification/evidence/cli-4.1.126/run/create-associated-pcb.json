@@ -1,0 +1,3 @@
+
+{"ok":true,"value":{"pcb":{"itemType":"PCB","uuid":"8c1f45320b6e47d8","name":"PCB2","parentProjectUuid":"e2c3f318e4e0c4f52757387fda0c45219f50dafff1bce66dc688910092eed881","parentBoardName":"Board1_1"},"boards":[{"name":"Board1","sch":"6928854643cfad1a","pcb":"6a421061f516b035"},{"name":"Board1_1","sch":"f15eea13225129d7","pcb":"8c1f45320b6e47d8"}]},"logs":[],"durationMs":323}
+

@@ -1,0 +1,17 @@
+{
+  "exitCode": 1,
+  "recordedAt": "2026-12-05T15:19:55.5370923+00:00",
+  "arguments": [
+    "invoke",
+    "--session",
+    "7e65cbe4-d434-4a0a-859e-e9d42efeb73c",
+    "--ext-uuid",
+    "eda",
+    "--code-file",
+    "C:/Users/Administrator/Documents/Codex/2026-12-05/k-l-k/outputs/esp32s3-codesign-agent/tools/cli-probe/reopen-verify.js",
+    "--args",
+    "{\"pageId\":\"400c445431e52a8d\",\"pcbId\":\"8c1f45320b6e47d8\",\"projectId\":\"e2c3f318e4e0c4f52757387fda0c45219f50dafff1bce66dc688910092eed881\"}",
+    "--timeout",
+    "90000"
+  ]
+}

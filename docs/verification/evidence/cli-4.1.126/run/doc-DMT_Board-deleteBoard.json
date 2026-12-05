@@ -1,0 +1,3 @@
+
+{"ok":true,"value":{"title":"删除板子","remarks":"如若指定板子不存在，接口将返回 `false` 的结果，表示操作失败\n\n**工程树异步更新**：创建、修改、删除、复制或移动文档后读取得到旧数据时，先调用 {@link DMT_Project.waitForReady | waitForReady} 等待后重试","visibility":"public","params":[{"name":"boardName","type":"string","description":"板子名称","required":true}],"returns":{"type":"boolean","description":"操作是否成功"},"example":"```javascript\n// 1. 复制一块板子作为删除目标，避免误删工程里有用的板子\nconst boards = await eda.dmt_Board.getAllBoardsInfo();\nconst tempName = await eda.dmt_Board.copyBoard(boards[0].name);\nconsole.log('temp board:', tempName);\n\n// 2. 删除该板子\nconst deleted = await eda.dmt_Board.deleteBoard(tempName);\nconsole.log('deleted:', deleted);\n```","isAsync":true},"logs":[],"durationMs":162}
+

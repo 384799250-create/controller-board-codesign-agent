@@ -1,0 +1,127 @@
+{
+  "name": "Codesign CLI Capability Probe 20261205",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-05 23:07:06",
+  "updated_at": "2026-12-05 23:07:06",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "Independent disposable CLI capability validation; not a product hardware design.",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "6dbe393a73328922",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "1216e50be11fa762": {
+        "uuid": "1216e50be11fa762",
+        "title": "Board1",
+        "zIndex": 1
+      },
+      "bab0d532fa9d4996": {
+        "uuid": "bab0d532fa9d4996",
+        "title": "Board1_1",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "f15eea13225129d7": {
+        "uuid": "f15eea13225129d7",
+        "name": "Schematic1",
+        "board": "bab0d532fa9d4996",
+        "source": "",
+        "version": "1796483543072",
+        "updateTime": 1796483543072
+      },
+      "6928854643cfad1a": {
+        "uuid": "6928854643cfad1a",
+        "name": "Schematic1_1",
+        "board": "1216e50be11fa762",
+        "source": "",
+        "version": "1796483228815",
+        "updateTime": 1796483228815
+      }
+    },
+    "sheets": {
+      "400c445431e52a8d": {
+        "uuid": "400c445431e52a8d",
+        "title": "P1",
+        "schematic_uuid": "f15eea13225129d7",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796483363483",
+        "updateTime": 1796483363483
+      },
+      "34a71fd012de4aa5": {
+        "uuid": "34a71fd012de4aa5",
+        "title": "P1",
+        "schematic_uuid": "6928854643cfad1a",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796483228815",
+        "updateTime": 1796483228815
+      }
+    },
+    "pcbs": {
+      "6a421061f516b035": {
+        "uuid": "6a421061f516b035",
+        "title": "PCB1",
+        "board": "1216e50be11fa762",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796483228456",
+        "updateTime": 1796483228456
+      },
+      "8c1f45320b6e47d8": {
+        "uuid": "8c1f45320b6e47d8",
+        "title": "PCB2",
+        "board": "bab0d532fa9d4996",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796483736925",
+        "updateTime": 1796483736925
+      }
+    },
+    "panels": {
+      "7958911e399bf2ed": {
+        "uuid": "7958911e399bf2ed",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "6dbe393a73328922",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:07:05.7395149+00:00",
+  "arguments": [
+    "invoke",
+    "--session",
+    "de995801-0b20-49fe-9490-03cc4a174f49",
+    "--ext-uuid",
+    "eda",
+    "--code-file",
+    "C:/Users/Administrator/Documents/Codex/2026-12-05/k-l-k/work/eda-create-project.js"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "exitCode": 0,
+  "recordedAt": "2026-12-05T15:23:06.9117035+00:00",
+  "arguments": [
+    "open",
+    "--path",
+    "C:/Users/Administrator/Documents/LCEDA-Pro/projects/Codesign CLI Snapshot Replay 20261205/Codesign CLI Capability Probe 20261205.eprj3",
+    "--headless",
+    "true"
+  ]
+}

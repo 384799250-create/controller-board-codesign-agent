@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-12-05T15:06:41.5952763+00:00",
+  "arguments": [
+    "invoke",
+    "--session",
+    "de995801-0b20-49fe-9490-03cc4a174f49",
+    "--ext-uuid",
+    "eda",
+    "--code",
+    "return {version:eda.sys_Environment.getEditorCurrentVersion(),isClient:eda.sys_Environment.isClient(),halfOffline:eda.sys_Environment.isHalfOfflineMode(),projects:await eda.sys_FileSystem.getProjectsPaths(),edaPath:await eda.sys_FileSystem.getEdaPath()};"
+  ],
+  "exitCode": 0
+}

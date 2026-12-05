@@ -1,0 +1,10 @@
+{
+  "arguments": [
+    "doc",
+    "format",
+    "--search",
+    "preferenceConfig"
+  ],
+  "startedAt": "2026-12-05T15:17:35.7509933+00:00",
+  "exitCode": 0
+}

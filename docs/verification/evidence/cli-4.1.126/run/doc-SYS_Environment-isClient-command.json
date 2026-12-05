@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:05:36.9695385+00:00",
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "SYS_Environment",
+    "--method-name",
+    "isClient"
+  ]
+}

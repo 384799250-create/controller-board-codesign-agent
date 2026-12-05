@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-05T15:07:34.2102298+00:00",
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "LIB_Symbol",
+    "--method-name",
+    "getGeometry"
+  ],
+  "exitCode": 0
+}

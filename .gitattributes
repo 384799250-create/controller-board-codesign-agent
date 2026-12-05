@@ -1,0 +1,3 @@
+# Preserve generated EDA projects and original execution evidence byte-for-byte.
+artifacts/cli-probe/** -text
+docs/verification/evidence/** -text

@@ -1,0 +1,3 @@
+
+{"ok":true,"value":{"title":"获取 PCB 信息文件","remarks":"可以使用 {@link SYS_FileSystem.saveFile} 接口将文件导出到本地文件系统","visibility":"beta","params":[{"name":"fileName","type":"string","description":"文件名","required":false}],"returns":{"type":"File | undefined","description":"PCB 信息文件"},"example":"```javascript\nconst pcbInfoFile = await eda.pcb_ManufactureData.getPcbInfoFile('Board_Information');\nif (pcbInfoFile) {\n    await eda.sys_FileSystem.saveFile(pcbInfoFile);\n}\n```","isAsync":true},"logs":[],"durationMs":170}
+

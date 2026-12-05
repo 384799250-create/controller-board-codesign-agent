@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_Drc",
+    "--method-name",
+    "checkDetailed"
+  ],
+  "startedAt": "2026-12-05T15:09:55.1913206+00:00"
+}

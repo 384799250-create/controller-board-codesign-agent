@@ -1,0 +1,12 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "SCH_ManufactureData",
+    "--method-name",
+    "getExportDocumentFile"
+  ],
+  "startedAt": "2026-12-05T15:08:39.4808701+00:00",
+  "exitCode": 0
+}

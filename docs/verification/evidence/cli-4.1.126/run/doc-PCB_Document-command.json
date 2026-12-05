@@ -1,0 +1,10 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_Document"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:08:39.5350105+00:00"
+}

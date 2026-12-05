@@ -1,0 +1,3 @@
+
+{"ok":true,"value":{"pins":{"R1":{"1":"RETURN","2":"LINK"},"R20":{"1":"LINK","2":"RETURN"}},"schDrc":[],"positions":[{"designator":"R1","uniqueId":"gge1","x":400,"y":400},{"designator":"R20","uniqueId":"gge2","x":800,"y":400}],"tracks":["2dff34592815c976","99001c7632b02d5a","b33ffa159cd2dad1","6507a45d6362714f","a1804a70221895c5","a90946ac423b9c0d"],"outlines":["1e3f25c09e006d5b"],"pcbDrc":{"state":"passed","totalCount":0,"failedItems":0,"violations":[],"checkedAt":1796484138517},"consistency":{"ok":true,"timeout":false,"startTime":1796484135064,"endTime":1796484135278}},"logs":[],"durationMs":3946}
+

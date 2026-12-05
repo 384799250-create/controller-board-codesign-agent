@@ -1,0 +1,12 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "DMT_Pcb",
+    "--method-name",
+    "getPcbInfo"
+  ],
+  "startedAt": "2026-12-05T15:12:46.1229771+00:00",
+  "exitCode": 0
+}
