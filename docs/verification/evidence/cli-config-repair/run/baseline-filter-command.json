@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-05T15:37:26.6948693+00:00",
+  "exitCode": 0,
+  "arguments": [
+    "invoke",
+    "--session",
+    "46eed9cb-8a7c-4494-8c2e-a49aee220c6d",
+    "--ext-uuid",
+    "eda",
+    "--args",
+    "{\"pcbId\":\"8c1f45320b6e47d8\"}",
+    "--code",
+    "const tab=await eda.dmt_EditorControl.openDocument(__CLI__.args.pcbId);if(!tab||!(await eda.dmt_EditorControl.waitForDocumentReady(tab)))throw new Error(\"PCB not ready\");return {filter:await eda.pcb_Document.getCurrentFilterConfiguration()};"
+  ]
+}

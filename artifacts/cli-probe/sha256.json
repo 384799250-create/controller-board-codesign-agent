@@ -61,8 +61,8 @@
   },
   {
     "path": "project/pcb/PCB2.epcb2",
-    "bytes": 55517,
-    "sha256": "d8d7fdbb02bac078321e739997d2d95bf9596c5c6bc6f6940b1d8aa4b93525c8"
+    "bytes": 55600,
+    "sha256": "1f438375769f57ecce9acd2ca22035bb65a91f8eaa321724af9632a5d08d684d"
   },
   {
     "path": "project/sch/Schematic1_1/P1.esch2",

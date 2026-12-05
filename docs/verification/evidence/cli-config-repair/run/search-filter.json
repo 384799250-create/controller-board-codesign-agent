@@ -1,0 +1,3 @@
+
+{"ok":true,"value":{"query":"filter","total":7,"matches":[{"name":"FilterMatchMode","comment":"筛选匹配模式"},{"name":"FilteringConfig","comment":"筛选配置"},{"name":"IPCB_ManufactureDataBomFilterOption","comment":"BOM 过滤规则","visibility":"public"},{"name":"ISCH_BomFilterRule","comment":"BOM 筛选规则","visibility":"public"},{"name":"PCB_Document","comment":"PCB & 封装 / 文档操作类","visibility":"public","matchedMethods":["getCurrentFilterConfiguration"]},{"name":"SCH_Document","comment":"原理图 & 符号 / 文档操作类","visibility":"public","matchedMethods":["getCurrentFilterConfiguration"]},{"name":"ColumnType","comment":"列数据类型，默认 'text'。决定默认排序类型（sortType）和筛选匹配模式（filterMatchMode）"}]},"logs":[],"durationMs":248}
+

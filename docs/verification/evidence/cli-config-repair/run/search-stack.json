@@ -1,0 +1,3 @@
+
+{"ok":true,"value":{"query":"stack","total":3,"matches":[{"name":"IPCB_Stackup","comment":"物理叠层数据","visibility":"public"},{"name":"IPCB_StackupLayer","comment":"物理叠层单层数据","visibility":"public"},{"name":"PCB_Layer","comment":"PCB & 封装 / 图层操作类","visibility":"public","matchedMethods":["getCurrentPhysicalStackingConfigurationName","getCurrentPhysicalStackingConfiguration","getPhysicalStackingConfiguration","getAllPhysicalStackingConfigurations","savePhysicalStackingConfiguration","renamePhysicalStackingConfiguration","deletePhysicalStackingConfiguration","getDefaultPhysicalStackingConfigurationName","setAsDefaultPhysicalStackingConfiguration","overwriteCurrentPhysicalStackingConfiguration","getStackup"]}]},"logs":[],"durationMs":212}
+

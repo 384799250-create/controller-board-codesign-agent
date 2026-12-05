@@ -1,0 +1,10 @@
+{
+  "startedAt": "2026-12-05T15:35:35.6795716+00:00",
+  "arguments": [
+    "doc",
+    "format",
+    "--class-name",
+    "TPrimitive"
+  ],
+  "exitCode": 0
+}

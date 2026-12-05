@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-05T15:41:36.8339572+00:00",
+  "exitCode": 0,
+  "arguments": [
+    "invoke",
+    "--session",
+    "a1d1ae53-df72-4cd4-adbb-c42067c4cb52",
+    "--ext-uuid",
+    "eda",
+    "--args",
+    "{\"outputDir\":\"C:/Users/Administrator/Documents/LCEDA-Pro/projects/Codesign CLI Repair Probe 20261205/exports\",\"pcbId\":\"8c1f45320b6e47d8\"}",
+    "--code",
+    "const a=__CLI__.args;const tab=await eda.dmt_EditorControl.openDocument(a.pcbId);if(!tab||!(await eda.dmt_EditorControl.waitForDocumentReady(tab)))throw new Error(\"PCB not ready\");const filter=await eda.pcb_Document.getCurrentFilterConfiguration();const saved=await eda.pcb_Document.save();if(!saved)throw new Error(\"Save failed\");const gerber=await eda.pcb_ManufactureData.getGerberFile(\"repair-roundtrip\");if(!gerber?.size||!(await eda.sys_FileSystem.saveFileToFileSystem(a.outputDir+\"/repair-roundtrip-gerber.zip\",gerber)))throw new Error(\"Gerber save failed\");return {filter,saved,drc:await eda.pcb_Drc.checkDetailed(),gerberSize:gerber.size};"
+  ]
+}

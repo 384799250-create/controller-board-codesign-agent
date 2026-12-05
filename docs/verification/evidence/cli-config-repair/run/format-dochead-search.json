@@ -1,0 +1,3 @@
+
+{"ok":true,"value":{"query":"DOCHEAD","total":2,"matches":[{"name":"TDocHead","comment":"文档头 类型\n\n⚠️ 它是**每个文档的第一行**：外壳形如 `{\"type\":\"DOCHEAD\"}||{...}` 或\n`{\"type\":\"DOCHEAD\",\"ticket\":N}||{...}`——**没有 `id`**，`ticket` 由写入方决定，\n保存路径**会写**（`ProConsistencyManager` 里的\n`JSON.stringify({ type: EHeaderType.DOCHEAD, ticket })`），解析侧也会读。\n\n【最终一致性 / 删除语义】这两套规则是**框架级**的、适用全部文档域，不写在本类型上——\n见 format-skill 产物的 `SKILL.md`「最终一致性」「删除怎么表达」两节。"},{"name":"EHeaderType","comment":"文件头类型枚举\n\n原声明在 `type/public.ts`，2026-09-18 迁到这里：format-skill 生成器按 glob 收类型、不沿\nimport 递归，放在 public.ts 下收不到（会连带 DOCHEAD 校验失效）。public.ts 仍原样 re-export，\n对外 API 不变。这里也顺带取代了本文件里那份缺 DOCHEAD / EDIT_HEAD 的过期副本。"}]},"logs":[],"durationMs":226}
+

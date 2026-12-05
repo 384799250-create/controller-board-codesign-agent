@@ -1,0 +1,62 @@
+{
+  "client_version": "4.1.126.e878aa07",
+  "input_sha256": "d8d7fdbb02bac078321e739997d2d95bf9596c5c6bc6f6940b1d8aa4b93525c8",
+  "output_sha256": "1f438375769f57ecce9acd2ca22035bb65a91f8eaa321724af9632a5d08d684d",
+  "change_count": 5,
+  "changes": [
+    {
+      "line": 199,
+      "document": "8c1f45320b6e47d8",
+      "id": "PREFERENCE",
+      "field": "preferenceConfig",
+      "value": "",
+      "source": "explicit caller-supplied preference source"
+    },
+    {
+      "line": 204,
+      "document": "8c1f45320b6e47d8",
+      "id": "[\"PRIMITIVE\",\"DRC\",0]",
+      "field": "display",
+      "value": true,
+      "source": [
+        "PRIMITIVE",
+        "ALL",
+        0
+      ]
+    },
+    {
+      "line": 205,
+      "document": "8c1f45320b6e47d8",
+      "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]",
+      "field": "display",
+      "value": true,
+      "source": [
+        "PRIMITIVE",
+        "PROHIBITEDREGION"
+      ]
+    },
+    {
+      "line": 206,
+      "document": "8c1f45320b6e47d8",
+      "id": "[\"PRIMITIVE\",\"BOARDSHAPE\",0]",
+      "field": "display",
+      "value": true,
+      "source": [
+        "PRIMITIVE",
+        "ALL",
+        0
+      ]
+    },
+    {
+      "line": 207,
+      "document": "8c1f45320b6e47d8",
+      "id": "[\"PRIMITIVE\",\"PARTITION\",0]",
+      "field": "display",
+      "value": false,
+      "source": [
+        "PRIMITIVE",
+        "PARTITION"
+      ]
+    }
+  ]
+}

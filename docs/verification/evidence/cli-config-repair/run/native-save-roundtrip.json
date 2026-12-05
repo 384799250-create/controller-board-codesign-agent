@@ -1,0 +1,3 @@
+
+{"ok":true,"value":{"filter":{"COMPONENT":true,"ATTR":true,"TRACK":true,"PAD_TEST":true,"PAD":true,"VIA":true,"SUTUREVIA":true,"TEXT":true,"IMAGE":true,"PICTURE":true,"DIMENSION":true,"SHEETBOARD":true,"SLOT":true,"POUR":true,"REGION":true,"FPC_STIFFENER":true,"PROHIBIT":true,"CONSTRAINT":true,"LINE":true,"PADSPAIR":false,"NETWORK":false,"TEARDROP":true,"COMBINATION":false,"LOCKED":true,"UNLOCKED":true,"SHELL":true,"BOSS":true,"CREASE":true,"SIDESHELLCUT":true,"TOPSHELLCUT":true,"TOPBOTTOMENTITY":true,"SIDEENTITY":true,"D3BODY":true},"saved":true,"drc":{"state":"passed","totalCount":0,"failedItems":0,"violations":[],"checkedAt":1796485301426},"gerberSize":9816},"logs":[],"durationMs":3797}
+

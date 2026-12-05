@@ -1,0 +1,12 @@
+{
+  "exitCode": 1,
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_Layer",
+    "--method-name",
+    "getCurrentPhysicalStackingConfigurationName"
+  ],
+  "startedAt": "2026-12-05T15:36:13.3534064+00:00"
+}

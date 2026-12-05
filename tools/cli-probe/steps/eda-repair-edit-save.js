@@ -1,0 +1,17 @@
+const a=__CLI__.args;
+const tab=await eda.dmt_EditorControl.openDocument(a.pcbId);
+if(!tab||!(await eda.dmt_EditorControl.waitForDocumentReady(tab)))throw new Error('PCB not ready');
+const components=await eda.pcb_PrimitiveComponent.getAll();
+const target=components.find(c=>c.getState_Designator()==='R20');
+if(!target)throw new Error('R20 missing');
+const id=target.getState_PrimitiveId(),x=target.getState_X(),y=target.getState_Y();
+if(!(await eda.pcb_PrimitiveComponent.modify(id,{x:x+20})))throw new Error('Temporary edit failed');
+if(!(await eda.pcb_Document.save()))throw new Error('Temporary edit save failed');
+if(!(await eda.pcb_PrimitiveComponent.modify(id,{x,y})))throw new Error('Placement restoration failed');
+if(!(await eda.pcb_Document.save()))throw new Error('Restored placement save failed');
+const drc=await eda.pcb_Drc.checkDetailed();
+if(drc.state!=='passed'||drc.totalCount||drc.failedItems)throw new Error('DRC after edit/save failed');
+const filter=await eda.pcb_Document.getCurrentFilterConfiguration();
+const gerber=await eda.pcb_ManufactureData.getGerberFile('repair-edited');
+if(!gerber?.size||!(await eda.sys_FileSystem.saveFileToFileSystem(a.outputDir+'/repair-edited-gerber.zip',gerber)))throw new Error('Gerber failed');
+return {temporaryEdit:{id,x:x+20,y},restored:{id,x,y},drc,filter,gerberSize:gerber.size};

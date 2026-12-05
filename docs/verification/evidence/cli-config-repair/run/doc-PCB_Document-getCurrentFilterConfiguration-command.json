@@ -1,0 +1,12 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_Document",
+    "--method-name",
+    "getCurrentFilterConfiguration"
+  ],
+  "startedAt": "2026-12-05T15:36:38.2406227+00:00",
+  "exitCode": 0
+}

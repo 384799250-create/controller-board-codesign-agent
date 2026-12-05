@@ -28,6 +28,9 @@ function Invoke-ProbeCli {
 
 $doctor = Invoke-ProbeCli 'doctor' @('doctor')
 if (-not $doctor.value.connected -or -not $doctor.value.versionMatch) { throw 'Editor bridge is disconnected or its version differs from the CLI.' }
+$pcbSource = Join-Path (Split-Path -Parent $ProjectFile) ('pcb/' + $identity.pcbName + '.epcb2')
+$format = Invoke-ProbeCli 'format-pcb' @('format','validate','--file',$pcbSource.Replace('\','/'),'--max-problems','10')
+if (-not $format.value.ok) { throw 'Strict PCB file-format validation failed; inspect format-pcb.json.' }
 $sessionId = $null
 try {
     $opened = Invoke-ProbeCli 'open' @('open','--path',$ProjectFile,'--headless','true')

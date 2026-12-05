@@ -1,0 +1,10 @@
+{
+  "startedAt": "2026-12-05T15:35:34.6880988+00:00",
+  "arguments": [
+    "doc",
+    "format",
+    "--class-name",
+    "TPreference"
+  ],
+  "exitCode": 0
+}

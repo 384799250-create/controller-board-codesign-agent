@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "startedAt": "2026-12-05T15:53:13.1945844+00:00",
+  "arguments": [
+    "format",
+    "validate",
+    "--file",
+    "C:/Users/Administrator/Documents/Codex/2026-12-05/k-l-k/outputs/esp32s3-codesign-agent/artifacts/cli-probe/project/pcb/PCB2.epcb2",
+    "--max-problems",
+    "10"
+  ]
+}

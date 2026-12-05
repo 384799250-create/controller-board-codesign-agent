@@ -1,0 +1,22 @@
+{
+  "repair-roundtrip-gerber.zip": {
+    "Gerber_TopLayer.GTL": true,
+    "Gerber_BottomLayer.GBL": true,
+    "Gerber_TopSilkscreenLayer.GTO": true,
+    "Gerber_BottomSilkscreenLayer.GBO": true,
+    "Gerber_TopSolderMaskLayer.GTS": true,
+    "Gerber_BottomSolderMaskLayer.GBS": true,
+    "Gerber_TopPasteMaskLayer.GTP": true,
+    "Gerber_BoardOutlineLayer.GKO": true
+  },
+  "repair-edited-gerber.zip": {
+    "Gerber_TopLayer.GTL": true,
+    "Gerber_BottomLayer.GBL": true,
+    "Gerber_TopSilkscreenLayer.GTO": true,
+    "Gerber_BottomSilkscreenLayer.GBO": true,
+    "Gerber_TopSolderMaskLayer.GTS": true,
+    "Gerber_BottomSolderMaskLayer.GBS": true,
+    "Gerber_TopPasteMaskLayer.GTP": true,
+    "Gerber_BoardOutlineLayer.GKO": true
+  }
+}
