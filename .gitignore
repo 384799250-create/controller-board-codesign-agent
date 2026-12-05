@@ -1,0 +1,29 @@
+# Local credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.dpapi
+secrets/
+credentials/
+
+# Dependencies and caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated and local-only files
+build/
+dist/
+.pio/
+.cache/
+work/
+*.log
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
