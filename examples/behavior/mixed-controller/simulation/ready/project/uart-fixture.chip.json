@@ -1,0 +1,5 @@
+{
+  "name": "UART acceptance instrument (not a sensor)",
+  "author": "controller-board-codesign",
+  "pins": ["TX", "RX", "CH1", "CH2", "CH3", "CH4", "GND", "SET1", "SET2", "SET3", "SET4", "CLEAR", "QUERY", "RUN"]
+}

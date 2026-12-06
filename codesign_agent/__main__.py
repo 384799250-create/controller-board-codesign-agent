@@ -107,11 +107,37 @@ def main(argv=None):
         command.add_argument("--output", type=Path, required=True, help="尚不存在的输出目录")
         if action == "prepare":
             command.add_argument("--baseline", type=Path, help="实际前版review.json；保留锁定与问题，不继承旧批准")
+    simulator = commands.add_parser("simulation", help="准备 Wokwi 配套验收包、检查版本绑定或导入实际运行/用户反馈")
+    simulation_actions = simulator.add_subparsers(dest="simulation_action", required=True)
+    for action in ("prepare", "check", "observe"):
+        command = simulation_actions.add_parser(action)
+        command.add_argument("spec", type=Path)
+        command.add_argument("--output", type=Path, required=True)
+        if action == "observe":
+            command.add_argument("--observation", type=Path, required=True, help="宿主根据真实运行/用户原反馈整理的版本绑定记录")
     for command in (checker, planner, generator):
         command.add_argument("--baseline", type=Path, help="先比较实际基线并阻断锁定冲突，再执行本命令")
     args = parser.parse_args(argv)
     try:
         data, digest = read_spec(args.spec)
+        if args.command == "simulation":
+            from .simulation import check, markdown, observe, prepare
+            try:
+                if args.simulation_action == "prepare":
+                    report = prepare(data, args.spec.resolve().parent, args.output)
+                elif args.simulation_action == "observe":
+                    observation, _ = read_spec(args.observation)
+                    report = observe(data, args.spec.resolve().parent, observation,
+                                     args.observation.resolve().parent, args.output)
+                else:
+                    report = check(data, args.spec.resolve().parent)
+                    args.output.mkdir(parents=True, exist_ok=False)
+                    write_json(args.output / "simulation-report.json", report)
+                    (args.output / "simulation-report.md").write_text(markdown(report, data['candidate']), encoding="utf-8")
+            except (KeyError, TypeError, StopIteration, IndexError) as error:
+                raise ValueError("Invalid simulation structure: " + str(error)) from error
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 0 if args.simulation_action == "prepare" or report['ready_for_pcb_finalization_from_simulation_records'] else 1
         if args.command == "production":
             from .production import check, freeze, markdown, prepare
             try:

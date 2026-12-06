@@ -1,0 +1,596 @@
+{
+  "record_version": "0.1",
+  "candidate": {
+    "simulation_version": "0.1",
+    "project_id": "mixed_ctrl",
+    "revision": "mixed-controller-wokwi-0.1",
+    "applicability": "interactive",
+    "reason": "Supplementary digital behavior acceptance before PCB finalization; JLCEDA remains the native hardware deliverable",
+    "files": [
+      {
+        "id": "design",
+        "role": "design",
+        "name": "design.json",
+        "path": "project/design.json",
+        "sha256": "79154aaca4474ee4e1af059566c2d93fc2ffd34ea193e80e8f190c83327f4698"
+      },
+      {
+        "id": "netlist",
+        "role": "schematic_netlist",
+        "name": "netlist.enet",
+        "path": "project/netlist.enet",
+        "sha256": "a707c9a347948bee91a221486a145aeb339a9075febbdc67864f43a9d19637bb"
+      },
+      {
+        "id": "eda_2",
+        "role": "jlc_project",
+        "name": "hardware/jlc-project/Codesign-mixed_hw-c574713f34.eprj3",
+        "path": "project/hardware/jlc-project/Codesign-mixed_hw-c574713f34.eprj3",
+        "sha256": "dfaef2556f8479e90260ddf635bc66fbd56f899cf42199586b90010d5edae160"
+      },
+      {
+        "id": "eda_3",
+        "role": "additional",
+        "name": "hardware/jlc-project/eprj3-intro.md",
+        "path": "project/hardware/jlc-project/eprj3-intro.md",
+        "sha256": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f"
+      },
+      {
+        "id": "eda_4",
+        "role": "additional",
+        "name": "hardware/jlc-project/panel/Panel1.epan2",
+        "path": "project/hardware/jlc-project/panel/Panel1.epan2",
+        "sha256": "32ee78f5f79e1f13dfd4770e8e6366152be0d16e2f1b37134c61ec82f1122c70"
+      },
+      {
+        "id": "eda_5",
+        "role": "additional",
+        "name": "hardware/jlc-project/pcb/PCB1.epcb2",
+        "path": "project/hardware/jlc-project/pcb/PCB1.epcb2",
+        "sha256": "ffceada7a63428805617be7fc0ab4090addad3b40cf9d0ed18ed0349e18eb958"
+      },
+      {
+        "id": "eda_6",
+        "role": "additional",
+        "name": "hardware/jlc-project/pcb/PCB2.epcb2",
+        "path": "project/hardware/jlc-project/pcb/PCB2.epcb2",
+        "sha256": "2f4adc7a674a94bd20fefbdf79c7f7b05f3ab72ed4c71451a4c1a0ea95cad7f2"
+      },
+      {
+        "id": "eda_7",
+        "role": "additional",
+        "name": "hardware/jlc-project/sch/Schematic1/P1.esch2",
+        "path": "project/hardware/jlc-project/sch/Schematic1/P1.esch2",
+        "sha256": "ddc2f7fb06ea9fd694f4bf53db2edc286a6808ce0cf376e4069431421afe453e"
+      },
+      {
+        "id": "eda_8",
+        "role": "additional",
+        "name": "hardware/jlc-project/sch/Schematic1/Schematic1.ecfg",
+        "path": "project/hardware/jlc-project/sch/Schematic1/Schematic1.ecfg",
+        "sha256": "d9ff4c4a2031ece245d6e5cf0ff9968ddada186b75bb8a4c9c1845d011f09a7f"
+      },
+      {
+        "id": "eda_9",
+        "role": "additional",
+        "name": "hardware/jlc-project/sch/Schematic1_1/P1.esch2",
+        "path": "project/hardware/jlc-project/sch/Schematic1_1/P1.esch2",
+        "sha256": "73544e4e10a4925e5c1ad1b505bfdf51add34aa7f3ee1381c22bf68f2bece6b6"
+      },
+      {
+        "id": "eda_10",
+        "role": "additional",
+        "name": "hardware/jlc-project/sch/Schematic1_1/Schematic1_1.ecfg",
+        "path": "project/hardware/jlc-project/sch/Schematic1_1/Schematic1_1.ecfg",
+        "sha256": "c60fa8752cdf449360a8fc62ed469474397a712aabdfad3fccb089ddd3694f8d"
+      },
+      {
+        "id": "native_bom",
+        "role": "additional",
+        "name": "hardware/bom-native.tsv",
+        "path": "project/hardware/bom-native.tsv",
+        "sha256": "37e80263724d8d6085c6c91637540235722ac84685080ad765c802457ec0e599"
+      },
+      {
+        "id": "firmware",
+        "role": "firmware",
+        "name": "firmware-merged.bin",
+        "path": "project/firmware-merged.bin",
+        "sha256": "9e91f7e89011c69a7b83dfca6913411b7b34728560d1a3e5caf35e8f39155ea9"
+      },
+      {
+        "id": "elf",
+        "role": "additional",
+        "name": "firmware.elf",
+        "path": "project/firmware.elf",
+        "sha256": "eaedfb56c7ca2557e1af1984be3ad527d1e87f1b6525c162780612629f3e461a"
+      },
+      {
+        "id": "build_log",
+        "role": "firmware_build",
+        "name": "04-target-build.stdout.txt",
+        "path": "project/04-target-build.stdout.txt",
+        "sha256": "1e3b40b984db1245e35bed546195c4a15b644372659c289a8a9986f6b9541502"
+      },
+      {
+        "id": "source_hashes",
+        "role": "additional",
+        "name": "build-source-hashes.json",
+        "path": "project/build-source-hashes.json",
+        "sha256": "9cd63bbc188234fd58909214bd15be8b8d135a4fbbbaf7343fee41a36ead4c8c"
+      },
+      {
+        "id": "merge_map",
+        "role": "additional",
+        "name": "merge-map.json",
+        "path": "project/merge-map.json",
+        "sha256": "7e01f9590bfa1f7d644b0601de5262a720b379ea3f1a7383096f7be8b85c1a02"
+      },
+      {
+        "id": "sdkconfig",
+        "role": "additional",
+        "name": "sdkconfig.resolved.txt",
+        "path": "project/sdkconfig.resolved.txt",
+        "sha256": "a0fe7953d0cfa1df5a3507f701de28bd0e4f5982ac5f5f84d6a890d33b3a9a1e"
+      },
+      {
+        "id": "diagram",
+        "role": "diagram",
+        "name": "diagram.json",
+        "path": "project/diagram.json",
+        "sha256": "086bb60ea04a766c771c51a6634854899038f9f5041c92780e73a66ea56b8abd"
+      },
+      {
+        "id": "config",
+        "role": "wokwi_config",
+        "name": "wokwi.toml",
+        "path": "project/wokwi.toml",
+        "sha256": "5fb3c6c65c5e849db572dde53a4d6d2634fdbc62d6f7d870da22dd18154e2ab3"
+      },
+      {
+        "id": "model_source",
+        "role": "additional",
+        "name": "uart-fixture.chip.c",
+        "path": "project/uart-fixture.chip.c",
+        "sha256": "03ea8e44772c537462192a2223dc0defc3f96f5d3e8b45b5fd70b46e5fdfe02f"
+      },
+      {
+        "id": "model_binary",
+        "role": "additional",
+        "name": "uart-fixture.chip.wasm",
+        "path": "project/uart-fixture.chip.wasm",
+        "sha256": "2e0f10ff096f7a851f7e7c958d478a3fa6218f0bc0f5ba960867a0453a2ab05d"
+      },
+      {
+        "id": "model_definition",
+        "role": "additional",
+        "name": "uart-fixture.chip.json",
+        "path": "project/uart-fixture.chip.json",
+        "sha256": "f32d28b425af712ef884ed5110897597a482d0fcdca98341433a35623c6e5b88"
+      },
+      {
+        "id": "model_contract",
+        "role": "additional",
+        "name": "model-contract.md",
+        "path": "project/model-contract.md",
+        "sha256": "3edc31a7937f3df55a4c9bac779818ff1647b9ec9da63e0e930ab45258ba4d26"
+      },
+      {
+        "id": "model_test",
+        "role": "additional",
+        "name": "test-model.cjs",
+        "path": "project/test-model.cjs",
+        "sha256": "72517e1899bc0a7ded94664c52fff764151703694b3a46fcd1e2d007c9a95d86"
+      },
+      {
+        "id": "api_header",
+        "role": "additional",
+        "name": "wokwi-api.h",
+        "path": "project/wokwi-api.h",
+        "sha256": "a4031b0f9c6b8b9b57c0a43a6fc661be88794fc40b4ed8f4e6835f1a29564a29"
+      },
+      {
+        "id": "api_license",
+        "role": "additional",
+        "name": "wokwi-api-LICENSE.txt",
+        "path": "project/wokwi-api-LICENSE.txt",
+        "sha256": "33947387305acc2a90356c8715d729c369ead27b7d909c912c993863fb8f68ae"
+      },
+      {
+        "id": "api_provenance",
+        "role": "additional",
+        "name": "api-provenance.json",
+        "path": "project/api-provenance.json",
+        "sha256": "dd8cd6ab322ab7345fb1e5221c6b8889dc1df77036ca1ab650b344550383ec18"
+      },
+      {
+        "id": "model_build",
+        "role": "additional",
+        "name": "model-build.json",
+        "path": "project/model-build.json",
+        "sha256": "3b95a811a2e48a8161296c38348b6ebc583f8e22e1ba092c6a1014aa64e7daed"
+      },
+      {
+        "id": "instructions",
+        "role": "additional",
+        "name": "README.md",
+        "path": "project/README.md",
+        "sha256": "e2925fa2a32a228edbb2e7687921d5a59e9ea20244550e2f9234ea4444f115a6"
+      },
+      {
+        "id": "source_30",
+        "role": "additional",
+        "name": "firmware-source/.gitignore",
+        "path": "project/firmware-source/.gitignore",
+        "sha256": "865fbba6d52f07266076e3e38e9a7dccb661863e776debdfd5006a44017ca7d0"
+      },
+      {
+        "id": "source_31",
+        "role": "additional",
+        "name": "firmware-source/CMakeLists.txt",
+        "path": "project/firmware-source/CMakeLists.txt",
+        "sha256": "b4b9c8d9598e0f0ffb0aafd5cc294b8c4b07a0d128ee74216f69c35d871e059b"
+      },
+      {
+        "id": "source_32",
+        "role": "additional",
+        "name": "firmware-source/boards/codesign_n8r8.json",
+        "path": "project/firmware-source/boards/codesign_n8r8.json",
+        "sha256": "096471643c4dab6d9afffdbf493fe7fbc570f181462c80c5399527e98783826e"
+      },
+      {
+        "id": "source_33",
+        "role": "additional",
+        "name": "firmware-source/partitions.csv",
+        "path": "project/firmware-source/partitions.csv",
+        "sha256": "71a3cb900540499c102c022634fd4458ae7fdc8a873f9f1ad87c8b53818fa224"
+      },
+      {
+        "id": "source_34",
+        "role": "additional",
+        "name": "firmware-source/platformio.ini",
+        "path": "project/firmware-source/platformio.ini",
+        "sha256": "0fe19b8d773ebe8773c3f705028bc90568936423e0b6a3d1b816fc92729180f1"
+      },
+      {
+        "id": "source_35",
+        "role": "additional",
+        "name": "firmware-source/sdkconfig.defaults",
+        "path": "project/firmware-source/sdkconfig.defaults",
+        "sha256": "ac8ee4510d5df3b622e1dda5bcc5213c7f8d7527e40d7a36f9b35bf1eab4cdff"
+      },
+      {
+        "id": "source_36",
+        "role": "additional",
+        "name": "firmware-source/src/CMakeLists.txt",
+        "path": "project/firmware-source/src/CMakeLists.txt",
+        "sha256": "8694473ecdc6a33458558387c3dfe9fe7fb5889c6be744d8fd301ef1b20859f8"
+      },
+      {
+        "id": "source_37",
+        "role": "additional",
+        "name": "firmware-source/src/board_config.h",
+        "path": "project/firmware-source/src/board_config.h",
+        "sha256": "c0f7bcc24660f6f73acc816a559cf90c28b859d7b43ffc810af7ca7481961f3c"
+      },
+      {
+        "id": "source_38",
+        "role": "additional",
+        "name": "firmware-source/src/logic_control.c",
+        "path": "project/firmware-source/src/logic_control.c",
+        "sha256": "e684b77e5a8d2a5ccb42e761c255b858876e1d1e6156e4878ef41bdd53fc87b1"
+      },
+      {
+        "id": "source_39",
+        "role": "additional",
+        "name": "firmware-source/src/logic_control.h",
+        "path": "project/firmware-source/src/logic_control.h",
+        "sha256": "bd9273c8dfa80cbcb1e3eb634eb37a862882dc671c1a801e0d63b9b5fb8ec02f"
+      },
+      {
+        "id": "source_40",
+        "role": "additional",
+        "name": "firmware-source/src/main.c",
+        "path": "project/firmware-source/src/main.c",
+        "sha256": "c0df9373651b6a0fd190f010e18a3ac9c0375f55af1f233a3408ea39d29581a8"
+      },
+      {
+        "id": "source_41",
+        "role": "additional",
+        "name": "firmware-source/sync_contract.py",
+        "path": "project/firmware-source/sync_contract.py",
+        "sha256": "0ac3ed3828ba3c42a272a3d31eb70bc2c60059a4706ac08b7087f603bd0df98c"
+      },
+      {
+        "id": "source_42",
+        "role": "additional",
+        "name": "firmware-source/tests/test_logic.c",
+        "path": "project/firmware-source/tests/test_logic.c",
+        "sha256": "b27366d5251e1988fedeeb1f707298fd1ee1f735b4c59fa0705d14bd96bb399e"
+      }
+    ],
+    "target": {
+      "part": "esp",
+      "type": "board-esp32-s3-devkitc-1",
+      "hardware_model": "ESP32-S3-WROOM-1-N8R8",
+      "designator": "U1",
+      "pin_map": {
+        "GPIO4": "4",
+        "GPIO5": "5",
+        "GPIO6": "6",
+        "GPIO7": "7",
+        "GPIO43": "TX",
+        "GPIO44": "RX"
+      },
+      "eda_pin_names": {
+        "GPIO4": "IO4",
+        "GPIO5": "IO5",
+        "GPIO6": "IO6",
+        "GPIO7": "IO7",
+        "GPIO43": "TXD0",
+        "GPIO44": "RXD0"
+      },
+      "limitations": "Development-board behavioral carrier, not exact module or PCB simulation"
+    },
+    "mappings": [
+      {
+        "symbol": "OUTPUT_1",
+        "controller_pin": "gpio_4",
+        "eda_pin": "4",
+        "eda_net": "OUT_1",
+        "endpoint": "esp:4",
+        "peers": [
+          "fixture:CH1"
+        ]
+      },
+      {
+        "symbol": "OUTPUT_2",
+        "controller_pin": "gpio_5",
+        "eda_pin": "5",
+        "eda_net": "OUT_2",
+        "endpoint": "esp:5",
+        "peers": [
+          "fixture:CH2"
+        ]
+      },
+      {
+        "symbol": "OUTPUT_3",
+        "controller_pin": "gpio_6",
+        "eda_pin": "6",
+        "eda_net": "OUT_3",
+        "endpoint": "esp:6",
+        "peers": [
+          "fixture:CH3"
+        ]
+      },
+      {
+        "symbol": "OUTPUT_4",
+        "controller_pin": "gpio_7",
+        "eda_pin": "7",
+        "eda_net": "OUT_4",
+        "endpoint": "esp:7",
+        "peers": [
+          "fixture:CH4"
+        ]
+      }
+    ],
+    "auxiliary_mappings": [
+      {
+        "gpio_fact": "uart_tx_gpio",
+        "eda_pin": "37",
+        "eda_net": "UART_TX",
+        "endpoint": "esp:TX",
+        "peers": [
+          "fixture:RX"
+        ]
+      },
+      {
+        "gpio_fact": "uart_rx_gpio",
+        "eda_pin": "36",
+        "eda_net": "UART_RX",
+        "endpoint": "esp:RX",
+        "peers": [
+          "fixture:TX"
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "id": "controller",
+        "kind": "native",
+        "designators": [
+          "U1"
+        ],
+        "parts": [
+          "esp"
+        ],
+        "limitations": "ESP32-S3 CPU/UART/GPIO/Flash/PSRAM; devkit model, not exact module, RF or power/thermal validation"
+      },
+      {
+        "id": "output_header",
+        "kind": "behavioral_substitute",
+        "designators": [
+          "J2"
+        ],
+        "parts": [
+          "fixture"
+        ],
+        "limitations": "Input-only probes/indicators replace external high-impedance observations; no connector mechanics/load model"
+      },
+      {
+        "id": "pulldown_1",
+        "kind": "uncovered",
+        "designators": [
+          "R3"
+        ],
+        "parts": [],
+        "limitations": "Physical 10k pulldown tolerance/reset/power-off behavior not modeled; requires hardware measurement"
+      },
+      {
+        "id": "pulldown_2",
+        "kind": "uncovered",
+        "designators": [
+          "R4"
+        ],
+        "parts": [],
+        "limitations": "Physical 10k pulldown tolerance/reset/power-off behavior not modeled; requires hardware measurement"
+      },
+      {
+        "id": "pulldown_3",
+        "kind": "uncovered",
+        "designators": [
+          "R5"
+        ],
+        "parts": [],
+        "limitations": "Physical 10k pulldown tolerance/reset/power-off behavior not modeled; requires hardware measurement"
+      },
+      {
+        "id": "pulldown_4",
+        "kind": "uncovered",
+        "designators": [
+          "R6"
+        ],
+        "parts": [],
+        "limitations": "Physical 10k pulldown tolerance/reset/power-off behavior not modeled; requires hardware measurement"
+      },
+      {
+        "id": "support_C1",
+        "kind": "uncovered",
+        "designators": [
+          "C1"
+        ],
+        "parts": [],
+        "limitations": "Physical support/connector/bias/power behavior is absent from digital diagram; JLCEDA native identity retained, requires separate electrical/board verification"
+      },
+      {
+        "id": "support_C2",
+        "kind": "uncovered",
+        "designators": [
+          "C2"
+        ],
+        "parts": [],
+        "limitations": "Physical support/connector/bias/power behavior is absent from digital diagram; JLCEDA native identity retained, requires separate electrical/board verification"
+      },
+      {
+        "id": "support_C3",
+        "kind": "uncovered",
+        "designators": [
+          "C3"
+        ],
+        "parts": [],
+        "limitations": "Physical support/connector/bias/power behavior is absent from digital diagram; JLCEDA native identity retained, requires separate electrical/board verification"
+      },
+      {
+        "id": "support_R1",
+        "kind": "uncovered",
+        "designators": [
+          "R1"
+        ],
+        "parts": [],
+        "limitations": "Physical support/connector/bias/power behavior is absent from digital diagram; JLCEDA native identity retained, requires separate electrical/board verification"
+      },
+      {
+        "id": "support_R2",
+        "kind": "uncovered",
+        "designators": [
+          "R2"
+        ],
+        "parts": [],
+        "limitations": "Physical support/connector/bias/power behavior is absent from digital diagram; JLCEDA native identity retained, requires separate electrical/board verification"
+      },
+      {
+        "id": "support_J1",
+        "kind": "uncovered",
+        "designators": [
+          "J1"
+        ],
+        "parts": [],
+        "limitations": "Physical support/connector/bias/power behavior is absent from digital diagram; JLCEDA native identity retained, requires separate electrical/board verification"
+      },
+      {
+        "id": "support_J3",
+        "kind": "uncovered",
+        "designators": [
+          "J3"
+        ],
+        "parts": [],
+        "limitations": "Physical support/connector/bias/power behavior is absent from digital diagram; JLCEDA native identity retained, requires separate electrical/board verification"
+      }
+    ],
+    "models": [
+      {
+        "id": "uart_instrument",
+        "protocol": "UART",
+        "role": "test_instrument",
+        "parts": [
+          "fixture"
+        ],
+        "source": "model_source",
+        "binary": "model_binary",
+        "definition": "model_definition",
+        "contract": "model_contract",
+        "independent_test": "model_test"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "manual",
+        "title": "手动四路与清零",
+        "steps": "重新启动仿真，待READY 0000；依次按SET1～SET4并按QUERY，再按CLEAR。",
+        "expected": "四灯依次亮，回复OK 1000/1100/1110/1111；STATE 1111；CLEAR后OK 0000/四灯灭。每次动作间隔小于5秒。",
+        "coverage_ids": [
+          "controller",
+          "output_header"
+        ]
+      },
+      {
+        "id": "timeout",
+        "title": "失联自动清零",
+        "steps": "按CLEAR，按SET2，等待超过5秒（仿真时间），再按QUERY。",
+        "expected": "先OK 0100，第2灯亮；随后TIMEOUT 0000/灯灭；QUERY为STATE 0000。",
+        "coverage_ids": [
+          "controller",
+          "output_header"
+        ]
+      },
+      {
+        "id": "vectors",
+        "title": "独立UART/GPIO向量",
+        "steps": "重新启动仿真，待READY 0000，点击RUN；等待超过8秒仿真时间，查看Chips Console。",
+        "expected": "8条FIXTURE PASS并出现FIXTURE COMPLETE: 8/8；非法SET 5返回ERR 1001；GPIO读数与响应一致。Agent执行不代替用户反馈。",
+        "coverage_ids": [
+          "controller",
+          "output_header"
+        ]
+      }
+    ]
+  },
+  "candidate_sha256": "976e9f1e8a5ee98d86747eb52c15d377fa5efb23c9fce32da74842686d6458db",
+  "observations": [
+    {
+      "actor": "agent",
+      "source_kind": "agent_execution",
+      "candidate_sha256": "976e9f1e8a5ee98d86747eb52c15d377fa5efb23c9fce32da74842686d6458db",
+      "participant": "Codex host agent; supported CUA with Edge",
+      "observed_at": "2026-12-06T23:01:37.564598+08:00",
+      "note": "Actual web run with archived merged firmware and uploaded exact C/JSON model sources. Web service recompiles model; web WASM hash was not captured and is not claimed byte-identical to local WASM. 8/8 independent UART/GPIO vectors; manual SET1-4/QUERY/CLEAR plus separate timeout confirmed; four LEDs visually lit at STATE 1111. No user feedback, physical test, factory or release approval. Repacked source set excludes redundant generated sdkconfig.n8r8; host verified every retained file hash and all runtime inputs unchanged (source-whitelist-repair.json). No user feedback was migrated.",
+      "results": {
+        "manual": "passed",
+        "timeout": "passed",
+        "vectors": "passed"
+      },
+      "evidence": [
+        {
+          "path": "evidence/0-0.txt",
+          "sha256": "621751ae47f9ddeb100f42131239188322524039e2fddd0184b4084018f88e9b",
+          "description": "Actual unsaved Wokwi web runtime DOM observation, agent execution only"
+        },
+        {
+          "path": "evidence/0-1.json",
+          "sha256": "3420e9bfaa0fc5551318204d6169e16b2dd769c0db657924cf13f7425531229e",
+          "description": "Actual unsaved Wokwi web runtime DOM observation, agent execution only"
+        }
+      ]
+    }
+  ]
+}

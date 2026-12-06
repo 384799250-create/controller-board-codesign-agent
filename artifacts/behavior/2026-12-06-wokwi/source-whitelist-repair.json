@@ -1,0 +1,9 @@
+{
+  "removed_redundant_generated_file": [
+    "firmware-source/sdkconfig.n8r8"
+  ],
+  "added": [],
+  "changed_bytes": [],
+  "runtime_inputs_unchanged": true,
+  "note": "Host reviewed repack after portable test failure. This is not a changed design/model/firmware/scenario or reuse of user feedback. Actual web execution evidence is freshly associated only after confirming every retained file hash identical."
+}

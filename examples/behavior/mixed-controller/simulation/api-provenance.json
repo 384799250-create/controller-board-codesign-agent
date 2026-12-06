@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/wokwi/inverter-chip",
+  "commit": "ff72418a11d9d56621731ab3d373c952b1b508ea",
+  "header": "src/wokwi-api.h",
+  "sha256": "a4031b0f9c6b8b9b57c0a43a6fc661be88794fc40b4ed8f4e6835f1a29564a29",
+  "license": "MIT; see wokwi-api-LICENSE.txt",
+  "note": "Official API header preserved unchanged. Current API URL returned 403; official example snapshot used with documented UART/GPIO/timer APIs."
+}

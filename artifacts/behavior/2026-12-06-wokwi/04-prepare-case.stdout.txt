@@ -1,0 +1,2 @@
+{"status": "passed", "outputs": [4, 5, 6, 7], "timeout_ms": 5000, "hardware_export_checked": true, "actual_sdkconfig_checked": true}
+{"candidate": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-final-stage\\candidate.json", "source_firmware_unchanged": true, "user": "pending"}

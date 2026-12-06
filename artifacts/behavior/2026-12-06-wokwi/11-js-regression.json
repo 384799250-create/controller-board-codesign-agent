@@ -1,0 +1,10 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "tests/test_eda_library.cjs",
+    "tests/test_runtime_match.cjs"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-12-06T23:07:21.639973+08:00"
+}

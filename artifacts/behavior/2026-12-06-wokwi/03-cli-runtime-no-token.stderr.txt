@@ -1,0 +1,2 @@
+Error: Missing WOKWI_CLI_TOKEN environment variable. Please set it to your Wokwi token.
+Get your token at https://wokwi.com/dashboard/ci.

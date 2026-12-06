@@ -1,0 +1,96 @@
+[
+  {
+    "name": "01-model-independent",
+    "command": [
+      "node",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\mixed-controller\\simulation\\test-model.cjs"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "recorded_at": "2026-12-06T23:01:36.533598+08:00"
+  },
+  {
+    "name": "02-original-invalid-pins",
+    "command": [
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-tooling\\wokwi-cli.exe",
+      "lint",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-session\\project",
+      "--offline"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "recorded_at": "2026-12-06T23:01:36.666011+08:00"
+  },
+  {
+    "name": "03-cli-runtime-no-token",
+    "command": [
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-tooling\\wokwi-cli.exe",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-session-02\\project",
+      "--timeout",
+      "15000"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "recorded_at": "2026-12-06T23:01:36.793801+08:00"
+  },
+  {
+    "name": "04-prepare-case",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\mixed-controller\\simulation\\prepare.py",
+      "--artifacts",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-mixed-controller",
+      "--output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-final-stage"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "recorded_at": "2026-12-06T23:01:37.158273+08:00"
+  },
+  {
+    "name": "05-prepare-session",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "codesign_agent",
+      "simulation",
+      "prepare",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-final-stage\\candidate.json",
+      "--output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-final-session"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "recorded_at": "2026-12-06T23:01:37.440088+08:00"
+  },
+  {
+    "name": "06-cli-lint",
+    "command": [
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-tooling\\wokwi-cli.exe",
+      "lint",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-final-session\\project",
+      "--offline"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "recorded_at": "2026-12-06T23:01:37.563600+08:00"
+  },
+  {
+    "name": "07-import-web-observation",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "codesign_agent",
+      "simulation",
+      "observe",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-final-session\\session.json",
+      "--observation",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-wokwi\\agent-observation.json",
+      "--output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\mixed-controller\\simulation\\ready"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "recorded_at": "2026-12-06T23:01:37.815971+08:00"
+  }
+]

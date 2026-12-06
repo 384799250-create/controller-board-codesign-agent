@@ -1,0 +1,1 @@
+{"status":"passed","runtime":"Node WebAssembly with mock Wokwi API (NOT Wokwi simulation)","positive_vectors":8,"manual_controls":6,"negative_cases":["not_ready","missing_response","wrong_response","wrong_gpio","overlong_response"],"reset":"fresh instance has no received READY or run state","user_acceptance":"pending"}

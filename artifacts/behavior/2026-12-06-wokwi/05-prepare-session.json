@@ -1,0 +1,16 @@
+{
+  "name": "05-prepare-session",
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "codesign_agent",
+    "simulation",
+    "prepare",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-final-stage\\candidate.json",
+    "--output",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-final-session"
+  ],
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "recorded_at": "2026-12-06T23:01:37.440088+08:00"
+}

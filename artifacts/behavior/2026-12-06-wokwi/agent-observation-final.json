@@ -1,0 +1,25 @@
+{
+  "actor": "agent",
+  "source_kind": "agent_execution",
+  "candidate_sha256": "976e9f1e8a5ee98d86747eb52c15d377fa5efb23c9fce32da74842686d6458db",
+  "participant": "Codex host agent; supported CUA with Edge",
+  "observed_at": "2026-12-06T23:01:37.564598+08:00",
+  "note": "Actual web run with archived merged firmware and uploaded exact C/JSON model sources. Web service recompiles model; web WASM hash was not captured and is not claimed byte-identical to local WASM. 8/8 independent UART/GPIO vectors; manual SET1-4/QUERY/CLEAR plus separate timeout confirmed; four LEDs visually lit at STATE 1111. No user feedback, physical test, factory or release approval. Repacked source set excludes redundant generated sdkconfig.n8r8; host verified every retained file hash and all runtime inputs unchanged (source-whitelist-repair.json). No user feedback was migrated.",
+  "results": {
+    "manual": "passed",
+    "timeout": "passed",
+    "vectors": "passed"
+  },
+  "evidence": [
+    {
+      "path": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-wokwi\\web-run-transcript.txt",
+      "sha256": "621751ae47f9ddeb100f42131239188322524039e2fddd0184b4084018f88e9b",
+      "description": "Actual unsaved Wokwi web runtime DOM observation, agent execution only"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-wokwi\\web-run-context.json",
+      "sha256": "3420e9bfaa0fc5551318204d6169e16b2dd769c0db657924cf13f7425531229e",
+      "description": "Actual unsaved Wokwi web runtime DOM observation, agent execution only"
+    }
+  ]
+}

@@ -203,7 +203,22 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.8')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.9')
+
+    def test_wokwi_ready_project_keeps_native_jlc_files_and_pending_user(self):
+        ready=self.bundle/'runtime/examples/behavior/mixed-controller/simulation/ready'
+        result=self.run_tool('simulation','check',ready/'session.json','--output',self.caller/'simulation-check')
+        self.assertEqual(result.returncode,1,result.stdout+result.stderr)
+        report=json.loads(result.stdout)
+        self.assertEqual(report['user'],'pending')
+        self.assertFalse(report['ready_for_pcb_finalization_from_simulation_records'])
+        self.assertTrue((ready/'project/hardware/jlc-project/pcb/PCB2.epcb2').is_file())
+        self.assertTrue((ready/'project/hardware/jlc-project/sch/Schematic1/P1.esch2').is_file())
+        self.assertTrue((ready/'project/firmware-merged.bin').is_file())
+        result=subprocess.run(['node',str(ready/'project/test-model.cjs')],cwd=self.caller,
+                              capture_output=True,encoding='utf-8')
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertIn('NOT Wokwi simulation',result.stdout)
 
 
 if __name__ == "__main__":

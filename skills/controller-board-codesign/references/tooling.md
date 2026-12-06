@@ -24,6 +24,10 @@ python <skill>/scripts/run_tool.py generate <spec.json> --selection <request.jso
 
 示例只供理解格式。真实项目由 Agent 根据当前输入建立自己的资料与规格。
 
+## Wokwi配套验收
+
+读取 `docs/simulation.md` 与本Skill的 `references/simulation.md`。`simulation prepare/check/observe` 管理绑定嘉立创EDA原生工程、网表/引脚、固件、模型、场景及实际观察的快照；不运行Wokwi或代签用户。现成 `examples/behavior/mixed-controller/simulation/ready/project` 可用Wokwi打开，完整快照的 `session.json` 可在仓库外检查；其用户pending/未覆盖项导致exit1是预期状态。包0.9有意加入本例的BIN/ELF、项目内WASM与完整嘉立创原生子文件，未带SDK/CLI/token；其他历史大工程仍不随包。自定义UART测试仪器网页8/8向量已实际执行，不扩大成I2C/SPI/实物传感器验证。
+
 ## 当前确定性能力（2026-12-06）
 
 - 规格兼容 v0.1，新增 v0.2 的两类入口/混合输入、锁定器件、固件交付、源码参考与修改约定；共享接口与固件配置分开，硬件模式保留参考关系。单版仅检查声明，不自动核实源码或获得修改权限；跨版本锁定用changes/--baseline，须提供实际前版。

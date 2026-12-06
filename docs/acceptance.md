@@ -51,3 +51,9 @@ ERC/DRC、编译和实板测试相互不能替代。没有执行的检查标记�
 加工载框本轮已推进至80×88mm名义CAM与坐标/原板图形及孔/天线窗口独立核查，报告见verification/2026-12-06-jlc-panel.md；工厂分板/夹具/最终生产稿批准尚未执行。载框CAM核查不记为EDA载框DRC或DFM通过。
 
 本项目参赛/制造主路径采用嘉立创，详见[jlc-delivery.md](jlc-delivery.md)。本地EDA/BOM/C编号/CPL与实际在线匹配分开：已完成真实BOM备料入口6种准确物料/封装与每板13个位号匹配，现货6/未匹配0；两次表头异常和独立无表头修复均留证。已回读当时库存/预估价与损耗数量，不等于正式报价或焊接服务批准。工厂坐标/方向预览、工程审核、加工拼板生产、订单和实板仍未执行，见verification/2026-12-06-jlc-bom.md。
+
+## Wokwi 配套仿真验收
+
+本环节服务于嘉立创 EDA 原生工程和比赛交付，不替代其原理图/PCB/制造主链。`mixed-controller` 已增加 UART 测试仪器的 C→WASM 实际编译、独立正负向测试、工程连接配置和三组操作场景；Wokwi CLI 版本 0.29.1 的离线图检查通过（保留一条开发板类型 info）。CLI 云端实际运行缺用户自己的 `WOKWI_CLI_TOKEN`，保持not_run；另已通过未保存网页工程真实运行8/8 UART/GPIO向量、逐路手动操作/查询/清零及单独5000ms超时。网页工程未公开保存/分享。网页重新编译同源C模型，服务端WASM字节未捕获，不宣称与本地WASM逐字节相同。自定义模型明确为测试仪器，不冒充传感器/负载。
+
+仿真候选绑定完整 JLCEDA eprj3及sch/pcb/panel子文件、原生网表/准确 C 编号、对应 N8R8 固件 BIN/ELF、设计和构建哈希、`diagram.json`、`wokwi.toml`、WASM 与模型契约。完整13位号覆盖表把四个10k下拉及电源/EN/BOOT/去耦/辅助接插件明确标为 `uncovered`；Agent 自测和用户验收独立，用户未反馈保持 `pending`。见 `examples/behavior/mixed-controller/simulation`、[工作流](../skills/controller-board-codesign/references/simulation.md)及[实际报告](verification/2026-12-06-wokwi.md)。

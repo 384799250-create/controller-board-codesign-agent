@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-06T23:01:00.942344+08:00",
+  "source": "Supported CUA Edge temporary webpage and rendered DOM Chips Console",
+  "published": false,
+  "public_project_uploaded": false,
+  "runtime": "Wokwi web simulator ESP32-S3 + uploaded project-local custom C chip",
+  "agent_result": "8/8 vectors plus manual outputs/query/clear and separate timeout passed",
+  "user": "pending",
+  "physical_board": "not_run",
+  "factory_approval": "not_evaluated",
+  "local_wasm_runtime_hash_verified_on_web": false,
+  "note": "Same uploaded model C/JSON, web backend recompiles it; compiled web WASM hash unavailable. Exact local binary has independent build/test receipts."
+}

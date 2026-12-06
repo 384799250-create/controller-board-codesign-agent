@@ -1,0 +1,10 @@
+{
+  "name": "01-model-independent",
+  "command": [
+    "node",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\mixed-controller\\simulation\\test-model.cjs"
+  ],
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "recorded_at": "2026-12-06T23:01:36.533598+08:00"
+}

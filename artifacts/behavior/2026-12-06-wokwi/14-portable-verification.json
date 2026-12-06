@@ -1,0 +1,43 @@
+{
+  "caller": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-simulation\\work\\portable-v09-check",
+  "manifest_files": 309,
+  "file_count_with_manifest": 310,
+  "all_file_and_zip_hashes_verified": true,
+  "commands": [
+    {
+      "name": "locate",
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-simulation\\work\\portable-v09-check\\portable skill\\scripts\\run_tool.py",
+        "locate"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "simulation-check",
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-simulation\\work\\portable-v09-check\\portable skill\\scripts\\run_tool.py",
+        "simulation",
+        "check",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-simulation\\work\\portable-v09-check\\portable skill\\runtime\\examples\\behavior\\mixed-controller\\simulation\\ready\\session.json",
+        "--output",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-simulation\\work\\portable-v09-check\\check"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "name": "wasm-independent",
+      "command": [
+        "node",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-simulation\\work\\portable-v09-check\\portable skill\\runtime\\examples\\behavior\\mixed-controller\\simulation\\ready\\project\\test-model.cjs"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0
+    }
+  ],
+  "source_repository_copied": false,
+  "note": "Only portable Skill artifact copied outside source repo for verification; unique code repo unchanged."
+}

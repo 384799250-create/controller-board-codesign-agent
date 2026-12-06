@@ -1,0 +1,12 @@
+{
+  "name": "06-cli-lint",
+  "command": [
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-tooling\\wokwi-cli.exe",
+    "lint",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-final-session\\project",
+    "--offline"
+  ],
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "recorded_at": "2026-12-06T23:01:37.563600+08:00"
+}

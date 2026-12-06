@@ -1,0 +1,29 @@
+{
+  "status": "pending_or_blocked",
+  "candidate_sha256": "552d976ccc70849741c27994e8b5d32b47be63d9b7c5025cb59cfffa3871ca50",
+  "applicability": "interactive",
+  "agent": "not_run",
+  "user": "pending",
+  "uncovered_components": [
+    "pulldown_1",
+    "pulldown_2",
+    "pulldown_3",
+    "pulldown_4",
+    "support_C1",
+    "support_C2",
+    "support_C3",
+    "support_R1",
+    "support_R2",
+    "support_J1",
+    "support_J3"
+  ],
+  "ready_for_pcb_finalization_from_simulation_records": false,
+  "factory_approval": "not_evaluated",
+  "physical_board": "not_evaluated",
+  "limits": [
+    "Hardware delivery remains a native editable JLCEDA project for the JLC competition; Wokwi is supplementary acceptance.",
+    "Checks declared mappings, hashes and observations, not source authenticity or arbitrary device compatibility.",
+    "Simulation does not approve electrical, thermal, RF, PCB, factory or physical-board results.",
+    "Only the supplied revision is checked; changed design, firmware, model or scenarios require a new package and observations."
+  ]
+}

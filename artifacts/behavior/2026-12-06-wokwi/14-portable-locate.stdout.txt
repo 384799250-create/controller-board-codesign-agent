@@ -1,0 +1,5 @@
+{
+  "runtime": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-simulation\\work\\portable-v09-check\\portable skill\\runtime",
+  "docs": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-simulation\\work\\portable-v09-check\\portable skill\\runtime\\docs",
+  "examples": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-simulation\\work\\portable-v09-check\\portable skill\\runtime\\examples"
+}

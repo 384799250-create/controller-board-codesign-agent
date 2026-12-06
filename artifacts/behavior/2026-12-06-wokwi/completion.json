@@ -1,0 +1,43 @@
+{
+  "source_base_commit": "e5eda785edf5eb1388a9a5f853efcebcc3d57c57",
+  "package_version": "0.9",
+  "python_tests": 200,
+  "javascript_tests": 13,
+  "checks_exit_codes": {
+    "python_regression": 0,
+    "js_regression": 0,
+    "skill_structure": 0
+  },
+  "model_wasm_sha256": "2e0f10ff096f7a851f7e7c958d478a3fa6218f0bc0f5ba960867a0453a2ab05d",
+  "actual_wokwi": "web run 8/8 UART/GPIO vectors and manual scenarios passed",
+  "cli_runtime": "not_run: WOKWI_CLI_TOKEN missing; offline lint 0 errors/0 warnings/1 info",
+  "user": "pending",
+  "uncovered_components": [
+    "pulldown_1",
+    "pulldown_2",
+    "pulldown_3",
+    "pulldown_4",
+    "support_C1",
+    "support_C2",
+    "support_C3",
+    "support_R1",
+    "support_R2",
+    "support_J1",
+    "support_J3"
+  ],
+  "factory_approval": "not_evaluated; prior manufacturing review remains blocked",
+  "physical_board": "not_run",
+  "installation": {
+    "version": "0.7",
+    "updated": false
+  },
+  "candidate_sha256": "976e9f1e8a5ee98d86747eb52c15d377fa5efb23c9fce32da74842686d6458db",
+  "public_wokwi_project_saved": false,
+  "local_and_web_model_wasm_byte_identity_claimed": false,
+  "portable_verification": {
+    "file_count_with_manifest": 310,
+    "all_file_and_zip_hashes_verified": true,
+    "outside_repository_commands": "passed",
+    "expected_simulation_check_exit": 1
+  }
+}

@@ -82,3 +82,11 @@ Skill 已明确已有硬件、只有产品目标和混合入口，并独立处�
 ## 包0.7与混合输入/PCB制造
 
 新增mixed-controller和docs/pcb-delivery.md，完整记录锁定排针、主控推荐到实际原理图/可选固件副本/PCB制造任务。包纳入examples中的.js及4.1.126配置修复工具，保持排除SDK/工具链/.pio/大工程。独立Gerber检查另需shapely，不影响标准库核心工具。完整证据另交付，便携Skill不能在缺少实际证据时自行声称通过。安装前核对0.6的187项清单及额外文件并完整备份，更新清单最后写入；实际身份与安装/仓库外检查见本轮installation.json。
+
+## 包0.9与配套用户仿真
+
+源包0.8的制造审核/定版工具之后，本阶段0.9新增`simulation prepare/check/observe`、模型覆盖与用户反馈工作流、UART测试仪器C/WASM/独立测试，以及可运行Wokwi交付快照。硬件主交付明确为嘉立创EDA原生可编辑工程，用于嘉立创比赛；Wokwi不替代工程、准确C编号/BOM、PCB/制造与工厂审核。
+
+本例有意在`runtime/examples/behavior/mixed-controller/simulation/ready`纳入完整JLCEDA工程子文件、BIN/ELF、模型及真实Agent网页运行证据；用受限白名单排除SDK/CLI/token/构建缓存和无关历史大工程。`simulation check .../ready/session.json`预期返回1：Agent已实际通过，用户仍pending，有11项物理行为未覆盖，不能视为整板/制造通过。文件哈希及仓库外运行见包清单和[实际报告](verification/2026-12-06-wokwi.md)。
+
+本机安装仍为0.7/227项清单，本阶段未自动升级。新0.9便携包可以从任意项目目录调用，不要求覆盖安装版；正式替换安装时先核对用户改动并备份，不能把新包交付冒充安装完成。

@@ -1,0 +1,8 @@
+[wokwi]
+version = 1
+firmware = "firmware-merged.bin"
+elf = "firmware.elf"
+
+[[chip]]
+name = "uart-fixture"
+binary = "uart-fixture.chip.wasm"
