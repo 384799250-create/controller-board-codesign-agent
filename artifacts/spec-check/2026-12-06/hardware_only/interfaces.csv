@@ -1,0 +1,3 @@
+﻿net,net_kind,component,pin_id,pin_name,direction,firmware_symbols
+enable,signal,main,main_out,OUT_A,output,
+enable,signal,output,device_in,ENABLE,input,

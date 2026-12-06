@@ -1,0 +1,20 @@
+test_blocked_and_invalid_never_export_design_artifacts (test_spec.CliTests.test_blocked_and_invalid_never_export_design_artifacts) ... ok
+test_existing_output_refused_and_csv_formulas_escaped (test_spec.CliTests.test_existing_output_refused_and_csv_formulas_escaped) ... ok
+test_success_exports_consistent_contract_and_interfaces (test_spec.CliTests.test_success_exports_consistent_contract_and_interfaces) ... ok
+test_binding_errors_and_missing_interfaces (test_spec.SpecTests.test_binding_errors_and_missing_interfaces) ... ok
+test_codesign_accepts_no_reference_and_keeps_other_checks_not_run (test_spec.SpecTests.test_codesign_accepts_no_reference_and_keeps_other_checks_not_run) ... ok
+test_driver_and_signal_voltage_conflicts_are_detected (test_spec.SpecTests.test_driver_and_signal_voltage_conflicts_are_detected) ... ok
+test_fact_provenance_and_fixture_separation (test_spec.SpecTests.test_fact_provenance_and_fixture_separation) ... ok
+test_hardware_only_and_adapt_modes_have_distinct_requirements (test_spec.SpecTests.test_hardware_only_and_adapt_modes_have_distinct_requirements) ... ok
+test_malformed_values_and_unknown_keys_do_not_crash (test_spec.SpecTests.test_malformed_values_and_unknown_keys_do_not_crash) ... ok
+test_pin_reuse_and_physical_aliases_are_detected (test_spec.SpecTests.test_pin_reuse_and_physical_aliases_are_detected) ... ok
+test_power_and_resource_budgets (test_spec.SpecTests.test_power_and_resource_budgets) ... ok
+test_read_spec_rejects_duplicate_json_keys_and_nonfinite_numbers (test_spec.SpecTests.test_read_spec_rejects_duplicate_json_keys_and_nonfinite_numbers) ... ok
+test_reference_duplicates_and_function_scope (test_spec.SpecTests.test_reference_duplicates_and_function_scope) ... ok
+test_supply_range_checked_without_explicit_power_pins (test_spec.SpecTests.test_supply_range_checked_without_explicit_power_pins) ... ok
+test_unknown_and_proposed_facts_block_without_fabricated_values (test_spec.SpecTests.test_unknown_and_proposed_facts_block_without_fabricated_values) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.436s
+
+OK

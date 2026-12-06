@@ -1,0 +1,129 @@
+{
+  "python": "3.12.10",
+  "cases": [
+    {
+      "file": "normal.json",
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "codesign_agent",
+        "validate",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\specs\\normal.json",
+        "--output",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\spec-check\\2026-12-06\\normal"
+      ],
+      "exit_code": 0,
+      "status": "spec_checks_passed",
+      "codes": [],
+      "input_sha256": "2c40a329df33868d1d36b6210c85dd51d12e126080b36a966e9643449ad30a25",
+      "design_contract_written": true,
+      "interfaces_written": true,
+      "expected_behavior_observed": true
+    },
+    {
+      "file": "hardware_only.json",
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "codesign_agent",
+        "validate",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\specs\\hardware_only.json",
+        "--output",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\spec-check\\2026-12-06\\hardware_only"
+      ],
+      "exit_code": 0,
+      "status": "spec_checks_passed",
+      "codes": [],
+      "input_sha256": "ad580d4363ebb963ae59d884d656441fbb4314ebde268098a9e3f43cbcbb8061",
+      "design_contract_written": true,
+      "interfaces_written": true,
+      "expected_behavior_observed": true
+    },
+    {
+      "file": "pin_conflict.json",
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "codesign_agent",
+        "validate",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\specs\\pin_conflict.json",
+        "--output",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\spec-check\\2026-12-06\\pin_conflict"
+      ],
+      "exit_code": 2,
+      "status": "invalid",
+      "codes": [
+        "PIN_REUSE"
+      ],
+      "input_sha256": "db525dbaf3a811c34dd6becfa45c7753ffd774e0497bc5eca2895cc7f4aada92",
+      "design_contract_written": false,
+      "interfaces_written": false,
+      "expected_behavior_observed": true
+    },
+    {
+      "file": "voltage_conflict.json",
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "codesign_agent",
+        "validate",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\specs\\voltage_conflict.json",
+        "--output",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\spec-check\\2026-12-06\\voltage_conflict"
+      ],
+      "exit_code": 2,
+      "status": "invalid",
+      "codes": [
+        "VOLTAGE_RANGE"
+      ],
+      "input_sha256": "495ee11d9beba9fc0770c7c7910993bc0f7e548e34e61c0b79043520a633c6fd",
+      "design_contract_written": false,
+      "interfaces_written": false,
+      "expected_behavior_observed": true
+    },
+    {
+      "file": "power_overload.json",
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "codesign_agent",
+        "validate",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\specs\\power_overload.json",
+        "--output",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\spec-check\\2026-12-06\\power_overload"
+      ],
+      "exit_code": 2,
+      "status": "invalid",
+      "codes": [
+        "POWER_BUDGET"
+      ],
+      "input_sha256": "4c922085ed89503810cb39801451dc381ca0a2455b7b44b5a685afabd32cfdee",
+      "design_contract_written": false,
+      "interfaces_written": false,
+      "expected_behavior_observed": true
+    },
+    {
+      "file": "missing_parameter.json",
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "codesign_agent",
+        "validate",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\specs\\missing_parameter.json",
+        "--output",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\spec-check\\2026-12-06\\missing_parameter"
+      ],
+      "exit_code": 1,
+      "status": "blocked",
+      "codes": [
+        "UNRESOLVED_FACT"
+      ],
+      "input_sha256": "1813772146d70ad7bb003f7d4c54e25780df79d25fac7dba6bff28a0cbce150f",
+      "design_contract_written": false,
+      "interfaces_written": false,
+      "expected_behavior_observed": true
+    }
+  ],
+  "all_expected_behaviors_observed": true,
+  "scope": "specification_checker_only; no EDA, firmware, model or hardware execution"
+}

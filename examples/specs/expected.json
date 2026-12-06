@@ -1,0 +1,46 @@
+[
+  {
+    "file": "normal.json",
+    "status": "spec_checks_passed",
+    "exit_code": 0,
+    "codes": []
+  },
+  {
+    "file": "hardware_only.json",
+    "status": "spec_checks_passed",
+    "exit_code": 0,
+    "codes": []
+  },
+  {
+    "file": "pin_conflict.json",
+    "status": "invalid",
+    "exit_code": 2,
+    "codes": [
+      "PIN_REUSE"
+    ]
+  },
+  {
+    "file": "voltage_conflict.json",
+    "status": "invalid",
+    "exit_code": 2,
+    "codes": [
+      "VOLTAGE_RANGE"
+    ]
+  },
+  {
+    "file": "power_overload.json",
+    "status": "invalid",
+    "exit_code": 2,
+    "codes": [
+      "POWER_BUDGET"
+    ]
+  },
+  {
+    "file": "missing_parameter.json",
+    "status": "blocked",
+    "exit_code": 1,
+    "codes": [
+      "UNRESOLVED_FACT"
+    ]
+  }
+]
