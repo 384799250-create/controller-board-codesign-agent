@@ -1,0 +1,21 @@
+✔ exact pinned identity is accepted (0.7663ms)
+✔ part, package, symbol and manufacturer changes all block (0.4703ms)
+✔ library display expressions survive without internal properties (0.1804ms)
+✔ real generator blocks a changed library before project creation (1.6984ms)
+✔ real N16R8 library geometry satisfies family rules without pinned model UUIDs (1.5067ms)
+✔ wrong model, manufacturer, source library and supplier are rejected (1.1394ms)
+✔ pin count, mapping, duplicate numbers, collisions and unsupported symbol envelope block (1.1293ms)
+✔ empty exact-property search falls back to keyword discovery with strict postchecks (2.2565ms)
+✔ two valid exact candidates are ambiguous and create no project (1.6231ms)
+✔ changed pads, pad numbers or body dimensions reject before project creation (1.7365ms)
+✔ cache reuse re-reads identity, symbol and footprint instead of inheriting checks (0.9068ms)
+✔ stale cached locator is invalidated and rediscovered without using a wrong part (0.9608ms)
+✔ incomplete bounded search cannot silently pick the first returned item (0.3449ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.4406

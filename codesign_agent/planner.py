@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 
 from .spec import design_contract, validate
+from .family import family_profile
 
 
 CATALOG = Path(__file__).with_name("catalog") / "esp32s3-n8r8.json"
@@ -33,8 +34,10 @@ def build_plan(data):
     if len(controllers) != 1 or len(headers) != 1:
         raise PlanningError("UNSUPPORTED_TOPOLOGY: one controller and one connector are required")
     main, header = controllers[0], headers[0]
-    if facts[main["model_fact"]] != catalog["module"] or facts[header["model_fact"]] != catalog["connector_model"]:
-        raise PlanningError("UNSUPPORTED_MODEL: exact pinned model names are required; no fuzzy substitution")
+    model=facts[main["model_fact"]]
+    family=family_profile(model)
+    if family is None or facts[header["model_fact"]] != catalog["connector_model"]:
+        raise PlanningError("UNSUPPORTED_MODEL: a reviewed PCB-antenna S3-WROOM-1 variant and pinned header are required")
     if len(data["rails"]) != 1 or main["rail"] != data["rails"][0]["id"] or header["rail"] != main["rail"]:
         raise PlanningError("UNSUPPORTED_SUPPLY: one external regulated supply is supported")
     rail = data["rails"][0]
@@ -67,7 +70,7 @@ def build_plan(data):
         if not match or pin["kind"] != "gpio" or pin["direction"] != "output":
             raise PlanningError("GPIO_SCOPE: only explicitly declared digital outputs are supported in this recipe")
         gpio = int(match.group(1))
-        if str(gpio) in catalog["unavailable_gpio"]:
+        if gpio in family['variant']['unavailable_gpios']:
             raise PlanningError(f"PSRAM_PIN: GPIO{gpio} is occupied by Octal PSRAM on this exact model")
         if str(gpio) in catalog["reserved_gpio"]:
             raise PlanningError(f"RESERVED_PIN: GPIO{gpio}: {catalog['reserved_gpio'][str(gpio)]}")
@@ -91,7 +94,7 @@ def build_plan(data):
         selected_headers.add(contact["name"])
         selected_pins.update(net["pins"])
         assignments.append({"spec_net": net["id"], "net": canonical_net, "gpio": gpio,
-                            "module_pin": next(number for number, name in catalog["parts"]["C2913201"]["pins"].items()
+                            "module_pin": next(number for number, name in family['pin_map'].items()
                                                if name == "IO" + str(gpio)), "header_pin": contact["name"]})
     if selected_pins != set(pins):
         raise PlanningError("UNMAPPED_PINS: recipe cannot silently ignore extra declared pins")
@@ -102,7 +105,9 @@ def build_plan(data):
         return {"designator": designator, "lcsc_id": lcsc, "x": x, "y": y,
                 "expected": catalog["parts"][lcsc]}
 
-    parts = [part("U1", "C2913201", 350, 400), part("J1", "C492403", 750, 320),
+    module={'designator':'U1','lcsc_id':None,'model':model,'resolution':'runtime_required','x':350,'y':400,
+            'expected':{'manufacturer_part':model,'pins':family['pin_map']}}
+    parts = [module, part("J1", "C492403", 750, 320),
              part("J2", "C492403", 750, 470), part("J3", "C492403", 750, 620),
              part("R1", "C25804", 200, 650), part("R2", "C25804", 680, 220),
              part("C1", "C15850", 200, 220), part("C2", "C14663", 440, 220),
@@ -116,7 +121,11 @@ def build_plan(data):
     }
     for assignment in assignments:
         nets[assignment["net"]] = ["U1." + assignment["module_pin"], "J2." + assignment["header_pin"]]
-    return {"plan_version": "0.1", "recipe": catalog["recipe"], "tested_cli": catalog["tested_cli"],
+    return {"plan_version": "0.2", "recipe": family['recipe'], "tested_cli": catalog["tested_cli"],
+            'module_request':{'model':model,'family':family},
+            'module_configuration':{'model':model,'target':'esp32s3','flash_kib':family['variant']['flash_kib'],
+                'psram_kib':family['variant']['psram_kib'],'psram_bus':family['variant']['psram_bus'],
+                'firmware_status':'not_generated'},
             "project": data["project"], "parts": parts, "nets": nets, "assignments": assignments,
             "contract": design_contract(data), "sources": catalog["sources"],
             "unused_policy": "explicit NC only for unused module IO and unused J2 contacts; never power/EN/boot/UART",

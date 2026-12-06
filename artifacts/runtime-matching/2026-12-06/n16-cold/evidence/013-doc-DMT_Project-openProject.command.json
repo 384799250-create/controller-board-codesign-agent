@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "DMT_Project",
+    "--method-name",
+    "openProject"
+  ],
+  "started_at": "2026-12-06T04:43:15.089480+00:00"
+}

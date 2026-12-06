@@ -1,0 +1,10 @@
+{
+  "exitCode": 0,
+  "startedAt": "2026-12-06T04:29:27.0319998+00:00",
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "ILIB_DevicePropertiesForSearch"
+  ]
+}

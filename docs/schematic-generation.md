@@ -4,7 +4,7 @@
 
 ## 当前支持
 
-配方 `esp32s3-external-io-v0.1` 固定使用真实系统库器件：
+历史配方 `esp32s3-external-io-v0.1` 使用以下真实系统库器件；当前升级为系列规则 `esp32s3-external-io-family-v0.2`，U1 在使用时查库匹配，其余基础器件保留固定身份：
 
 | 位号 | 用途 | 料号 |
 | --- | --- | --- |
@@ -77,4 +77,6 @@ python -m codesign_agent validate examples/hardware/s3_gpio_breakout.json --outp
 
 ## 可选的上游选型门禁
 
-新增 `select` 和 `plan/generate --selection REQUEST.json`，详见[模组选型](module-selection.md)。目录可比较 34 个 ESP32 型号，本页配方仍只适配 N8R8。选型报告不能替代库身份、工程回读、DRC、格式、编译或实板检查。
+新增 `select` 和 `plan/generate --selection REQUEST.json`，详见[模组选型](module-selection.md)。目录可比较 34 个 ESP32 型号，当前 PCB 天线 S3-WROOM-1 的 9 个已核实型号可尝试共用系列规则；实际端到端验证了 N8R8/N16R8。选型报告不能替代库身份、工程回读、DRC、格式、编译或实板检查。
+
+当前运行时匹配后的 plan/resolution/cache 等输出和限制，以[系列匹配说明](runtime-matching.md)为准。表中 U1/C2913201 是历史 N8R8 案例；选择 N16R8 时由实际库查询获得 C2913202，没有固定替换表。

@@ -75,11 +75,11 @@ python -m codesign_agent generate work/s3-selection/selected-spec.json --selecti
 python -m codesign_agent select examples/selection/s3_memory.json --choose-model ESP32-S3-WROOM-1-N16R8 --output work/chosen-n16r8
 ```
 
-未做过实板测试不是禁止推荐或选择的理由。N16R8 可以被选择并获得适配/验证计划，但当前尚无生成配方，不能声称已自动生成工程。`plan/generate` 也支持 `--choose-model`，须同时提供 `--selection`。唯一主推荐时保留原来的自动交接入口，不增加人工审批步骤。
+未做过实板测试不是禁止推荐或选择的理由。N16R8 可以被选择，使用匹配型号的详细规格后，进入 S3-WROOM-1 系列规则的运行时查库/生成路径。选择成功仍不代表本项目工程已通过检查。`plan/generate` 也支持 `--choose-model`，须同时提供 `--selection`。唯一主推荐时保留原来的自动交接入口，不增加人工审批步骤。
 
 输出目录必须不存在。`select` 推荐或明确选择成功退出 0；缺证据、并列、无匹配或工程交接阻断退出 1；无效输入/文件等错误退出 2。`plan/generate --selection` 门禁失败退出 2，启动 EDA 前阻断。不加 `--selection` 的原有命令仍表示使用明确指定型号的旧入口，不会暗中进行自动选型。
 
-**选型支持与生成支持分别记录。** 34 个型号都有资料比较支持；只有 ESP32-S3-WROOM-1-N8R8 有当前受限原理图配方。推荐 C3/经典 ESP32/1U 后，报告 `generation_support=not_adapted`，不创建虚假工程，也不改回 N8R8。模块和 GPIO 的 EDA 适配应逐项验证。
+**选型支持与生成支持分别记录。** 34 个型号都有资料比较支持；已核实的 9 个 PCB 天线 S3-WROOM-1 型号可尝试共用系列规则，运行时核对库身份和几何；实测通过 N8R8、N16R8。推荐 C3/经典 ESP32/1U 后，报告 `generation_support=not_adapted`，不创建虚假工程，也不改回 N8R8。模块和 GPIO 的 EDA 适配应逐项验证。
 
 工程交接保留现有规格，不自动改写已确认型号；核对选型中的指定 GPIO/方向、电源区间，再通过原有共享规格与配方门禁。选型报告随规划写入 plan.json，构成可追溯依据。
 
@@ -95,4 +95,6 @@ python -m codesign_agent select examples/selection/s3_memory.json --choose-model
 
 历史原理图通过只适用于记录的电路和版本，不是整个型号在所有项目中都已通过。选型快照不回写后续结果；新工程的实际检查状态应查看独立 generation-report.json。固件编译与实板状态单独记录。
 
-当前 next_steps 是选定后的工作计划，不代表适配/测试已经执行，也尚未自动补齐未支持型号的配方。查看[多方案比较验证](verification/2026-12-06-recommendations.md)。
+当前 next_steps 是选定后的工作计划，不代表适配/测试已经执行，也尚未自动补齐其他系列的配方。查看[多方案比较验证](verification/2026-12-06-recommendations.md)。
+
+当前 generation_support=runtime_match 表示可尝试系列规则，但实际查库/符号/封装与工程检查尚需执行；limited_recipe 保留已有 N8R8 基础的标记，同样在运行时重新查验。见[运行时匹配说明](runtime-matching.md)。

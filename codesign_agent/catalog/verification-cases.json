@@ -7,6 +7,13 @@
       "report": "artifacts/selection/2026-12-06/selected-eda/generation-report.json",
       "sha256": "9bd4499ac09b84d82c01bed7990b6ce8097b1dfdf53ea2b0e5d228cf2b5709e8",
       "scope": "外接稳压 3.3V 的 GPIO4/5 接口原型，9 器件、8 网络；不代表其他电路已验证。"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1-N16R8",
+      "recipe": "esp32s3-external-io-family-v0.2",
+      "report": "artifacts/runtime-matching/2026-12-06/n16-cold/generation-report.json",
+      "sha256": "652f49341250580c2e5cd4d29335557c64a8e4eeb6f679fecb919624271dac5e",
+      "scope": "运行时查库与系列规则生成的外接稳压 3.3V GPIO4/5 接口原型，9 器件、8 网络；未编译固件、未实板测试。"
     }
   ]
 }

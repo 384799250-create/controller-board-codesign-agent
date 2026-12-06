@@ -1,0 +1,10 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "LIB_Footprint"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-06T04:28:50.2741610+00:00"
+}

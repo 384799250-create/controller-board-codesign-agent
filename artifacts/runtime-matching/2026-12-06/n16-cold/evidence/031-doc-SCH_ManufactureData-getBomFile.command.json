@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "SCH_ManufactureData",
+    "--method-name",
+    "getBomFile"
+  ],
+  "started_at": "2026-12-06T04:43:31.648602+00:00"
+}

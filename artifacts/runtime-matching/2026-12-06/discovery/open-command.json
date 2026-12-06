@@ -1,0 +1,9 @@
+{
+  "exitCode": 0,
+  "startedAt": "2026-12-06T04:29:27.8693692+00:00",
+  "arguments": [
+    "open",
+    "--headless",
+    "true"
+  ]
+}

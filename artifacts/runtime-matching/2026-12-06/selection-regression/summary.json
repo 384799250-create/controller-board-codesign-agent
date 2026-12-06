@@ -1,0 +1,72 @@
+{
+  "mode": "replay_at_declared_date; fixture prices are not current market prices",
+  "evaluation_date": "2026-12-06",
+  "runs": [
+    {
+      "case": "wifi_small",
+      "status": "recommended",
+      "selected": "ESP32-C3-WROOM-02-N4",
+      "passed": true
+    },
+    {
+      "case": "s3_memory",
+      "status": "recommended",
+      "selected": "ESP32-S3-WROOM-1-N8R8",
+      "passed": true
+    },
+    {
+      "case": "classic_bluetooth",
+      "status": "recommended",
+      "selected": "ESP32-WROOM-32E-N4",
+      "passed": true
+    },
+    {
+      "case": "external_antenna",
+      "status": "recommended",
+      "selected": "ESP32-S3-WROOM-1U-N8R8",
+      "passed": true
+    },
+    {
+      "case": "unknown_memory",
+      "status": "blocked",
+      "selected": null,
+      "passed": true
+    },
+    {
+      "case": "high_temp_r8",
+      "status": "no_match",
+      "selected": null,
+      "passed": true
+    },
+    {
+      "case": "gpio35",
+      "status": "recommended",
+      "selected": "ESP32-S3-WROOM-1-N8R2",
+      "passed": true
+    },
+    {
+      "case": "explicit_conflict",
+      "status": "no_match",
+      "selected": null,
+      "passed": true
+    },
+    {
+      "case": "antenna_choice",
+      "status": "needs_choice",
+      "selected": null,
+      "passed": true
+    },
+    {
+      "case": "quoted_choice",
+      "status": "recommended",
+      "selected": "ESP32-S3-WROOM-1-N4",
+      "passed": true
+    },
+    {
+      "case": "missing_quote",
+      "status": "blocked",
+      "selected": null,
+      "passed": true
+    }
+  ]
+}

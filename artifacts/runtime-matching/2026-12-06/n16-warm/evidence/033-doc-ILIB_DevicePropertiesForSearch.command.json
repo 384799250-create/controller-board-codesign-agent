@@ -1,0 +1,10 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "ILIB_DevicePropertiesForSearch"
+  ],
+  "started_at": "2026-12-06T04:46:06.279152+00:00"
+}

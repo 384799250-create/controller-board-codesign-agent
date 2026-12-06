@@ -1,0 +1,12 @@
+{
+  "arguments": [
+    "doc",
+    "api",
+    "--class-name",
+    "LIB_Device",
+    "--method-name",
+    "searchByProperties"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-06T04:28:48.6300225+00:00"
+}

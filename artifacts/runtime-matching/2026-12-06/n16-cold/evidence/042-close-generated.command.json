@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "session",
+    "close",
+    "--session",
+    "d0000662-94c8-4c6e-93a8-c63fd0f96d61",
+    "--destroy",
+    "true"
+  ],
+  "started_at": "2026-12-06T04:43:50.991064+00:00"
+}

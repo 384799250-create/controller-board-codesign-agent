@@ -1,0 +1,271 @@
+{
+  "status": "schematic_verified",
+  "recipe": "esp32s3-external-io-family-v0.2",
+  "input_sha256": "4995e29cf259812b336e32f0a70f21187c13b075f469b20cb3ad33cd3d0c2cc8",
+  "checks": {
+    "spec_consistency": "passed",
+    "part_support": "passed_for_recipe",
+    "library_identity": "passed",
+    "runtime_match": "passed",
+    "eda": "passed",
+    "schematic_drc": "passed",
+    "format": "passed_with_warnings",
+    "reopen": "passed",
+    "pcb": "not_run",
+    "firmware_build": "not_run",
+    "hardware_test": "not_run"
+  },
+  "limits": [
+    "原理图接口原型，不是可直接生产的主控板。",
+    "外接稳压电源；没有稳压器、USB口、ESD器件或自动下载电路。",
+    "EN 的 10k/1uF 与 10uF/100nF 供电去耦为参考值，仍需实板时序和供电测试。",
+    "无外部负载、电流驱动或上电默认状态验证；GPIO 不可用于直接驱动大电流负载。",
+    "器件库的引脚电气类型有 Undefined，DRC 不能替代独立引脚与电气规则。",
+    "未生成 PCB 或固件，未执行编译、射频/时序/实板验证。"
+  ],
+  "cache": {
+    "read": "miss",
+    "write": "saved_after_verification",
+    "path": "work\\runtime-cache-final\\module-d127249abd0cd8e2387cf6d44c7f3ffc.json",
+    "live_validation": "miss"
+  },
+  "module_match": {
+    "model": "ESP32-S3-WROOM-1-N8R8",
+    "source": "live_search",
+    "lcsc_id": "C2913201",
+    "device_uuid": "f1c4b28a063f4c649ca8e2a2600c5103",
+    "profile_sha256": "2712f79dbb302e6341925f03ebe6ef78c9ab71929efc5a6059aeca5496f4b36e"
+  },
+  "format_summary": {
+    "error": 0,
+    "warning": 1,
+    "info": 1,
+    "byCode": {
+      "COMPANION_MISSING": 1,
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "project_path": "C:\\Users\\Administrator\\Documents\\LCEDA-Pro\\projects\\Codesign-s3_gpio_breakout-eb960fa4ec",
+  "manifest": "Codesign-s3_gpio_breakout-eb960fa4ec.eprj3",
+  "page_id": "6483b0df33178a50",
+  "schematic_name": "Schematic1",
+  "actual_nets": {
+    "GND": [
+      "U1.1",
+      "U1.40",
+      "U1.41",
+      "J1.2",
+      "J3.2",
+      "C1.2",
+      "C2.2",
+      "C3.2"
+    ],
+    "VDD33": [
+      "U1.2",
+      "J1.1",
+      "J3.1",
+      "R1.1",
+      "R2.1",
+      "C1.1",
+      "C2.1"
+    ],
+    "EN": [
+      "U1.3",
+      "J1.3",
+      "R1.2",
+      "C3.1"
+    ],
+    "OUT_A": [
+      "U1.4",
+      "J2.1"
+    ],
+    "OUT_B": [
+      "U1.5",
+      "J2.2"
+    ],
+    "BOOT": [
+      "U1.27",
+      "J1.4",
+      "R2.2"
+    ],
+    "UART_RX": [
+      "U1.36",
+      "J3.4"
+    ],
+    "UART_TX": [
+      "U1.37",
+      "J3.3"
+    ]
+  },
+  "unused_pins": [
+    {
+      "endpoint": "U1.6",
+      "pinName": "IO6",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.7",
+      "pinName": "IO7",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.8",
+      "pinName": "IO15",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.9",
+      "pinName": "IO16",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.10",
+      "pinName": "IO17",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.11",
+      "pinName": "IO18",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.12",
+      "pinName": "IO8",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.13",
+      "pinName": "IO19",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.14",
+      "pinName": "IO20",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.15",
+      "pinName": "IO3",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.16",
+      "pinName": "IO46",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.17",
+      "pinName": "IO9",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.18",
+      "pinName": "IO10",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.19",
+      "pinName": "IO11",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.20",
+      "pinName": "IO12",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.21",
+      "pinName": "IO13",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.22",
+      "pinName": "IO14",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.23",
+      "pinName": "IO21",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.24",
+      "pinName": "IO47",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.25",
+      "pinName": "IO48",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.26",
+      "pinName": "IO45",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.28",
+      "pinName": "IO35",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.29",
+      "pinName": "IO36",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.30",
+      "pinName": "IO37",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.31",
+      "pinName": "IO38",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.32",
+      "pinName": "IO39",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.33",
+      "pinName": "IO40",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.34",
+      "pinName": "IO41",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.35",
+      "pinName": "IO42",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.38",
+      "pinName": "IO2",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "U1.39",
+      "pinName": "IO1",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "J2.3",
+      "pinName": "3",
+      "reason": "not used by this limited interface recipe"
+    },
+    {
+      "endpoint": "J2.4",
+      "pinName": "4",
+      "reason": "not used by this limited interface recipe"
+    }
+  ],
+  "part_count": 9,
+  "cli_version": "4.1.126.e878aa07",
+  "mode": "HALF_OFFLINE",
+  "session_cleanup": "passed"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "n16_cold_source": "live_search",
+  "n16_warm_source": "cache_revalidated",
+  "n16_actual_model": "ESP32-S3-WROOM-1-N16R8",
+  "n16_actual_supplier": "C2913202",
+  "cold_warm_connections_equal": true,
+  "n8_actual_supplier": "C2913201",
+  "rules_shared": true,
+  "pcb": "not_run",
+  "firmware_build": "not_run",
+  "hardware_test": "not_run"
+}

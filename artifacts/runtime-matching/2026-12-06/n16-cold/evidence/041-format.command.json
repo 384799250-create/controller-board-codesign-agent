@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "format",
+    "validate",
+    "--file",
+    "C:/Users/Administrator/Documents/LCEDA-Pro/projects/Codesign-s3_n16r8_gpio-e85a13e604/sch/Schematic1/P1.esch2",
+    "--max-problems",
+    "20"
+  ],
+  "started_at": "2026-12-06T04:43:50.130106+00:00"
+}

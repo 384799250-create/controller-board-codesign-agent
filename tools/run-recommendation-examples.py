@@ -20,7 +20,8 @@ environment['PYTHONIOENCODING']='utf-8'
 cases=[
     ('primary','s3_memory',[],0,'recommended','ESP32-S3-WROOM-1-N8R8'),
     ('choose-untested','s3_memory',['--choose-model','ESP32-S3-WROOM-1-N16R8'],0,'selected','ESP32-S3-WROOM-1-N16R8'),
-    ('adaptation-needed','s3_memory',['--choose-model','ESP32-S3-WROOM-1-N16R8','--design-spec','examples/hardware/s3_gpio_breakout.json'],1,'selected','ESP32-S3-WROOM-1-N16R8'),
+    ('model-lock-conflict','s3_memory',['--choose-model','ESP32-S3-WROOM-1-N16R8','--design-spec','examples/hardware/s3_gpio_breakout.json'],1,'selected','ESP32-S3-WROOM-1-N16R8'),
+    ('family-ready','s3_memory',['--choose-model','ESP32-S3-WROOM-1-N16R8','--design-spec','examples/hardware/s3_n16r8_gpio.json'],0,'selected','ESP32-S3-WROOM-1-N16R8'),
     ('known-recipe','s3_memory',['--choose-model','ESP32-S3-WROOM-1-N8R8','--design-spec','examples/hardware/s3_gpio_breakout.json'],0,'selected','ESP32-S3-WROOM-1-N8R8'),
     ('wifi-options','wifi_small',[],0,'recommended','ESP32-C3-WROOM-02-N4'),
     ('tie','antenna_choice',[],1,'needs_choice',None),
@@ -40,9 +41,9 @@ for name,source,extra,exit_code,status,model in cases:
         report=json.loads((output/name/'selection-report.json').read_text(encoding='utf-8'))
         actual_model=report['selected']['model'] if report['selected'] else None
         passed &= report['status']==status and actual_model==model
-        if name=='adaptation-needed':
+        if name=='model-lock-conflict':
             passed &= report['handoff']['status']=='blocked' and not(output/name/'selected-spec.json').exists()
-        if name=='known-recipe':
+        if name in ('known-recipe','family-ready'):
             passed &= (output/name/'selected-spec.json').is_file()
     elif status is not None:
         passed=False

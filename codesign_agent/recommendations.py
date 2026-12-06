@@ -131,13 +131,16 @@ def build_recommendations(report, eligible, finalists, *, chosen_model=None):
                 tradeoffs.append(f"输入单价比主推荐高 {q['unit_cny']-primary['quote']['unit_cny']:g}元。")
         if part['generation_support']=='limited_recipe':
             advantages.append('已有外接供电 GPIO 接口原型的生成配方；是否覆盖此项目仍需检查。')
+        elif part['generation_support']=='runtime_match':
+            advantages.append('可复用 S3-WROOM-1 系列基础电路；使用时精确查库并检查引脚与封装。')
+            tradeoffs.append('运行时匹配和本项目生成检查尚未执行；系列支持不代表该型号已实板验证。')
         else:
             tradeoffs.append('尚无经过验证的原理图配方；选定后需要工程适配和检查。')
         if part['unavailable_gpios']:
             tradeoffs.append('此配置的 PSRAM 占用 GPIO：'+', '.join(map(str,part['unavailable_gpios']))+'。')
         tradeoffs.append(f"目录环境温度范围 {part['ambient_c']['min']} 至 {part['ambient_c']['max']}°C；运行性能与功耗待测。")
         steps = ['核对该订货型号的符号、封装、供电与引脚限制。',
-                 '检查已有配方是否覆盖此项目。' if part['generation_support']=='limited_recipe' else '适配该型号的电路配方和工具库。',
+                 '检查系列配方覆盖范围，并运行时核对器件与封装。' if part['generation_support'] in ('limited_recipe','runtime_match') else '适配该型号的电路配方和工具库。',
                  '生成工程后回读全部连接，执行 DRC、格式检查与保存重开复验。',
                  '若需要固件，适配配置并进行真实编译和接口检查。',
                  '制造后按本项目需求验证供电、启动、功能和稳定性。']

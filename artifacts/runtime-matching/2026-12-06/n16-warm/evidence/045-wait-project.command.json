@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "invoke",
+    "--session",
+    "33f3a41f-aab1-4c63-b482-43e35e336b3e",
+    "--ext-uuid",
+    "eda",
+    "--timeout",
+    "90000",
+    "--code",
+    "return await eda.dmt_Project.waitForReady(__CLI__.args.path,5000);",
+    "--args",
+    "{\"path\":\"C:/Users/Administrator/Documents/LCEDA-Pro/projects/Codesign-s3_n16r8_gpio-2f41abec78/Codesign-s3_n16r8_gpio-2f41abec78.eprj3\"}"
+  ],
+  "started_at": "2026-12-06T04:46:30.573931+00:00"
+}

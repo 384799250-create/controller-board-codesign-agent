@@ -11,6 +11,7 @@ import re
 from .planner import build_plan
 from .spec import validate
 from .recommendations import apply_choice, build_recommendations
+from .family import generation_support
 
 
 CATALOG = Path(__file__).with_name('catalog') / 'esp32-selection.json'
@@ -26,7 +27,7 @@ LIMITS = [
     '体积仅检查模组本体长宽高；没有计算天线净空、外接天线、连接器或整板面积。',
     '价格和库存仅依据输入报价，未自动查询市场；单价不含天线、外围、PCB、税费或运费。',
     '默认禁止绑带脚用于普通 GPIO；R8 按未启用 ECC 的 65°C/8MiB 配置筛选，不自动启用 ECC。',
-    '选型支持不等于原理图生成支持；目前只有 ESP32-S3-WROOM-1-N8R8 有受限生成配方。',
+    '选型支持不等于工程已验证；PCB 天线 S3-WROOM-1 的已核实 N/R2/R8 型号可尝试系列规则，使用时核对器件/符号/封装；其他系列仍需适配。',
 ]
 
 
@@ -213,7 +214,7 @@ def select_modules(request, *, today=None, chosen_model=None):
             elif usb and gpio in usb_pins:
                 reject('USB_PIN',f'GPIO{gpio} 与请求的 USB 功能冲突。')
         candidate = {**part, 'status':'rejected' if reasons else 'eligible', 'reasons':reasons,
-                     'generation_support':'limited_recipe' if part['model']=='ESP32-S3-WROOM-1-N8R8' else 'not_adapted'}
+                     'generation_support':generation_support(part['model'])}
         if not reasons and purchase is not None:
             quote = quotes.get(part['model'])
             if (quote is None or quote['quantity'] != purchase['quantity']
@@ -271,7 +272,7 @@ def check_selection_for_spec(data, selection):
         raise ValueError('SELECTION_GATE: '+selection['status'])
     if selection['project']['purpose'] != 'design':
         raise ValueError('SYNTHETIC_SELECTION: cannot drive a real design')
-    if selection['selected']['generation_support'] != 'limited_recipe':
+    if selection['selected']['generation_support'] not in ('limited_recipe','runtime_match'):
         raise ValueError('GENERATION_NOT_ADAPTED: selected module has no verified schematic recipe')
     checked = validate(data)
     if checked['status'] != 'spec_checks_passed':
@@ -331,7 +332,7 @@ def selection_markdown(report):
                   '以下型号均满足当前声明的硬约束。先选型，再按项目完成工程适配和验证。历史案例不作为本项目的通过结果。', '',
                   '| 定位 | 型号 | 考虑它的理由 | 工程准备情况 |', '| --- | --- | --- | --- |']
         for option in report['recommendations']:
-            support='已有受限配方，需检查本项目覆盖范围' if option['verification']['generation_support']=='limited_recipe' else '需要适配原理图配方'
+            support={'limited_recipe':'已有受限配方，运行时重新核对', 'runtime_match':'可复用系列规则，运行时匹配后验证'}.get(option['verification']['generation_support'],'需要适配原理图配方')
             lines += [f"| {roles[option['role']]} | {option['model']} | {text(option['why_consider'])} | {support} |"]
         if report.get('recommendation_overflow'):
             lines += ['', f"另有 {report['recommendation_overflow']} 个并列型号未在摘要展开，完整名单见待确认项和 objective_finalists。"]

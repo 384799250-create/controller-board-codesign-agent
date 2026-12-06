@@ -88,6 +88,7 @@ def main(argv=None):
     generator.add_argument("--output", type=Path, required=True)
     generator.add_argument("--selection", type=Path, help="先执行选型门禁；阻止不支持或不一致的生成")
     generator.add_argument("--choose-model", help="明确选择型号；需同时提供 --selection")
+    generator.add_argument("--cache-dir", type=Path, help="保存已验证器件身份的缓存目录；使用时仍实时核对")
     selector = commands.add_parser("select", help="按官方资料比较受支持的 ESP32 模组，不启动 EDA")
     selector.add_argument("spec", type=Path, help="选型需求 JSON")
     selector.add_argument("--output", type=Path, required=True)
@@ -137,7 +138,7 @@ def main(argv=None):
         if args.command == "generate":
             from .eda_runner import EdaError, generate
             try:
-                report = generate(data,args.cli,args.output,selection=selection)
+                report = generate(data,args.cli,args.output,selection=selection,cache_dir=args.cache_dir)
             except EdaError as error:
                 print("EDA 生成失败："+str(error),file=sys.stderr)
                 return 2

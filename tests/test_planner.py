@@ -55,7 +55,7 @@ class PlannerTests(unittest.TestCase):
 
     def test_wrong_model_is_not_fuzzy_matched(self):
         data = example()
-        fact(data, 'module_model')['value'] = 'ESP32-S3-WROOM-1-N8'
+        fact(data, 'module_model')['value'] = 'ESP32-S3-WROOM-1U-N8R8'
         self.rejects(data, 'UNSUPPORTED_MODEL')
 
     def test_test_fixture_cannot_become_real_engineering(self):

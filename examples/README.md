@@ -27,3 +27,7 @@ python tools/run-spec-examples.py
 ## ESP32 选型案例
 
 `selection/` 包含 11 个选型案例，覆盖经典 ESP32、C3、S3、外接天线、PSRAM/温度/引脚冲突、缺参、并列及报价。`expected.json` 是预期值；实际回放记录另存 `artifacts/selection/2026-12-06/replay/`。报价用例均为显式 test_fixture，固定日期回放，不代表市场价格。当前没有 STM32 目录或选型支持。
+
+## 使用时匹配的新型号
+
+`hardware/s3_n16r8_gpio.json` 把选定主控声明为 N16R8，没有写入 C 编号/符号/封装 UUID。运行 generate 后实时匹配，复用系列基础电路并回读验证；详细命令见[运行时匹配](../docs/runtime-matching.md)。

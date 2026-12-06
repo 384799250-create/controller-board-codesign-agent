@@ -34,17 +34,19 @@ class RecommendationTests(unittest.TestCase):
         self.assertTrue(backup['next_steps'])
 
     def test_untested_parts_can_be_recommended_and_selected(self):
-        report=select(chosen_model='ESP32-S3-WROOM-1-N16R8')
+        data=request();data['requirements']['min_flash_kib']['value']=4096
+        report=select_modules(data,today=DAY,chosen_model='ESP32-S3-WROOM-1-N4R8')
         self.assertEqual(report['status'],'selected')
-        self.assertEqual(report['selected']['model'],'ESP32-S3-WROOM-1-N16R8')
-        selected=next(x for x in report['recommendations'] if x['role']=='chosen')
+        self.assertEqual(report['selected']['model'],'ESP32-S3-WROOM-1-N4R8')
+        selected=next(x for x in report['recommendations'] if x['model']==report['selected']['model'])
         self.assertEqual(selected['verification']['historical_cases'],[])
         self.assertTrue(all(x=='not_run' for x in selected['verification']['this_project'].values()))
         template=json.loads((ROOT/'examples/hardware/s3_gpio_breakout.json').read_text(encoding='utf-8'))
+        next(f for f in template['facts'] if f['id']=='module_model')['value']='ESP32-S3-WROOM-1-N4R8'
         handoff,spec=prepare_handoff(template,report)
-        self.assertEqual(handoff['status'],'blocked')
-        self.assertIn('GENERATION_NOT_ADAPTED',handoff['reason'])
-        self.assertIsNone(spec)
+        self.assertEqual(handoff['status'],'ready')
+        self.assertIsNotNone(spec)
+        self.assertEqual(selected['verification']['generation_support'],'runtime_match')
 
     def test_historical_evidence_is_scoped_and_never_marks_current_project_passed(self):
         report=select()

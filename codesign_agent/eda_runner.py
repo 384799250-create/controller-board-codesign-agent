@@ -11,6 +11,7 @@ import time
 import uuid
 
 from .planner import build_plan
+from .runtime_match import cache_file, load_cache, resolved_plan, store_verified_cache
 
 
 class EdaError(RuntimeError):
@@ -69,7 +70,7 @@ def _same_nets(actual, expected):
     return set(actual) == set(expected) and all(sorted(actual[key]) == sorted(expected[key]) for key in expected)
 
 
-def generate(data, executable, output, *, selection=None):
+def generate(data, executable, output, *, selection=None, cache_dir=None):
     # Complete spec and supported-recipe gates before starting any editor call.
     plan = build_plan(data)
     if selection is not None:
@@ -84,9 +85,11 @@ def generate(data, executable, output, *, selection=None):
     client = None
     js_root = Path(__file__).with_name("eda")
     sessions = []
+    module_request=plan['module_request']
+    cache_path=cache_file(Path(cache_dir) if cache_dir is not None else Path.cwd()/'work/eda-module-cache',module_request,plan['tested_cli'])
     report = {"status":"running", "recipe":plan["recipe"], "input_sha256":hashlib.sha256(snapshot).hexdigest(), "checks":{
         "spec_consistency":"passed", "part_support":"passed_for_recipe", "library_identity":"not_run",
-        "eda":"not_run", "schematic_drc":"not_run", "format":"not_run", "reopen":"not_run",
+        "runtime_match":"not_run", "eda":"not_run", "schematic_drc":"not_run", "format":"not_run", "reopen":"not_run",
         "pcb":"not_run", "firmware_build":"not_run", "hardware_test":"not_run"}, "limits":plan["limits"]}
     try:
         client = Client(executable, output / "evidence")
@@ -105,7 +108,8 @@ def generate(data, executable, output, *, selection=None):
         # Query the installed client's exact method signatures, not online examples.
         methods = {
             "SYS_Environment":["getEditorCurrentVersion"], "SYS_FileSystem":["getProjectsPaths"],
-            "LIB_Device":["get"], "LIB_Symbol":["getGeometry"],
+            "LIB_Device":["get","searchByProperties","search"], "LIB_Symbol":["getGeometry"],
+            "LIB_Footprint":["getGeometry"],
             "DMT_Project":["createProject","openProject","waitForReady"],
             "DMT_Schematic":["createSchematic","getSchematicInfo"],
             "DMT_EditorControl":["openDocument","waitForDocumentReady"],
@@ -118,8 +122,22 @@ def generate(data, executable, output, *, selection=None):
         for klass, names in methods.items():
             for method in names:
                 client.call("doc-"+klass+"-"+method,["doc","api","--class-name",klass,"--method-name",method])
-        for klass in ("ISCH_SourcePrimitiveComponentAddOptions", "ISCH_SourcePrimitiveComponentUpdateAttributeOptions", "ISCH_SourcePrimitiveWireAddOptions", "ISCH_SourcePinNoConnectOptions", "ISCH_SourcePrimitiveTextAddOptions"):
+        for klass in ("ILIB_DevicePropertiesForSearch", "ISCH_SourcePrimitiveComponentAddOptions", "ISCH_SourcePrimitiveComponentUpdateAttributeOptions", "ISCH_SourcePrimitiveWireAddOptions", "ISCH_SourcePinNoConnectOptions", "ISCH_SourcePrimitiveTextAddOptions"):
             client.call("doc-"+klass,["doc","api","--class-name",klass])
+        cached,cache_state=load_cache(cache_path,module_request,plan['tested_cli'])
+        report['cache']={'read':cache_state,'write':'not_run','path':str(cache_path)}
+        resolver=output/'evidence/resolve-operation.js'
+        resolver.write_text('const request = '+json.dumps(module_request,ensure_ascii=False)+';\nconst cached = '+json.dumps(cached,ensure_ascii=False)+';\n'
+            +(js_root/'library.js').read_text(encoding='utf-8')+'\n'+(js_root/'resolve.js').read_text(encoding='utf-8'),encoding='utf-8')
+        report['checks']['runtime_match']='failed'
+        match=client.invoke('resolve-module',session,code_file=resolver)
+        (output/'resolution-report.json').write_text(json.dumps(match,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        plan=resolved_plan(plan,match)
+        report['checks']['runtime_match']='passed'
+        report['module_match']=plan['module_match']
+        report['cache']['live_validation']=match['audit']['cache']
+        (output/'resolved-plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        (output/'module-configuration.json').write_text(json.dumps(plan['module_configuration'],ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         project_name = "Codesign-" + data["project"]["id"][:40] + "-" + uuid.uuid4().hex[:10]
         operation = output / "evidence/operation.js"
         operation.write_text("const plan = " + json.dumps(plan,ensure_ascii=False) + ";\nconst projectName = "
@@ -181,6 +199,11 @@ def generate(data, executable, output, *, selection=None):
                       page_id=runtime["pageId"],schematic_name=runtime["schematicName"],
                       actual_nets=runtime["actualNets"],unused_pins=runtime["noConnect"],
                       part_count=len(plan["parts"]),cli_version=doctor["bridgeVersion"],mode=mode["mode"])
+        try:
+            store_verified_cache(cache_path,module_request,match['expected'],plan['tested_cli'],report)
+            report['cache']['write']='saved_after_verification'
+        except OSError as error:
+            report['cache'].update(write='failed',error=str(error))
         return report
     except Exception as error:
         report.update(status="failed",error=str(error))

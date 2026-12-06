@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "codesign_agent",
+    "select",
+    "examples/selection/s3_memory.json",
+    "--choose-model",
+    "ESP32-S3-WROOM-1-N8R8",
+    "--design-spec",
+    "examples/hardware/s3_gpio_breakout.json",
+    "--output",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\runtime-matching\\2026-12-06\\cli\\known-recipe"
+  ],
+  "started_at": "2026-12-06T04:54:51.723577+00:00",
+  "exit_code": 0,
+  "stdout": "{\r\n  \"status\": \"selected\",\r\n  \"selected\": \"ESP32-S3-WROOM-1-N8R8\",\r\n  \"primary_recommendation\": \"ESP32-S3-WROOM-1-N8R8\",\r\n  \"recommendations\": [\r\n    {\r\n      \"model\": \"ESP32-S3-WROOM-1-N8R8\",\r\n      \"role\": \"primary\",\r\n      \"why_consider\": \"按 Flash/SRAM/PSRAM 容量取满足需求的最小余量前沿，不推断价格或跨架构性能。\"\r\n    },\r\n    {\r\n      \"model\": \"ESP32-S3-WROOM-1-N16R8\",\r\n      \"role\": \"alternative\",\r\n      \"why_consider\": \"Flash 容量余量更大，适合需求进一步增长时评估。\"\r\n    }\r\n  ],\r\n  \"alternatives\": [\r\n    \"ESP32-S3-WROOM-1-N16R8\"\r\n  ],\r\n  \"questions\": [],\r\n  \"findings\": [],\r\n  \"handoff\": {\r\n    \"status\": \"ready\",\r\n    \"recipe\": \"esp32s3-external-io-family-v0.2\"\r\n  }\r\n}\r\n",
+  "stderr": ""
+}
