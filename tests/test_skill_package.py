@@ -47,7 +47,7 @@ class SkillPackageTests(unittest.TestCase):
             self.assertFalse(any("__pycache__" in p or p.endswith(".pyc") for p in archive.namelist()))
             for name, digest in manifest["files_sha256"].items():
                 self.assertEqual(hashlib.sha256((self.bundle / name).read_bytes()).hexdigest(), digest, name)
-                self.assertEqual(hashlib.sha256(archive.read("esp32-codesign/" + name)).hexdigest(), digest, name)
+                self.assertEqual(hashlib.sha256(archive.read("controller-board-codesign/" + name)).hexdigest(), digest, name)
         index = json.loads((self.bundle / "runtime/codesign_agent/catalog/verification-cases.json").read_text(encoding="utf-8"))
         for case in index["cases"]:
             self.assertEqual(hashlib.sha256((self.bundle / "runtime" / case["report"]).read_bytes()).hexdigest(), case["sha256"])
@@ -90,7 +90,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
 
     def test_source_bridge_locates_checkout(self):
-        result = subprocess.run([sys.executable, str(ROOT / "skills/esp32-codesign/scripts/run_tool.py"), "locate"],
+        result = subprocess.run([sys.executable, str(ROOT / "skills/controller-board-codesign/scripts/run_tool.py"), "locate"],
                                 cwd=self.caller, env=self.env, capture_output=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(Path(json.loads(result.stdout)["runtime"]), ROOT)

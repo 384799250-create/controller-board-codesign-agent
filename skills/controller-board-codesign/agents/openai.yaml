@@ -1,0 +1,4 @@
+interface:
+  display_name: "主控板协同设计"
+  short_description: "根据已有硬件与需求匹配主控方案，生成电路与配套固件；第一阶段支持 ESP32"
+  default_prompt: "使用 $controller-board-codesign 分析我的硬件与功能需求，比较合适的主控方案，并按本次交付目标完成设计与验证。"

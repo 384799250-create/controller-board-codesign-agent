@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "old_skill": "esp32-codesign",
+  "new_skill": "controller-board-codesign",
+  "installed": "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign",
+  "old_install_backup": "C:\\Users\\Administrator\\.codex\\backups\\skills\\esp32-codesign-2026-12-06-before-rename",
+  "old_install_changed_files": [],
+  "new_manifest_files_verified": 60,
+  "archive_sha256": "1b09217dbe1dd7c423bb6a1cc5640d33cf769b52be4d39000b2acda34aeb98ee",
+  "archive_bytes": 135227,
+  "checks": {
+    "targeted_python_package_tests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "source_skill_structure": "passed",
+    "installed_skill_structure": "passed",
+    "installed_commands": 4,
+    "eda": "not_run",
+    "firmware_build": "not_run",
+    "hardware_test": "not_run"
+  }
+}

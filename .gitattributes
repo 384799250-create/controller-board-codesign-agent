@@ -4,3 +4,4 @@ artifacts/selection/** -text -whitespace
 artifacts/recommendations/** -text -whitespace
 artifacts/runtime-matching/** -text -whitespace
 artifacts/skill-workflow/** -text -whitespace
+artifacts/name-migration/** -text -whitespace

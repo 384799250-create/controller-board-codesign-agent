@@ -1,0 +1,10 @@
+{
+  "status": "renamed",
+  "id": 1484746121,
+  "old_full_name": "384799250-create/esp32s3-codesign-agent",
+  "new_full_name": "384799250-create/controller-board-codesign-agent",
+  "url": "https://github.com/384799250-create/controller-board-codesign-agent",
+  "description": "主控板协同设计 Agent：根据已有硬件与功能需求匹配主控方案，生成电路与配套固件的 Skill + 工作流。第一阶段支持 ESP32，逐步扩展其他平台。",
+  "same_repository_id": true,
+  "local_origin": "https://github.com/384799250-create/controller-board-codesign-agent.git"
+}

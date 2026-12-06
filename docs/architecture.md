@@ -2,11 +2,13 @@
 
 2026-12-06：按用户定位，产品以 **Skill + 工作流 + 可复用工具集** 交付。Skill 初版入口和任务约定已建立；完整自然语言到软硬件交付的行为验收仍待执行。
 
+项目名称为「主控板协同设计 Agent」。架构面向不同硬件组合与主控平台，第一阶段工具支持 ESP32；其他平台通过独立资料、适配和验证逐步扩展。
+
 ## 职责与执行方式
 
 | 层 | 职责 | 当前实现 |
 | --- | --- | --- |
-| Skill | 定义适用目标、设计方法、任务交接、工具路由与验收要求 | skills/esp32-codesign；可打包为自带运行代码的 Skill |
+| Skill | 定义适用目标、设计方法、任务交接、工具路由与验收要求 | skills/controller-board-codesign；可打包为自带运行代码的 Skill |
 | 宿主 Agent | 理解需求与资料、研究选型、写规格、设计电路、编写固件和适配、调用实际工具 | 由加载 Skill 的宿主提供模型和工具权限；完整行为路径待验收 |
 | 共享契约 | 记录来源、确认状态、器件、网络、供电、资源、功能与固件绑定 | JSON v0.1 与校验器已实现 |
 | 确定性工具 | 规格校验、目录选型、系列规划、运行时匹配、工程生成和检查 | codesign_agent；不包含独立模型客户端 |
@@ -22,7 +24,7 @@
 
 任务交接包含目标、输入来源、硬约束、交付物、验收命令、未知项与证据。电路和固件共用网络和引脚约定；需求变化后检查双方影响。当前生成器以新工程重生成为主，完整增量修改与变更传播尚待验证。
 
-详细流程在 [Skill 工作流](../skills/esp32-codesign/references/workflow.md)，入口见 [SKILL.md](../skills/esp32-codesign/SKILL.md)。
+详细流程在 [Skill 工作流](../skills/controller-board-codesign/references/workflow.md)，入口见 [SKILL.md](../skills/controller-board-codesign/SKILL.md)。
 
 ## 复用与扩展
 

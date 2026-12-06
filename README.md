@@ -1,6 +1,8 @@
-# ESP32-S3 软硬件协同设计 Agent
+# 主控板协同设计 Agent
 
-以 **Skill + 工作流 + 工具集** 的形式，指导宿主 Agent 根据功能需求、器件资料和设计约束完成 ESP32 选型、电路设计与配套固件任务，通过共享规格协调电路、程序和验证。无需为每类任务预先编写固定程序，也不要求另建网页或独立模型服务。
+[GitHub 仓库](https://github.com/384799250-create/controller-board-codesign-agent) · Skill：`controller-board-codesign`
+
+面向已有硬件与功能需求的主控板软硬件协同设计 Skill，指导 Agent 完成硬件分析、主控选型、电路生成、固件适配与验证。以 **Skill + 工作流 + 工具集** 交付，通过共享规格协调电路、程序和验证。第一阶段支持 ESP32，逐步扩展其他主控平台与硬件组合。无需为每类任务预先编写固定程序，也不要求另建网页或独立模型服务。
 
 参赛准备项目：嘉立创 EDA AI 驱动硬件开发工具生态热身赛，拟选择 AI Agent 赛道。报名与审核状态尚未确认。
 
@@ -17,7 +19,7 @@
 - 基础 EDA 适配器：从 N8R8 的外接稳压供电 GPIO 接口原型起步；由规格生成可编辑原理图、BOM、网表和图片，执行完整连接比对、严格 DRC、格式检查与重开复验。GPIO4 改 GPIO6 的独立生成已纳入验证。
 - 新增选型入口：依据官方手册比较经典 ESP32、C3、S3 的 34 个准确模组型号，检查容量/天线/供电/温度/引脚并给出主推荐/备选的优势、取舍及分项验证状态；可明确选择未实板测试的合适型号，再进入适配。缺参或并列时列出确认问题，价格按有效输入报价判断。选型支持与原理图生成支持分别记录。
 - 新增运行时匹配：已核实的 PCB 天线 S3-WROOM-1 系列可复用一套规则，按选定型号实时查库、检查全部逻辑脚和封装几何后生成。N16R8 冷/热缓存生成及 N8R8 回归已通过；其他系列候选尚未全部实测。
-- Skill 入口：[esp32-codesign](skills/esp32-codesign/SKILL.md)，指导宿主理解需求、查资料、编写规格、分配并执行设计任务；工具通过桥接脚本调用。结构和调用验证与完整行为验收分开记录。
+- Skill 入口：[controller-board-codesign](skills/controller-board-codesign/SKILL.md)，指导宿主理解需求、查资料、编写规格、分配并执行设计任务；工具通过桥接脚本调用。结构和调用验证与完整行为验收分开记录。
 - 尚未完成：完整 Skill 行为验收、其他系列的工程适配、配套固件生成与编译、产品 PCB 与实板验证；现有适配器范围不等于宿主 Agent 可以承接的全部任务。
 - 当前阶段只做 ESP32；STM32 留待后续开发。
 - 机器猫仅在后续验证阶段使用，不参与当前架构、数据格式和器件范围设计。
@@ -60,7 +62,7 @@ GameBud 汤姆猫智能玩偶的主控替换仅作为未来验证案例。当前
 
 - [首版范围草案](docs/scope.md)
 - [Skill 与工具架构](docs/architecture.md)
-- [Skill 入口与宿主任务工作流](skills/esp32-codesign/SKILL.md)
+- [Skill 入口与宿主任务工作流](skills/controller-board-codesign/SKILL.md)
 - [Skill 安装、调用与验证](docs/skill-workflow.md)
 - [统一设计规格 v0.1 与命令行用法](docs/specification.md)
 - [ESP32 模组选型与工程交接](docs/module-selection.md)
@@ -81,9 +83,9 @@ GameBud 汤姆猫智能玩偶的主控替换仅作为未来验证案例。当前
 
 ## 安装与复现
 
-**以 Skill 使用**：按 [安装与调用说明](docs/skill-workflow.md)打包，将完整 `esp32-codesign` 目录安装到宿主技能目录。向宿主描述需求，例如：
+**以 Skill 使用**：按 [安装与调用说明](docs/skill-workflow.md)打包，将完整 `controller-board-codesign` 目录安装到宿主技能目录。向宿主描述需求，例如：
 
-> 使用 $esp32-codesign，根据这份需求比较合适的 ESP32 型号，说明备选取舍，并按约定完成硬件设计与验证。
+> 使用 $controller-board-codesign，根据这份需求比较合适的 ESP32 型号，说明备选取舍，并按约定完成硬件设计与验证。
 
 用户不必手写 JSON；宿主按 Skill 组织工具输入。以下命令也可直接使用确定性工具，不经过模型理解。
 

@@ -40,7 +40,7 @@ def package(output, archive=None):
     base_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
     output.mkdir(parents=True)
-    copy_tree(ROOT / "skills/esp32-codesign", output, {".md", ".yaml", ".py"})
+    copy_tree(ROOT / "skills/controller-board-codesign", output, {".md", ".yaml", ".py"})
     runtime = output / "runtime"
     copy_tree(ROOT / "codesign_agent", runtime / "codesign_agent", {".py", ".json", ".js"})
     (runtime / "docs").mkdir(parents=True)
@@ -53,7 +53,7 @@ def package(output, archive=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / case["report"], target)
     files = {p.relative_to(output).as_posix(): sha256(p) for p in sorted(output.rglob("*")) if p.is_file()}
-    manifest = {"skill": "esp32-codesign", "package_version": "0.1",
+    manifest = {"skill": "controller-board-codesign", "package_version": "0.1",
                 "core_base_commit": base_commit, "source_worktree_modified": dirty,
                 "identity_note": "Base commit identifies source history; file hashes identify actual packaged bytes, including uncommitted changes. Manifest excludes itself.",
                 "historical_evidence": "Only referenced generation reports bundled; full historical projects and logs remain in repository.",
@@ -64,7 +64,7 @@ def package(output, archive=None):
         with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED) as bundle:
             for path in sorted(output.rglob("*")):
                 if path.is_file():
-                    bundle.write(path, "esp32-codesign/" + path.relative_to(output).as_posix())
+                    bundle.write(path, "controller-board-codesign/" + path.relative_to(output).as_posix())
     return {"output": str(output), "archive": str(archive) if archive else None, "file_count": len(files) + 1,
             "core_base_commit": base_commit, "source_worktree_modified": dirty}
 
