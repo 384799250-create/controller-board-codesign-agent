@@ -182,6 +182,29 @@ class SkillPackageTests(unittest.TestCase):
                                 env=self.env, capture_output=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_production_review_and_fixture_snapshot_work_outside_checkout(self):
+        fixture=self.bundle/'runtime/examples/production/fixture/candidate.json'
+        out=self.caller/'production-review'
+        result=self.run_tool('production','prepare',fixture,'--output',out)
+        self.assertEqual(result.returncode,0,result.stderr)
+        review=json.loads((out/'review.json').read_text(encoding='utf-8'))
+        evidence=out/'fixture-proof.txt';evidence.write_text('SYNTHETIC TEST FIXTURE ONLY - NO FACTORY APPROVAL',encoding='utf-8')
+        review['evidence']=[dict(id='fixture_proof',kind='test_fixture',path=evidence.name,
+            sha256=hashlib.sha256(evidence.read_bytes()).hexdigest(),source='portable software test',excerpt='synthetic test only')]
+        for check in review['checks']:
+            check.update(status='accepted',evidence_ids=['fixture_proof'],reviewed_by='software test',reviewed_at='2026-12-06T12:00:00+00:00',note='simulation only')
+        (out/'review.json').write_text(json.dumps(review,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        frozen=self.caller/'production-fixture-snapshot'
+        result=self.run_tool('production','freeze',out/'review.json','--output',frozen)
+        self.assertEqual(result.returncode,0,result.stderr)
+        report=json.loads(result.stdout);self.assertFalse(report['release_eligible_from_records'])
+        self.assertEqual(report['snapshot'],'test-fixture-snapshot.zip')
+        result=self.run_tool('production','check',frozen/'review-record.json','--output',self.caller/'snapshot-recheck')
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
+        self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.8')
+
 
 if __name__ == "__main__":
     unittest.main()

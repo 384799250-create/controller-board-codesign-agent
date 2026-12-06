@@ -56,6 +56,8 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 
 ## 混合输入与PCB制造
 
+工程审核和生产定版使用`production prepare/check/freeze`，详见runtime/docs/production-review.md。核心仅标准库；prepare接宿主生成的候选清单，--baseline使用真实前版review.json；check比较准确BOM/平移归一CPL与文件哈希并核对版本绑定的证据；freeze只封存记录完整的准确字节。它不认证工厂身份或批准工程，依赖宿主读取真实资料和执行检查。无工厂回复/最终稿时交付pending报告，不将合成样例当已投产。
+
 制造案例另有manufacturing/prepare_panel.py与panel-plan.json：从准确原fabrication.zip/坐标生成并独立核对本例1-up载框名义CAM，需已有shapely；draw_panel.py另需Pillow和明确字体生成SVG/PNG/毫米DXF。不是EDA自动拼板命令，不支持任意旋转/镜像/多联板。完整历史原制造包另在仓库/案例交付包中，便携Skill不含该大工程；读取runtime/docs/verification/2026-12-06-jlc-panel.md了解实际范围与未批准项。输入必须匹配原例哈希；其他产品须按其机械、电气和工厂条件重新设计。
 
 按runtime/docs/pcb-delivery.md继续要求的PCB/制造深度。runtime/examples/behavior/mixed-controller包含只锁定排针后实际推荐N8R8、总/子契约、适配固件和PCB JS/验收参考；它是宿主自拟基准，非已购实物或独立盲测。verify.py需完整案例证据；pcb/verify_gerber.py需shapely及实际Gerber/焊盘回读，独立构造铜连通图、检查孔注册与网间隔离，不只看passed标志。

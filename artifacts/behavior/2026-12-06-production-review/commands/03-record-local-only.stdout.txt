@@ -1,0 +1,1 @@
+Recorded actual local geometry only; all factory decisions remain open; initial review.json preserved.

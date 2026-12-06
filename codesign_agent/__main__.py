@@ -99,11 +99,35 @@ def main(argv=None):
     reviser.add_argument("spec", type=Path, help="候选新规格")
     reviser.add_argument("--baseline", type=Path, required=True, help="实际前一版本规格，不能用候选替代")
     reviser.add_argument("--output", type=Path, required=True)
+    producer = commands.add_parser("production", help="准备制造审核快照、核对BOM/CPL与审核记录、封存定版文件（不下单）")
+    production_actions = producer.add_subparsers(dest="production_action", required=True)
+    for action in ("prepare", "check", "freeze"):
+        command = production_actions.add_parser(action)
+        command.add_argument("spec", type=Path, help="prepare用候选清单；check/freeze用review.json，均由宿主根据实际资料生成")
+        command.add_argument("--output", type=Path, required=True, help="尚不存在的输出目录")
+        if action == "prepare":
+            command.add_argument("--baseline", type=Path, help="实际前版review.json；保留锁定与问题，不继承旧批准")
     for command in (checker, planner, generator):
         command.add_argument("--baseline", type=Path, help="先比较实际基线并阻断锁定冲突，再执行本命令")
     args = parser.parse_args(argv)
     try:
         data, digest = read_spec(args.spec)
+        if args.command == "production":
+            from .production import check, freeze, markdown, prepare
+            try:
+                if args.production_action == "prepare":
+                    report = prepare(data, args.spec.resolve().parent, args.output, args.baseline.resolve() if args.baseline else None)
+                elif args.production_action == "freeze":
+                    report = freeze(data, args.spec.resolve().parent, args.output)
+                else:
+                    report = check(data, args.spec.resolve().parent)
+                    args.output.mkdir(parents=True, exist_ok=False)
+                    write_json(args.output / "production-report.json", report)
+                    (args.output / "production-report.md").write_text(markdown(report), encoding="utf-8")
+            except (KeyError, TypeError) as error:
+                raise ValueError("Invalid manufacturing review structure: " + str(error)) from error
+            print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
+            return 0 if args.production_action == "prepare" or report["recorded_checks_complete"] else 1
         if args.command == "select":
             from .selection import prepare_handoff, select_modules, selection_markdown
             report = select_modules(data,chosen_model=args.choose_model)

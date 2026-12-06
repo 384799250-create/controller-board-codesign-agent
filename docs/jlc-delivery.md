@@ -4,6 +4,8 @@
 
 ## 从已有产物继续
 
+步骤8/9已有`production prepare/check/freeze`工具，见[制造审核与定版](production-review.md)。已将当前15份载框/物料/坐标/图纸文件和D01～D04绑定到审核快照；实际check/freeze均因工厂回复/最终生产稿未收到保持blocked，没有生产ZIP。工具不认证供应商或代替工艺审阅；收到实际回复后再以本次review-current.json为基线复核定版。
+
 | 环节 | 本项目直接复用的产物 | 实际验收状态 |
 | --- | --- | --- |
 | 嘉立创EDA工程 | mixed-controller的可编辑eprj3、原理图/PCB、DRC/格式/保存重开证据 | 本地已验证，限定该案例 |

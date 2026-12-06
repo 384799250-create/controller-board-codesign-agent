@@ -1,0 +1,37 @@
+{
+  "updated_at": "2026-12-06T13:29:49.400470+00:00",
+  "feature_status": "manufacturing review and immutable snapshot tooling implemented",
+  "actual_board_status": "blocked; real factory decisions not received",
+  "candidate_sha256": "88d4494f08e9bf17a8eed24a02b6163fa4153de0b4d87d88019e589ad1a34faf",
+  "files": 15,
+  "parts": 13,
+  "placements": 13,
+  "accepted_local_checks": 1,
+  "open_review_records": 8,
+  "engineering_stage_blockers": 1,
+  "real_factory_evidence": 0,
+  "actual_freeze": "expected exit 1; report only; no production ZIP",
+  "full_python_tests": 181,
+  "new_manufacturing_tests": 24,
+  "new_portable_package_tests": 1,
+  "skill_structure": "passed",
+  "portable_source_version": "0.8",
+  "portable_distribution": "build from committed source after this checked phase; per-file hashes identify bundle",
+  "installed_skill": {
+    "version": "0.7",
+    "verified_files": 227,
+    "status": "unchanged"
+  },
+  "old_pcb_firmware_and_bom_archives": "verified unchanged",
+  "external_factory_actions": "not_run",
+  "orders": "not_created",
+  "payment": "not_run",
+  "physical_test": "not_run",
+  "source_sha256": {
+    "codesign_agent/production.py": "cf4923b7bb2adc3e4854b31ca048a10acb200fa2aa0571ad63989545c189606b",
+    "codesign_agent/__main__.py": "cb03bab353fe3dbde8680e74353e15bde7f486132e2a4cdb93d065cf5ba72f48",
+    "tests/test_production.py": "33d7fd6e45d85e36dd6e6d931f2f10d069e970e857c4b656f7a23093c9c45724",
+    "tests/test_skill_package.py": "a5c0aba094cedebaea9438bf25b66822ed8a67dac64f2659e8066bd3f3a685d5",
+    "tools/package-skill.py": "0fe1d90c3ea9c53337b35bb1e69e1c7b14b5b97a80388a0c1fdb22d0a3b7bee6"
+  }
+}

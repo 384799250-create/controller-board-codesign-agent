@@ -1,0 +1,109 @@
+{
+  "status": "proposed_engineering_review_only",
+  "source_fabrication_sha256": "d03260ce6c8e5278da7c937b33f55f6f663fc2f841a8fb31da8aef517ae48be0",
+  "panel_mm": [
+    80,
+    88
+  ],
+  "rail_mm": 8,
+  "outer_corner_radius_mm": 2,
+  "product_bounds_source_mm": [
+    0,
+    -27.94,
+    50.8,
+    17.78
+  ],
+  "translation_mm": [
+    14.6,
+    39.94
+  ],
+  "rotation_degrees": 0,
+  "mirror": false,
+  "boards_per_carrier": 1,
+  "fiducials_mm": [
+    [
+      4,
+      4
+    ],
+    [
+      76,
+      4
+    ],
+    [
+      4,
+      84
+    ]
+  ],
+  "fiducial_copper_diameter_mm": 1,
+  "fiducial_mask_diameter_mm": 2,
+  "fiducial_clear_radius_mm": 3.5,
+  "tooling_holes_mm": [
+    [
+      4,
+      16
+    ],
+    [
+      76,
+      16
+    ],
+    [
+      4,
+      72
+    ],
+    [
+      76,
+      72
+    ]
+  ],
+  "tooling_hole_diameter_mm": 2,
+  "rail_copper_inset_mm": 0.5,
+  "tooling_hole_copper_clearance_mm": 0.5,
+  "tabs_mm": [
+    [
+      8,
+      22,
+      14.6,
+      26
+    ],
+    [
+      8,
+      42,
+      14.6,
+      46
+    ],
+    [
+      65.4,
+      22,
+      72,
+      26
+    ],
+    [
+      65.4,
+      42,
+      72,
+      46
+    ],
+    [
+      22,
+      8,
+      26,
+      12
+    ],
+    [
+      54,
+      8,
+      58,
+      12
+    ]
+  ],
+  "antenna_bounds_source_mm": [
+    16.2729926,
+    18.1419634,
+    34.544,
+    24.1419634
+  ],
+  "antenna_added_material_clearance_mm": 15,
+  "conveyor": "Along panel Y; clamp parallel continuous left/right long rails",
+  "depanel": "Proposed supported machine routing of six solid copper-free bridges; no hand snapping or V scoring; cutter compensation/inner radii/fixture require JLC agreement",
+  "factory_approval": "not_run"
+}

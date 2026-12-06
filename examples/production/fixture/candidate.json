@@ -1,0 +1,45 @@
+{
+  "candidate_version": "0.1",
+  "purpose": "test_fixture",
+  "project_id": "production_fixture",
+  "revision": "fixture-r1",
+  "stage": "production_candidate",
+  "scope": {
+    "assembly": true,
+    "panel": false,
+    "programming": false
+  },
+  "coordinate_frame": {
+    "unit": "mm",
+    "view": "top",
+    "translation_mm": [
+      0,
+      0
+    ]
+  },
+  "part_locks": [],
+  "files": [
+    {
+      "id": "fabrication",
+      "role": "fabrication",
+      "name": "fabrication.txt",
+      "path": "fabrication.txt",
+      "sha256": "dafff28e3bcd65c38eefa8865af39e142db746f8f913e9aec2cf9f305f17d0b8"
+    },
+    {
+      "id": "bom",
+      "role": "bom",
+      "name": "bom.csv",
+      "path": "bom.csv",
+      "sha256": "2bf3d00c276e327f0c508e87c2b0bd542b3e1cacf1a15df90bc29b7f2333d2fe"
+    },
+    {
+      "id": "placement",
+      "role": "cpl_smd",
+      "name": "placement.csv",
+      "path": "placement.csv",
+      "sha256": "563772d53957d36285c92afa30607bed5462df2358ac4aa6b4df62edbe55d5c4"
+    }
+  ],
+  "issues": []
+}

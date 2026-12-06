@@ -7,6 +7,7 @@ artifacts/skill-workflow/** -text -whitespace
 artifacts/name-migration/** -text -whitespace
 artifacts/behavior/** -text -whitespace
 examples/behavior/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+examples/production/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 
 # Unified patch context uses a single space for an empty source line.
 examples/behavior/**/*.patch -text -whitespace
