@@ -1,0 +1,177 @@
+{
+  "selection_version": "0.1",
+  "project": {
+    "id": "quoted_choice",
+    "title": "quoted_choice",
+    "purpose": "test_fixture"
+  },
+  "sources": [
+    {
+      "id": "requirements",
+      "kind": "requirement",
+      "description": "Independent engineering validation case. Explicit resource-capacity floors include planned system/reserve space; no firmware image or measured heap is claimed. No active market price or stock requirement."
+    },
+    {
+      "id": "test_quotes",
+      "kind": "test_fixture",
+      "description": "Synthetic price/stock regression fixture, not a market quote."
+    }
+  ],
+  "requirements": {
+    "families": {
+      "status": "confirmed",
+      "value": [
+        "esp32",
+        "esp32-c3",
+        "esp32-s3"
+      ],
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "allowed_models": {
+      "status": "confirmed",
+      "value": [
+        "ESP32-C3-WROOM-02-N4",
+        "ESP32-S3-WROOM-1-N4"
+      ],
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "requested_model": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "min_flash_kib": {
+      "status": "confirmed",
+      "value": 4096,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "min_sram_kib": {
+      "status": "confirmed",
+      "value": 128,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "min_psram_kib": {
+      "status": "confirmed",
+      "value": 0,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "antenna": {
+      "status": "confirmed",
+      "value": "pcb",
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "ambient_c": {
+      "status": "confirmed",
+      "value": {
+        "min": -10,
+        "max": 50
+      },
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "supply_v": {
+      "status": "confirmed",
+      "value": {
+        "min": 3.2,
+        "max": 3.4
+      },
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "max_size_mm": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "required_features": {
+      "status": "confirmed",
+      "value": [
+        "wifi_2_4ghz"
+      ],
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "gpios": {
+      "status": "confirmed",
+      "value": [
+        {
+          "gpio": 4,
+          "direction": "output"
+        }
+      ],
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "objective": {
+      "status": "confirmed",
+      "value": "lowest_quoted_price",
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "purchase": {
+      "status": "confirmed",
+      "value": {
+        "quantity": 10,
+        "max_unit_cny": 25,
+        "quotes": [
+          {
+            "model": "ESP32-C3-WROOM-02-N4",
+            "unit_cny": 20,
+            "quantity": 10,
+            "available_quantity": 100,
+            "source": "test_quotes",
+            "as_of": "2026-12-06",
+            "valid_until": "2026-12-06"
+          },
+          {
+            "model": "ESP32-S3-WROOM-1-N4",
+            "unit_cny": 15,
+            "quantity": 10,
+            "available_quantity": 100,
+            "source": "test_quotes",
+            "as_of": "2026-12-06",
+            "valid_until": "2026-12-06"
+          }
+        ]
+      },
+      "sources": [
+        "test_quotes"
+      ],
+      "question": null
+    }
+  }
+}

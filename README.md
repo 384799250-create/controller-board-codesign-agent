@@ -1,6 +1,6 @@
 # ESP32-S3 软硬件协同设计 Agent
 
-根据已有实体硬件、功能需求与设计约束，辅助设计 ESP32-S3 主控板，并按需生成配套固件，通过统一设计规格协调电路、程序和验证。
+根据已有实体硬件、功能需求与设计约束，选择受支持的 ESP32 模组，辅助设计主控板，并按需生成配套固件，通过统一设计规格协调电路、程序和验证。
 
 参赛准备项目：嘉立创 EDA AI 驱动硬件开发工具生态热身赛，拟选择 AI Agent 赛道。报名与审核状态尚未确认。
 
@@ -8,14 +8,16 @@
 
 ## 当前状态
 
-截至 2026-12-06，CLI 最小工程能力验证、规格校验与受限原理图生成路径已完成，完整产品 Agent 尚未实现。
+截至 2026-12-06，CLI 最小工程能力验证、规格校验、ESP32 模组选型与受限原理图生成路径已完成，完整产品 Agent 尚未实现。
 
 - 已完成：在嘉立创 EDA 专业版 `4.1.126.e878aa07` 上，通过真实 CLI 创建两电阻测试工程，验证原理图连接、BOM/网表/图片导出、PCB 导入/放置/简单走线/板框、DRC、Gerber、增量改名和保存重开。
 - 已修复：为 `4.1.126.e878aa07` 的已知稀疏配置记录添加工程兼容补全，PCB 严格格式检查由 5 error 变为 0 error、0 warning；重开与实际编辑保存后仍通过。原始输出和修复审计均保留。
 - 已记录限制：修复只验证了上述版本与样本；自动布局、自动布线、复杂电气约束和实板功能未验证。
 - 新增规格检查入口：统一记录硬件、来源、功能与固件接口；检测缺参、引脚重复、电压/预算冲突并输出共享契约。提供 15 项测试及 6 个可运行合成案例。
 - 新增真实器件支持与 EDA 适配器：固定 ESP32-S3-WROOM-1-N8R8 和外接稳压供电的 GPIO 接口配方；由规格生成可编辑原理图、BOM、网表和图片，执行完整连接比对、严格 DRC、格式检查与重开复验。GPIO4 改 GPIO6 的独立生成已纳入验证。
-- 尚未完成：模型编排/Skill、配套固件生成与编译、产品 PCB 与实板验证；当前原理图生成范围有限。
+- 新增选型入口：依据官方手册比较经典 ESP32、C3、S3 的 34 个准确模组型号，检查容量/天线/供电/温度/引脚并解释推荐；缺参或并列时要求确认，价格按有效输入报价判断。选型支持与原理图生成支持分别记录。
+- 尚未完成：模型编排/Skill、其他模组的工程适配、配套固件生成与编译、产品 PCB 与实板验证；当前原理图生成范围有限。
+- 当前阶段只做 ESP32；STM32 留待后续开发。
 - 机器猫仅在后续验证阶段使用，不参与当前架构、数据格式和器件范围设计。
 - CLI 探针和规格模块案例不等于完整产品 Agent，也不代表已完成三个正式端到端产品验收案例。
 
@@ -57,6 +59,8 @@ GameBud 汤姆猫智能玩偶的主控替换仅作为未来验证案例。当前
 - [首版范围草案](docs/scope.md)
 - [模块架构草案](docs/architecture.md)
 - [统一设计规格 v0.1 与命令行用法](docs/specification.md)
+- [ESP32 模组选型与工程交接](docs/module-selection.md)
+- [选型验证报告（2026-12-06）](docs/verification/2026-12-06-module-selection.md)
 - [受限原理图生成与使用范围](docs/schematic-generation.md)
 - [原理图生成验证报告（2026-12-06）](docs/verification/2026-12-06-schematic-generation.md)
 - [目标验收表](docs/acceptance.md)
@@ -80,10 +84,11 @@ python -m unittest discover -s tests -v
 
 `--output` 使用新的目录，避免覆盖旧结果。正常输入输出检查报告、共享设计契约与接口表；缺参或冲突只输出问题报告。参数与退出码详见 [规格说明](docs/specification.md)。以上三个命令不调用模型、生成 EDA 或编译固件。
 
-真实器件规划与工程生成另有入口：
+选型、真实器件规划与工程生成另有入口：
 
 ```powershell
-python -m codesign_agent plan examples/hardware/s3_gpio_breakout.json --output work/s3-plan
+python -m codesign_agent select examples/selection/s3_memory.json --output work/s3-selection
+python -m codesign_agent plan examples/hardware/s3_gpio_breakout.json --selection examples/selection/s3_memory.json --output work/s3-plan
 python -m codesign_agent generate examples/hardware/s3_gpio_breakout.json --cli "D:/Embedded/software/LCEDA-Pro/lceda-pro.exe" --output work/s3-generated
 ```
 

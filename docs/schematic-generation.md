@@ -74,3 +74,7 @@ python -m codesign_agent validate examples/hardware/s3_gpio_breakout.json --outp
 测试：`python -m unittest discover -s tests -v`；JS 身份和属性门禁另用 `node --test tests/test_eda_library.cjs`。Node 只用于开发测试，不是 Python 生成入口的依赖。
 
 原始执行证据与失败记录见[阶段验证报告](verification/2026-12-06-schematic-generation.md)。机器猫不参与该配方的设计。
+
+## 可选的上游选型门禁
+
+新增 `select` 和 `plan/generate --selection REQUEST.json`，详见[模组选型](module-selection.md)。目录可比较 34 个 ESP32 型号，本页配方仍只适配 N8R8。选型报告不能替代库身份、工程回读、DRC、格式、编译或实板检查。

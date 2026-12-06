@@ -1,0 +1,425 @@
+PAGE 2
+1
+Module Overview
+1
+Module Overview
+Note:
+Check the link or the QR code to make sure that you use the latest version of this document:
+https://espressif.com/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
+1.1
+Features
+CPU and On-Chip Memory
+• ESP32-D0WD-V3 or ESP32-D0WDR2-V3
+embedded, Xtensa dual-core 32-bit LX6
+microprocessor, up to 240 MHz
+• 448 KB ROM
+• 520 KB SRAM
+• 16 KB SRAM in RTC
+Wi-Fi
+• 802.11b/g/n
+• Bit rate: 802.11n up to 150 Mbps
+• A-MPDU and A-MSDU aggregation
+• 0.4 µs guard interval support
+• Center frequency range of operating channel:
+2412 ~ 2484 MHz
+Bluetooth®
+• Bluetooth V4.2 BR/EDR and Bluetooth LE
+specification
+• Class-1, class-2 and class-3 transmitter
+• AFH
+• CVSD and SBC
+Peripherals
+• Up to 26 GPIOs
+– 5 strapping GPIOs
+• SD card, UART, SPI, SDIO, I2C, LED PWM, Motor
+PWM, I2S, IR, pulse counter, GPIO, capacitive
+touch sensor, ADC, DAC, TWAI® (compatible
+with ISO 11898-1, i.e. CAN Specification 2.0)
+Integrated Components on Module
+• 40 MHz crystal oscillator
+• 4/8/16 MB SPI flash
+• ESP32-D0WDR2-V3 also provides 2 MB PSRAM
+Antenna Options
+• ESP32-WROOM-32E: On-board PCB antenna
+• ESP32-WROOM-32UE: external antenna via a
+connector
+Operating Conditions
+• Operating voltage/Power supply: 3.0 ~ 3.6 V
+• Operating ambient temperature:
+– 85 °C version: –40 ~ 85 °C
+– 105 °C version: –40 ~ 105 °C. Note that
+only the modules embedded with a 4/8
+MB flash support this version.
+Certification
+• Bluetooth certification: BQB
+• RF certification: See certificates for
+ESP32-WROOM-32E and ESP32-WROOM-32UE
+• Green certification: REACH/RoHS
+Test
+• HTOL/HTSL/uHAST/TCT/ESD
+Espressif Systems
+2
+Submit Documentation Feedback
+ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+
+PAGE 3
+1
+Module Overview
+1.2
+Series Comparison
+ESP32-WROOM-32E and ESP32-WROOM-32UE are two powerful, generic Wi-Fi MCU modules that have a rich
+set of peripherals. They are an ideal choice for a wide variety of application scenarios related to Internet of
+Things (IoT), such as embedded systems, smart home, wearable electronics, etc.
+ESP32-WROOM-32E comes with a PCB antenna, and ESP32-WROOM-32UE with a connector for an external
+antenna. The information in this datasheet is applicable to both modules.
+The Series Comparison for the two modules is as follows:
+Table 1: ESP32-WROOM-32E Series Comparison1
+Ambient Temp.3
+Size4
+Part Number
+Flash2
+PSRAM
+(°C)
+(mm)
+ESP32-WROOM-32E-N4
+4 MB (Quad SPI)
+—
+–40 ~ 85
+18.0 × 25.5 × 3.1
+ESP32-WROOM-32E-N8
+8 MB (Quad SPI)
+—
+–40 ~ 85
+ESP32-WROOM-32E-N16
+16 MB (Quad SPI)
+—
+–40 ~ 85
+ESP32-WROOM-32E-H4
+4 MB (Quad SPI)
+—
+–40 ~ 105
+ESP32-WROOM-32E-H8
+8 MB (Quad SPI)
+—
+–40 ~ 105
+ESP32-WROOM-32E-N4R2
+4 MB (Quad SPI)
+2 MB (Quad SPI)5
+–40 ~ 85
+ESP32-WROOM-32E-N8R2
+8 MB (Quad SPI)
+2 MB (Quad SPI)5
+–40 ~ 85
+ESP32-WROOM-32E-N16R2
+16 MB (Quad SPI)
+2 MB (Quad SPI)5
+–40 ~ 85
+1 This table shares the same notes presented in the table 2 below.
+Table 2: ESP32-WROOM-32UE Series Comparison
+Ambient Temp.3
+Size4
+Part Number
+Flash2
+PSRAM
+(°C)
+(mm)
+ESP32-WROOM-32UE-N4
+4 MB (Quad SPI)
+—
+–40 ~ 85
+18.0 × 19.2 × 3.2
+ESP32-WROOM-32UE-N8
+8 MB (Quad SPI)
+—
+–40 ~ 85
+ESP32-WROOM-32UE-N16
+16 MB (Quad SPI)
+—
+–40 ~ 85
+ESP32-WROOM-32UE-H4
+4 MB (Quad SPI)
+—
+–40 ~ 105
+ESP32-WROOM-32UE-H8
+8 MB (Quad SPI)
+—
+–40 ~ 105
+ESP32-WROOM-32UE-N4R2
+4 MB (Quad SPI)
+2 MB (Quad SPI)5
+–40 ~ 85
+ESP32-WROOM-32UE-N8R2
+8 MB (Quad SPI)
+2 MB (Quad SPI)5
+–40 ~ 85
+ESP32-WROOM-32UE-N16R2
+16 MB (Quad SPI)
+2 MB (Quad SPI)5
+–40 ~ 85
+2 For specifications, refer to Section 6.5 Memory Specifications.
+3 Ambient temperature specifies the recommended temperature range of the environment immediately outside
+the Espressif module.
+4 For details, refer to Section 10.1 Module Dimensions.
+5 This module uses PSRAM integrated in the chip’s package.
+At the core of the module is the ESP32-D0WD-V3 chip or ESP32-D0WDR2-V3 chip. The chip embedded is
+designed to be scalable and adaptive. There are two CPU cores that can be individually controlled, and the
+CPU clock frequency is adjustable from 80 MHz to 240 MHz. You can power off the CPU and make use of the
+low-power coprocessor to constantly monitor the peripherals for changes or crossing of thresholds.
+Espressif Systems
+3
+Submit Documentation Feedback
+ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+
+PAGE 11
+3
+Pin Definitions
+3.2
+Pin Description
+The module has 38 pins. See pin definitions in Table 3 Pin Description.
+For peripheral pin configurations, please refer to Section 5.2 Digital Peripherals.
+Table 3: Pin Definitions
+Name
+No.
+Type1
+Function
+GND
+1
+P
+Ground
+3V3
+2
+P
+Power supply
+EN
+3
+I
+High: On; enables the chip
+Low: Off; the chip shuts down
+Note: Do not leave the pin floating.
+SENSOR_VP
+4
+I
+GPIO36, ADC1_CH0, RTC_GPIO0
+SENSOR_VN
+5
+I
+GPIO39, ADC1_CH3, RTC_GPIO3
+IO34
+6
+I
+GPIO34, ADC1_CH6, RTC_GPIO4
+IO35
+7
+I
+GPIO35, ADC1_CH7, RTC_GPIO5
+IO32
+8
+I/O
+GPIO32, XTAL_32K_P (32.768 kHz crystal oscillator input), ADC1_CH4,
+TOUCH9, RTC_GPIO9
+IO33
+9
+I/O
+GPIO33, XTAL_32K_N (32.768 kHz crystal oscillator output),
+ADC1_CH5, TOUCH8, RTC_GPIO8
+IO25
+10
+I/O
+GPIO25, DAC_1, ADC2_CH8, RTC_GPIO6, EMAC_RXD0
+IO26
+11
+I/O
+GPIO26, DAC_2, ADC2_CH9, RTC_GPIO7, EMAC_RXD1
+IO27
+12
+I/O
+GPIO27, ADC2_CH7, TOUCH7, RTC_GPIO17, EMAC_RX_DV
+IO14
+13
+I/O
+GPIO14, ADC2_CH6, TOUCH6, RTC_GPIO16, MTMS, HSPICLK,
+HS2_CLK, SD_CLK, EMAC_TXD2
+IO12
+14
+I/O
+GPIO12, ADC2_CH5, TOUCH5, RTC_GPIO15, MTDI, HSPIQ, HS2_DATA2,
+SD_DATA2, EMAC_TXD3
+GND
+15
+P
+Ground
+IO13
+16
+I/O
+GPIO13, ADC2_CH4, TOUCH4, RTC_GPIO14, MTCK, HSPID, HS2_DATA3,
+SD_DATA3, EMAC_RX_ER
+NC
+17
+-
+See note 2
+NC
+18
+-
+See note 2
+NC
+19
+-
+See note 2
+NC
+20
+-
+See note 2
+NC
+21
+-
+See note 2
+NC
+22
+-
+See note 2
+IO15
+23
+I/O
+GPIO15, ADC2_CH3, TOUCH3, MTDO, HSPICS0, RTC_GPIO13,
+HS2_CMD, SD_CMD, EMAC_RXD3
+IO2
+24
+I/O
+GPIO2, ADC2_CH2, TOUCH2, RTC_GPIO12, HSPIWP, HS2_DATA0,
+SD_DATA0
+IO0
+25
+I/O
+GPIO0, ADC2_CH1, TOUCH1, RTC_GPIO11, CLK_OUT1, EMAC_TX_CLK
+IO4
+26
+I/O
+GPIO4, ADC2_CH0, TOUCH0, RTC_GPIO10, HSPIHD, HS2_DATA1,
+SD_DATA1, EMAC_TX_ER
+IO163
+27
+I/O
+GPIO16, HS1_DATA4, U2RXD, EMAC_CLK_OUT
+Cont’d on next page
+Espressif Systems
+11
+Submit Documentation Feedback
+ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+
+PAGE 12
+3
+Pin Definitions
+Table 3 – cont’d from previous page
+Name
+No.
+Type1
+Function
+IO17
+28
+I/O
+GPIO17, HS1_DATA5, U2TXD, EMAC_CLK_OUT_180
+IO5
+29
+I/O
+GPIO5, VSPICS0, HS1_DATA6, EMAC_RX_CLK
+IO18
+30
+I/O
+GPIO18, VSPICLK, HS1_DATA7
+IO19
+31
+I/O
+GPIO19, VSPIQ, U0CTS, EMAC_TXD0
+NC
+32
+-
+-
+IO21
+33
+I/O
+GPIO21, VSPIHD, EMAC_TX_EN
+RXD0
+34
+I/O
+GPIO3, U0RXD, CLK_OUT2
+TXD0
+35
+I/O
+GPIO1, U0TXD, CLK_OUT3, EMAC_RXD2
+IO22
+36
+I/O
+GPIO22, VSPIWP, U0RTS, EMAC_TXD1
+IO23
+37
+I/O
+GPIO23, VSPID, HS1_STROBE
+GND
+38
+P
+Ground
+1 P: power supply; I: input; O: output.
+2 Pins GPIO6 to GPIO11 on the ESP32-D0WD-V3/ESP32-D0WDR2-V3 chip are connected to the SPI flash
+integrated on the module and are not led out.
+3 In module variants that have embedded QSPI PSRAM, i.e., that embed ESP32-D0WDR2-V3, IO16 is
+connected to the embedded PSRAM and can not be used for other functions.
+Espressif Systems
+12
+Submit Documentation Feedback
+ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+
+PAGE 13
+4
+Boot Configurations
+4
+Boot Configurations
+Note:
+The content below is excerpted from ESP32 Series Datasheet > Section Boot Configurations. For the strapping pin
+mapping between the chip and modules, please refer to Chapter 8 Module Schematics.
+The chip allows for configuring the following boot parameters through strapping pins and eFuse bits at
+power-up or a hardware reset, without microcontroller interaction.
+• Chip boot mode
+– Strapping pin: GPIO0 and GPIO2
+• Internal LDO (VDD_SDIO) Voltage
+– Strapping pin: MTDI
+– eFuse bit: EFUSE_SDIO_FORCE and EFUSE_SDIO_TIEH
+• U0TXD printing
+– Strapping pin: MTDO
+• Timing of SDIO Slave
+– Strapping pin: MTDO and GPIO5
+• JTAG signal source
+– eFuse bit: EFUSE_DISABLE_JTAG
+The default values of all the above eFuse bits are 0, which means that they are not burnt. Given that eFuse is
+one-time programmable, once an eFuse bit is programmed to 1, it can never be reverted to 0. For how to
+program eFuse bits, please refer to ESP32 Technical Reference Manual > Chapter eFuse Controller.
+The default values of the strapping pins, namely the logic levels, are determined by pins’ internal weak
+pull-up/pull-down resistors at reset if the pins are not connected to any circuit, or connected to an external
+high-impedance circuit.
+Table 4: Default Configuration of Strapping Pins
+Strapping Pin
+Default Configuration
+Bit Value
+GPIO0
+Pull-up
+1
+GPIO2
+Pull-down
+0
+MTDI
+Pull-down
+0
+MTDO
+Pull-up
+1
+GPIO5
+Pull-up
+1
+To change the bit values, the strapping pins should be connected to external pull-down/pull-up resistances. If
+the ESP32 is used as a device by a host MCU, the strapping pin voltage levels can also be controlled by the
+host MCU.
+All strapping pins have latches. At system reset, the latches sample the bit values of their respective strapping
+pins and store them until the chip is powered down or shut down. The states of latches cannot be changed in
+Espressif Systems
+13
+Submit Documentation Feedback
+ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1

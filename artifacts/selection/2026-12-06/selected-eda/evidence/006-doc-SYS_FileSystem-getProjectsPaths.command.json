@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "SYS_FileSystem",
+    "--method-name",
+    "getProjectsPaths"
+  ],
+  "started_at": "2026-12-06T03:01:56.718761+00:00"
+}

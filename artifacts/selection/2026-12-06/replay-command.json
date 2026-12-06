@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "tools/run-selection-examples.py",
+    "--output",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\selection\\2026-12-06\\replay"
+  ],
+  "started_at": "2026-12-06T03:06:17.345452+00:00",
+  "exit_code": 0,
+  "stdout": "{\r\n  \"mode\": \"replay_at_declared_date; fixture prices are not current market prices\",\r\n  \"evaluation_date\": \"2026-12-06\",\r\n  \"runs\": [\r\n    {\r\n      \"case\": \"wifi_small\",\r\n      \"status\": \"recommended\",\r\n      \"selected\": \"ESP32-C3-WROOM-02-N4\",\r\n      \"passed\": true\r\n    },\r\n    {\r\n      \"case\": \"s3_memory\",\r\n      \"status\": \"recommended\",\r\n      \"selected\": \"ESP32-S3-WROOM-1-N8R8\",\r\n      \"passed\": true\r\n    },\r\n    {\r\n      \"case\": \"classic_bluetooth\",\r\n      \"status\": \"recommended\",\r\n      \"selected\": \"ESP32-WROOM-32E-N4\",\r\n      \"passed\": true\r\n    },\r\n    {\r\n      \"case\": \"external_antenna\",\r\n      \"status\": \"recommended\",\r\n      \"selected\": \"ESP32-S3-WROOM-1U-N8R8\",\r\n      \"passed\": true\r\n    },\r\n    {\r\n      \"case\": \"unknown_memory\",\r\n      \"status\": \"blocked\",\r\n      \"selected\": null,\r\n      \"passed\": true\r\n    },\r\n    {\r\n      \"case\": \"high_temp_r8\",\r\n      \"status\": \"no_match\",\r\n      \"selected\": null,\r\n      \"passed\": true\r\n    },\r\n    {\r\n      \"case\": \"gpio35\",\r\n      \"status\": \"recommended\",\r\n      \"selected\": \"ESP32-S3-WROOM-1-N8R2\",\r\n      \"passed\": true\r\n    },\r\n    {\r\n      \"case\": \"explicit_conflict\",\r\n      \"status\": \"no_match\",\r\n      \"selected\": null,\r\n      \"passed\": true\r\n    },\r\n    {\r\n      \"case\": \"antenna_choice\",\r\n      \"status\": \"needs_choice\",\r\n      \"selected\": null,\r\n      \"passed\": true\r\n    },\r\n    {\r\n      \"case\": \"quoted_choice\",\r\n      \"status\": \"recommended\",\r\n      \"selected\": \"ESP32-S3-WROOM-1-N4\",\r\n      \"passed\": true\r\n    },\r\n    {\r\n      \"case\": \"missing_quote\",\r\n      \"status\": \"blocked\",\r\n      \"selected\": null,\r\n      \"passed\": true\r\n    }\r\n  ]\r\n}\r\n",
+  "stderr": ""
+}

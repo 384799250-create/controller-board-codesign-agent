@@ -23,3 +23,7 @@ python tools/run-spec-examples.py
 `hardware/s3_gpio_breakout.json` 使用已核实的真实模组与排针，声明外接电源和 GPIO4/5 接口；`hardware/s3_gpio_changed.json` 改为 GPIO6/5。它们用于验证受限原理图配方，不是完整产品或实板可运行案例。
 
 运行方法和范围见[原理图说明](../docs/schematic-generation.md)，[实际执行证据](../artifacts/schematic-generation/2026-12-06/README.md)与预期值分开保存。
+
+## ESP32 选型案例
+
+`selection/` 包含 11 个选型案例，覆盖经典 ESP32、C3、S3、外接天线、PSRAM/温度/引脚冲突、缺参、并列及报价。`expected.json` 是预期值；实际回放记录另存 `artifacts/selection/2026-12-06/replay/`。报价用例均为显式 test_fixture，固定日期回放，不代表市场价格。当前没有 STM32 目录或选型支持。

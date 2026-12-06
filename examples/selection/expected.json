@@ -1,0 +1,49 @@
+{
+  "evaluation_date": "2026-12-06",
+  "cases": {
+    "wifi_small": [
+      "recommended",
+      "ESP32-C3-WROOM-02-N4"
+    ],
+    "s3_memory": [
+      "recommended",
+      "ESP32-S3-WROOM-1-N8R8"
+    ],
+    "classic_bluetooth": [
+      "recommended",
+      "ESP32-WROOM-32E-N4"
+    ],
+    "external_antenna": [
+      "recommended",
+      "ESP32-S3-WROOM-1U-N8R8"
+    ],
+    "unknown_memory": [
+      "blocked",
+      null
+    ],
+    "high_temp_r8": [
+      "no_match",
+      null
+    ],
+    "gpio35": [
+      "recommended",
+      "ESP32-S3-WROOM-1-N8R2"
+    ],
+    "explicit_conflict": [
+      "no_match",
+      null
+    ],
+    "antenna_choice": [
+      "needs_choice",
+      null
+    ],
+    "quoted_choice": [
+      "recommended",
+      "ESP32-S3-WROOM-1-N4"
+    ],
+    "missing_quote": [
+      "blocked",
+      null
+    ]
+  }
+}

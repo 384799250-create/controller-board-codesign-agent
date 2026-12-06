@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "codesign_agent",
+    "plan",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\selection\\2026-12-06\\final-handoff\\selected-spec.json",
+    "--selection",
+    "examples/selection/s3_memory.json",
+    "--output",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\selection\\2026-12-06\\selected-plan"
+  ],
+  "started_at": "2026-12-06T03:06:17.680185+00:00",
+  "exit_code": 0,
+  "stdout": "{\"status\": \"plan_ready\", \"recipe\": \"esp32s3-external-io-v0.1\", \"parts\": 9, \"eda\": \"not_run\"}\r\n",
+  "stderr": ""
+}

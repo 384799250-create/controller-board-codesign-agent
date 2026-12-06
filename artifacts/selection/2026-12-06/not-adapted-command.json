@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "codesign_agent",
+    "select",
+    "examples/selection/wifi_small.json",
+    "--design-spec",
+    "examples/hardware/s3_gpio_breakout.json",
+    "--output",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\selection\\2026-12-06\\not-adapted"
+  ],
+  "started_at": "2026-12-06T03:06:17.530655+00:00",
+  "exit_code": 1,
+  "stdout": "{\r\n  \"status\": \"recommended\",\r\n  \"selected\": \"ESP32-C3-WROOM-02-N4\",\r\n  \"alternatives\": [\r\n    \"ESP32-C3-WROOM-02-N4\"\r\n  ],\r\n  \"questions\": [],\r\n  \"findings\": [],\r\n  \"handoff\": {\r\n    \"status\": \"blocked\",\r\n    \"reason\": \"GENERATION_NOT_ADAPTED: selected module has no verified schematic recipe\"\r\n  }\r\n}\r\n",
+  "stderr": ""
+}

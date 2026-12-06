@@ -69,9 +69,13 @@ def _same_nets(actual, expected):
     return set(actual) == set(expected) and all(sorted(actual[key]) == sorted(expected[key]) for key in expected)
 
 
-def generate(data, executable, output):
+def generate(data, executable, output, *, selection=None):
     # Complete spec and supported-recipe gates before starting any editor call.
     plan = build_plan(data)
+    if selection is not None:
+        from .selection import check_selection_for_spec
+        check_selection_for_spec(data,selection)
+        plan["selection"] = selection
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     (output / "plan.json").write_text(json.dumps(plan,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

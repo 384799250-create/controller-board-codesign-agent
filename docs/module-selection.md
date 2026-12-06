@@ -1,0 +1,78 @@
+# ESP32 模组选型 v0.1
+
+选型放在原理图规划之前：先记录需求和来源，再筛选候选，解释推荐、排除与待确认项。当前只覆盖 ESP32；STM32 按用户要求留到后续开发。没有接入自然语言模型，需求仍以结构化 JSON 提供。
+
+## 已核实的目录
+
+| 家族 | 模组 | 配置 | 数量 |
+| --- | --- | --- | --- |
+| 经典 ESP32 | WROOM-32E / 32UE | N4/N8/N16，以及对应 R2 | 12 |
+| ESP32-C3 | WROOM-02 / 02U | N4/N8 | 4 |
+| ESP32-S3 | WROOM-1 / 1U | N4/N8/N16，以及对应 R2/R8 | 18 |
+
+共 34 个**准确订货型号**，不是 34 个芯片家族。资料来自乐鑫官方模组手册，目录固定来源 URL、版本、PDF 页码、获取日期与 SHA256；摘录附在验证证据中。裸片、开发板、H 高温/定制款、S3 R16V、S2/C6/H2/P4 等尚未纳入，不能按相似名字推断。
+
+经典 ESP32 支持 Bluetooth Classic 与 BLE，C3/S3 不支持 Bluetooth Classic。C3 的 USB Serial/JTAG 不等同于 USB OTG Device/Host。S3 R8 占用 GPIO35–37；经典 ESP32 R2 占用 GPIO16；经典 ESP32 的 GPIO34/35/36/39 只能输入。绑带脚默认不作为普通 GPIO 使用。
+
+S3 R8 默认按 -40 至 65°C、8MiB PSRAM 筛选；官方另有启用 ECC 后升至 85°C、可用容量减少 1/16 的配置，当前不自动启用。目录不把默认 65°C 型号当作默认 85°C 型号。
+
+## 输入
+
+选型需求与详细电路规格分开。选型决定候选型号，电路规格再定义具体连接和功能。参考 `examples/selection/s3_memory.json`。
+
+每个需求都是带 `status/value/sources/question` 的事实。`confirmed` 必须有来源；`unknown` 必须为 null 并写明确认问题；`proposed` 也会阻断推荐。无约束使用明确的 null/空数组/允许集合，不能用 unknown 代表“随便”。实际设计不接受合成来源。
+
+| 字段 | 含义 |
+| --- | --- |
+| families | 允许家族：esp32 / esp32-c3 / esp32-s3，可选多个 |
+| allowed_models | 限定候选的准确订货型号列表；null 表示已核实全目录 |
+| requested_model | 用户指定的准确型号；null 表示自动比较；不自动替换不匹配的指定型号 |
+| min_flash_kib / min_sram_kib / min_psram_kib | 明确的容量下限；1MiB=1024KiB，不能仅凭“语音/屏幕”等标签猜值 |
+| antenna | pcb / external / either |
+| ambient_c / supply_v | `{min,max}`，整个声明区间必须在器件允许区间内 |
+| max_size_mm | `[宽,长,高]` 本体尺寸上限；null 表示无约束，按目录轴顺序比较 |
+| required_features | 集成功能要求，例如 wifi_2_4ghz / ble / bluetooth_classic / dual_core / usb_host 等；精确允许值见代码 |
+| gpios | 已指定 GPIO 与 input/output 方向；只做这些引脚的限制检查，不自动分配全部外设 |
+| objective | least_memory_surplus 或 lowest_quoted_price |
+| purchase | null，或含 quantity/max_unit_cny/quotes 的采购约束 |
+
+SRAM 是物理总容量，不是应用可分配内存：例如 C3 的 400KiB 中有 16KiB 用于缓存。软件预算要考虑系统、缓存、DMA、缓冲区和预留；最终仍需要真实构建与运行测量。CPU 主频和架构列作比较资料，不用 MHz 推断跨架构等效性能。外设功能列表只证明存在该控制器，不证明并发、时序或复用分配已通过。
+
+尺寸只比较模组本体，不检查天线净空、底板布局或整机安装。外接天线型号还需要另行选择天线及连接方案。
+
+## 推荐规则
+
+先执行全部硬约束。任何被排除的候选都有具体原因及资料来源。
+
+- `least_memory_surplus`：在满足需求的候选中，比较 Flash/SRAM/PSRAM 容量。只有另一个候选三项容量都不大于它且至少一项更小时，才将它从最小余量前沿移除。没有把容量当作价格，也没有按字母顺序打破并列。
+- `lowest_quoted_price`：按限定候选的有效报价比较采购单价。必须有适用于采购数量、当天有效且带来源的报价和库存声明。技术可行候选只要有一项缺报价，就暂停推荐并要求补证据，或明确缩小候选范围。
+- 指定型号：仍检查全部约束；不符合时报告 no_match，不悄悄换成 N8R8。
+- 只有一个最终候选时推荐；多个并列候选时列出需要用户决定的取舍。
+
+报价每条含 model/unit_cny/quantity/available_quantity/source/as_of/valid_until。日期格式 YYYY-MM-DD，起止日期均包含在内，CLI 按北京时间的当前日期判断。不得把合成报价当作市场价格，也不把芯片/模组单价当成完整主板成本。
+
+状态：`recommended` 推荐、`needs_choice` 有并列取舍、`blocked` 缺证据、`no_match` 当前目录无匹配项、`invalid` 格式或引用错误。无匹配只针对当前目录及配置范围，不等于市场不存在可用器件。
+
+## 命令和工程交接
+
+```powershell
+# 只选型，输出 JSON 和可读的 Markdown 比较报告
+python -m codesign_agent select examples/selection/wifi_small.json --output work/wifi-selection
+
+# 选型后检查能否使用已提供的电路规格；成功才复制 selected-spec.json
+python -m codesign_agent select examples/selection/s3_memory.json --design-spec examples/hardware/s3_gpio_breakout.json --output work/s3-selection
+
+# 原理图规划/生成之前重新执行选型门禁
+python -m codesign_agent plan work/s3-selection/selected-spec.json --selection examples/selection/s3_memory.json --output work/s3-plan-selected
+python -m codesign_agent generate work/s3-selection/selected-spec.json --selection examples/selection/s3_memory.json --cli "D:/Embedded/software/LCEDA-Pro/lceda-pro.exe" --output work/s3-generated-selected
+```
+
+输出目录必须不存在。`select` 成功退出 0；缺证据、并列、无匹配或工程交接阻断退出 1；无效输入/文件等错误退出 2。`plan/generate --selection` 门禁失败退出 2，启动 EDA 前阻断。不加 `--selection` 的原有命令仍表示使用明确指定型号的旧入口，不会暗中进行自动选型。
+
+**选型支持与生成支持分别记录。** 34 个型号都有资料比较支持；只有 ESP32-S3-WROOM-1-N8R8 有当前受限原理图配方。推荐 C3/经典 ESP32/1U 后，报告 `generation_support=not_adapted`，不创建虚假工程，也不改回 N8R8。模块和 GPIO 的 EDA 适配应逐项验证。
+
+工程交接保留现有规格，不自动改写已确认型号；核对选型中的指定 GPIO/方向、电源区间，再通过原有共享规格与配方门禁。选型报告随规划写入 plan.json，构成可追溯依据。
+
+报价示例为合成测试。`tools/run-selection-examples.py --output NEWDIR` 按 expected.json 记录的固定日期回放 11 个案例，不能用它宣称今天的最低市场价。正常 `select` 使用当前日期，没有绕过过期检查的 CLI 参数。
+
+实际结果见[选型验证报告](verification/2026-12-06-module-selection.md)。

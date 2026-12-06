@@ -1,0 +1,146 @@
+{
+  "selection_version": "0.1",
+  "project": {
+    "id": "classic_bluetooth",
+    "title": "classic_bluetooth",
+    "purpose": "design"
+  },
+  "sources": [
+    {
+      "id": "requirements",
+      "kind": "requirement",
+      "description": "Independent engineering validation case. Explicit resource-capacity floors include planned system/reserve space; no firmware image or measured heap is claimed. No active market price or stock requirement."
+    }
+  ],
+  "requirements": {
+    "families": {
+      "status": "confirmed",
+      "value": [
+        "esp32",
+        "esp32-c3",
+        "esp32-s3"
+      ],
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "allowed_models": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "requested_model": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "min_flash_kib": {
+      "status": "confirmed",
+      "value": 4096,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "min_sram_kib": {
+      "status": "confirmed",
+      "value": 128,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "min_psram_kib": {
+      "status": "confirmed",
+      "value": 0,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "antenna": {
+      "status": "confirmed",
+      "value": "pcb",
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "ambient_c": {
+      "status": "confirmed",
+      "value": {
+        "min": -10,
+        "max": 50
+      },
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "supply_v": {
+      "status": "confirmed",
+      "value": {
+        "min": 3.2,
+        "max": 3.4
+      },
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "max_size_mm": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "required_features": {
+      "status": "confirmed",
+      "value": [
+        "bluetooth_classic"
+      ],
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "gpios": {
+      "status": "confirmed",
+      "value": [
+        {
+          "gpio": 4,
+          "direction": "output"
+        }
+      ],
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "objective": {
+      "status": "confirmed",
+      "value": "least_memory_surplus",
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "purchase": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    }
+  }
+}

@@ -1,0 +1,12 @@
+✔ exact pinned identity is accepted (0.6692ms)
+✔ part, package, symbol and manufacturer changes all block (0.4862ms)
+✔ library display expressions survive without internal properties (0.2108ms)
+✔ real generator blocks a changed library before project creation (1.7798ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.3736

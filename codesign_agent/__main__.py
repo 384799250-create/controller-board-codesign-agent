@@ -1,4 +1,4 @@
-"""Entry points for spec checks, planning, and real schematic generation."""
+"""Entry points for module selection, spec checks, and real schematic generation."""
 
 import argparse
 import csv
@@ -72,7 +72,7 @@ def write_outputs(output, data, report):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="ESP32-S3 规格检查、受限原理图规划与 EDA 生成（尚未接入模型）")
+    parser = argparse.ArgumentParser(description="ESP32 模组选型、规格检查、受限原理图规划与 EDA 生成（尚未接入模型）")
     commands = parser.add_subparsers(dest="command", required=True)
     checker = commands.add_parser("validate", help="检查结构、来源引用、连接与声明预算")
     checker.add_argument("spec", type=Path)
@@ -80,16 +80,49 @@ def main(argv=None):
     planner = commands.add_parser("plan", help="检查真实器件支持范围并输出受限原理图规划（不启动 EDA）")
     planner.add_argument("spec", type=Path)
     planner.add_argument("--output", type=Path, required=True)
+    planner.add_argument("--selection", type=Path, help="先执行选型并核对规格中的型号与需求")
     generator = commands.add_parser("generate", help="通过本机 EDA CLI 创建、回读并验证原理图")
     generator.add_argument("spec", type=Path)
     generator.add_argument("--cli", type=Path, required=True)
     generator.add_argument("--output", type=Path, required=True)
+    generator.add_argument("--selection", type=Path, help="先执行选型门禁；阻止不支持或不一致的生成")
+    selector = commands.add_parser("select", help="按官方资料比较受支持的 ESP32 模组，不启动 EDA")
+    selector.add_argument("spec", type=Path, help="选型需求 JSON")
+    selector.add_argument("--output", type=Path, required=True)
+    selector.add_argument("--design-spec", type=Path, help="检查能否交给已有原理图规格模板；不自动改写锁定型号")
     args = parser.parse_args(argv)
     try:
         data, digest = read_spec(args.spec)
+        if args.command == "select":
+            from .selection import prepare_handoff, select_modules, selection_markdown
+            report = select_modules(data)
+            report["input_sha256"] = digest
+            selected_spec = None
+            if args.design_spec is not None:
+                template, template_digest = read_spec(args.design_spec)
+                report["handoff"], selected_spec = prepare_handoff(template, report)
+                report["design_input_sha256"] = template_digest
+            args.output.mkdir(parents=True,exist_ok=False)
+            write_json(args.output/"selection-report.json",report)
+            (args.output/"selection-report.md").write_text(selection_markdown(report),encoding="utf-8")
+            if selected_spec is not None:
+                write_json(args.output/"selected-spec.json",selected_spec)
+            print(json.dumps({"status":report["status"],"selected":report["selected"]["model"] if report["selected"] else None,
+                "alternatives":report["alternatives"],"questions":report["questions"],"findings":report["findings"],
+                "handoff":report.get("handoff")},ensure_ascii=False,indent=2))
+            return 2 if report["status"]=="invalid" else 0 if report["status"]=="recommended" and report.get("handoff",{}).get("status")!="blocked" else 1
+        selection = None
+        if args.command in ("plan","generate") and args.selection is not None:
+            from .selection import check_selection_for_spec, select_modules
+            request, request_digest = read_spec(args.selection)
+            selection = select_modules(request)
+            selection["input_sha256"] = request_digest
+            check_selection_for_spec(data,selection)
         if args.command == "plan":
             from .planner import build_plan
             plan = build_plan(data)
+            if selection is not None:
+                plan["selection"] = selection
             args.output.mkdir(parents=True,exist_ok=False)
             write_json(args.output/"plan.json",plan)
             print(json.dumps({"status":"plan_ready","recipe":plan["recipe"],"parts":len(plan["parts"]),"eda":"not_run"},ensure_ascii=False))
@@ -97,7 +130,7 @@ def main(argv=None):
         if args.command == "generate":
             from .eda_runner import EdaError, generate
             try:
-                report = generate(data,args.cli,args.output)
+                report = generate(data,args.cli,args.output,selection=selection)
             except EdaError as error:
                 print("EDA 生成失败："+str(error),file=sys.stderr)
                 return 2

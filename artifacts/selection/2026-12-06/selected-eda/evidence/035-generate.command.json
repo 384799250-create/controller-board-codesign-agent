@@ -1,0 +1,15 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "invoke",
+    "--session",
+    "cce6b49f-124a-4132-87fe-999b24fecee7",
+    "--ext-uuid",
+    "eda",
+    "--timeout",
+    "90000",
+    "--code-file",
+    "C:/Users/Administrator/Documents/Codex/2026-12-05/k-l-k/outputs/esp32s3-codesign-agent/artifacts/selection/2026-12-06/selected-eda/evidence/operation.js"
+  ],
+  "started_at": "2026-12-06T03:02:22.847382+00:00"
+}
