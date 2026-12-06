@@ -95,6 +95,12 @@ def main(argv=None):
     selector.add_argument("--output", type=Path, required=True)
     selector.add_argument("--design-spec", type=Path, help="检查能否交给已有原理图规格模板；不自动改写锁定型号")
     selector.add_argument("--choose-model", help="明确选择满足需求的准确型号；推荐理由及主推荐仍保留")
+    reviser = commands.add_parser("changes", help="比较v0.2基线与候选，保护基线锁定并列出受影响接口/复验任务")
+    reviser.add_argument("spec", type=Path, help="候选新规格")
+    reviser.add_argument("--baseline", type=Path, required=True, help="实际前一版本规格，不能用候选替代")
+    reviser.add_argument("--output", type=Path, required=True)
+    for command in (checker, planner, generator):
+        command.add_argument("--baseline", type=Path, help="先比较实际基线并阻断锁定冲突，再执行本命令")
     args = parser.parse_args(argv)
     try:
         data, digest = read_spec(args.spec)
@@ -118,6 +124,19 @@ def main(argv=None):
                 "alternatives":report["alternatives"],"questions":report["questions"],"findings":report["findings"],
                 "handoff":report.get("handoff")},ensure_ascii=False,indent=2))
             return 2 if report["status"]=="invalid" else 0 if report["status"] in ("recommended","selected") and report.get("handoff",{}).get("status")!="blocked" else 1
+        change_report = None
+        if args.command == "changes" or getattr(args, "baseline", None) is not None:
+            from .changes import change_markdown, compare_specs
+            baseline, baseline_digest = read_spec(args.baseline)
+            change_report = compare_specs(baseline, data)
+            change_report.update(baseline_input_sha256=baseline_digest, candidate_input_sha256=digest)
+            if args.command == "changes" or change_report["status"] == "blocked":
+                if args.output is not None:
+                    args.output.mkdir(parents=True, exist_ok=False)
+                    write_json(args.output / "change-report.json", change_report)
+                    (args.output / "change-report.md").write_text(change_markdown(change_report), encoding="utf-8")
+                print(json.dumps(change_report, ensure_ascii=False, indent=2))
+                return 1 if change_report["status"] == "blocked" else 0
         selection = None
         if args.command in ("plan","generate") and args.choose_model is not None and args.selection is None:
             raise ValueError("CHOICE_REQUIRES_SELECTION: --choose-model requires --selection")
@@ -134,6 +153,8 @@ def main(argv=None):
                 plan["selection"] = selection
             args.output.mkdir(parents=True,exist_ok=False)
             write_json(args.output/"plan.json",plan)
+            if change_report is not None:
+                write_json(args.output / "change-report.json", change_report)
             print(json.dumps({"status":"plan_ready","recipe":plan["recipe"],"parts":len(plan["parts"]),"eda":"not_run"},ensure_ascii=False))
             return 0
         if args.command == "generate":
@@ -141,14 +162,20 @@ def main(argv=None):
             try:
                 report = generate(data,args.cli,args.output,selection=selection,cache_dir=args.cache_dir)
             except EdaError as error:
+                if change_report is not None and (args.output / "generation-report.json").is_file():
+                    write_json(args.output / "change-report.json", change_report)
                 print("EDA 生成失败："+str(error),file=sys.stderr)
                 return 2
+            if change_report is not None:
+                write_json(args.output / "change-report.json", change_report)
             print(json.dumps(report,ensure_ascii=False,indent=2))
             return 0
         report = validate(data)
         report["input_sha256"] = digest
         if args.output is not None:
             write_outputs(args.output, data, report)
+            if change_report is not None:
+                write_json(args.output / "change-report.json", change_report)
         print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
         return {"spec_checks_passed": 0, "blocked": 1, "invalid": 2}[report["status"]]
     except (OSError, ValueError, RecursionError) as error:

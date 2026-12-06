@@ -1,0 +1,95 @@
+{
+  "mappings": {
+    "V:": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\pio-core",
+    "W:": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\change-sync"
+  },
+  "created": [
+    "V:",
+    "W:"
+  ],
+  "removed": [
+    "W:",
+    "V:"
+  ],
+  "build_environment": {
+    "PLATFORMIO_CORE_DIR": "V:/",
+    "PLATFORMIO_BUILD_DIR": "W:/firmware/.pio/change-build",
+    "PLATFORMIO_SETTING_ENABLE_TELEMETRY": "No"
+  },
+  "package_versions": {
+    "framework-espidf": "3.50400.0",
+    "tool-cmake": "3.16.4",
+    "tool-esptoolpy": "1.40501.0",
+    "tool-idf": "1.0.1",
+    "tool-mconf": "1.4060000.20190628",
+    "tool-ninja": "1.9.0",
+    "tool-riscv32-esp-elf-gdb": "11.2.0+20220823",
+    "tool-scons": "4.40801.0",
+    "tool-xtensa-esp-elf-gdb": "11.2.0+20230208",
+    "toolchain-esp32ulp": "1.23800.240113",
+    "toolchain-riscv32-esp": "14.2.0+20241119",
+    "toolchain-xtensa-esp-elf": "14.2.0+20241119"
+  },
+  "sdk_selected_source_hashes_match": [
+    "LICENSE",
+    "components/bootloader_support/src/bootloader_console.c",
+    "components/console/esp_console.h",
+    "components/console/esp_console_repl_chip.c",
+    "components/esp_driver_uart/src/uart.c",
+    "components/esp_system/Kconfig",
+    "components/esp_wifi/Kconfig",
+    "components/hal/include/hal/uart_types.h",
+    "components/soc/esp32s3/include/soc/uart_pins.h",
+    "examples/system/console/advanced/components/cmd_nvs/CMakeLists.txt",
+    "examples/system/console/advanced/components/cmd_nvs/cmd_nvs.c",
+    "examples/system/console/advanced/components/cmd_nvs/cmd_nvs.h",
+    "examples/system/console/advanced/components/cmd_system/CMakeLists.txt",
+    "examples/system/console/advanced/components/cmd_system/cmd_system.c",
+    "examples/system/console/advanced/components/cmd_system/cmd_system.h",
+    "examples/system/console/advanced/components/cmd_system/cmd_system_common.c",
+    "examples/system/console/advanced/components/cmd_system/cmd_system_sleep.c",
+    "examples/system/console/advanced/components/cmd_wifi/CMakeLists.txt",
+    "examples/system/console/advanced/components/cmd_wifi/cmd_wifi.c",
+    "examples/system/console/advanced/components/cmd_wifi/cmd_wifi.h",
+    "examples/system/console/basic/CMakeLists.txt",
+    "examples/system/console/basic/README.md",
+    "examples/system/console/basic/main/CMakeLists.txt",
+    "examples/system/console/basic/main/Kconfig.projbuild",
+    "examples/system/console/basic/main/console_example_main.c",
+    "examples/system/console/basic/main/idf_component.yml",
+    "examples/system/console/basic/partitions_example.csv",
+    "examples/system/console/basic/sdkconfig.defaults"
+  ],
+  "command": [
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\venv\\Scripts\\python.exe",
+    "-m",
+    "platformio",
+    "run",
+    "--project-dir",
+    "W:/firmware",
+    "-e",
+    "n16r8"
+  ],
+  "build_exit_code": 0,
+  "build_source_bytes_unchanged": true,
+  "output_files_sha256": {
+    "bootloader.bin": "81c47cb8277485373ebca29d48f1f4f8b7a3aa17c7e519c22b2a642464a8539c",
+    "firmware.bin": "ef614e0fee8314c07605381e94fae2e9c2faf324df34bbdd2e1b81cd62471154",
+    "firmware.elf": "43226896a4c716907a7dcf740d97e08e9429dc245fce7e936a24a5c953177ed1",
+    "flasher_args.json": "746b68e7809e59ac0fc007073774290ef240797c6cf32d951e8b9467ef9fe420",
+    "partitions.bin": "fae6936d3bd399be12ec5fbfbf9c1fbbd57dee5dce46dbf1fb97798d96ec9241",
+    "project_description.json": "d621b198d749c0a829ea448e0d74a7a210958e934790db56dc80b142a4a14916",
+    "sdkconfig.h": "e457d55d7539b12a2cc4ab6efc3d4ebbad703f1be6a139f2ad3e820c089e9b3b",
+    "sdkconfig.resolved.txt": "a04a93a5b45f72e9d92e7dd520c9e70db230d62cc97f104f6faf011709fc0e62"
+  },
+  "output_files_bytes": {
+    "bootloader.bin": 19712,
+    "firmware.bin": 866736,
+    "firmware.elf": 9098548,
+    "flasher_args.json": 961,
+    "partitions.bin": 3072,
+    "project_description.json": 156535,
+    "sdkconfig.h": 44859,
+    "sdkconfig.resolved.txt": 63013
+  }
+}

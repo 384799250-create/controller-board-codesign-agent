@@ -1,0 +1,72 @@
+{
+  "status": "passed_for_bounded_case",
+  "change_report_left_as_comparison_only": true,
+  "actions": {
+    "review_requirement_sources_and_scope": {
+      "status": "completed",
+      "evidence": [
+        "context.json",
+        "runtime/examples/behavior/change-sync/request.md (delivery)"
+      ]
+    },
+    "validate_candidate_and_export_interfaces": {
+      "status": "completed",
+      "evidence": [
+        "total-validation/report.json",
+        "validation/report.json",
+        "validation/interfaces.csv"
+      ]
+    },
+    "plan_and_regenerate_hardware": {
+      "status": "completed",
+      "evidence": [
+        "generated/plan.json",
+        "generated/generation-report.json"
+      ]
+    },
+    "live_library_and_netlist_check": {
+      "status": "completed",
+      "evidence": [
+        "generated/resolution-report.json",
+        "generated/exports/netlist.enet"
+      ]
+    },
+    "schematic_drc_format_and_reopen": {
+      "status": "completed",
+      "evidence": [
+        "generated/generation-report.json"
+      ]
+    },
+    "sync_firmware_interfaces": {
+      "status": "completed",
+      "evidence": [
+        "commands/04-sync-header.json",
+        "build-source-hashes.json"
+      ]
+    },
+    "test_affected_firmware_behavior": {
+      "status": "completed",
+      "evidence": [
+        "commands/10-core-compile.json",
+        "commands/11-core-tests.json"
+      ]
+    },
+    "build_target_firmware": {
+      "status": "completed",
+      "evidence": [
+        "commands/07-target-build.json",
+        "build-environment.json"
+      ]
+    },
+    "cross_check_actual_eda_sdk_and_image": {
+      "status": "completed",
+      "evidence": [
+        "commands/12-image-info.json",
+        "commands/14-partition-table.json",
+        "commands/15-revision-artifact-check.json"
+      ]
+    }
+  },
+  "pcb": "not_run",
+  "hardware_test": "not_run"
+}

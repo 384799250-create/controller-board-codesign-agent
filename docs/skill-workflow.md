@@ -72,3 +72,9 @@ Skill 已明确已有硬件、只有产品目标和混合入口，并独立处�
 本机0.4清单100项核对后完整备份至 `.codex/backups/skills/controller-board-codesign-2026-12-06-before-adapt-v05`，再以清单最后写入方式更新。源/安装结构、仓库外validate/plan、包清单与ZIP结果见本阶段installation.json。报告见[参考固件适配验证](verification/2026-12-06-reference-console-adapt.md)。
 
 0.5最终包包含.gitignore显式点文件匹配，141项清单；首次139项包因该文件遗漏未通过安装后源码清单复核，原包与失败证据保留。完整0.4备份与首次0.5备份分别留存，最终安装和ZIP字节身份见本阶段installation.json、packaging-repair.json。
+
+## 包0.6与需求变更（2026-12-06）
+
+新增changes命令、validate/plan/generate --baseline、版本比较文档和change-sync案例/头文件同步工具。包0.6包含原版/候选基线和源代码，排除SDK/.pio缓存/完整证据。旧输入不改写，新调用须由宿主传入实际前版；保护不是自动读取任意历史。
+
+更新前检查本机0.5清单141项及额外文件，完整备份至 `.codex/backups/skills/controller-board-codesign-2026-12-06-before-change-v06`。最终包文件数、安装/结构/仓库外比较与实际产物复核在本阶段installation.json和installed-smoke。参见[变更同步验证](verification/2026-12-06-change-sync.md)。

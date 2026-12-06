@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-12-06T08:50:59.159123+00:00",
+  "source_base_commit": "6e956392f189c77c7735a29d75e296593f7714a8",
+  "reference_commit": "67c1de1eebe095d554d281952fde63c16ee2dca0",
+  "reference_files_unchanged": 28,
+  "mode": "adapt_firmware",
+  "generate_firmware": true,
+  "new_working_copy_modification": "allowed",
+  "previous_reference_originals": "unchanged; prior adapted source and GPIO4/5/6/7 artifacts retained",
+  "checks": {
+    "python_tests": 113,
+    "lock_gate_tests": 12,
+    "case_tests": 5,
+    "native_core": "compiled and executed passed",
+    "target_build": "passed",
+    "parts": 13,
+    "nets": 10,
+    "schematic_drc": "passed",
+    "format": {
+      "error": 0,
+      "warning": 1,
+      "info": 1
+    },
+    "reopen": "passed",
+    "delivery_reopen": "passed",
+    "delivery_project_bytes_unchanged": true,
+    "owned_sessions_closed": 3,
+    "pcb": "not_run",
+    "hardware_test": "not_run",
+    "upload": "not_run",
+    "js_tests": "not_rerun_this_phase"
+  },
+  "firmware": {
+    "bin_bytes": 866736,
+    "elf_bytes": 9098548,
+    "static_ram_bytes": 35952,
+    "flash_profile_bytes": 4194304,
+    "physical_flash_bytes": 16777216,
+    "psram_enabled": false,
+    "sha256": "ef614e0fee8314c07605381e94fae2e9c2faf324df34bbdd2e1b81cd62471154"
+  },
+  "skill_package_version": "0.6",
+  "skill_manifest_files": 187,
+  "skill_archive_sha256": "1e45eb293962cb67eb1230fb7ff49b9af855d21df68ea095e4426e53385abdf2",
+  "changed_eda_nets": [
+    "OUT_1",
+    "OUT_3"
+  ],
+  "output_gpios": [
+    6,
+    5,
+    4,
+    7
+  ],
+  "locked_parts_retained": 6,
+  "scope": "Bounded self-executed revision synchronization; new project generation; not physical or complete product acceptance"
+}

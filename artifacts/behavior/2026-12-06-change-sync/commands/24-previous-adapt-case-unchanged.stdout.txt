@@ -1,0 +1,1 @@
+{"status": "bounded_reference_adaptation_verified", "reference_originals_unchanged": 28, "parts": 13, "nets": 10, "firmware_build": "passed", "firmware_bytes": 866816, "profile_flash_bytes": 4194304, "physical_flash_bytes": 16777216, "psram_enabled": false, "physical_runtime": "not_run", "pcb": "not_run"}

@@ -1,0 +1,5 @@
+{
+  "runtime": "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime",
+  "docs": "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\docs",
+  "examples": "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples"
+}

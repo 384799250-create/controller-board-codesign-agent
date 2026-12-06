@@ -1,0 +1,31 @@
+{
+  "parent_hardware": "examples/behavior/reference-console-adapt/hardware.json",
+  "parent_sha256": "145a0ab5ac844a2e4ffe3db6f54185a27d495f903a27a4ebe88e03622299a303",
+  "total_spec": "design.json",
+  "hardware_subspec": "hardware.json",
+  "unchanged_fields": [
+    "spec_version",
+    "sources",
+    "facts",
+    "components",
+    "rails",
+    "pins",
+    "nets",
+    "resources",
+    "functions",
+    "constraints",
+    "interface_bindings"
+  ],
+  "differences": {
+    "project": "hardware subtask id/mode; circuit unchanged",
+    "workflow.generate_firmware": "false only in hardware subtask",
+    "firmware": "framework in total, null in hardware subtask"
+  },
+  "firmware_tasks": [
+    "preserve original reference; adapt new copy",
+    "board console commands and GPIO driver",
+    "4MiB profile and revised partition table",
+    "native behavior tests and real target build"
+  ],
+  "no_dropped_circuit_requirements": true
+}

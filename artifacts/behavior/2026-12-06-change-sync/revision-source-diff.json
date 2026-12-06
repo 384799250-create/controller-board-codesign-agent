@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "baseline_firmware_files": 27,
+  "same_source_files": 25,
+  "changed_source_files": [
+    {
+      "file": "CMakeLists.txt",
+      "before_sha256": "296f95e659209c33d6551a6c84638574714e85d2c8df7c42b22883bdef63a9c0",
+      "after_sha256": "8fbe7ce4a5d2e334299467e570f0c1d770e1ffd928aa2cc035061e20da989355"
+    },
+    {
+      "file": "src/board_config.h",
+      "before_sha256": "73f65527301b0d699a05fa8ff09aff087cd679c377f806efdb534391befd3213",
+      "after_sha256": "a56ca115ccbbfd57dad2e82a7a0cb4594b5dc8d486e6b6754d07a0b1f225c5b8"
+    }
+  ],
+  "version": "0.2.0 -> 0.2.1",
+  "note": "GPIO header follows revised shared bindings; CMake changes application version only. No control behavior or SDK/partition change.",
+  "build_inputs_unchanged_during_compile": true
+}

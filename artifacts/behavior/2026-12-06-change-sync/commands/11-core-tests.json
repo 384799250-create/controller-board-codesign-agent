@@ -1,0 +1,14 @@
+{
+  "command": [
+    "work/firmware-tooling/test_change_board.exe"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T08:39:19.017918+00:00",
+  "environment_overrides": {
+    "PATH_prefix": "D:/Embedded/software/RedPanda-Cpp/mingw64/bin"
+  },
+  "stdout_sha256": "b0fc1429ff05a591ee850d444c3fec4b10c2d459e3558ec983515a8d9aa4a701",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T08:39:19.054115+00:00"
+}

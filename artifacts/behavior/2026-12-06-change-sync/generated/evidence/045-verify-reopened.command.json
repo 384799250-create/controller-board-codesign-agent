@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "invoke",
+    "--session",
+    "71ac8a15-a502-40e8-bfc2-7ef10640dade",
+    "--ext-uuid",
+    "eda",
+    "--timeout",
+    "90000",
+    "--code-file",
+    "C:/Users/Administrator/Documents/Codex/2026-12-05/k-l-k/outputs/esp32s3-codesign-agent/codesign_agent/eda/reopen.js",
+    "--args",
+    "{\"pageId\":\"347a688c364a2b05\"}"
+  ],
+  "started_at": "2026-12-06T08:40:05.310777+00:00"
+}

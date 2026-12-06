@@ -1,0 +1,311 @@
+{
+  "change_report_version": "0.1",
+  "status": "blocked",
+  "findings": [
+    {
+      "code": "BASELINE_LOCK_REMOVED",
+      "path": "/workflow/locked_components",
+      "message": "Candidate cannot drop the baseline lock: controller",
+      "action": "Preserve the baseline lock or resolve the design decision explicitly; no force override is provided."
+    }
+  ],
+  "changes": [
+    {
+      "collection": "sources",
+      "id": "change_request",
+      "before": null,
+      "after": {
+        "id": "change_request",
+        "kind": "requirement",
+        "description": "request.md: authorized bounded revision benchmark; channel 1 GPIO6, channel 3 GPIO4; exact locked parts unchanged."
+      }
+    },
+    {
+      "collection": "nets",
+      "id": "out_1",
+      "before": {
+        "id": "out_1",
+        "kind": "signal",
+        "pins": [
+          "contact_1",
+          "gpio_4",
+          "pulldown_1_sig"
+        ]
+      },
+      "after": {
+        "id": "out_1",
+        "kind": "signal",
+        "pins": [
+          "contact_1",
+          "gpio_6",
+          "pulldown_1_sig"
+        ]
+      }
+    },
+    {
+      "collection": "nets",
+      "id": "out_3",
+      "before": {
+        "id": "out_3",
+        "kind": "signal",
+        "pins": [
+          "contact_3",
+          "gpio_6",
+          "pulldown_3_sig"
+        ]
+      },
+      "after": {
+        "id": "out_3",
+        "kind": "signal",
+        "pins": [
+          "contact_3",
+          "gpio_4",
+          "pulldown_3_sig"
+        ]
+      }
+    },
+    {
+      "collection": "project",
+      "id": null,
+      "before": {
+        "id": "ref_adapt_hw",
+        "title": "Reference console with board commands",
+        "mode": "hardware_only",
+        "purpose": "design"
+      },
+      "after": {
+        "id": "change_hw",
+        "title": "Console channel remap",
+        "mode": "hardware_only",
+        "purpose": "design"
+      }
+    },
+    {
+      "collection": "workflow",
+      "id": null,
+      "before": {
+        "entry": "existing_hardware",
+        "locked_components": [
+          "controller",
+          "output_header",
+          "pulldown_1",
+          "pulldown_2",
+          "pulldown_3",
+          "pulldown_4"
+        ],
+        "generate_firmware": false,
+        "reference_source": "reference_console",
+        "reference_modification": "allowed"
+      },
+      "after": {
+        "entry": "existing_hardware",
+        "locked_components": [
+          "output_header",
+          "pulldown_1",
+          "pulldown_2",
+          "pulldown_3",
+          "pulldown_4"
+        ],
+        "generate_firmware": false,
+        "reference_source": "reference_console",
+        "reference_modification": "allowed"
+      }
+    },
+    {
+      "collection": "interface_bindings",
+      "id": null,
+      "before": {
+        "OUTPUT_1": {
+          "net": "out_1",
+          "controller_pin": "gpio_4",
+          "component": "controller",
+          "physical_pin": "GPIO4"
+        },
+        "OUTPUT_2": {
+          "net": "out_2",
+          "controller_pin": "gpio_5",
+          "component": "controller",
+          "physical_pin": "GPIO5"
+        },
+        "OUTPUT_3": {
+          "net": "out_3",
+          "controller_pin": "gpio_6",
+          "component": "controller",
+          "physical_pin": "GPIO6"
+        },
+        "OUTPUT_4": {
+          "net": "out_4",
+          "controller_pin": "gpio_7",
+          "component": "controller",
+          "physical_pin": "GPIO7"
+        }
+      },
+      "after": {
+        "OUTPUT_1": {
+          "net": "out_1",
+          "controller_pin": "gpio_6",
+          "component": "controller",
+          "physical_pin": "GPIO6"
+        },
+        "OUTPUT_2": {
+          "net": "out_2",
+          "controller_pin": "gpio_5",
+          "component": "controller",
+          "physical_pin": "GPIO5"
+        },
+        "OUTPUT_3": {
+          "net": "out_3",
+          "controller_pin": "gpio_4",
+          "component": "controller",
+          "physical_pin": "GPIO4"
+        },
+        "OUTPUT_4": {
+          "net": "out_4",
+          "controller_pin": "gpio_7",
+          "component": "controller",
+          "physical_pin": "GPIO7"
+        }
+      }
+    }
+  ],
+  "binding_changes": [
+    {
+      "symbol": "OUTPUT_1",
+      "before": {
+        "net": "out_1",
+        "controller_pin": "gpio_4",
+        "component": "controller",
+        "physical_pin": "GPIO4"
+      },
+      "after": {
+        "net": "out_1",
+        "controller_pin": "gpio_6",
+        "component": "controller",
+        "physical_pin": "GPIO6"
+      }
+    },
+    {
+      "symbol": "OUTPUT_3",
+      "before": {
+        "net": "out_3",
+        "controller_pin": "gpio_6",
+        "component": "controller",
+        "physical_pin": "GPIO6"
+      },
+      "after": {
+        "net": "out_3",
+        "controller_pin": "gpio_4",
+        "component": "controller",
+        "physical_pin": "GPIO4"
+      }
+    }
+  ],
+  "locked_components": [
+    {
+      "id": "controller",
+      "before": {
+        "role": "controller",
+        "model": "ESP32-S3-WROOM-1-N16R8"
+      },
+      "after": {
+        "role": "controller",
+        "model": "ESP32-S3-WROOM-1-N16R8"
+      },
+      "retained": false
+    },
+    {
+      "id": "output_header",
+      "before": {
+        "role": "connector",
+        "model": "PZ254V-11-04P_C492403"
+      },
+      "after": {
+        "role": "connector",
+        "model": "PZ254V-11-04P_C492403"
+      },
+      "retained": true
+    },
+    {
+      "id": "pulldown_1",
+      "before": {
+        "role": "peripheral",
+        "model": "0603WAF1002T5E_C25804"
+      },
+      "after": {
+        "role": "peripheral",
+        "model": "0603WAF1002T5E_C25804"
+      },
+      "retained": true
+    },
+    {
+      "id": "pulldown_2",
+      "before": {
+        "role": "peripheral",
+        "model": "0603WAF1002T5E_C25804"
+      },
+      "after": {
+        "role": "peripheral",
+        "model": "0603WAF1002T5E_C25804"
+      },
+      "retained": true
+    },
+    {
+      "id": "pulldown_3",
+      "before": {
+        "role": "peripheral",
+        "model": "0603WAF1002T5E_C25804"
+      },
+      "after": {
+        "role": "peripheral",
+        "model": "0603WAF1002T5E_C25804"
+      },
+      "retained": true
+    },
+    {
+      "id": "pulldown_4",
+      "before": {
+        "role": "peripheral",
+        "model": "0603WAF1002T5E_C25804"
+      },
+      "after": {
+        "role": "peripheral",
+        "model": "0603WAF1002T5E_C25804"
+      },
+      "retained": true
+    }
+  ],
+  "affected_functions": [
+    "logic_outputs"
+  ],
+  "required_actions": [
+    "review_requirement_sources_and_scope",
+    "validate_candidate_and_export_interfaces",
+    "plan_and_regenerate_hardware",
+    "live_library_and_netlist_check",
+    "schematic_drc_format_and_reopen",
+    "review_independent_firmware_reference_and_permission_choices"
+  ],
+  "checks": {
+    "baseline_spec": "spec_checks_passed",
+    "candidate_spec": "spec_checks_passed",
+    "baseline_locks": "blocked"
+  },
+  "limits": [
+    "Only the supplied baseline is protected; omitting/replacing it is not history enforcement.",
+    "Part locks cover component ID, role and resolved model; they do not freeze every net or prove external facts.",
+    "Required actions describe invalidated evidence, not completed implementation or granted source permissions.",
+    "EDA regeneration creates a new project; arbitrary in-place schematic/PCB/firmware editing is not implemented."
+  ],
+  "baseline_document_sha256": "2797208f6d63e5bef62c9bbd56df31ebe64b6466370999f99f2dc982de003109",
+  "candidate_document_sha256": "2b864bb5ddf9ef95d8353798800212c592d12cbaa05045767cc4e4a12f5797e1",
+  "checks_not_run": {
+    "eda": "not_run",
+    "schematic_drc": "not_run",
+    "format": "not_run",
+    "firmware_build": "not_run",
+    "pcb": "not_run",
+    "hardware_test": "not_run"
+  },
+  "baseline_input_sha256": "145a0ab5ac844a2e4ffe3db6f54185a27d495f903a27a4ebe88e03622299a303",
+  "candidate_input_sha256": "20c9e48ba0bb461189f0471b143d6e1f0d5600dd842d285334f3050d3371770a"
+}

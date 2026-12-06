@@ -24,6 +24,7 @@
 - 新增协同案例：四路接口增加10k下拉，完成新写UART/GPIO控制、非法帧恢复与5000ms超时固件，真实ESP-IDF 5.4.0交叉编译成功，并核对实际SDK配置与EDA网表。已产生目标BIN/ELF，未烧录或实测。
 - 新增只读参考案例：固定 ESP-IDF Basic Console v5.4 的实际提交与28份原始文件，按默认UART配置追溯源码、SDK/SoC到GPIO43/44实际网表，完成13器件/10网络原理图、严格DRC及重开；未生成、修改或编译参考固件。结论仅适用于记录的配置条件。
 - 新增参考固件适配案例：以Basic Console不可变原件建立本轮可修改副本，新增四路控制台命令，记录停用睡眠命令/分区与本地依赖差异；真实ESP-IDF构建和原理图检查通过。四种固件/参考组合各有受限证据，尚非完整产品验收。
+- 新增变更同步：changes/--baseline比较真实前版，阻断准确型号/组件ID/锁定声明冲突；通道1/3交换GPIO的实际案例同步新原理图、固件头文件、接口表和真实构建，前版产物不继承为新结果。
 - 尚未完成：完整Skill行为验收、其他系列工程适配、通用固件路径、产品PCB与实板验证；一例构建成功不代表所有组合已支持。
 - 当前阶段只做 ESP32；STM32 留待后续开发。
 - 机器猫仅在后续验证阶段使用，不参与当前架构、数据格式和器件范围设计。
@@ -74,6 +75,9 @@ GameBud 汤姆猫智能玩偶的主控替换仅作为未来验证案例。当前
 - [Skill 安装、调用与验证](docs/skill-workflow.md)
 - [统一设计规格 v0.1 / v0.2 与命令行用法](docs/specification.md)
 - [自然语言到四路接口原理图：受限自执行验证](docs/verification/2026-12-06-natural-language-hardware.md)
+- [设计版本比较与基线锁定](docs/changes.md)
+- [需求变更同步案例](examples/behavior/change-sync/README.md)
+- [变更同步验证报告](docs/verification/2026-12-06-change-sync.md)
 - [参考固件适配：Basic Console及实际构建](examples/behavior/reference-console-adapt/README.md)
 - [参考固件适配验证报告](docs/verification/2026-12-06-reference-console-adapt.md)
 - [只读参考 Basic Console：仅硬件案例与限制](examples/behavior/reference-console/README.md)

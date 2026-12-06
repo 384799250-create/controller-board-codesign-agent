@@ -1,0 +1,13 @@
+{
+  "source_base_commit": "6e956392f189c77c7735a29d75e296593f7714a8",
+  "host": "Codex desktop current chat",
+  "model_family": "GPT-6 (session identity)",
+  "exact_model": "not_exposed_in_session",
+  "delegation": "none",
+  "request": "Host-authored bounded remap after user approved change synchronization development",
+  "request_sha256": "36bd9b4777535fde7bd01f11c21fcc6addef200bd717dfea63cf99d728c88c35",
+  "baseline_source": "examples/behavior/reference-console-adapt/design.json",
+  "baseline_sha256": "8b061183d4d2051d7b6e1f561e64f19f06bf00f806948bd0cd58f05dff7e4434",
+  "upstream_commit": "67c1de1eebe095d554d281952fde63c16ee2dca0",
+  "physical_board_present": false
+}

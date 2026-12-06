@@ -1,0 +1,562 @@
+{
+  "spec_version": "0.2",
+  "project": {
+    "id": "change_hw",
+    "title": "Console channel remap",
+    "mode": "hardware_only",
+    "purpose": "design"
+  },
+  "sources": [
+    {
+      "id": "benchmark_request",
+      "kind": "requirement",
+      "description": "request.md: agent-authored engineering benchmark authorized for workflow validation. No owned hardware or application performance is claimed."
+    },
+    {
+      "id": "selection_result",
+      "kind": "reference",
+      "description": "artifacts/behavior/2026-12-06-logic-output-4/selection-utf8/selection-report.json: unique feasible catalog candidate, selected by capacity floors and PCB antenna."
+    },
+    {
+      "id": "module_datasheet",
+      "kind": "datasheet",
+      "description": "Espressif ESP32-S3-WROOM-1/1U v1.8 PDF pp2-3 (features/capacity/temperature), pp11-13 (GPIO and strapping). Previously verified official excerpts read in this run: artifacts/selection/2026-12-06/sources/s3-excerpts.txt. No fresh PDF download in this run."
+    },
+    {
+      "id": "library_profile",
+      "kind": "reference",
+      "description": "codesign_agent/catalog/esp32s3-n8r8.json: pinned header C492403 and support components; all actual identities rechecked in the new EDA operation."
+    },
+    {
+      "id": "design_decision",
+      "kind": "requirement",
+      "description": "design-notes.md: host chooses GPIO4-7 and four-pin header; contact envelope is an analysis declaration, not a measured input threshold. GPIO endpoints are not powered loads."
+    },
+    {
+      "id": "case_requirements",
+      "kind": "requirement",
+      "description": "reference-console/request.md: user-approved read-only firmware-reference hardware validation; existing hardware is a locked prior design, not an actual board."
+    },
+    {
+      "id": "espidf_framework",
+      "kind": "datasheet",
+      "description": "Immutable ESP-IDF 67c1de1eebe095d554d281952fde63c16ee2dca0 source snapshot; framework dependencies are analyzed, not executed or built."
+    },
+    {
+      "id": "reference_console",
+      "kind": "reference",
+      "description": "Espressif ESP-IDF Basic Console v5.4, commit 67c1de1eebe095d554d281952fde63c16ee2dca0. Original snapshot preserved; new working copy adapted under this task."
+    },
+    {
+      "id": "adapt_requirements",
+      "kind": "requirement",
+      "description": "request.md: host-authored bounded adaptation after user approval. allowed applies only to this new working copy; prior read-only reference remains unchanged."
+    },
+    {
+      "id": "change_request",
+      "kind": "requirement",
+      "description": "request.md: authorized bounded revision benchmark; channel 1 GPIO6, channel 3 GPIO4; exact locked parts unchanged."
+    }
+  ],
+  "facts": [
+    {
+      "id": "selected_model",
+      "status": "confirmed",
+      "value": "ESP32-S3-WROOM-1-N16R8",
+      "sources": [
+        "selection_result",
+        "module_datasheet"
+      ],
+      "question": null
+    },
+    {
+      "id": "header_model",
+      "status": "confirmed",
+      "value": "PZ254V-11-04P_C492403",
+      "sources": [
+        "design_decision",
+        "library_profile"
+      ],
+      "question": null
+    },
+    {
+      "id": "supply_range",
+      "status": "confirmed",
+      "value": {
+        "min_v": 3.2,
+        "max_v": 3.4
+      },
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    {
+      "id": "allowed_supply",
+      "status": "confirmed",
+      "value": {
+        "min_v": 3.0,
+        "max_v": 3.6
+      },
+      "sources": [
+        "module_datasheet"
+      ],
+      "question": null
+    },
+    {
+      "id": "signal_range",
+      "status": "confirmed",
+      "value": {
+        "min_v": 0,
+        "max_v": 3.4
+      },
+      "sources": [
+        "benchmark_request",
+        "design_decision"
+      ],
+      "question": null
+    },
+    {
+      "id": "contact_envelope",
+      "status": "confirmed",
+      "value": {
+        "min_v": 0,
+        "max_v": 3.6
+      },
+      "sources": [
+        "design_decision"
+      ],
+      "question": null
+    },
+    {
+      "id": "controller_ma",
+      "status": "confirmed",
+      "value": 500,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    {
+      "id": "header_ma",
+      "status": "confirmed",
+      "value": 0,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    {
+      "id": "capacity_ma",
+      "status": "confirmed",
+      "value": 600,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    {
+      "id": "behavior",
+      "status": "confirmed",
+      "value": "Initialize GPIO4-7 low before console startup. board_set channel 1..4 and level 0/1; board_status reports last successful commanded state; board_clear clears channels sequentially. No lease/timeout.",
+      "sources": [
+        "adapt_requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "failure",
+      "status": "confirmed",
+      "value": "Malformed arguments do not write GPIO or change state. A GPIO write failure reports error and retains known per-channel successful commands; clear may be partial. Sleep commands are not registered. External pulldowns are design measures, not measured startup guarantee.",
+      "sources": [
+        "adapt_requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "acceptance",
+      "status": "confirmed",
+      "value": "New EDA and exact network/DRC/reopen; native core tests including invalid input and I/O partial failure; real ESP-IDF build; actual configuration and compiled image/partition/interface cross-check; original 28 source hashes unchanged.",
+      "sources": [
+        "adapt_requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "framework",
+      "status": "confirmed",
+      "value": "ESP-IDF 5.4.0 / PlatformIO espressif32 6.10.0; adapted Basic Console",
+      "sources": [
+        "adapt_requirements",
+        "reference_console"
+      ],
+      "question": null
+    },
+    {
+      "id": "pd_model",
+      "status": "confirmed",
+      "value": "0603WAF1002T5E_C25804",
+      "sources": [
+        "library_profile"
+      ],
+      "question": null
+    },
+    {
+      "id": "pd_budget_ma",
+      "status": "confirmed",
+      "value": 0.34,
+      "sources": [
+        "case_requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "ground_voltage",
+      "status": "confirmed",
+      "value": {
+        "min_v": 0,
+        "max_v": 0
+      },
+      "sources": [
+        "case_requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "uart_tx_gpio",
+      "status": "confirmed",
+      "value": 43,
+      "sources": [
+        "reference_console"
+      ],
+      "question": null
+    },
+    {
+      "id": "uart_rx_gpio",
+      "status": "confirmed",
+      "value": 44,
+      "sources": [
+        "reference_console"
+      ],
+      "question": null
+    },
+    {
+      "id": "uart_baud",
+      "status": "confirmed",
+      "value": 115200,
+      "sources": [
+        "reference_console"
+      ],
+      "question": null
+    }
+  ],
+  "components": [
+    {
+      "id": "controller",
+      "role": "controller",
+      "model_fact": "selected_model",
+      "rail": "logic",
+      "current_ma_fact": "controller_ma",
+      "supply_voltage_fact": "allowed_supply"
+    },
+    {
+      "id": "output_header",
+      "role": "connector",
+      "model_fact": "header_model",
+      "rail": "logic",
+      "current_ma_fact": "header_ma",
+      "supply_voltage_fact": "allowed_supply"
+    },
+    {
+      "id": "pulldown_1",
+      "role": "peripheral",
+      "model_fact": "pd_model",
+      "rail": "logic",
+      "current_ma_fact": "pd_budget_ma",
+      "supply_voltage_fact": "allowed_supply"
+    },
+    {
+      "id": "pulldown_2",
+      "role": "peripheral",
+      "model_fact": "pd_model",
+      "rail": "logic",
+      "current_ma_fact": "pd_budget_ma",
+      "supply_voltage_fact": "allowed_supply"
+    },
+    {
+      "id": "pulldown_3",
+      "role": "peripheral",
+      "model_fact": "pd_model",
+      "rail": "logic",
+      "current_ma_fact": "pd_budget_ma",
+      "supply_voltage_fact": "allowed_supply"
+    },
+    {
+      "id": "pulldown_4",
+      "role": "peripheral",
+      "model_fact": "pd_model",
+      "rail": "logic",
+      "current_ma_fact": "pd_budget_ma",
+      "supply_voltage_fact": "allowed_supply"
+    }
+  ],
+  "rails": [
+    {
+      "id": "logic",
+      "voltage_fact": "supply_range",
+      "capacity_ma_fact": "capacity_ma"
+    }
+  ],
+  "pins": [
+    {
+      "id": "gpio_4",
+      "component": "controller",
+      "name": "GPIO4",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "contact_1",
+      "component": "output_header",
+      "name": "1",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "gpio_5",
+      "component": "controller",
+      "name": "GPIO5",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "contact_2",
+      "component": "output_header",
+      "name": "2",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "gpio_6",
+      "component": "controller",
+      "name": "GPIO6",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "contact_3",
+      "component": "output_header",
+      "name": "3",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "gpio_7",
+      "component": "controller",
+      "name": "GPIO7",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "contact_4",
+      "component": "output_header",
+      "name": "4",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "controller_gnd",
+      "component": "controller",
+      "name": "40",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "ground_voltage"
+    },
+    {
+      "id": "pulldown_1_sig",
+      "component": "pulldown_1",
+      "name": "1",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "pulldown_1_gnd",
+      "component": "pulldown_1",
+      "name": "2",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "ground_voltage"
+    },
+    {
+      "id": "pulldown_2_sig",
+      "component": "pulldown_2",
+      "name": "1",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "pulldown_2_gnd",
+      "component": "pulldown_2",
+      "name": "2",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "ground_voltage"
+    },
+    {
+      "id": "pulldown_3_sig",
+      "component": "pulldown_3",
+      "name": "1",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "pulldown_3_gnd",
+      "component": "pulldown_3",
+      "name": "2",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "ground_voltage"
+    },
+    {
+      "id": "pulldown_4_sig",
+      "component": "pulldown_4",
+      "name": "1",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "pulldown_4_gnd",
+      "component": "pulldown_4",
+      "name": "2",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "ground_voltage"
+    }
+  ],
+  "nets": [
+    {
+      "id": "out_1",
+      "kind": "signal",
+      "pins": [
+        "gpio_6",
+        "contact_1",
+        "pulldown_1_sig"
+      ]
+    },
+    {
+      "id": "out_2",
+      "kind": "signal",
+      "pins": [
+        "gpio_5",
+        "contact_2",
+        "pulldown_2_sig"
+      ]
+    },
+    {
+      "id": "out_3",
+      "kind": "signal",
+      "pins": [
+        "gpio_4",
+        "contact_3",
+        "pulldown_3_sig"
+      ]
+    },
+    {
+      "id": "out_4",
+      "kind": "signal",
+      "pins": [
+        "gpio_7",
+        "contact_4",
+        "pulldown_4_sig"
+      ]
+    },
+    {
+      "id": "output_ground",
+      "kind": "ground",
+      "pins": [
+        "controller_gnd",
+        "pulldown_1_gnd",
+        "pulldown_2_gnd",
+        "pulldown_3_gnd",
+        "pulldown_4_gnd"
+      ]
+    }
+  ],
+  "resources": [],
+  "functions": [
+    {
+      "id": "logic_outputs",
+      "description": "Basic Console with four board output commands; no sleep pin reconfiguration or lease",
+      "components": [
+        "controller",
+        "output_header",
+        "pulldown_1",
+        "pulldown_2",
+        "pulldown_3",
+        "pulldown_4"
+      ],
+      "nets": [
+        "out_1",
+        "out_2",
+        "out_3",
+        "out_4",
+        "output_ground"
+      ],
+      "behavior_fact": "behavior",
+      "failure_fact": "failure",
+      "acceptance_fact": "acceptance"
+    }
+  ],
+  "constraints": {
+    "mechanical_fact": null,
+    "cost_fact": null
+  },
+  "firmware": null,
+  "workflow": {
+    "entry": "existing_hardware",
+    "locked_components": [
+      "output_header",
+      "pulldown_1",
+      "pulldown_2",
+      "pulldown_3",
+      "pulldown_4"
+    ],
+    "generate_firmware": false,
+    "reference_source": "reference_console",
+    "reference_modification": "allowed"
+  },
+  "interface_bindings": [
+    {
+      "symbol": "OUTPUT_1",
+      "net": "out_1",
+      "controller_pin": "gpio_6"
+    },
+    {
+      "symbol": "OUTPUT_2",
+      "net": "out_2",
+      "controller_pin": "gpio_5"
+    },
+    {
+      "symbol": "OUTPUT_3",
+      "net": "out_3",
+      "controller_pin": "gpio_4"
+    },
+    {
+      "symbol": "OUTPUT_4",
+      "net": "out_4",
+      "controller_pin": "gpio_7"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"status": "passed", "calls": 7, "outside_checkout": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\change-installed-smoke", "blocked_without_engineering_output": true, "installed_source_with_actual_new_artifacts": "passed", "header_sync_check": "passed"}

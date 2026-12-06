@@ -1,0 +1,18 @@
+test_allowed_remap_keeps_locks_and_invalidates_real_checks (test_changes.RevisionTests.test_allowed_remap_keeps_locks_and_invalidates_real_checks) ... ok
+test_candidate_cannot_drop_baseline_lock (test_changes.RevisionTests.test_candidate_cannot_drop_baseline_lock) ... ok
+test_cli_records_raw_input_identity_and_preserves_output (test_changes.RevisionTests.test_cli_records_raw_input_identity_and_preserves_output) ... 规格检查失败：[WinError 183] 当文件已存在时，无法创建该文件。: 'C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmpza16ffp8\\changes'
+ok
+test_deleting_a_locked_part_even_with_valid_new_topology_is_blocked (test_changes.RevisionTests.test_deleting_a_locked_part_even_with_valid_new_topology_is_blocked) ... ok
+test_equal_resolved_model_can_use_a_different_fact_id (test_changes.RevisionTests.test_equal_resolved_model_can_use_a_different_fact_id) ... ok
+test_generation_gate_rejects_before_eda_is_called (test_changes.RevisionTests.test_generation_gate_rejects_before_eda_is_called) ... ok
+test_hardware_only_revision_does_not_schedule_firmware (test_changes.RevisionTests.test_hardware_only_revision_does_not_schedule_firmware) ... ok
+test_invalid_or_legacy_inputs_do_not_silently_migrate (test_changes.RevisionTests.test_invalid_or_legacy_inputs_do_not_silently_migrate) ... ok
+test_model_fact_indirection_cannot_bypass_lock (test_changes.RevisionTests.test_model_fact_indirection_cannot_bypass_lock) ... ok
+test_plan_accepts_valid_baseline_and_records_comparison (test_changes.RevisionTests.test_plan_accepts_valid_baseline_and_records_comparison) ... ok
+test_reordering_records_and_locks_does_not_invalidate_checks (test_changes.RevisionTests.test_reordering_records_and_locks_does_not_invalidate_checks) ... ok
+test_same_model_fact_id_with_changed_value_is_blocked (test_changes.RevisionTests.test_same_model_fact_id_with_changed_value_is_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.084s
+
+OK

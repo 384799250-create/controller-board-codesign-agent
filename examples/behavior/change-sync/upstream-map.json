@@ -1,0 +1,149 @@
+{
+  "commit": "67c1de1eebe095d554d281952fde63c16ee2dca0",
+  "original_snapshot_modification": "forbidden",
+  "new_working_copy_modification": "allowed",
+  "files": [
+    {
+      "source": "examples/system/console/basic/CMakeLists.txt",
+      "destination": "CMakeLists.txt",
+      "upstream_sha256": "f0bb4577d73bc13911dc988d95e07c2be604bbd6ccafd375d589fee205f8c6ba",
+      "adapted_sha256": "8fbe7ce4a5d2e334299467e570f0c1d770e1ffd928aa2cc035061e20da989355",
+      "modified": true
+    },
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "upstream_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "adapted_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/advanced/components/cmd_nvs/CMakeLists.txt",
+      "destination": "components/cmd_nvs/CMakeLists.txt",
+      "upstream_sha256": "f40a86049059dbdee1ade9cfc7b328cb4407f90750022ac6bb17f518f048292b",
+      "adapted_sha256": "f40a86049059dbdee1ade9cfc7b328cb4407f90750022ac6bb17f518f048292b",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/advanced/components/cmd_nvs/cmd_nvs.c",
+      "destination": "components/cmd_nvs/cmd_nvs.c",
+      "upstream_sha256": "5a0b3e7daf1960cf1b83be062ab51618e7d8823920318a7b1ed2b4ededda881d",
+      "adapted_sha256": "5a0b3e7daf1960cf1b83be062ab51618e7d8823920318a7b1ed2b4ededda881d",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/advanced/components/cmd_nvs/cmd_nvs.h",
+      "destination": "components/cmd_nvs/cmd_nvs.h",
+      "upstream_sha256": "cb2fcde040b2cd30a35299be939ba95a2ef6e34a7dfce5168df9f17ba652b1dd",
+      "adapted_sha256": "cb2fcde040b2cd30a35299be939ba95a2ef6e34a7dfce5168df9f17ba652b1dd",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/advanced/components/cmd_system/CMakeLists.txt",
+      "destination": "components/cmd_system/CMakeLists.txt",
+      "upstream_sha256": "d61245b710b39cb45e2fdfde2b29d2ba79cfcb000e3508d5baa7b85b5dce05df",
+      "adapted_sha256": "d61245b710b39cb45e2fdfde2b29d2ba79cfcb000e3508d5baa7b85b5dce05df",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/advanced/components/cmd_system/cmd_system.c",
+      "destination": "components/cmd_system/cmd_system.c",
+      "upstream_sha256": "9a108e3209df4273774c2b7ba5ce57b69afcf28409e482bb004cd51a734e9f71",
+      "adapted_sha256": "9a108e3209df4273774c2b7ba5ce57b69afcf28409e482bb004cd51a734e9f71",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/advanced/components/cmd_system/cmd_system.h",
+      "destination": "components/cmd_system/cmd_system.h",
+      "upstream_sha256": "b7b7fda534c65b110b6f8ed4899cfc40d0fafc72f4fc9bc2a7ef871af2ca619a",
+      "adapted_sha256": "b7b7fda534c65b110b6f8ed4899cfc40d0fafc72f4fc9bc2a7ef871af2ca619a",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/advanced/components/cmd_system/cmd_system_common.c",
+      "destination": "components/cmd_system/cmd_system_common.c",
+      "upstream_sha256": "488f5a2c66b48275c38cd6386cbb057c8d615d0128e1c3a06fdd834dcbf1c3b4",
+      "adapted_sha256": "488f5a2c66b48275c38cd6386cbb057c8d615d0128e1c3a06fdd834dcbf1c3b4",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/advanced/components/cmd_system/cmd_system_sleep.c",
+      "destination": "components/cmd_system/cmd_system_sleep.c",
+      "upstream_sha256": "4fc1d4ba3afe54ba9eee41894364040a84b3df849e52f49b215e72966a57c9b7",
+      "adapted_sha256": "4fc1d4ba3afe54ba9eee41894364040a84b3df849e52f49b215e72966a57c9b7",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/advanced/components/cmd_wifi/CMakeLists.txt",
+      "destination": "components/cmd_wifi/CMakeLists.txt",
+      "upstream_sha256": "e01ac06cefd4d35cb24b1c656791105847e123b822fea71408c2f4e8ac579043",
+      "adapted_sha256": "e01ac06cefd4d35cb24b1c656791105847e123b822fea71408c2f4e8ac579043",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/advanced/components/cmd_wifi/cmd_wifi.c",
+      "destination": "components/cmd_wifi/cmd_wifi.c",
+      "upstream_sha256": "5cf897e3cc1110c9f94b5338a494a19f1c68addc4db2df0d43a997e4ffaeb415",
+      "adapted_sha256": "5cf897e3cc1110c9f94b5338a494a19f1c68addc4db2df0d43a997e4ffaeb415",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/advanced/components/cmd_wifi/cmd_wifi.h",
+      "destination": "components/cmd_wifi/cmd_wifi.h",
+      "upstream_sha256": "6d64ef1e05e41a13e15a1045abd1b2fcb4e59313099a7487a3f5ec3799ef953b",
+      "adapted_sha256": "6d64ef1e05e41a13e15a1045abd1b2fcb4e59313099a7487a3f5ec3799ef953b",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/basic/partitions_example.csv",
+      "destination": "partitions.csv",
+      "upstream_sha256": "9afb3c4324fe275c5ac4b129c72f58587e7d75dd30ebd0292ad0b8ac553d329b",
+      "adapted_sha256": "26c27475cae64fa211da706e88b2047eb79a22699fcf670272cb9907ed1feee3",
+      "modified": true
+    },
+    {
+      "source": "examples/system/console/basic/sdkconfig.defaults",
+      "destination": "sdkconfig.defaults",
+      "upstream_sha256": "1962b14413722c1af01c2940a4d52ab67cd273d47b51ff082f19c08d0c53923a",
+      "adapted_sha256": "d506f080a5829784dc15774fea23df424a8d8abe11e83a0b3528f1bced4efa89",
+      "modified": true
+    },
+    {
+      "source": "examples/system/console/basic/main/CMakeLists.txt",
+      "destination": "src/CMakeLists.txt",
+      "upstream_sha256": "1dee0b4d771c543ded0ef561aa2385d7e80e78a06b99c695210456bb2cbbc3c2",
+      "adapted_sha256": "058ab7f64f4c5a6bda0a3b0e095fa23aff390b91e022734cbe54beeffce58cfe",
+      "modified": true
+    },
+    {
+      "source": "examples/system/console/basic/main/Kconfig.projbuild",
+      "destination": "src/Kconfig.projbuild",
+      "upstream_sha256": "b66199ce3e98e329e05d711e0d004516f98ced17c471b9d697c7284a737bb885",
+      "adapted_sha256": "b66199ce3e98e329e05d711e0d004516f98ced17c471b9d697c7284a737bb885",
+      "modified": false
+    },
+    {
+      "source": "examples/system/console/basic/main/console_example_main.c",
+      "destination": "src/console_example_main.c",
+      "upstream_sha256": "0de4f668a84ad3f5fa010144e40f80fecc47b5c4299346a6eddc63e1ae558afb",
+      "adapted_sha256": "b0616076ea3132504d802fd142e54d4c83df8d3ead102182f318ea189f2c7c34",
+      "modified": true
+    }
+  ],
+  "new_files": [
+    ".gitignore",
+    "boards/codesign_n16r8.json",
+    "platformio.ini",
+    "src/board_commands.c",
+    "src/board_commands.h",
+    "src/board_config.h",
+    "src/board_control.c",
+    "src/board_control.h",
+    "tests/test_board.c"
+  ],
+  "notes": [
+    "source layout relocated for local components; no SDK example dependency paths at build time",
+    "sleep registration omitted, originals of sleep component remain unchanged",
+    "partition 1.5MiB app slot chosen as headroom; current changed image also fits original 1MiB, not evidence of original overflow"
+  ]
+}

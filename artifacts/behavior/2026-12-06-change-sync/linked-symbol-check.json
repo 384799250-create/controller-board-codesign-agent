@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "symbols": {
+    "app_main": "42002950 T app_main",
+    "board_control_execute": "42002b90 T board_control_execute",
+    "board_control_init": "4208ed64 T board_control_init",
+    "board_io_initialize": "42002a88 T board_io_initialize",
+    "register_board_commands": "42002b2c T register_board_commands",
+    "register_nvs": "4200a810 T register_nvs",
+    "register_system_common": "42009ea4 T register_system_common",
+    "register_wifi": "4200ad7c T register_wifi"
+  }
+}

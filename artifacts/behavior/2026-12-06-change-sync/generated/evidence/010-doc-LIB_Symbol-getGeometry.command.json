@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "LIB_Symbol",
+    "--method-name",
+    "getGeometry"
+  ],
+  "started_at": "2026-12-06T08:38:50.668851+00:00"
+}

@@ -148,5 +148,21 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(contract["firmware"], {"framework_fact": "framework"})
 
 
+    def test_revision_gate_and_shared_header_work_outside_checkout(self):
+        case = self.bundle / "runtime/examples/behavior/change-sync"
+        self.assertTrue((self.bundle / "runtime/docs/changes.md").is_file())
+        result = self.run_tool("changes", case / "design.json", "--baseline", case / "baseline.json", "--output", "revision-report")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads((self.caller / "revision-report/change-report.json").read_text(encoding="utf-8"))
+        self.assertEqual({b["symbol"] for b in report["binding_changes"]}, {"OUTPUT_1", "OUTPUT_3"})
+        result = self.run_tool("plan", case / "hardware.json", "--baseline", case / "baseline-hardware.json", "--output", "revision-plan")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads((self.caller / "revision-plan/plan.json").read_text(encoding="utf-8"))
+        self.assertIn("U1.6", plan["nets"]["OUT_1"])
+        result = subprocess.run([sys.executable, str(case / "sync_interfaces.py")], cwd=self.caller,
+                                env=self.env, capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

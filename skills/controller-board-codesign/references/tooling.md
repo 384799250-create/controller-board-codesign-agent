@@ -26,7 +26,7 @@ python <skill>/scripts/run_tool.py generate <spec.json> --selection <request.jso
 
 ## 当前确定性能力（2026-12-06）
 
-- 规格兼容 v0.1，新增 v0.2 的两类入口/混合输入、锁定器件、固件交付、源码参考与修改约定；共享接口与固件配置分开，硬件模式保留参考关系。仅检查声明，不自动核实源码、比较历史锁定值或获得修改权限。
+- 规格兼容 v0.1，新增 v0.2 的两类入口/混合输入、锁定器件、固件交付、源码参考与修改约定；共享接口与固件配置分开，硬件模式保留参考关系。单版仅检查声明，不自动核实源码或获得修改权限；跨版本锁定用changes/--baseline，须提供实际前版。
 - 目录比较 34 个准确 ESP32 订货型号，涵盖经典 ESP32、C3、S3。主推荐与备选受同样硬约束；可选择未实板验证型号。未列目录不代表市场不存在。
 - 9 个 PCB 天线 ESP32-S3-WROOM-1 配置可尝试系列规则；只有 N8R8、N16R8 做过实际 EDA 端到端验证。1U、R16V、C3、经典系列等暂无该生成配方。
 - 当前电路为外接 3.0–3.6V 稳压、至少 500mA 供电能力，EN RC、启动上拉、去耦、供电/复位/启动与 UART 排针，以及 GPIO4–7 的 1–4 路数字输出接口原型。非完整产品板。
@@ -49,3 +49,7 @@ CLI 的历史通过和包内摘要报告只供追溯；新项目须重新执行�
 ## 参考固件适配案例
 
 examples/behavior/reference-console-adapt保留真实Basic Console并新增board_set/board_status/board_clear；在新工作副本中允许修改，历史28份参考原件保持不变。保留help/系统/Wi-Fi/NVS，不注册可改GPIO的睡眠命令；不含前例5000ms超时。实际ESP-IDF目标构建与13器件/10网络原理图已执行，4MiB/DIO/40MHz、PSRAM未启用；16MiB物理容量分别记录。upstream-map.json及adaptation.patch记录来源和变更。复核需仓库或完整交付证据，PCB/实板未执行。
+
+## 需求变更
+
+`changes <new-spec> --baseline <previous-spec> --output <new-dir>`列出锁定冲突和受影响绑定/复验任务。validate、plan、generate可加同一--baseline，在EDA前阻断冲突。运行细节见runtime/docs/changes.md，案例examples/behavior/change-sync；sync_interfaces.py只为本例同步GPIO头文件。新工程重生成与目标构建后再验收，不宣称无损增量修改或通用固件变更传播。

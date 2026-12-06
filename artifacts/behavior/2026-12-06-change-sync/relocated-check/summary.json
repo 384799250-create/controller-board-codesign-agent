@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "project": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\outputs\\change-sync\\generated\\project\\Codesign-change_hw-9b1976c527.eprj3",
+  "parts": 13,
+  "nets": 10,
+  "strict_drc": "passed",
+  "session_id": "34c22218-24f6-4646-93bc-10c9d773721a",
+  "owned_session_closed": true,
+  "project_bytes_unchanged": true,
+  "project_files_sha256": {
+    "Codesign-change_hw-9b1976c527.eprj3": "f4c494dc53955f1a3c0eb36cded2887c2d7774ece4e885a76c4e707663dbcc59",
+    "eprj3-intro.md": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f",
+    "panel/Panel1.epan2": "3c3690257be31e48232250af3a8e06ed26d4794e0d9baab679ac22532b308f44",
+    "pcb/PCB1.epcb2": "fda425ad9b6e91b4428c90fc16603c73d8f616e3c22a48e3935d07d373c3b946",
+    "sch/Schematic1/P1.esch2": "03ed165bb516b10f2d9904916800754010b723dfb881da3b15a4820864593aca",
+    "sch/Schematic1/Schematic1.ecfg": "70a346ace394d1fee07c8997d42a382cd65006197c84c175992232544b777a22",
+    "sch/Schematic1_1/P1.esch2": "d3125209f7484711f1ba84841fed0c12aa5db0bc87d47e28998be155dff5e4ce",
+    "sch/Schematic1_1/Schematic1_1.ecfg": "16b869719b91795c2d151d2f154c567301d5f720812e1674b2a47b886cc53af4"
+  }
+}

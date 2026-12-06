@@ -1,0 +1,1 @@
+{"status": "blocked", "reason": "Stale firmware pin header; shared revision has not been synchronized"}

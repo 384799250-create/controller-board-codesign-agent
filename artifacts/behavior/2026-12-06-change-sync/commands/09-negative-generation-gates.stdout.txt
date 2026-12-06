@@ -1,0 +1,72 @@
+[
+  {
+    "case": "model",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "codesign_agent",
+      "generate",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-change-sync\\blocked-cases\\model.json",
+      "--baseline",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\change-sync\\baseline-hardware.json",
+      "--cli",
+      "D:/Embedded/software/LCEDA-Pro/lceda-pro.exe",
+      "--output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-change-sync\\blocked-cases\\model"
+    ],
+    "exit_code": 1,
+    "status": "blocked",
+    "finding_codes": [
+      "LOCKED_IDENTITY_CHANGED"
+    ],
+    "engineering_output_created": false,
+    "source_sha256": "ab7447bfdd2fd50098087d4f10590bd1bb58d667af929dc432e201524314771b"
+  },
+  {
+    "case": "unlock",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "codesign_agent",
+      "generate",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-change-sync\\blocked-cases\\unlock.json",
+      "--baseline",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\change-sync\\baseline-hardware.json",
+      "--cli",
+      "D:/Embedded/software/LCEDA-Pro/lceda-pro.exe",
+      "--output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-change-sync\\blocked-cases\\unlock"
+    ],
+    "exit_code": 1,
+    "status": "blocked",
+    "finding_codes": [
+      "BASELINE_LOCK_REMOVED"
+    ],
+    "engineering_output_created": false,
+    "source_sha256": "20c9e48ba0bb461189f0471b143d6e1f0d5600dd842d285334f3050d3371770a"
+  },
+  {
+    "case": "remove",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "codesign_agent",
+      "generate",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-change-sync\\blocked-cases\\remove.json",
+      "--baseline",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\change-sync\\baseline-hardware.json",
+      "--cli",
+      "D:/Embedded/software/LCEDA-Pro/lceda-pro.exe",
+      "--output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-change-sync\\blocked-cases\\remove"
+    ],
+    "exit_code": 1,
+    "status": "blocked",
+    "finding_codes": [
+      "LOCKED_COMPONENT_REMOVED",
+      "BASELINE_LOCK_REMOVED"
+    ],
+    "engineering_output_created": false,
+    "source_sha256": "e324b1770f94104a5ed192cd3f9f745b0919bf69db61006f288a43a883b1e6de"
+  }
+]
