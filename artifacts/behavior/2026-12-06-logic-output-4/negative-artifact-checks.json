@@ -1,0 +1,17 @@
+[
+  {
+    "case": "missing_output_net",
+    "result": "rejected_as_expected",
+    "reason": "Exported netlist differs from acceptance"
+  },
+  {
+    "case": "wrong_bom_model",
+    "result": "rejected_as_expected",
+    "reason": "BOM model mismatch"
+  },
+  {
+    "case": "false_build_claim",
+    "result": "rejected_as_expected",
+    "reason": "Unrequested check was presented as executed: firmware_build"
+  }
+]

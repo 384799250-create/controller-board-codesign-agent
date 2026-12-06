@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "LIB_Device",
+    "--method-name",
+    "get"
+  ],
+  "started_at": "2026-12-06T06:20:40.217598+00:00"
+}

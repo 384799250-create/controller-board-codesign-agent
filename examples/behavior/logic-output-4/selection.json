@@ -1,0 +1,142 @@
+{
+  "selection_version": "0.1",
+  "project": {
+    "id": "logic_output_4",
+    "title": "Four-channel logic interface benchmark",
+    "purpose": "design"
+  },
+  "sources": [
+    {
+      "id": "benchmark_request",
+      "kind": "requirement",
+      "description": "Agent-authored benchmark request.md, paragraphs 1-3; explicit capacity floors, not measured resource use. No owned hardware claimed."
+    }
+  ],
+  "requirements": {
+    "families": {
+      "status": "confirmed",
+      "value": [
+        "esp32",
+        "esp32-c3",
+        "esp32-s3"
+      ],
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "allowed_models": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "requested_model": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "min_flash_kib": {
+      "status": "confirmed",
+      "value": 16384,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "min_sram_kib": {
+      "status": "confirmed",
+      "value": 128,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "min_psram_kib": {
+      "status": "confirmed",
+      "value": 8192,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "antenna": {
+      "status": "confirmed",
+      "value": "pcb",
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "ambient_c": {
+      "status": "confirmed",
+      "value": {
+        "min": -10,
+        "max": 50
+      },
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "supply_v": {
+      "status": "confirmed",
+      "value": {
+        "min": 3.2,
+        "max": 3.4
+      },
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "max_size_mm": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "required_features": {
+      "status": "confirmed",
+      "value": [
+        "wifi_2_4ghz",
+        "dual_core"
+      ],
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "gpios": {
+      "status": "confirmed",
+      "value": [],
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "objective": {
+      "status": "confirmed",
+      "value": "least_memory_surplus",
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    "purchase": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    }
+  }
+}

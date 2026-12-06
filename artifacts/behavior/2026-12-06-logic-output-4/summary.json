@@ -1,0 +1,32 @@
+{
+  "case": "logic-output-4",
+  "result": "bounded_host_self_run_hardware_case_passed",
+  "model": "ESP32-S3-WROOM-1-N16R8",
+  "part_count": 9,
+  "net_count": 10,
+  "channels": 4,
+  "source_commit": "9685f8ab41ee362b2991f65b731fba57d49b8a11",
+  "independent_blind_evaluation": false,
+  "exact_model_variant": "not_exposed_in_session",
+  "schematic_drc": "passed",
+  "format": {
+    "error": 0,
+    "warning": 1,
+    "info": 1,
+    "byCode": {
+      "COMPANION_MISSING": 1,
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "generated_reopen": "passed",
+  "relocated_copy_reopen": "passed",
+  "visual_review": "performed_with_documented_annotation_and_label_density_limits",
+  "supply_requirement_ma": 600,
+  "generic_drawing_note_minimum_ma": 500,
+  "offline_artifact_checks": "passed",
+  "negative_artifact_checks": 3,
+  "initial_offline_failure": "BOM was UTF-16 LE; UTF-8 reader failed. Original output unchanged; decoder corrected.",
+  "firmware_build": "not_run",
+  "pcb": "not_run",
+  "hardware_test": "not_run"
+}

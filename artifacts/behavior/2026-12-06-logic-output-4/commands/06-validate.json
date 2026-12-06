@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python",
+    "C:/Users/Administrator/.codex/skills/controller-board-codesign/scripts/run_tool.py",
+    "validate",
+    "examples/behavior/logic-output-4/design.json",
+    "--output",
+    "artifacts/behavior/2026-12-06-logic-output-4/validation"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T06:20:18.362429+00:00",
+  "exit_code": 0,
+  "stdout": "{\r\n  \"report_version\": \"0.1\",\r\n  \"project\": {\r\n    \"id\": \"logic_output_4\",\r\n    \"title\": \"Four-channel 3.3V logic interface\",\r\n    \"mode\": \"hardware_only\",\r\n    \"purpose\": \"design\"\r\n  },\r\n  \"status\": \"spec_checks_passed\",\r\n  \"counts\": {\r\n    \"errors\": 0,\r\n    \"blockers\": 0\r\n  },\r\n  \"findings\": [],\r\n  \"checks\": {\r\n    \"spec_consistency\": \"passed\",\r\n    \"part_support\": \"not_run\",\r\n    \"eda\": \"not_run\",\r\n    \"schematic_drc\": \"not_run\",\r\n    \"pcb_drc\": \"not_run\",\r\n    \"format\": \"not_run\",\r\n    \"firmware_build\": \"not_run\",\r\n    \"hardware_test\": \"not_run\"\r\n  },\r\n  \"limits\": [\r\n    \"仅校验输入声明之间的一致性；未独立核实型号、参数与证据来源。\",\r\n    \"未校验具体 ESP32-S3 模组的引脚可用性、启动脚、复用功能及外设时序。\",\r\n    \"电压检查为声明区间的保守包含检查；不替代 VIH/VIL、绝对最大值或电平转换设计。\",\r\n    \"电流与资源检查只使用输入列出的预算；未分析浪涌、温升、噪声或遗漏负载。\",\r\n    \"未执行器件支持库匹配、EDA 工程生成、ERC/DRC、固件生成/编译或实板测试。\"\r\n  ],\r\n  \"input_sha256\": \"d3b9be7f5131461ce398839d12aeeea174fc3644c8e6c8a00ec94b37e9007931\"\r\n}\r\n",
+  "stderr": "",
+  "stdout_b64": "ew0KICAicmVwb3J0X3ZlcnNpb24iOiAiMC4xIiwNCiAgInByb2plY3QiOiB7DQogICAgImlkIjogImxvZ2ljX291dHB1dF80IiwNCiAgICAidGl0bGUiOiAiRm91ci1jaGFubmVsIDMuM1YgbG9naWMgaW50ZXJmYWNlIiwNCiAgICAibW9kZSI6ICJoYXJkd2FyZV9vbmx5IiwNCiAgICAicHVycG9zZSI6ICJkZXNpZ24iDQogIH0sDQogICJzdGF0dXMiOiAic3BlY19jaGVja3NfcGFzc2VkIiwNCiAgImNvdW50cyI6IHsNCiAgICAiZXJyb3JzIjogMCwNCiAgICAiYmxvY2tlcnMiOiAwDQogIH0sDQogICJmaW5kaW5ncyI6IFtdLA0KICAiY2hlY2tzIjogew0KICAgICJzcGVjX2NvbnNpc3RlbmN5IjogInBhc3NlZCIsDQogICAgInBhcnRfc3VwcG9ydCI6ICJub3RfcnVuIiwNCiAgICAiZWRhIjogIm5vdF9ydW4iLA0KICAgICJzY2hlbWF0aWNfZHJjIjogIm5vdF9ydW4iLA0KICAgICJwY2JfZHJjIjogIm5vdF9ydW4iLA0KICAgICJmb3JtYXQiOiAibm90X3J1biIsDQogICAgImZpcm13YXJlX2J1aWxkIjogIm5vdF9ydW4iLA0KICAgICJoYXJkd2FyZV90ZXN0IjogIm5vdF9ydW4iDQogIH0sDQogICJsaW1pdHMiOiBbDQogICAgIuS7heagoemqjOi+k+WFpeWjsOaYjuS5i+mXtOeahOS4gOiHtOaAp++8m+acqueLrOeri+aguOWunuWei+WPt+OAgeWPguaVsOS4juivgeaNruadpea6kOOAgiIsDQogICAgIuacquagoemqjOWFt+S9kyBFU1AzMi1TMyDmqKHnu4TnmoTlvJXohJrlj6/nlKjmgKfjgIHlkK/liqjohJrjgIHlpI3nlKjlip/og73lj4rlpJborr7ml7bluo/jgIIiLA0KICAgICLnlLXljovmo4Dmn6XkuLrlo7DmmI7ljLrpl7TnmoTkv53lrojljIXlkKvmo4Dmn6XvvJvkuI3mm7/ku6MgVklIL1ZJTOOAgee7neWvueacgOWkp+WAvOaIlueUteW5s+i9rOaNouiuvuiuoeOAgiIsDQogICAgIueUtea1geS4jui1hOa6kOajgOafpeWPquS9v+eUqOi+k+WFpeWIl+WHuueahOmihOeul++8m+acquWIhuaekOa1qua2jOOAgea4qeWNh+OAgeWZquWjsOaIlumBl+a8j+i0n+i9veOAgiIsDQogICAgIuacquaJp+ihjOWZqOS7tuaUr+aMgeW6k+WMuemFjeOAgUVEQSDlt6XnqIvnlJ/miJDjgIFFUkMvRFJD44CB5Zu65Lu255Sf5oiQL+e8luivkeaIluWunuadv+a1i+ivleOAgiINCiAgXSwNCiAgImlucHV0X3NoYTI1NiI6ICJkM2I5YmU3ZjUxMzE0NjFjZTM5ODgzOWQxMmFlZWVhMTc0ZmMzNjQ0YzhlNmM4YTAwZWM5NGIzN2U5MDA3OTMxIg0KfQ0K",
+  "stderr_b64": "",
+  "ended_at": "2026-12-06T06:20:18.491733+00:00"
+}

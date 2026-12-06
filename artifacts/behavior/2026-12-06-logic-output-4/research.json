@@ -1,0 +1,22 @@
+[
+  {
+    "path": "artifacts/selection/2026-12-06/sources/source-manifest.json",
+    "sha256": "a4f421c0101e45450c80b78fdd25fb7c0528b3df56bde650ab16a6ef5ae36007",
+    "use": "read existing verified source/profile; no inherited project pass status"
+  },
+  {
+    "path": "artifacts/selection/2026-12-06/sources/s3-excerpts.txt",
+    "sha256": "bddbc71c15def925484663941c40679f74b5f74c14210837c556aedf65b9a80e",
+    "use": "read existing verified source/profile; no inherited project pass status"
+  },
+  {
+    "path": "codesign_agent/catalog/esp32s3-wroom1-family.json",
+    "sha256": "2712f79dbb302e6341925f03ebe6ef78c9ab71929efc5a6059aeca5496f4b36e",
+    "use": "read existing verified source/profile; no inherited project pass status"
+  },
+  {
+    "path": "codesign_agent/catalog/esp32s3-n8r8.json",
+    "sha256": "89c404f2095ad5a004b1a13ca472c12e4060813c80117d3790eae7e60f721df9",
+    "use": "read existing verified source/profile; no inherited project pass status"
+  }
+]

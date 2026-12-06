@@ -20,6 +20,7 @@
 - 新增选型入口：依据官方手册比较经典 ESP32、C3、S3 的 34 个准确模组型号，检查容量/天线/供电/温度/引脚并给出主推荐/备选的优势、取舍及分项验证状态；可明确选择未实板测试的合适型号，再进入适配。缺参或并列时列出确认问题，价格按有效输入报价判断。选型支持与原理图生成支持分别记录。
 - 新增运行时匹配：已核实的 PCB 天线 S3-WROOM-1 系列可复用一套规则，按选定型号实时查库、检查全部逻辑脚和封装几何后生成。N16R8 冷/热缓存生成及 N8R8 回归已通过；其他系列候选尚未全部实测。
 - Skill 入口：[controller-board-codesign](skills/controller-board-codesign/SKILL.md)，指导宿主理解需求、查资料、编写规格、分配并执行设计任务；工具通过桥接脚本调用。结构和调用验证与完整行为验收分开记录。
+- 新增受限行为案例：宿主从自拟自然语言基准完成选型、v0.2 规格和真实 EDA 生成，四路 GPIO 接口的 9 器件/10 网络、严格 DRC、保存重开和交付副本重开通过；格式 0 error/1 warning/1 info。该自执行案例只覆盖“产品目标 + 仅硬件 + 无参考固件”，不是独立盲测或完整软硬件产品验收。
 - 尚未完成：完整 Skill 行为验收、其他系列的工程适配、配套固件生成与编译、产品 PCB 与实板验证；现有适配器范围不等于宿主 Agent 可以承接的全部任务。
 - 当前阶段只做 ESP32；STM32 留待后续开发。
 - 机器猫仅在后续验证阶段使用，不参与当前架构、数据格式和器件范围设计。
@@ -69,6 +70,8 @@ GameBud 汤姆猫智能玩偶的主控替换仅作为未来验证案例。当前
 - [Skill 入口与宿主任务工作流](skills/controller-board-codesign/SKILL.md)
 - [Skill 安装、调用与验证](docs/skill-workflow.md)
 - [统一设计规格 v0.1 / v0.2 与命令行用法](docs/specification.md)
+- [自然语言到四路接口原理图：受限自执行验证](docs/verification/2026-12-06-natural-language-hardware.md)
+- [四路逻辑接口案例与复现](examples/behavior/logic-output-4/README.md)
 - [ESP32 模组选型与工程交接](docs/module-selection.md)
 - [主推荐、备选与选择后验证](docs/verification/2026-12-06-recommendations.md)
 - [选型验证报告（2026-12-06）](docs/verification/2026-12-06-module-selection.md)

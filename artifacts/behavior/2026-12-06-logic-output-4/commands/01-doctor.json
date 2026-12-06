@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:/Embedded/software/LCEDA-Pro/lceda-pro.exe",
+    "doctor"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T06:17:20.006633+00:00",
+  "exit_code": 0,
+  "stdout": "\r\n{\"ok\":true,\"value\":{\"endpoint\":\"JLCEDAProd96dc040\",\"connected\":true,\"bridgeVersion\":\"4.1.126.e878aa07\",\"versionMatch\":true,\"resultChannel\":null},\"logs\":[],\"durationMs\":3}\n",
+  "stderr": "",
+  "ended_at": "2026-12-06T06:17:20.793032+00:00"
+}

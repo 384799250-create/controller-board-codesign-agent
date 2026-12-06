@@ -5,3 +5,5 @@ artifacts/recommendations/** -text -whitespace
 artifacts/runtime-matching/** -text -whitespace
 artifacts/skill-workflow/** -text -whitespace
 artifacts/name-migration/** -text -whitespace
+artifacts/behavior/** -text -whitespace
+examples/behavior/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

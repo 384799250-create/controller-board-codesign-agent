@@ -1,0 +1,10 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "ISCH_SourcePrimitiveWireAddOptions"
+  ],
+  "started_at": "2026-12-06T06:21:06.180490+00:00"
+}

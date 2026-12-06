@@ -1,0 +1,13 @@
+{
+  "command": [
+    "D:/Embedded/software/LCEDA-Pro/lceda-pro.exe",
+    "mode",
+    "query"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T06:17:31.748596+00:00",
+  "exit_code": 0,
+  "stdout": "\r\n{\"ok\":true,\"value\":{\"mode\":\"HALF_OFFLINE\"},\"logs\":[],\"durationMs\":0}\n",
+  "stderr": "",
+  "ended_at": "2026-12-06T06:17:32.730358+00:00"
+}

@@ -1,0 +1,352 @@
+{
+  "contract_version": "0.2",
+  "project": {
+    "id": "logic_output_4",
+    "title": "Four-channel 3.3V logic interface",
+    "mode": "hardware_only",
+    "purpose": "design"
+  },
+  "basis": "declared_spec_only",
+  "facts": [
+    {
+      "id": "selected_model",
+      "status": "confirmed",
+      "value": "ESP32-S3-WROOM-1-N16R8",
+      "sources": [
+        "selection_result",
+        "module_datasheet"
+      ],
+      "question": null
+    },
+    {
+      "id": "header_model",
+      "status": "confirmed",
+      "value": "PZ254V-11-04P_C492403",
+      "sources": [
+        "design_decision",
+        "library_profile"
+      ],
+      "question": null
+    },
+    {
+      "id": "supply_range",
+      "status": "confirmed",
+      "value": {
+        "min_v": 3.2,
+        "max_v": 3.4
+      },
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    {
+      "id": "allowed_supply",
+      "status": "confirmed",
+      "value": {
+        "min_v": 3.0,
+        "max_v": 3.6
+      },
+      "sources": [
+        "module_datasheet"
+      ],
+      "question": null
+    },
+    {
+      "id": "signal_range",
+      "status": "confirmed",
+      "value": {
+        "min_v": 0,
+        "max_v": 3.4
+      },
+      "sources": [
+        "benchmark_request",
+        "design_decision"
+      ],
+      "question": null
+    },
+    {
+      "id": "contact_envelope",
+      "status": "confirmed",
+      "value": {
+        "min_v": 0,
+        "max_v": 3.6
+      },
+      "sources": [
+        "design_decision"
+      ],
+      "question": null
+    },
+    {
+      "id": "controller_ma",
+      "status": "confirmed",
+      "value": 500,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    {
+      "id": "header_ma",
+      "status": "confirmed",
+      "value": 0,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    {
+      "id": "capacity_ma",
+      "status": "confirmed",
+      "value": 600,
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    {
+      "id": "behavior",
+      "status": "confirmed",
+      "value": "Expose four digital outputs through J2.1-4. No runtime output behavior or power-on logic state is implemented in this hardware-only task.",
+      "sources": [
+        "benchmark_request"
+      ],
+      "question": null
+    },
+    {
+      "id": "failure",
+      "status": "confirmed",
+      "value": "Do not connect external loads; this prototype provides no output protection. Resolve firmware initialization, electrical load limits and supply sequencing before powered application use.",
+      "sources": [
+        "benchmark_request",
+        "design_decision"
+      ],
+      "question": null
+    },
+    {
+      "id": "acceptance",
+      "status": "confirmed",
+      "value": "Verify chosen exact module, OUT_1..OUT_4 mapping from U1 physical pins 4..7 to J2.1..4, all support nets, strict schematic DRC, format diagnostics, save and reopen readback.",
+      "sources": [
+        "benchmark_request",
+        "design_decision"
+      ],
+      "question": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "benchmark_request",
+      "kind": "requirement",
+      "description": "request.md: agent-authored engineering benchmark authorized for workflow validation. No owned hardware or application performance is claimed."
+    },
+    {
+      "id": "selection_result",
+      "kind": "reference",
+      "description": "artifacts/behavior/2026-12-06-logic-output-4/selection-utf8/selection-report.json: unique feasible catalog candidate, selected by capacity floors and PCB antenna."
+    },
+    {
+      "id": "module_datasheet",
+      "kind": "datasheet",
+      "description": "Espressif ESP32-S3-WROOM-1/1U v1.8 PDF pp2-3 (features/capacity/temperature), pp11-13 (GPIO and strapping). Previously verified official excerpts read in this run: artifacts/selection/2026-12-06/sources/s3-excerpts.txt. No fresh PDF download in this run."
+    },
+    {
+      "id": "library_profile",
+      "kind": "reference",
+      "description": "codesign_agent/catalog/esp32s3-n8r8.json: pinned header C492403 and support components; all actual identities rechecked in the new EDA operation."
+    },
+    {
+      "id": "design_decision",
+      "kind": "requirement",
+      "description": "design-notes.md: host chooses GPIO4-7 and four-pin header; contact envelope is an analysis declaration, not a measured input threshold. GPIO endpoints are not powered loads."
+    }
+  ],
+  "components": [
+    {
+      "id": "controller",
+      "role": "controller",
+      "model_fact": "selected_model",
+      "rail": "logic",
+      "current_ma_fact": "controller_ma",
+      "supply_voltage_fact": "allowed_supply"
+    },
+    {
+      "id": "output_header",
+      "role": "connector",
+      "model_fact": "header_model",
+      "rail": "logic",
+      "current_ma_fact": "header_ma",
+      "supply_voltage_fact": "allowed_supply"
+    }
+  ],
+  "rails": [
+    {
+      "id": "logic",
+      "voltage_fact": "supply_range",
+      "capacity_ma_fact": "capacity_ma"
+    }
+  ],
+  "pins": [
+    {
+      "id": "gpio_4",
+      "component": "controller",
+      "name": "GPIO4",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "contact_1",
+      "component": "output_header",
+      "name": "1",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "gpio_5",
+      "component": "controller",
+      "name": "GPIO5",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "contact_2",
+      "component": "output_header",
+      "name": "2",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "gpio_6",
+      "component": "controller",
+      "name": "GPIO6",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "contact_3",
+      "component": "output_header",
+      "name": "3",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "gpio_7",
+      "component": "controller",
+      "name": "GPIO7",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "contact_4",
+      "component": "output_header",
+      "name": "4",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    }
+  ],
+  "nets": [
+    {
+      "id": "out_1",
+      "kind": "signal",
+      "pins": [
+        "gpio_4",
+        "contact_1"
+      ]
+    },
+    {
+      "id": "out_2",
+      "kind": "signal",
+      "pins": [
+        "gpio_5",
+        "contact_2"
+      ]
+    },
+    {
+      "id": "out_3",
+      "kind": "signal",
+      "pins": [
+        "gpio_6",
+        "contact_3"
+      ]
+    },
+    {
+      "id": "out_4",
+      "kind": "signal",
+      "pins": [
+        "gpio_7",
+        "contact_4"
+      ]
+    }
+  ],
+  "resources": [],
+  "functions": [
+    {
+      "id": "logic_outputs",
+      "description": "Four GPIO measurement interface channels",
+      "components": [
+        "controller",
+        "output_header"
+      ],
+      "nets": [
+        "out_1",
+        "out_2",
+        "out_3",
+        "out_4"
+      ],
+      "behavior_fact": "behavior",
+      "failure_fact": "failure",
+      "acceptance_fact": "acceptance"
+    }
+  ],
+  "constraints": {
+    "mechanical_fact": null,
+    "cost_fact": null
+  },
+  "firmware": null,
+  "checks_not_run": {
+    "part_support": "not_run",
+    "eda": "not_run",
+    "schematic_drc": "not_run",
+    "pcb_drc": "not_run",
+    "format": "not_run",
+    "firmware_build": "not_run",
+    "hardware_test": "not_run"
+  },
+  "workflow": {
+    "entry": "product_goal",
+    "locked_components": [],
+    "generate_firmware": false,
+    "reference_source": null,
+    "reference_modification": null
+  },
+  "interface_bindings": [
+    {
+      "symbol": "OUTPUT_1",
+      "net": "out_1",
+      "controller_pin": "gpio_4"
+    },
+    {
+      "symbol": "OUTPUT_2",
+      "net": "out_2",
+      "controller_pin": "gpio_5"
+    },
+    {
+      "symbol": "OUTPUT_3",
+      "net": "out_3",
+      "controller_pin": "gpio_6"
+    },
+    {
+      "symbol": "OUTPUT_4",
+      "net": "out_4",
+      "controller_pin": "gpio_7"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python",
+    "examples/behavior/logic-output-4/verify.py",
+    "--artifacts",
+    "artifacts/behavior/2026-12-06-logic-output-4"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T06:22:52.732836+00:00",
+  "exit_code": 1,
+  "stdout": "{\"status\": \"failed\", \"error\": \"'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\"}\r\n",
+  "stderr": "",
+  "stdout_b64": "eyJzdGF0dXMiOiAiZmFpbGVkIiwgImVycm9yIjogIid1dGYtOCcgY29kZWMgY2FuJ3QgZGVjb2RlIGJ5dGUgMHhmZiBpbiBwb3NpdGlvbiAwOiBpbnZhbGlkIHN0YXJ0IGJ5dGUifQ0K",
+  "stderr_b64": "",
+  "ended_at": "2026-12-06T06:22:52.802383+00:00"
+}

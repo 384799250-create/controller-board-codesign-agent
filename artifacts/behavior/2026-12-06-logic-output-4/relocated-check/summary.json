@@ -1,0 +1,11 @@
+{
+  "project": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\outputs\\logic-output-4\\generated\\project\\Codesign-logic_output_4-192eea6ca5.eprj3",
+  "status": "passed",
+  "scope": "actual relocated deliverable reopen; not generation or hardware test",
+  "parts": 9,
+  "nets": 10,
+  "strict_drc": "passed",
+  "model": "ESP32-S3-WROOM-1-N16R8",
+  "owned_session_closed": true,
+  "project_bytes_unchanged": true
+}
