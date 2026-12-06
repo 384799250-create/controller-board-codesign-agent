@@ -86,9 +86,14 @@ def validate_shape(data):
             for index, item in enumerate(value):
                 json_value(item, path + "/" + str(index))
 
+    def boolean(value, path):
+        if type(value) is not bool:
+            error(path, "需要布尔值。")
+
     fact_ref = identifier
-    obj(data, "", {
-        "spec_version": enum("0.1"),
+    binding = record({"symbol": string, "net": identifier, "controller_pin": identifier})
+    fields = {
+        "spec_version": enum("0.1", "0.2"),
         "project": record({"id": identifier, "title": string, "mode": enum(*MODES),
                            "purpose": enum("design", "test_fixture")}),
         "sources": array(record({"id": identifier, "kind": enum(*SOURCE_KINDS), "description": string})),
@@ -111,7 +116,18 @@ def validate_shape(data):
         "firmware": nullable(record({"framework_fact": fact_ref, "reference_source": nullable(identifier),
                                      "bindings": array(record({"symbol": string, "net": identifier,
                                                                "controller_pin": identifier}))})),
-    })
+    }
+    if isinstance(data, dict) and data.get("spec_version") == "0.2":
+        fields["workflow"] = record({
+            "entry": enum("existing_hardware", "product_goal", "mixed"),
+            "locked_components": array(identifier),
+            "generate_firmware": nullable(boolean),
+            "reference_source": nullable(identifier),
+            "reference_modification": nullable(enum("allowed", "forbidden", "unspecified")),
+        })
+        fields["interface_bindings"] = array(binding)
+        fields["firmware"] = nullable(record({"framework_fact": fact_ref}))
+    obj(data, "", fields)
     return errors
 
 
@@ -305,19 +321,52 @@ def validate(data):
             fact_value(fact_id, "/constraints/" + key, "text")
 
     firmware = data["firmware"]
-    if data["project"]["mode"] != "hardware_only" and firmware is None:
+    modern = data["spec_version"] == "0.2"
+    if modern:
+        workflow = data["workflow"]
+        unique_refs(workflow["locked_components"], "components", "/workflow/locked_components")
+        if workflow["entry"] == "product_goal" and workflow["locked_components"]:
+            add("ENTRY_CONFLICT", "/workflow/entry", "已有锁定硬件应使用 existing_hardware 或 mixed 入口。", "保留锁定器件并修正入口。")
+        if workflow["entry"] != "product_goal" and not workflow["locked_components"]:
+            add("LOCKED_HARDWARE_REQUIRED", "/workflow/locked_components", "已有硬件或混合入口未记录锁定器件。", "核实已有硬件并记录约束；只有目标时使用 product_goal。", "blocker")
+        generate = workflow["generate_firmware"]
+        if generate is None:
+            add("FIRMWARE_DECISION_REQUIRED", "/workflow/generate_firmware", "尚未确定是否交付固件。", "按本次交付目标决定，不从是否存在源码推断。", "blocker")
+        if ((data["project"]["mode"] == "hardware_only" and generate is True)
+                or (data["project"]["mode"] == "codesign" and generate is False)):
+            add("MODE_CONFLICT", "/workflow/generate_firmware", "模式与固件交付选择冲突。", "仅硬件不交付固件；协同模式交付固件；适配模式可独立选择。")
+        reference = workflow["reference_source"]
+        policy = workflow["reference_modification"]
+        if reference is not None:
+            source = ref("sources", reference, "/workflow/reference_source")
+            if source and source["kind"] != "reference":
+                add("REFERENCE_KIND", "/workflow/reference_source", "源码或接口参考必须记录为 reference 来源。", "记录准确版本、路径或链接及用途。")
+            if policy is None:
+                add("REFERENCE_POLICY_REQUIRED", "/workflow/reference_modification", "有参考资料时需明确修改权限状态。", "填写 allowed、forbidden 或 unspecified；未约定不代表可修改。", "blocker")
+        elif policy is not None:
+            add("REFERENCE_POLICY_CONFLICT", "/workflow/reference_modification", "没有参考源码或接口资料却声明了其修改权限。", "无参考时使用 null，不能据此授权修改未来输入。")
+        if data["project"]["mode"] == "adapt_firmware" and reference is None:
+            add("FIRMWARE_REFERENCE", "/workflow/reference_source", "适配模式需要参考源码或可靠接口文档。", "提供参考来源，或按无源码协同设计处理。", "blocker")
+        if generate is True and firmware is None:
+            add("FIRMWARE_REQUIRED", "/firmware", "固件交付需要框架配置。", "记录核实后的框架；源码参考不是前提。", "blocker")
+        if generate is False and firmware is not None:
+            add("FIRMWARE_OUTPUT_CONFLICT", "/firmware", "不交付固件时不应声明固件产物配置。", "设 firmware=null，将接口约束保留在 interface_bindings。")
+    if not modern and data["project"]["mode"] != "hardware_only" and firmware is None:
         add("FIRMWARE_REQUIRED", "/firmware", "所选模式需要固件配置。", "声明框架与硬件接口绑定。", "blocker")
-    if data["project"]["mode"] == "hardware_only" and firmware is not None:
+    if not modern and data["project"]["mode"] == "hardware_only" and firmware is not None:
         add("MODE_CONFLICT", "/firmware", "hardware_only 模式不生成固件契约。", "将 firmware 设为 null，或选择需要固件的模式。")
     if firmware is not None:
         fact_value(firmware["framework_fact"], "/firmware/framework_fact", "text")
+    if not modern and firmware is not None:
         if firmware["reference_source"] is not None:
             ref("sources", firmware["reference_source"], "/firmware/reference_source")
         if data["project"]["mode"] == "adapt_firmware" and firmware["reference_source"] is None:
             add("FIRMWARE_REFERENCE", "/firmware/reference_source", "适配模式需要参考固件或可靠接口文档。", "提供来源；协同设计模式无需已有源码。", "blocker")
+    if modern or firmware is not None:
+        binding_path = "/interface_bindings" if modern else "/firmware/bindings"
         symbols, bound_nets = set(), set()
-        for index, binding in enumerate(firmware["bindings"]):
-            path = f"/firmware/bindings/{index}"
+        for index, binding in enumerate(interface_bindings(data)):
+            path = f"{binding_path}/{index}"
             if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", binding["symbol"]):
                 add("BINDING_SYMBOL", path + "/symbol", "固件符号不是有效标识符。", "使用字母、数字和下划线且不以数字开头。")
             if binding["symbol"] in symbols:
@@ -338,8 +387,15 @@ def validate(data):
                                 and indexes["pins"].get(pin_id, {}).get("kind") == "gpio"
                                 for pin_id in indexes["nets"].get(net_id, {}).get("pins", []))}
         for net_id in sorted(required_nets - bound_nets):
-            add("MISSING_BINDING", "/firmware/bindings", "功能信号网缺少固件绑定：" + net_id, "补充与电路一致的固件接口符号。", "blocker")
+            add("MISSING_BINDING", binding_path, "功能信号网缺少共享接口绑定：" + net_id, "补充与电路一致的接口符号。", "blocker")
     return result()
+
+
+def interface_bindings(data):
+    """Read shared bindings from a structurally valid versioned specification."""
+    if data["spec_version"] == "0.2":
+        return data["interface_bindings"]
+    return data["firmware"]["bindings"] if data["firmware"] else []
 
 
 def design_contract(data):
@@ -347,9 +403,12 @@ def design_contract(data):
     report = validate(data)
     if report["status"] != "spec_checks_passed":
         raise ValueError("Blocked or invalid specifications cannot emit a design contract")
-    return {"contract_version": "0.1", "project": data["project"],
+    contract = {"contract_version": data["spec_version"], "project": data["project"],
             "basis": "declared_spec_only", "facts": data["facts"], "sources": data["sources"],
             "components": data["components"], "rails": data["rails"], "pins": data["pins"],
             "nets": data["nets"], "resources": data["resources"], "functions": data["functions"],
             "constraints": data["constraints"], "firmware": data["firmware"],
             "checks_not_run": {key: value for key, value in report["checks"].items() if value == "not_run"}}
+    if data["spec_version"] == "0.2":
+        contract.update(workflow=data["workflow"], interface_bindings=data["interface_bindings"])
+    return contract

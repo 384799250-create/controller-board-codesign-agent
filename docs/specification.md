@@ -1,4 +1,4 @@
-# 统一软硬件设计规格 v0.1
+# 统一软硬件设计规格 v0.1 / v0.2
 
 本模块接收显式 JSON 规格，用确定性程序检查结构与声明之间的一致性。Python 3.10+，只依赖标准库，不需要模型、网络、EDA 客户端或固件源码。
 
@@ -6,11 +6,11 @@
 
 ## 输入组织
 
-完整格式以 [正常示例](../examples/specs/normal.json) 和 [结构检查实现](../codesign_agent/spec.py)为准。字段均须显式出现，不接受未定义字段；未知工程参数通过 `facts` 表达，不用猜测值或散落的 null 替代。
+旧格式见 [v0.1 正常示例](../examples/specs/normal.json)，新任务见 [v0.2 工作流示例](../examples/workflow/README.md)，结构以 [检查实现](../codesign_agent/spec.py)为准。字段均须按所选版本显式出现，不接受未定义字段；未知工程参数通过 `facts` 表达，不用猜测值或散落的 null 替代。用户无需手写这些 JSON；宿主从需求和可靠资料组织输入。
 
 | 顶层字段 | 内容与当前约束 |
 | --- | --- |
-| spec_version | 当前只接受 `0.1` |
+| spec_version | 接受 `0.1`、`0.2`；版本独立校验，不静默迁移 |
 | project | `id`、`title`、`mode`、`purpose`；purpose 为 `design` 或 `test_fixture` |
 | sources | `{id, kind, description}`；kind 为 requirement / datasheet / measurement / reference / test_fixture |
 | facts | `{id, status, value, sources, question}`；参数值与来源分开，所有引用均校验 |
@@ -21,7 +21,9 @@
 | resources | `{id, capacity_fact, claims:[{component, units_fact}]}`；通用资源容量与需求，单位由资源 ID/资料约定 |
 | functions | `{id, description, components, nets, behavior_fact, failure_fact, acceptance_fact}`；功能、异常与验收显式关联 |
 | constraints | `{mechanical_fact, cost_fact}`；引用文本约束，未指定约束用 null |
-| firmware | `{framework_fact, reference_source, bindings}` 或 null；binding 为 `{symbol, net, controller_pin}` |
+| firmware | v0.1：`{framework_fact, reference_source, bindings}` 或 null；v0.2：`{framework_fact}` 或 null，只记录固件交付配置 |
+| workflow | 仅 v0.2，记录入口、锁定器件和独立固件选择，见下文 |
+| interface_bindings | 仅 v0.2，`[{symbol, net, controller_pin}]`；与是否交付固件无关的共享接口 |
 
 对象 ID 在所属集合内唯一，以字母开头，仅接受字母、数字、`_`、`-`；引用不存在、重复 ID、重复列表引用都会报错。物理引脚按 `(component, name)` 唯一，调用方必须使用一致的硬件引脚名；具体模组的别名归一化属于后续器件支持库的责任。
 
@@ -48,7 +50,7 @@
 
 参数类型由其用途决定：型号、框架、行为和验收为非空文本；电流以 mA 表示；电压以 V 表示，格式为 `{"min_v": 0, "max_v": 3.6}`，且 min ≤ max；数字必须是 0 到 1e12 的有限值，不接受布尔值充当数字。成本和机械约束本版只保存文本，不进行预算或几何求解。
 
-## 三种模式
+## v0.1 三种模式（保留原语义）
 
 | mode | 本阶段的要求 |
 | --- | --- |
@@ -57,6 +59,54 @@
 | codesign | firmware 必填；reference_source 可为 null；已有源码不是必需输入 |
 
 绑定的 `controller_pin` 必须是主控 GPIO，存在于指定信号网络内；符号不可重复。功能使用的主控 GPIO 信号网须提供绑定。绑定只是一份接口契约，本阶段不生成驱动、业务代码或宣称固件实现完成。
+
+## v0.2 入口与独立交付选择
+
+v0.2 将源码参考、共享绑定、固件交付拆开；硬件/供电/行为等公共字段沿用原结构。`workflow` 所有字段必填：
+
+```json
+{
+  "entry": "mixed",
+  "locked_components": ["output"],
+  "generate_firmware": false,
+  "reference_source": "reference_fixture",
+  "reference_modification": "forbidden"
+}
+```
+
+| 字段 | 规则 |
+| --- | --- |
+| entry | existing_hardware / product_goal / mixed；记录原始任务入口，不因后续选好硬件就改变 |
+| locked_components | 唯一的 components ID 列表；已有硬件/混合输入至少一个；只有目标入口为空。此列表记录用户已有/锁定硬件，不等于所有已选候选器件 |
+| generate_firmware | 严格布尔值；null 表示尚未确定，阻塞详细规格通过；不能用数字或文本代替布尔值 |
+| reference_source | null 或一个 kind=reference 的 sources ID；描述应含实际路径/链接、版本与用途，可以是源码或可靠接口文档 |
+| reference_modification | 无参考时为 null；有参考时为 allowed / forbidden / unspecified；有参考但为 null 时阻塞。unspecified 明确表示未约定，按只读处理，不赋予修改权限 |
+
+`reference_source` 是否为空表达是否参考已有源码/接口资料，无需再声明一个可能与来源矛盾的开关。多份参考可记录在 sources 中，由主参考的描述标明组合及版本；当前不自动分析源码或校验许可证。
+
+| mode | v0.2 规则 |
+| --- | --- |
+| hardware_only | generate_firmware=false；firmware=null；可有参考，必须保留共享接口 |
+| adapt_firmware | 必须有 reference_source；generate_firmware 可为 true 或 false，分别交付固件适配或只交付匹配硬件与兼容性结论 |
+| codesign | generate_firmware=true；参考可有可无 |
+
+generate_firmware=true 时必须有 `firmware={framework_fact}`；false 时必须为 null。需要固件不等于允许修改参考源码：forbidden/unspecified 仍可用于参考与兼容设计，修改源文件的任务须另行解决约定。校验器只保存声明，不自行授权、打开或修改源文件。
+
+`interface_bindings` 对三种模式采用相同端点与唯一符号规则，所有功能相关主控 GPIO 信号网都需要绑定。因此只做硬件也可导出带符号的接口 CSV，而无需伪造固件框架。其他电气、时序和行为约束仍由 facts/functions/nets 等共享字段记录；校验器不解算时序。
+
+入口、锁定列表和选项是详细设计时的记录。需求探索可以先保留方案/未知项，不应为通过详细规格而假定硬件、主控或权限。校验器检查锁定 ID 存在和列表一致性，不会读取历史任务判断锁定型号是否被修改；宿主在变更时须对照原始需求与前版规格。
+
+### 旧输入的兼容与迁移
+
+v0.1 示例、校验结果语义和导出列名保持不变；不将旧输入自动改为 v0.2。需要迁移时另存新文件并保留原始文件/哈希：
+
+1. 从当前任务记录入口和已锁定器件；从交付约定确定 generate_firmware，不从“有源码”推断交付。
+2. 原 firmware.bindings 移到 interface_bindings；原 firmware.reference_source 移到 workflow.reference_source。
+3. v0.1 硬件模式原本无绑定：按实际接口补齐共享绑定；不能虚构符号与端点。
+4. 按任务补齐修改约定；未约定写 unspecified，无参考写 null，不推断 allowed。
+5. 需要固件则保留 framework_fact 为固件产物配置，不需要则 firmware=null；重新执行校验。
+
+现有 hardware_only 生成器可接收范围内的 v0.2 并将 workflow/interface_bindings 保留在 plan.contract；仍拒绝直接生成 adapt_firmware/codesign 总任务。完整任务需要硬件子任务时，宿主记录父规格/哈希与映射，不删除额外需求冒充完整支持。
 
 ## 已实现的校验
 
@@ -74,9 +124,12 @@
 
 ```powershell
 python -m codesign_agent validate examples/specs/normal.json --output work/spec-normal
+python -m codesign_agent validate examples/workflow/hardware_reference.json --output work/workflow-hardware-reference
 ```
 
 `--output` 必须是尚不存在的目录；防止旧的成功产物混入新失败结果。不传该参数时仅向终端输出 JSON。输入限 2 MB，拒绝重复 JSON 键和非有限 JSON 数值。
+
+共享契约的 contract_version 与输入 spec_version 一致；v0.2 另含 workflow 和 interface_bindings。接口 CSV 的符号列：v0.1 保持 firmware_symbols，v0.2 使用 interface_symbols。report_version 仍为 0.1（检查报告格式未变）。
 
 | status / 退出码 | 解释 | 输出 |
 | --- | --- | --- |

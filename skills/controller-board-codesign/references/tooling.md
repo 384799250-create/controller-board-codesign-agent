@@ -17,7 +17,7 @@ python <skill>/scripts/run_tool.py generate <spec.json> --selection <request.jso
 
 | 任务 | 文档与示例 |
 | --- | --- |
-| 规格与状态/来源 | docs/specification.md；examples/specs 为合成测试，不当作真实设计 |
+| 规格与状态/来源 | docs/specification.md；新任务用 v0.2，examples/workflow 展示入口与独立选项；examples/specs 保留 v0.1，均为合成测试，不当作真实设计 |
 | 准确型号选型/主备方案 | docs/module-selection.md；examples/selection/s3_memory.json |
 | 系列规划与实时匹配 | docs/runtime-matching.md；examples/hardware/s3_n16r8_gpio.json |
 | 生成、规则与输出 | docs/schematic-generation.md；examples/hardware/s3_gpio_breakout.json |
@@ -26,6 +26,7 @@ python <skill>/scripts/run_tool.py generate <spec.json> --selection <request.jso
 
 ## 当前确定性能力（2026-12-06）
 
+- 规格兼容 v0.1，新增 v0.2 的两类入口/混合输入、锁定器件、固件交付、源码参考与修改约定；共享接口与固件配置分开，硬件模式保留参考关系。仅检查声明，不自动核实源码、比较历史锁定值或获得修改权限。
 - 目录比较 34 个准确 ESP32 订货型号，涵盖经典 ESP32、C3、S3。主推荐与备选受同样硬约束；可选择未实板验证型号。未列目录不代表市场不存在。
 - 9 个 PCB 天线 ESP32-S3-WROOM-1 配置可尝试系列规则；只有 N8R8、N16R8 做过实际 EDA 端到端验证。1U、R16V、C3、经典系列等暂无该生成配方。
 - 当前电路为外接 3.0–3.6V 稳压、至少 500mA 供电能力，EN RC、启动上拉、去耦、供电/复位/启动与 UART 排针，以及 GPIO4–7 的 1–4 路数字输出接口原型。非完整产品板。

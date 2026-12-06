@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-12-06T06:09:08.374243+00:00",
+  "installed": "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign",
+  "backup": "C:\\Users\\Administrator\\.codex\\backups\\skills\\controller-board-codesign-2026-12-06-before-workflow-v02",
+  "previous_manifest_files": 60,
+  "custom_changes_detected": false,
+  "installed_manifest_files": 66,
+  "installed_hashes_match": true,
+  "package_base_commit": "b64b03e7b74ded8054bd1373a19c6950f6e6c8ee",
+  "source_worktree_modified": true,
+  "archive_sha256": "5613cc6ce9e5cfbbc442f6b28cf3b7d2bce2337589d4ab51ec01f943c3683b87"
+}

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from .spec import design_contract, validate
+from .spec import design_contract, interface_bindings, validate
 
 
 def _object(pairs):
@@ -53,7 +53,7 @@ def write_outputs(output, data, report):
         return
     write_json(output / "design-contract.json", design_contract(data))
     pins = {pin["id"]: pin for pin in data["pins"]}
-    bindings = data["firmware"]["bindings"] if data["firmware"] else []
+    bindings = interface_bindings(data)
 
     def cell(value):
         value = str(value)
@@ -61,7 +61,8 @@ def write_outputs(output, data, report):
 
     with (output / "interfaces.csv").open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["net", "net_kind", "component", "pin_id", "pin_name", "direction", "firmware_symbols"])
+        symbol_column = "interface_symbols" if data["spec_version"] == "0.2" else "firmware_symbols"
+        writer.writerow(["net", "net_kind", "component", "pin_id", "pin_name", "direction", symbol_column])
         for net in data["nets"]:
             for pin_id in net["pins"]:
                 pin = pins[pin_id]

@@ -95,6 +95,17 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(Path(json.loads(result.stdout)["runtime"]), ROOT)
 
+    def test_v02_reference_only_hardware_survives_portable_validation(self):
+        result = self.run_tool("validate", self.bundle / "runtime/examples/workflow/hardware_reference.json",
+                               "--output", "workflow-validation")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        contract = json.loads((self.caller / "workflow-validation/design-contract.json").read_text(encoding="utf-8"))
+        self.assertEqual(contract["contract_version"], "0.2")
+        self.assertIsNone(contract["firmware"])
+        self.assertEqual(contract["workflow"]["entry"], "mixed")
+        self.assertEqual(contract["workflow"]["reference_modification"], "forbidden")
+        self.assertEqual(contract["interface_bindings"][0]["symbol"], "OUTPUT_ENABLE")
+
 
 if __name__ == "__main__":
     unittest.main()

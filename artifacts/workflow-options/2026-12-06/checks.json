@@ -1,0 +1,44 @@
+{
+  "scope": "workflow/specification/portable tool validation only",
+  "basis": "Observed actual command exit codes and counts in this session; full unit-test stdout was not archived",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests_passed": 76
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/test_eda_library.cjs",
+        "tests/test_runtime_match.cjs"
+      ],
+      "exit_code": 0,
+      "tests_passed": 13
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.safecrlf=false",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "new_host_natural_language_case": "not_run",
+  "new_eda": "not_run",
+  "firmware_build": "not_run",
+  "pcb": "not_run",
+  "hardware_test": "not_run"
+}

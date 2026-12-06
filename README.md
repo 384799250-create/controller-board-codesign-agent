@@ -31,6 +31,10 @@
 
 已有固件源码不是必需输入。参考源码、参考电路和器件资料可用于减少重复开发。
 
+入口包括已有硬件、只有产品目标，以及部分器件已锁定的混合输入。先核实或推荐整机硬件组合，再形成主控、供电和接口方案。是否生成固件、是否参考源码、是否允许修改参考源码独立记录：只做硬件也可参考源码，没有源码也可开发固件；未约定修改权限按只读处理。
+
+最新工作流与 JSON v0.2 已加入这些入口及选项，并将共享接口从固件产物配置中分离，兼容旧 v0.1 输入。四种合成组合见 [工作流规格示例](examples/workflow/README.md)。这一步完成的是流程与规格落实，完整自然语言行为和固件构建仍待实际验收。
+
 ## 目标工作模式
 
 | 模式 | 目标交付 |
@@ -64,7 +68,7 @@ GameBud 汤姆猫智能玩偶的主控替换仅作为未来验证案例。当前
 - [Skill 与工具架构](docs/architecture.md)
 - [Skill 入口与宿主任务工作流](skills/controller-board-codesign/SKILL.md)
 - [Skill 安装、调用与验证](docs/skill-workflow.md)
-- [统一设计规格 v0.1 与命令行用法](docs/specification.md)
+- [统一设计规格 v0.1 / v0.2 与命令行用法](docs/specification.md)
 - [ESP32 模组选型与工程交接](docs/module-selection.md)
 - [主推荐、备选与选择后验证](docs/verification/2026-12-06-recommendations.md)
 - [选型验证报告（2026-12-06）](docs/verification/2026-12-06-module-selection.md)

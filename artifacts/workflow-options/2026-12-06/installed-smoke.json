@@ -1,0 +1,134 @@
+{
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+        "locate"
+      ],
+      "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\workflow-v02-installed-smoke",
+      "exit_code": 0,
+      "stdout": "{\n  \"runtime\": \"C:\\\\Users\\\\Administrator\\\\.codex\\\\skills\\\\controller-board-codesign\\\\runtime\",\n  \"docs\": \"C:\\\\Users\\\\Administrator\\\\.codex\\\\skills\\\\controller-board-codesign\\\\runtime\\\\docs\",\n  \"examples\": \"C:\\\\Users\\\\Administrator\\\\.codex\\\\skills\\\\controller-board-codesign\\\\runtime\\\\examples\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\workflow-v02-installed-smoke",
+      "exit_code": 0,
+      "stdout": "usage: -c [-h] {validate,plan,generate,select} ...\n\nESP32 模组选型、规格检查、受限原理图规划与 EDA 生成（供宿主 Agent 或直接调用的确定性工具）\n\npositional arguments:\n  {validate,plan,generate,select}\n    validate            检查结构、来源引用、连接与声明预算\n    plan                检查真实器件支持范围并输出受限原理图规划（不启动 EDA）\n    generate            通过本机 EDA CLI 创建、回读并验证原理图\n    select              按官方资料比较受支持的 ESP32 模组，不启动 EDA\n\noptions:\n  -h, --help            show this help message and exit\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+        "validate",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\workflow\\hardware_only.json",
+        "--output",
+        "hardware_only"
+      ],
+      "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\workflow-v02-installed-smoke",
+      "exit_code": 0,
+      "stdout": "{\n  \"report_version\": \"0.1\",\n  \"project\": {\n    \"id\": \"workflow_hardware_only\",\n    \"title\": \"Synthetic workflow contract: hardware_only\",\n    \"mode\": \"hardware_only\",\n    \"purpose\": \"test_fixture\"\n  },\n  \"status\": \"spec_checks_passed\",\n  \"counts\": {\n    \"errors\": 0,\n    \"blockers\": 0\n  },\n  \"findings\": [],\n  \"checks\": {\n    \"spec_consistency\": \"passed\",\n    \"part_support\": \"not_run\",\n    \"eda\": \"not_run\",\n    \"schematic_drc\": \"not_run\",\n    \"pcb_drc\": \"not_run\",\n    \"format\": \"not_run\",\n    \"firmware_build\": \"not_run\",\n    \"hardware_test\": \"not_run\"\n  },\n  \"limits\": [\n    \"仅校验输入声明之间的一致性；未独立核实型号、参数与证据来源。\",\n    \"未校验具体 ESP32-S3 模组的引脚可用性、启动脚、复用功能及外设时序。\",\n    \"电压检查为声明区间的保守包含检查；不替代 VIH/VIL、绝对最大值或电平转换设计。\",\n    \"电流与资源检查只使用输入列出的预算；未分析浪涌、温升、噪声或遗漏负载。\",\n    \"未执行器件支持库匹配、EDA 工程生成、ERC/DRC、固件生成/编译或实板测试。\"\n  ],\n  \"input_sha256\": \"271b0f06651ce369437a901d09c56d341772321591fb80ba1b8e5d102a1f5ac8\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+        "validate",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\workflow\\hardware_reference.json",
+        "--output",
+        "hardware_reference"
+      ],
+      "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\workflow-v02-installed-smoke",
+      "exit_code": 0,
+      "stdout": "{\n  \"report_version\": \"0.1\",\n  \"project\": {\n    \"id\": \"workflow_hardware_reference\",\n    \"title\": \"Synthetic workflow contract: hardware_reference\",\n    \"mode\": \"hardware_only\",\n    \"purpose\": \"test_fixture\"\n  },\n  \"status\": \"spec_checks_passed\",\n  \"counts\": {\n    \"errors\": 0,\n    \"blockers\": 0\n  },\n  \"findings\": [],\n  \"checks\": {\n    \"spec_consistency\": \"passed\",\n    \"part_support\": \"not_run\",\n    \"eda\": \"not_run\",\n    \"schematic_drc\": \"not_run\",\n    \"pcb_drc\": \"not_run\",\n    \"format\": \"not_run\",\n    \"firmware_build\": \"not_run\",\n    \"hardware_test\": \"not_run\"\n  },\n  \"limits\": [\n    \"仅校验输入声明之间的一致性；未独立核实型号、参数与证据来源。\",\n    \"未校验具体 ESP32-S3 模组的引脚可用性、启动脚、复用功能及外设时序。\",\n    \"电压检查为声明区间的保守包含检查；不替代 VIH/VIL、绝对最大值或电平转换设计。\",\n    \"电流与资源检查只使用输入列出的预算；未分析浪涌、温升、噪声或遗漏负载。\",\n    \"未执行器件支持库匹配、EDA 工程生成、ERC/DRC、固件生成/编译或实板测试。\"\n  ],\n  \"input_sha256\": \"6af5b13955ee345db37933941990b628791222a46c065189d34eca2bd2e151e2\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+        "validate",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\workflow\\codesign.json",
+        "--output",
+        "codesign"
+      ],
+      "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\workflow-v02-installed-smoke",
+      "exit_code": 0,
+      "stdout": "{\n  \"report_version\": \"0.1\",\n  \"project\": {\n    \"id\": \"workflow_codesign\",\n    \"title\": \"Synthetic workflow contract: codesign\",\n    \"mode\": \"codesign\",\n    \"purpose\": \"test_fixture\"\n  },\n  \"status\": \"spec_checks_passed\",\n  \"counts\": {\n    \"errors\": 0,\n    \"blockers\": 0\n  },\n  \"findings\": [],\n  \"checks\": {\n    \"spec_consistency\": \"passed\",\n    \"part_support\": \"not_run\",\n    \"eda\": \"not_run\",\n    \"schematic_drc\": \"not_run\",\n    \"pcb_drc\": \"not_run\",\n    \"format\": \"not_run\",\n    \"firmware_build\": \"not_run\",\n    \"hardware_test\": \"not_run\"\n  },\n  \"limits\": [\n    \"仅校验输入声明之间的一致性；未独立核实型号、参数与证据来源。\",\n    \"未校验具体 ESP32-S3 模组的引脚可用性、启动脚、复用功能及外设时序。\",\n    \"电压检查为声明区间的保守包含检查；不替代 VIH/VIL、绝对最大值或电平转换设计。\",\n    \"电流与资源检查只使用输入列出的预算；未分析浪涌、温升、噪声或遗漏负载。\",\n    \"未执行器件支持库匹配、EDA 工程生成、ERC/DRC、固件生成/编译或实板测试。\"\n  ],\n  \"input_sha256\": \"facdff75a2098a49ab6d116ea90e71df2228a06b98ea8381a9b3c632e5babe75\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+        "validate",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\workflow\\adapt_reference.json",
+        "--output",
+        "adapt_reference"
+      ],
+      "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\workflow-v02-installed-smoke",
+      "exit_code": 0,
+      "stdout": "{\n  \"report_version\": \"0.1\",\n  \"project\": {\n    \"id\": \"workflow_adapt_reference\",\n    \"title\": \"Synthetic workflow contract: adapt_reference\",\n    \"mode\": \"adapt_firmware\",\n    \"purpose\": \"test_fixture\"\n  },\n  \"status\": \"spec_checks_passed\",\n  \"counts\": {\n    \"errors\": 0,\n    \"blockers\": 0\n  },\n  \"findings\": [],\n  \"checks\": {\n    \"spec_consistency\": \"passed\",\n    \"part_support\": \"not_run\",\n    \"eda\": \"not_run\",\n    \"schematic_drc\": \"not_run\",\n    \"pcb_drc\": \"not_run\",\n    \"format\": \"not_run\",\n    \"firmware_build\": \"not_run\",\n    \"hardware_test\": \"not_run\"\n  },\n  \"limits\": [\n    \"仅校验输入声明之间的一致性；未独立核实型号、参数与证据来源。\",\n    \"未校验具体 ESP32-S3 模组的引脚可用性、启动脚、复用功能及外设时序。\",\n    \"电压检查为声明区间的保守包含检查；不替代 VIH/VIL、绝对最大值或电平转换设计。\",\n    \"电流与资源检查只使用输入列出的预算；未分析浪涌、温升、噪声或遗漏负载。\",\n    \"未执行器件支持库匹配、EDA 工程生成、ERC/DRC、固件生成/编译或实板测试。\"\n  ],\n  \"input_sha256\": \"b4e189b833380b8e5e6cbca5e51521cf1d744827f79cc2c3c3510282644deaba\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+        "validate",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\specs\\normal.json",
+        "--output",
+        "legacy-v01"
+      ],
+      "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\workflow-v02-installed-smoke",
+      "exit_code": 0,
+      "stdout": "{\n  \"report_version\": \"0.1\",\n  \"project\": {\n    \"id\": \"generic_output_fixture\",\n    \"title\": \"合成单路数字输出接口\",\n    \"mode\": \"codesign\",\n    \"purpose\": \"test_fixture\"\n  },\n  \"status\": \"spec_checks_passed\",\n  \"counts\": {\n    \"errors\": 0,\n    \"blockers\": 0\n  },\n  \"findings\": [],\n  \"checks\": {\n    \"spec_consistency\": \"passed\",\n    \"part_support\": \"not_run\",\n    \"eda\": \"not_run\",\n    \"schematic_drc\": \"not_run\",\n    \"pcb_drc\": \"not_run\",\n    \"format\": \"not_run\",\n    \"firmware_build\": \"not_run\",\n    \"hardware_test\": \"not_run\"\n  },\n  \"limits\": [\n    \"仅校验输入声明之间的一致性；未独立核实型号、参数与证据来源。\",\n    \"未校验具体 ESP32-S3 模组的引脚可用性、启动脚、复用功能及外设时序。\",\n    \"电压检查为声明区间的保守包含检查；不替代 VIH/VIL、绝对最大值或电平转换设计。\",\n    \"电流与资源检查只使用输入列出的预算；未分析浪涌、温升、噪声或遗漏负载。\",\n    \"未执行器件支持库匹配、EDA 工程生成、ERC/DRC、固件生成/编译或实板测试。\"\n  ],\n  \"input_sha256\": \"2c40a329df33868d1d36b6210c85dd51d12e126080b36a966e9643449ad30a25\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+        "plan",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\hardware\\s3_n16r8_gpio.json",
+        "--output",
+        "legacy-plan"
+      ],
+      "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\workflow-v02-installed-smoke",
+      "exit_code": 0,
+      "stdout": "{\"status\": \"plan_ready\", \"recipe\": \"esp32s3-external-io-family-v0.2\", \"parts\": 9, \"eda\": \"not_run\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:/Users/Administrator/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+        "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign"
+      ],
+      "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\workflow-v02-installed-smoke",
+      "exit_code": 0,
+      "stdout": "Skill is valid!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:/Users/Administrator/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+        "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\skills\\controller-board-codesign"
+      ],
+      "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+      "exit_code": 0,
+      "stdout": "Skill is valid!\n",
+      "stderr": ""
+    }
+  ],
+  "assertions": "passed",
+  "scope": "portable CLI and skill structure only; no host natural-language/EDA/build/board run"
+}
