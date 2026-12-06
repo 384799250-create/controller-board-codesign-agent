@@ -1,0 +1,1 @@
+{"delivery": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\outputs\\manufacturing-review", "supplier_review_items": 4, "smd": 10, "tht": 3, "status": "ready_for_inquiry_not_released"}

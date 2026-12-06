@@ -1,0 +1,69 @@
+{
+  "header": {
+    "distributor_url": "https://item.szlcsc.com/datasheet/PZ254V-11-04P/502959.html",
+    "pdf_url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf",
+    "pdf_sha256": "d4cb67e0fd15267bd26f8e782f79b44bc2c8e05fd2ac63c5a88712860c9aacd0",
+    "document": "XFCN PZ254V-11-XX series drawing, revision A1, 2024-06-11, page 1",
+    "relation": "C492403 distributor datasheet link; four-position dimensions taken from 04 row; plating/material of delivered lot still needs supplier confirmation",
+    "nominal_dimensions_mm": {
+      "pitch": 2.54,
+      "pitch_tolerance": 0.05,
+      "row_outer_centers": 7.62,
+      "body_length": 10.16,
+      "body_length_tolerance": 0.35,
+      "body_width": 2.5,
+      "pin_square_side": 0.64,
+      "recommended_pcb_hole": 1.02,
+      "board_gerber_hole": 1.10002,
+      "mating_pin_length": 6.1,
+      "body_height": 2.5,
+      "tail_length": 3.0
+    },
+    "nominal_square_pin_diagonal_mm": 0.905096679918781,
+    "nominal_diametral_clearance_at_gerber_hole_mm": 0.19492332008121904,
+    "finished_hole_tolerance_confirmed": false,
+    "actual_pin_tolerance_confirmed": false,
+    "decision": "Keep original Gerber hole and exact header; supplier to reconcile 1.02 recommended hole versus 1.10002 output, pin tolerance and finished-hole convention before release"
+  },
+  "module": {
+    "source": "prior verified official PDF; no new fetch needed",
+    "pdf_relative_to_repo": "artifacts/behavior/2026-12-06-mixed-controller/sources/esp32s3-module.pdf",
+    "pdf_sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+    "datasheet_version": "v1.8",
+    "reviewed_pages": [
+      45,
+      47,
+      48
+    ],
+    "process": {
+      "msl": 3,
+      "unpacked_floor_life_hours": 168,
+      "floor_life_conditions": "25 +/-5 degC and 60% RH as stated in source; if conditions not met require controlled baking decision",
+      "single_reflow": true,
+      "lead_free_solder": "SAC305",
+      "peak_temperature_c": [
+        235,
+        250
+      ],
+      "time_above_217c_s": [
+        60,
+        90
+      ],
+      "ultrasonic_cleaning": "avoid"
+    },
+    "reflow_profile": "Official recommended profile must be reconciled with actual paste/PCB/other component limits and measured thermocouple profile; not a prequalified machine recipe"
+  },
+  "text_extraction_note": "pdftotext unavailable; used existing bundled pypdf and rendered PDF for actual visual review",
+  "mechanical_review": {
+    "header_body_nominal_clearance_to_bottom_board_edge_mm": 3.83,
+    "header_body_length_max_clearance_to_left_or_right_board_edge_mm": 3.6350000000000007,
+    "header_tail_protrusion_below_board_nominal_mm": 1.4,
+    "top_height_header_above_board_nominal_mm": 8.6,
+    "module_xy_envelope_approx_mm": [
+      50.8,
+      52.0819634
+    ],
+    "case_clearances_and_actual_mating_connector": "not specified; not checked",
+    "datum_and_panelization": "No standalone fiducials or nonplated tooling holes in reviewed PCB; supplier panel/tooling decision pending"
+  }
+}

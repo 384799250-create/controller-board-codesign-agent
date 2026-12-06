@@ -1,0 +1,13 @@
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+test_actual_counts_and_coverage (test_manufacturing_review.ManufacturingReviewTests.test_actual_counts_and_coverage) ... ok
+test_actual_geometric_minima (test_manufacturing_review.ManufacturingReviewTests.test_actual_geometric_minima) ... ok
+test_new_mask_opening_over_via_is_detected (test_manufacturing_review.ManufacturingReviewTests.test_new_mask_opening_over_via_is_detected) ... ok
+test_round_rectangle_macro_dimensions (test_manufacturing_review.ManufacturingReviewTests.test_round_rectangle_macro_dimensions) ... ok
+test_unhandled_mask_polarity_is_rejected (test_manufacturing_review.ManufacturingReviewTests.test_unhandled_mask_polarity_is_rejected) ... ok
+test_unknown_macro_is_rejected (test_manufacturing_review.ManufacturingReviewTests.test_unknown_macro_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.073s
+
+OK

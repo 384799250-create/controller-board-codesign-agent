@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\outputs\\manufacturing-review\\runtime\\examples\\behavior\\mixed-controller\\manufacturing\\review.py",
+    "--source",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\outputs\\mixed-controller",
+    "--output",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-manufacturing-review\\relocated-check\\geometry.json"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\outputs\\manufacturing-review",
+  "exit_code": 0,
+  "stdout_sha256": "d09309962d68177e1202ed8d932b20e45421973fef241c9df026195cdf1fb731",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

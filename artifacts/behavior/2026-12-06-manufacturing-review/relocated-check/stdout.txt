@@ -1,0 +1,112 @@
+{
+  "status": "engineering_review_complete_supplier_decisions_required",
+  "source_project_sha256": "2f4adc7a674a94bd20fefbdf79c7f7b05f3ab72ed4c71451a4c1a0ea95cad7f2",
+  "method": "Actual Gerber/Excellon/pad dimensions and strict mask macro parsing; nominal geometry only",
+  "dimensions": {
+    "board_mm": [
+      50.8,
+      45.72
+    ],
+    "pcb_plus_module_xy_envelope_approx_mm": [
+      50.8,
+      52.0819634
+    ],
+    "module_overhang_mm": 6.3619634
+  },
+  "manufacturing": {
+    "min_track_mm": 0.254,
+    "min_via_drill_mm": 0.30479999999999996,
+    "min_via_pad_mm": 0.6095999999999999,
+    "min_nominal_via_annulus_mm": 0.15239999999999998,
+    "min_nominal_tht_annulus_mm": 0.29961840000000006,
+    "min_drill_edge_spacing_mm": 0.5083967781539702,
+    "closest_hole_pair": [
+      [
+        21.209,
+        0.00508,
+        0.3048
+      ],
+      [
+        20.574,
+        0.51308,
+        0.3048
+      ]
+    ],
+    "min_hole_edge_to_board_edge_mm": 0.4826000000000016,
+    "min_copper_to_board_edge_mm": 0.3302000000000014,
+    "min_top_mask_opening_separation_mm": 0.26996999999999716,
+    "silkscreen_overlap_with_top_mask_opening_mm2": 0.0,
+    "mask_flash_counts": {
+      "top": 79,
+      "bottom": 12
+    }
+  },
+  "thermal_pad": {
+    "solder_land_count": 9,
+    "land_mm": [
+      0.89916,
+      0.89916
+    ],
+    "pitch_mm": 1.3995400000000018,
+    "land_cluster_bounds_mm": [
+      22.049739999999996,
+      6.9443600000000005,
+      25.75052,
+      10.645139999999998
+    ],
+    "land_cluster_nominal_size_mm": [
+      3.7007800000000053,
+      3.7007799999999973
+    ],
+    "paste_intersecting_land_mm2": 7.269143935199987,
+    "paste_fraction_of_segmented_lands": 0.9990030211581775,
+    "paste_fraction_of_cluster_envelope": 0.5307582232156522,
+    "thermal_vias": 16,
+    "vias_with_exposed_top_drill": 0,
+    "vias_with_exposed_bottom_drill": 0,
+    "via_holes_with_paste": 0,
+    "stencil_thickness_mm": null,
+    "via_fill_or_plug_specified": false
+  },
+  "all_vias": {
+    "count": 58,
+    "top_drills_with_mask_opening": 0,
+    "bottom_drills_with_mask_opening": 0,
+    "drills_intersecting_paste": 0,
+    "note": "No Gerber opening over a drill is tenting intent only, not proof of a filled/plugged/capped via or actual mask coverage"
+  },
+  "assembly": {
+    "smd_count": 10,
+    "tht_count": 3,
+    "module_single_reflow_required": true,
+    "module_msl": 3,
+    "header_envelopes": [
+      {
+        "designator": "J1",
+        "rotation": 0,
+        "pin1_x_mm": 5.08,
+        "y_mm": -22.86,
+        "nearest_row_center_to_board_edge_mm": 5.08,
+        "manufacturers_mechanical_drawing_verified": false
+      },
+      {
+        "designator": "J2",
+        "rotation": 0,
+        "pin1_x_mm": 21.59,
+        "y_mm": -22.86,
+        "nearest_row_center_to_board_edge_mm": 5.08,
+        "manufacturers_mechanical_drawing_verified": false
+      },
+      {
+        "designator": "J3",
+        "rotation": 0,
+        "pin1_x_mm": 39.37,
+        "y_mm": -22.86,
+        "nearest_row_center_to_board_edge_mm": 5.08,
+        "manufacturers_mechanical_drawing_verified": false
+      }
+    ]
+  },
+  "supplier_dfm": "not_run",
+  "physical_test": "not_run"
+}

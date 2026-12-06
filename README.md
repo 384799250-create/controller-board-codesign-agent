@@ -93,6 +93,7 @@ GameBud 汤姆猫智能玩偶的主控替换仅作为未来验证案例。当前
 - [运行时匹配验证报告](docs/verification/2026-12-06-runtime-matching.md)
 - [受限原理图生成与使用范围](docs/schematic-generation.md)
 - [原理图生成验证报告（2026-12-06）](docs/verification/2026-12-06-schematic-generation.md)
+- [打样前工艺复核与送厂准备](docs/verification/2026-12-06-manufacturing-review.md)
 - [PCB/制造交付工作流](docs/pcb-delivery.md)
 - [混合输入与PCB实际报告](docs/verification/2026-12-06-mixed-controller.md)
 - [目标验收表](docs/acceptance.md)

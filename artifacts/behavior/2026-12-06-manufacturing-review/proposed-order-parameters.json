@@ -1,0 +1,89 @@
+{
+  "status": "ready_for_inquiry_not_released_for_production",
+  "base_commit": "d581f2f03121deee967c5601ab5bcdf3b74ee3a2",
+  "locked": {
+    "controller": "ESP32-S3-WROOM-1-N8R8",
+    "controller_lcsc": "C2913201",
+    "headers": "PZ254V-11-04P / C492403",
+    "board_mm": [
+      50.8,
+      45.72
+    ],
+    "layers": 2,
+    "nominal_thickness_mm": 1.6,
+    "nominal_copper_oz": 1,
+    "substrate": "FR4",
+    "all_components_top": true,
+    "assembly_counts": [
+      {
+        "kind": "smd",
+        "designators": [
+          "C1",
+          "C2",
+          "C3",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "U1"
+        ],
+        "count": 10
+      },
+      {
+        "kind": "tht",
+        "designators": [
+          "J1",
+          "J2",
+          "J3"
+        ],
+        "count": 3
+      }
+    ]
+  },
+  "proposed": {
+    "pcb_quantity": 5,
+    "assembled_quantity": 2,
+    "finish": "ENIG",
+    "soldermask": "green",
+    "silkscreen": "white",
+    "assembly": "lead-free; 10 SMD single reflow, 3 THT after reflow"
+  },
+  "supplier": null,
+  "quantity_confirmed": false,
+  "finish_confirmed": false,
+  "unit_price": null,
+  "total_price": null,
+  "stock_verified": false,
+  "release_gates": [
+    {
+      "id": "D01",
+      "status": "supplier_confirmation_pending",
+      "reply": null,
+      "approved_revision": null
+    },
+    {
+      "id": "D02",
+      "status": "supplier_confirmation_pending",
+      "reply": null,
+      "approved_revision": null
+    },
+    {
+      "id": "D03",
+      "status": "supplier_confirmation_pending",
+      "reply": null,
+      "approved_revision": null
+    },
+    {
+      "id": "D04",
+      "status": "supplier_confirmation_pending",
+      "reply": null,
+      "approved_revision": null
+    }
+  ],
+  "physical_test": "not_run",
+  "supplier_dfm": "not_run",
+  "order_placed": false,
+  "payment_made": false
+}

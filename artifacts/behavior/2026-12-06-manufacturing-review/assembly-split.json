@@ -1,0 +1,37 @@
+{
+  "source_bom_sha256": "ee4f96701aaa236c2cf98c201965dee33aaa349ee117fe99ad5a9b5b58cf0f9f",
+  "source_placement_sha256": "e9c3f272bf700a7eeb8fddefc41e10053f11789a8e60f30862c0f84cc70c993d",
+  "records": [
+    {
+      "kind": "smd",
+      "designators": [
+        "C1",
+        "C2",
+        "C3",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "U1"
+      ],
+      "count": 10
+    },
+    {
+      "kind": "tht",
+      "designators": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "count": 3
+    }
+  ],
+  "transformations": [
+    "UTF-8 with BOM CSV encoding",
+    "split SMD and THT by actual SMD flag",
+    "retain signed mm coordinates; remove literal mm unit suffix in CPL fields",
+    "map layer T to Top; preserve actual rotation numbers; supplier feeding orientation still unapproved"
+  ]
+}

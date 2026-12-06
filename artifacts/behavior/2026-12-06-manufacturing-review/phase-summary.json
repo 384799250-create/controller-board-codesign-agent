@@ -1,0 +1,37 @@
+{
+  "finalized_at": "2026-12-06T11:27:01.472780+00:00",
+  "base_commit": "d581f2f03121deee967c5601ab5bcdf3b74ee3a2",
+  "status": "engineering_review_complete_ready_for_supplier_inquiry",
+  "production_release": "not_released",
+  "pcb_revision": "R0.1 unchanged from d581f2f",
+  "checks": {
+    "actual_mask_paste_copper_drill_geometry": "measured",
+    "header_manufacturer_drawing": "reviewed; 1.02mm recommendation versus 1.10002mm output remains supplier decision",
+    "module_handling_reflow": "official sources reviewed",
+    "assembly_split": "10 SMD + 3 THT verified",
+    "wiring_diagrams": "rendered_and_visually_reviewed",
+    "esptool_manual_reset_options": "help_read_only_verified",
+    "source_and_old_archive_preservation": "passed",
+    "installed_skill_preservation": "0.7 / 227 file hashes passed",
+    "fresh_outside_checkout_geometry": "passed",
+    "python_tests": 136,
+    "new_parser_tests": 6
+  },
+  "supplier_release_gates": {
+    "D01": "pending_supplier_reply",
+    "D02": "pending_supplier_reply",
+    "D03": "pending_supplier_reply",
+    "D04": "pending_supplier_reply"
+  },
+  "physical_test": "not_run",
+  "supplier_dfm": "not_run",
+  "serial_access": false,
+  "orders": false,
+  "payment": false,
+  "software_installation": false,
+  "limits": [
+    "Nominal design geometry only; no fabrication tolerances/process accepted",
+    "Stencil thickness, via processing, panelization and parts/rotation pending supplier reply",
+    "Quantities/finish proposed only; not purchase instruction"
+  ]
+}

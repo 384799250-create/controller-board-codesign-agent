@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-06T11:13:38.729841+00:00",
+  "base_commit": "d581f2f03121deee967c5601ab5bcdf3b74ee3a2",
+  "request": "Continue pre-fabrication process review and prepare supplier-review materials; no order/payment/physical operation",
+  "input_files_sha256": {
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/release/fabrication.zip": "d03260ce6c8e5278da7c937b33f55f6f663fc2f841a8fb31da8aef517ae48be0",
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/release/gerber.zip": "2e6af47a1107744ef1eee8830a660ed7e27f86719464414cd5d00cfc714d3651",
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/release/bom-utf8.tsv": "ee4f96701aaa236c2cf98c201965dee33aaa349ee117fe99ad5a9b5b58cf0f9f",
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/release/placement-utf8.tsv": "e9c3f272bf700a7eeb8fddefc41e10053f11789a8e60f30862c0f84cc70c993d",
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/reopened-readback.json": "06726aff7b2e03f4a4bed83e233878d5b94e804269e44b7eddea3690a02cf331",
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/final-project/pcb/PCB2.epcb2": "2f4adc7a674a94bd20fefbdf79c7f7b05f3ab72ed4c71451a4c1a0ea95cad7f2",
+    "artifacts/behavior/2026-12-06-mixed-controller/sources/esp32s3-module.pdf": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+    "artifacts/behavior/2026-12-06-mixed-controller/compiled/flasher_args.json": "e2c3e172844ee220483a161197b384dbe435562ab2bcb2759374efd183d16037",
+    "artifacts/behavior/2026-12-06-mixed-controller/compiled/bootloader.bin": "55c7ebd9d76fd6b5fa5efbf9827b22fe9504a65c40b869e5a526c5718e5da1fe",
+    "artifacts/behavior/2026-12-06-mixed-controller/compiled/partitions.bin": "73c0b5c3e5fcba3a151cc70c453c93dd5f4798899e7f2f8cca76da1f32ffc501",
+    "artifacts/behavior/2026-12-06-mixed-controller/compiled/firmware.bin": "b62cef47e0484ab28136852316df3a42278f5dc0413e168391083406335d13df"
+  },
+  "physical_hardware_present": false,
+  "scope": "Local engineering review; factory DFM remains unperformed; no PCB/source geometry mutation planned"
+}
