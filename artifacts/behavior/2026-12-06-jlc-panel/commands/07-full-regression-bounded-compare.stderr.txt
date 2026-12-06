@@ -1,0 +1,202 @@
+test_current_revision_matches_fresh_hardware_and_build (test_change_sync_case.ChangeCaseTests.test_current_revision_matches_fresh_hardware_and_build) ... ok
+test_previous_binary_cannot_inherit_new_build_success (test_change_sync_case.ChangeCaseTests.test_previous_binary_cannot_inherit_new_build_success) ... ok
+test_previous_header_in_new_source_copy_is_rejected (test_change_sync_case.ChangeCaseTests.test_previous_header_in_new_source_copy_is_rejected) ... ok
+test_previous_interface_csv_is_rejected (test_change_sync_case.ChangeCaseTests.test_previous_interface_csv_is_rejected) ... ok
+test_previous_netlist_in_new_evidence_copy_is_rejected (test_change_sync_case.ChangeCaseTests.test_previous_netlist_in_new_evidence_copy_is_rejected) ... ok
+test_allowed_remap_keeps_locks_and_invalidates_real_checks (test_changes.RevisionTests.test_allowed_remap_keeps_locks_and_invalidates_real_checks) ... ok
+test_candidate_cannot_drop_baseline_lock (test_changes.RevisionTests.test_candidate_cannot_drop_baseline_lock) ... ok
+test_cli_records_raw_input_identity_and_preserves_output (test_changes.RevisionTests.test_cli_records_raw_input_identity_and_preserves_output) ... 规格检查失败：[WinError 183] 当文件已存在时，无法创建该文件。: 'C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmpzgz2dkp9\\changes'
+ok
+test_deleting_a_locked_part_even_with_valid_new_topology_is_blocked (test_changes.RevisionTests.test_deleting_a_locked_part_even_with_valid_new_topology_is_blocked) ... ok
+test_equal_resolved_model_can_use_a_different_fact_id (test_changes.RevisionTests.test_equal_resolved_model_can_use_a_different_fact_id) ... ok
+test_generation_gate_rejects_before_eda_is_called (test_changes.RevisionTests.test_generation_gate_rejects_before_eda_is_called) ... ok
+test_hardware_only_revision_does_not_schedule_firmware (test_changes.RevisionTests.test_hardware_only_revision_does_not_schedule_firmware) ... ok
+test_invalid_or_legacy_inputs_do_not_silently_migrate (test_changes.RevisionTests.test_invalid_or_legacy_inputs_do_not_silently_migrate) ... ok
+test_model_fact_indirection_cannot_bypass_lock (test_changes.RevisionTests.test_model_fact_indirection_cannot_bypass_lock) ... ok
+test_plan_accepts_valid_baseline_and_records_comparison (test_changes.RevisionTests.test_plan_accepts_valid_baseline_and_records_comparison) ... ok
+test_reordering_records_and_locks_does_not_invalidate_checks (test_changes.RevisionTests.test_reordering_records_and_locks_does_not_invalidate_checks) ... ok
+test_same_model_fact_id_with_changed_value_is_blocked (test_changes.RevisionTests.test_same_model_fact_id_with_changed_value_is_blocked) ... ok
+test_bom_stock_has_only_real_parts_without_header_or_signature (test_jlc_bom.JlcBomTests.test_bom_stock_has_only_real_parts_without_header_or_signature) ... ok
+test_duplicate_cpl_designator_is_rejected (test_jlc_bom.JlcBomTests.test_duplicate_cpl_designator_is_rejected) ... ok
+test_existing_output_is_preserved (test_jlc_bom.JlcBomTests.test_existing_output_is_preserved) ... ok
+test_full_model_and_catalog_footprint_replace_ambiguous_export (test_jlc_bom.JlcBomTests.test_full_model_and_catalog_footprint_replace_ambiguous_export) ... ok
+test_part_suffix_mismatch_is_rejected (test_jlc_bom.JlcBomTests.test_part_suffix_mismatch_is_rejected) ... ok
+test_quantity_does_not_hide_missing_or_duplicate_reference (test_jlc_bom.JlcBomTests.test_quantity_does_not_hide_missing_or_duplicate_reference) ... ok
+test_signed_coordinates_and_rotation_remain_exact (test_jlc_bom.JlcBomTests.test_signed_coordinates_and_rotation_remain_exact) ... ok
+test_units_are_not_relabelled (test_jlc_bom.JlcBomTests.test_units_are_not_relabelled) ... ok
+test_unknown_c_number_is_rejected (test_jlc_bom.JlcBomTests.test_unknown_c_number_is_rejected) ... ok
+test_wrong_c_number_pair_is_rejected (test_jlc_bom.JlcBomTests.test_wrong_c_number_pair_is_rejected) ... ok
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+test_actual_counts_and_coverage (test_manufacturing_review.ManufacturingReviewTests.test_actual_counts_and_coverage) ... ok
+test_actual_geometric_minima (test_manufacturing_review.ManufacturingReviewTests.test_actual_geometric_minima) ... ok
+test_new_mask_opening_over_via_is_detected (test_manufacturing_review.ManufacturingReviewTests.test_new_mask_opening_over_via_is_detected) ... ok
+test_round_rectangle_macro_dimensions (test_manufacturing_review.ManufacturingReviewTests.test_round_rectangle_macro_dimensions) ... ok
+test_unhandled_mask_polarity_is_rejected (test_manufacturing_review.ManufacturingReviewTests.test_unhandled_mask_polarity_is_rejected) ... ok
+test_unknown_macro_is_rejected (test_manufacturing_review.ManufacturingReviewTests.test_unknown_macro_is_rejected) ... ok
+test_duplicate_drill_export (test_mixed_delivery.GerberGeometryTests.test_duplicate_drill_export) ... ok
+test_missing_header_drill (test_mixed_delivery.GerberGeometryTests.test_missing_header_drill) ... ok
+test_missing_top_routes (test_mixed_delivery.GerberGeometryTests.test_missing_top_routes) ... ok
+test_real_copper_connectivity (test_mixed_delivery.GerberGeometryTests.test_real_copper_connectivity) ... ok
+test_shifted_outline (test_mixed_delivery.GerberGeometryTests.test_shifted_outline) ... ok
+test_bad_antenna_placement (test_mixed_delivery.MixedDeliveryTests.test_bad_antenna_placement) ... ok
+test_changed_rules (test_mixed_delivery.MixedDeliveryTests.test_changed_rules) ... ok
+test_channel_order_changed (test_mixed_delivery.MixedDeliveryTests.test_channel_order_changed) ... ok
+test_controller_prelocked (test_mixed_delivery.MixedDeliveryTests.test_controller_prelocked) ... ok
+test_failed_drc_not_hidden_by_passed (test_mixed_delivery.MixedDeliveryTests.test_failed_drc_not_hidden_by_passed) ... ok
+test_incomplete_routing (test_mixed_delivery.MixedDeliveryTests.test_incomplete_routing) ... ok
+test_locked_header_replaced (test_mixed_delivery.MixedDeliveryTests.test_locked_header_replaced) ... ok
+test_real_case (test_mixed_delivery.MixedDeliveryTests.test_real_case) ... ok
+test_source_permission_dropped (test_mixed_delivery.MixedDeliveryTests.test_source_permission_dropped) ... ok
+test_stale_bin (test_mixed_delivery.MixedDeliveryTests.test_stale_bin) ... ok
+test_stale_built_source (test_mixed_delivery.MixedDeliveryTests.test_stale_built_source) ... ok
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+test_board_outline_cannot_be_enlarged_for_carrier (test_panel_carrier.PanelCarrierTests.test_board_outline_cannot_be_enlarged_for_carrier) ... C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+ok
+test_collinear_fiducials_are_rejected (test_panel_carrier.PanelCarrierTests.test_collinear_fiducials_are_rejected) ... ok
+test_duplicate_plated_drill_is_rejected (test_panel_carrier.PanelCarrierTests.test_duplicate_plated_drill_is_rejected) ... C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+ok
+test_fiducial_too_close_to_edge_is_rejected (test_panel_carrier.PanelCarrierTests.test_fiducial_too_close_to_edge_is_rejected) ... C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+ok
+test_mirror_and_rotation_are_rejected (test_panel_carrier.PanelCarrierTests.test_mirror_and_rotation_are_rejected) ... ok
+test_missing_product_copper_is_rejected (test_panel_carrier.PanelCarrierTests.test_missing_product_copper_is_rejected) ... C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+ok
+test_product_layers_contacts_and_holes_are_preserved (test_panel_carrier.PanelCarrierTests.test_product_layers_contacts_and_holes_are_preserved) ... ok
+test_tab_in_antenna_window_is_rejected (test_panel_carrier.PanelCarrierTests.test_tab_in_antenna_window_is_rejected) ... ok
+test_unsupported_coordinates_and_overwrite_are_rejected (test_panel_carrier.PanelCarrierTests.test_unsupported_coordinates_and_overwrite_are_rejected) ... ok
+test_wrong_cpl_rotation_is_rejected (test_panel_carrier.PanelCarrierTests.test_wrong_cpl_rotation_is_rejected) ... C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+ok
+test_constraints_cannot_be_silently_ignored (test_planner.PlannerTests.test_constraints_cannot_be_silently_ignored) ... ok
+test_declared_wider_supply_cannot_override_datasheet (test_planner.PlannerTests.test_declared_wider_supply_cannot_override_datasheet) ... ok
+test_firmware_mode_cannot_be_silently_ignored (test_planner.PlannerTests.test_firmware_mode_cannot_be_silently_ignored) ... ok
+test_fixed_and_casefold_net_collisions (test_planner.PlannerTests.test_fixed_and_casefold_net_collisions) ... ok
+test_low_supply_and_external_load_rejected (test_planner.PlannerTests.test_low_supply_and_external_load_rejected) ... ok
+test_physical_alias_conflict (test_planner.PlannerTests.test_physical_alias_conflict) ... ok
+test_real_plan_and_changed_gpio_use_physical_module_pin (test_planner.PlannerTests.test_real_plan_and_changed_gpio_use_physical_module_pin) ... ok
+test_test_fixture_cannot_become_real_engineering (test_planner.PlannerTests.test_test_fixture_cannot_become_real_engineering) ... ok
+test_unavailable_reserved_and_unsupported_gpio_block (test_planner.PlannerTests.test_unavailable_reserved_and_unsupported_gpio_block) ... ok
+test_unmapped_pin_and_empty_function_net_coverage (test_planner.PlannerTests.test_unmapped_pin_and_empty_function_net_coverage) ... ok
+test_wrong_model_is_not_fuzzy_matched (test_planner.PlannerTests.test_wrong_model_is_not_fuzzy_matched) ... ok
+test_failure_closes_only_owned_session (test_planner.RunnerTests.test_failure_closes_only_owned_session) ... ok
+test_missing_cli_writes_failure_report (test_planner.RunnerTests.test_missing_cli_writes_failure_report) ... ok
+test_unsupported_input_never_starts_editor (test_planner.RunnerTests.test_unsupported_input_never_starts_editor) ... ok
+test_four_declared_resistors_are_present_in_full_plan_and_contract (test_pulldowns.PulldownTests.test_four_declared_resistors_are_present_in_full_plan_and_contract) ... ok
+test_locked_resistors_preserved_and_codesign_not_silently_accepted (test_pulldowns.PulldownTests.test_locked_resistors_preserved_and_codesign_not_silently_accepted) ... ok
+test_missing_or_crossed_ground_and_extra_parts_block (test_pulldowns.PulldownTests.test_missing_or_crossed_ground_and_extra_parts_block) ... ok
+test_wrong_value_and_missing_current_budget_block (test_pulldowns.PulldownTests.test_wrong_value_and_missing_current_budget_block) ... ok
+test_choice_is_saved_with_readable_comparison_and_next_steps (test_recommendations.ChoiceCliTests.test_choice_is_saved_with_readable_comparison_and_next_steps) ... ok
+test_plan_choice_requires_request_and_still_enforces_recipe_gate (test_recommendations.ChoiceCliTests.test_plan_choice_requires_request_and_still_enforces_recipe_gate) ... ok
+test_capacity_growth_is_explained_as_a_real_alternative (test_recommendations.RecommendationTests.test_capacity_growth_is_explained_as_a_real_alternative) ... ok
+test_existing_recipe_never_biases_primary_and_backups_all_satisfy_constraints (test_recommendations.RecommendationTests.test_existing_recipe_never_biases_primary_and_backups_all_satisfy_constraints) ... ok
+test_historical_evidence_is_scoped_and_never_marks_current_project_passed (test_recommendations.RecommendationTests.test_historical_evidence_is_scoped_and_never_marks_current_project_passed) ... ok
+test_missing_or_mismatched_history_does_not_gate_datasheet_recommendation (test_recommendations.RecommendationTests.test_missing_or_mismatched_history_does_not_gate_datasheet_recommendation) ... ok
+test_price_comparison_is_backed_by_quotes_and_pending_evidence_has_no_primary (test_recommendations.RecommendationTests.test_price_comparison_is_backed_by_quotes_and_pending_evidence_has_no_primary) ... ok
+test_tie_has_no_arbitrary_primary_and_explicit_choice_resolves_question (test_recommendations.RecommendationTests.test_tie_has_no_arbitrary_primary_and_explicit_choice_resolves_question) ... ok
+test_untested_parts_can_be_recommended_and_selected (test_recommendations.RecommendationTests.test_untested_parts_can_be_recommended_and_selected) ... ok
+test_user_can_choose_feasible_part_beyond_shortlist_but_cannot_override_hard_constraints (test_recommendations.RecommendationTests.test_user_can_choose_feasible_part_beyond_shortlist_but_cannot_override_hard_constraints) ... ok
+test_custom_uart_pins_conflict_with_fixed_board (test_reference_console.ReferenceConsoleTests.test_custom_uart_pins_conflict_with_fixed_board) ... ok
+test_default_flash_profile_is_not_replaced_by_prior_firmware_config (test_reference_console.ReferenceConsoleTests.test_default_flash_profile_is_not_replaced_by_prior_firmware_config) ... ok
+test_original_source_and_hardware_only_reference_case (test_reference_console.ReferenceConsoleTests.test_original_source_and_hardware_only_reference_case) ... ok
+test_reference_byte_change_in_scratch_copy_is_detected (test_reference_console.ReferenceConsoleTests.test_reference_byte_change_in_scratch_copy_is_detected) ... ok
+test_reference_modification_permission_cannot_be_dropped (test_reference_console.ReferenceConsoleTests.test_reference_modification_permission_cannot_be_dropped) ... ok
+test_usb_profile_is_not_silently_substituted_with_uart (test_reference_console.ReferenceConsoleTests.test_usb_profile_is_not_silently_substituted_with_uart) ... ok
+test_actual_sdk_from_previous_no_console_case_is_rejected (test_reference_console_adapt.ReferenceAdaptTests.test_actual_sdk_from_previous_no_console_case_is_rejected) ... ok
+test_binary_byte_change_in_scratch_copy_is_detected (test_reference_console_adapt.ReferenceAdaptTests.test_binary_byte_change_in_scratch_copy_is_detected) ... ok
+test_changed_pin_in_delivery_copy_is_detected (test_reference_console_adapt.ReferenceAdaptTests.test_changed_pin_in_delivery_copy_is_detected) ... ok
+test_original_upstream_byte_change_in_scratch_copy_is_detected (test_reference_console_adapt.ReferenceAdaptTests.test_original_upstream_byte_change_in_scratch_copy_is_detected) ... ok
+test_real_adaptation_artifacts_and_original_reference (test_reference_console_adapt.ReferenceAdaptTests.test_real_adaptation_artifacts_and_original_reference) ... ok
+test_reference_permission_cannot_be_inherited_from_previous_readonly_case (test_reference_console_adapt.ReferenceAdaptTests.test_reference_permission_cannot_be_inherited_from_previous_readonly_case) ... ok
+test_cache_is_keyed_by_model_profile_and_cli_and_requires_real_completion (test_runtime_match.CacheTests.test_cache_is_keyed_by_model_profile_and_cli_and_requires_real_completion) ... ok
+test_antenna_and_r16v_variants_are_not_inferred_from_name_similarity (test_runtime_match.FamilyPlanTests.test_antenna_and_r16v_variants_are_not_inferred_from_name_similarity) ... ok
+test_live_resolution_materializes_the_selected_identity_without_modifying_input (test_runtime_match.FamilyPlanTests.test_live_resolution_materializes_the_selected_identity_without_modifying_input) ... ok
+test_single_family_rule_plans_all_nine_ordering_variants_without_cad_locators (test_runtime_match.FamilyPlanTests.test_single_family_rule_plans_all_nine_ordering_variants_without_cad_locators) ... ok
+test_wrong_runtime_model_supplier_library_association_and_pin_map_block (test_runtime_match.FamilyPlanTests.test_wrong_runtime_model_supplier_library_association_and_pin_map_block) ... ok
+test_blocked_handoff_does_not_export_design_or_replace_existing_results (test_selection.SelectionCliTests.test_blocked_handoff_does_not_export_design_or_replace_existing_results) ... ok
+test_select_and_plan_keep_real_selection_evidence (test_selection.SelectionCliTests.test_select_and_plan_keep_real_selection_evidence) ... ok
+test_all_published_cases (test_selection.SelectionTests.test_all_published_cases) ... ok
+test_bad_selection_cannot_start_editor (test_selection.SelectionTests.test_bad_selection_cannot_start_editor) ... ok
+test_budget_and_stock_rejections_use_quote_not_memory (test_selection.SelectionTests.test_budget_and_stock_rejections_use_quote_not_memory) ... ok
+test_catalog_ordering_strings_have_official_evidence (test_selection.SelectionTests.test_catalog_ordering_strings_have_official_evidence) ... ok
+test_classic_r2_reserves_gpio16 (test_selection.SelectionTests.test_classic_r2_reserves_gpio16) ... ok
+test_equal_candidates_require_a_choice_instead_of_alphabetic_bias (test_selection.SelectionTests.test_equal_candidates_require_a_choice_instead_of_alphabetic_bias) ... ok
+test_exact_model_does_not_fallback_even_if_a_better_supported_recipe_exists (test_selection.SelectionTests.test_exact_model_does_not_fallback_even_if_a_better_supported_recipe_exists) ... ok
+test_gpio_psram_input_only_and_straps_are_distinct (test_selection.SelectionTests.test_gpio_psram_input_only_and_straps_are_distinct) ... ok
+test_handoff_checks_model_pin_direction_supply_and_generation_support (test_selection.SelectionTests.test_handoff_checks_model_pin_direction_supply_and_generation_support) ... ok
+test_hard_temperature_supply_and_size_constraints (test_selection.SelectionTests.test_hard_temperature_supply_and_size_constraints) ... ok
+test_input_is_not_mutated (test_selection.SelectionTests.test_input_is_not_mutated) ... ok
+test_malformed_values_produce_reports_without_crashes (test_selection.SelectionTests.test_malformed_values_produce_reports_without_crashes) ... ok
+test_price_requires_complete_current_quantity_specific_quotes (test_selection.SelectionTests.test_price_requires_complete_current_quantity_specific_quotes) ... ok
+test_unknown_proposed_and_fabricated_evidence_block (test_selection.SelectionTests.test_unknown_proposed_and_fabricated_evidence_block) ... ok
+test_usb_serial_is_not_usb_otg_and_fixed_pins_conflict (test_selection.SelectionTests.test_usb_serial_is_not_usb_otg_and_fixed_pins_conflict) ... ok
+test_adapted_console_preserves_upstream_config_license_and_local_components (test_skill_package.SkillPackageTests.test_adapted_console_preserves_upstream_config_license_and_local_components) ... ok
+test_bundled_runtime_and_relative_outputs_work_outside_checkout (test_skill_package.SkillPackageTests.test_bundled_runtime_and_relative_outputs_work_outside_checkout) ... ok
+test_codesign_sources_and_pulldown_plan_are_portable_without_build_cache (test_skill_package.SkillPackageTests.test_codesign_sources_and_pulldown_plan_are_portable_without_build_cache) ... ok
+test_failure_codes_and_no_overwrite_are_preserved (test_skill_package.SkillPackageTests.test_failure_codes_and_no_overwrite_are_preserved) ... ok
+test_manifest_and_zip_preserve_source_and_historical_bytes (test_skill_package.SkillPackageTests.test_manifest_and_zip_preserve_source_and_historical_bytes) ... ok
+test_mixed_pcb_recipe_and_config_repair_are_portable (test_skill_package.SkillPackageTests.test_mixed_pcb_recipe_and_config_repair_are_portable) ... ok
+test_reference_source_does_not_force_firmware_output_in_portable_case (test_skill_package.SkillPackageTests.test_reference_source_does_not_force_firmware_output_in_portable_case) ... ok
+test_revision_gate_and_shared_header_work_outside_checkout (test_skill_package.SkillPackageTests.test_revision_gate_and_shared_header_work_outside_checkout) ... ok
+test_source_bridge_locates_checkout (test_skill_package.SkillPackageTests.test_source_bridge_locates_checkout) ... ok
+test_v02_reference_only_hardware_survives_portable_validation (test_skill_package.SkillPackageTests.test_v02_reference_only_hardware_survives_portable_validation) ... ok
+test_blocked_and_invalid_never_export_design_artifacts (test_spec.CliTests.test_blocked_and_invalid_never_export_design_artifacts) ... ok
+test_existing_output_refused_and_csv_formulas_escaped (test_spec.CliTests.test_existing_output_refused_and_csv_formulas_escaped) ... ok
+test_success_exports_consistent_contract_and_interfaces (test_spec.CliTests.test_success_exports_consistent_contract_and_interfaces) ... ok
+test_binding_errors_and_missing_interfaces (test_spec.SpecTests.test_binding_errors_and_missing_interfaces) ... ok
+test_codesign_accepts_no_reference_and_keeps_other_checks_not_run (test_spec.SpecTests.test_codesign_accepts_no_reference_and_keeps_other_checks_not_run) ... ok
+test_driver_and_signal_voltage_conflicts_are_detected (test_spec.SpecTests.test_driver_and_signal_voltage_conflicts_are_detected) ... ok
+test_fact_provenance_and_fixture_separation (test_spec.SpecTests.test_fact_provenance_and_fixture_separation) ... ok
+test_hardware_only_and_adapt_modes_have_distinct_requirements (test_spec.SpecTests.test_hardware_only_and_adapt_modes_have_distinct_requirements) ... ok
+test_malformed_values_and_unknown_keys_do_not_crash (test_spec.SpecTests.test_malformed_values_and_unknown_keys_do_not_crash) ... ok
+test_pin_reuse_and_physical_aliases_are_detected (test_spec.SpecTests.test_pin_reuse_and_physical_aliases_are_detected) ... ok
+test_power_and_resource_budgets (test_spec.SpecTests.test_power_and_resource_budgets) ... ok
+test_read_spec_rejects_duplicate_json_keys_and_nonfinite_numbers (test_spec.SpecTests.test_read_spec_rejects_duplicate_json_keys_and_nonfinite_numbers) ... ok
+test_reference_duplicates_and_function_scope (test_spec.SpecTests.test_reference_duplicates_and_function_scope) ... ok
+test_supply_range_checked_without_explicit_power_pins (test_spec.SpecTests.test_supply_range_checked_without_explicit_power_pins) ... ok
+test_unknown_and_proposed_facts_block_without_fabricated_values (test_spec.SpecTests.test_unknown_and_proposed_facts_block_without_fabricated_values) ... ok
+test_adapt_can_deliver_only_hardware_and_unspecified_is_not_a_grant (test_workflow_spec.WorkflowSpecTests.test_adapt_can_deliver_only_hardware_and_unspecified_is_not_a_grant) ... ok
+test_cli_exports_reference_and_interface_without_creating_firmware (test_workflow_spec.WorkflowSpecTests.test_cli_exports_reference_and_interface_without_creating_firmware) ... ok
+test_four_combinations_preserve_choices_without_claiming_execution (test_workflow_spec.WorkflowSpecTests.test_four_combinations_preserve_choices_without_claiming_execution) ... ok
+test_hardware_planner_keeps_reference_and_locks_without_broadening_scope (test_workflow_spec.WorkflowSpecTests.test_hardware_planner_keeps_reference_and_locks_without_broadening_scope) ... ok
+test_mode_and_output_conflicts_are_rejected (test_workflow_spec.WorkflowSpecTests.test_mode_and_output_conflicts_are_rejected) ... ok
+test_no_implicit_schema_migration_or_permission_default (test_workflow_spec.WorkflowSpecTests.test_no_implicit_schema_migration_or_permission_default) ... ok
+test_reference_and_permission_consistency (test_workflow_spec.WorkflowSpecTests.test_reference_and_permission_consistency) ... ok
+test_shared_bindings_still_checked_without_firmware_delivery (test_workflow_spec.WorkflowSpecTests.test_shared_bindings_still_checked_without_firmware_delivery) ... ok
+test_three_entries_and_locked_hardware_references (test_workflow_spec.WorkflowSpecTests.test_three_entries_and_locked_hardware_references) ... ok
+test_unresolved_delivery_blocks_and_boolean_is_strict (test_workflow_spec.WorkflowSpecTests.test_unresolved_delivery_blocks_and_boolean_is_strict) ... ok
+
+----------------------------------------------------------------------
+Ran 156 tests in 65.333s
+
+OK

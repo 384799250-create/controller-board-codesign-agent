@@ -1,0 +1,46 @@
+{
+  "status": "nominal_carrier_geometry_checked_factory_review_required",
+  "panel_mm": [
+    80,
+    88
+  ],
+  "boards_per_carrier": 1,
+  "product_mm": [
+    50.8,
+    45.72
+  ],
+  "translation_mm": [
+    14.6,
+    39.94
+  ],
+  "rotation_degrees": 0,
+  "mirror": false,
+  "material_connected": true,
+  "tabs": 6,
+  "carrier_fiducials": 3,
+  "npth_tooling_holes": 4,
+  "preserved_pth_holes": 70,
+  "preserved_components": 13,
+  "smd": 10,
+  "tht": 3,
+  "product_layer_symmetric_difference_mm2": {
+    "Gerber_TopLayer.GTL": 0.0,
+    "Gerber_BottomLayer.GBL": 0.0,
+    "Gerber_TopSilkscreenLayer.GTO": 0.0,
+    "Gerber_BottomSilkscreenLayer.GBO": 0.0,
+    "Gerber_TopSolderMaskLayer.GTS": 7.16117976705577e-13,
+    "Gerber_BottomSolderMaskLayer.GBS": 6.888451104431035e-14,
+    "Gerber_TopPasteMaskLayer.GTP": 5.85268509212808e-13
+  },
+  "added_material_to_antenna_nominal_mm": 15.918036599999994,
+  "antenna_conservative_clear_rectangle_no_added_material": true,
+  "fiducial_min_edge_distance_mm": 4.0,
+  "original_fabrication_sha256": "d03260ce6c8e5278da7c937b33f55f6f663fc2f841a8fb31da8aef517ae48be0",
+  "eda_panel_project": "not_created; independent CAM proposal only",
+  "eda_drc_for_carrier": "not_run",
+  "factory_cutter_compensation_internal_radii": "not_approved; nominal outline only",
+  "factory_fixture_and_final_depanel": "not_approved",
+  "factory_dfm": "not_run",
+  "physical_test": "not_run",
+  "manufacturing_release": false
+}

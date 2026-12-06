@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "examples/behavior/mixed-controller/manufacturing/prepare_panel.py",
+    "--source",
+    "artifacts/behavior/2026-12-06-mixed-controller",
+    "--plan",
+    "examples/behavior/mixed-controller/manufacturing/panel-plan.json",
+    "--output",
+    "artifacts/behavior/2026-12-06-jlc-panel/carrier-review"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T12:44:23.921631+00:00",
+  "environment_overrides": {
+    "PATH_prefix": "D:/Embedded/software/RedPanda-Cpp/mingw64/bin"
+  },
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "507fdec78fb4b3db5006f027a8db4a7b67fdc48650d20387d249ee4701cdc760",
+  "exit_code": 1,
+  "ended_at": "2026-12-06T12:44:35.947548+00:00"
+}

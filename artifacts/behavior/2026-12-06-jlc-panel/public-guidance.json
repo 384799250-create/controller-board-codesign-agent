@@ -1,0 +1,55 @@
+{
+  "kind": "actual_public_browser_selected_field_transcription",
+  "observed_date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "sources": [
+    {
+      "url": "https://www.jlc.com/portal/q7i62681.html",
+      "title": "工艺边设计规范",
+      "page_date": "2026-08-14 09:35:00",
+      "selected_facts": [
+        "标准型SMT订单必须设置工艺边",
+        "工艺边宽度标准5–8mm，最小3mm为极限值且不建议",
+        "需Mark点和定位孔（一般2mm直径，4个）",
+        "建议覆铜，铜皮离定位孔和光学点开窗0.5mm以上",
+        "工艺边上无器件伸出；应设置在长边方向",
+        "外框建议R1–R2圆角"
+      ]
+    },
+    {
+      "url": "https://www.jlc.com/portal/q7i62691.html",
+      "title": "MARK点 (光学定位点) 的设置",
+      "page_date": "2026-08-14 10:00:00",
+      "selected_facts": [
+        "至少3个Mark点，呈L形对角分布，关于中心不对称",
+        "铜箔直径1.0mm，阻焊开窗直径2.0mm",
+        "Mark点周围3mm范围无图形/走线/丝印干扰",
+        "Mark中心到板边>=3.85mm",
+        "表面裸露无氧化；需工厂识别"
+      ]
+    },
+    {
+      "url": "https://www.jlc.com/portal/server_guide_4087.html",
+      "title": "设计优化:提供拼板参照图注意事项",
+      "page_updated": "2026-09-30 16:34",
+      "selected_facts": [
+        "可自行拼板或选择嘉立创代拼板，主要方式为V割/邮票孔",
+        "标准型SMT缺工艺边或小于5mm时，会补加/加宽5mm并加光点和定位孔，不再通知客户",
+        "工程发现连接不良、锣坏光点或定位孔时，可能调整连接位/光点/孔位置，不再通知客户",
+        "仅有图片无法读出详细尺寸时由工厂自行选位置，严格位置要求应在文件中定义",
+        "生产稿必须由客户仔细确认；代拼板并不保证发现全部不合理情况"
+      ]
+    }
+  ],
+  "prior_standard_service_source": "artifacts/behavior/2026-12-06-jlc-bom/sources/standard-smt-observations.json",
+  "current_case_decisions": {
+    "carrier_size_mm": [80, 88],
+    "rail_width_mm": 8,
+    "outer_radius_mm": 2,
+    "fiducial_centers_edge_distance_mm": 4,
+    "fiducial_clear_radius_mm": 3.5,
+    "solid_router_tabs": "Agent proposal for this antenna/copper geometry; not a quoted standard JLC option or factory agreement",
+    "factory_cutter_and_fixture_approval": "not_run",
+    "production_drawing_and_coordinate_reconciliation": "required before release; not_run"
+  }
+}

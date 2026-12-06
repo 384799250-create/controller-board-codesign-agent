@@ -1,5 +1,15 @@
 # 打样前工艺复核与送厂准备
 
+## 嘉立创标准型载框增量
+
+已有BOM账户匹配通过；独立载框提案见docs/verification/2026-12-06-jlc-panel.md。prepare_panel.py读取本例准确原制造包和panel-plan.json，生成80×88mm的1-up载框名义CAM/13器件平移坐标，并逐层核查原图和70孔保持。例：
+
+```powershell
+python examples/behavior/mixed-controller/manufacturing/prepare_panel.py --source artifacts/behavior/2026-12-06-mixed-controller --plan examples/behavior/mixed-controller/manufacturing/panel-plan.json --output <新的载框输出目录>
+```
+
+加--verify-only可检查已存在输出，不覆盖图形。draw_panel.py按同一plan生成SVG/PNG/DXF，需已有Pillow并显式传入--font字体路径。工艺图形不是采购器件，BOM保持原每板13件；载框CPL才使用+14.6/+39.94mm偏移，原单板CPL原样保留。此为工程审阅提案，不是生产放行；没有EDA载框工程/载框DRC或工厂刀具/承托/分板批准，不能直接取代原fabrication.zip。
+
 本补充阶段复用 d581f2f 的混合输入逻辑板，只做实际文件/工艺复核及打样资料准备。原PCB、原固件、已封存Skill0.7与交付ZIP保持原字节。本目录不是通用工厂DFM服务；真实厂家能力、加工公差和装配试产须独立确认。
 
 ## 当前结论

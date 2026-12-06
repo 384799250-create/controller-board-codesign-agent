@@ -1,0 +1,60 @@
+test_current_revision_matches_fresh_hardware_and_build (test_change_sync_case.ChangeCaseTests.test_current_revision_matches_fresh_hardware_and_build) ... ok
+test_previous_binary_cannot_inherit_new_build_success (test_change_sync_case.ChangeCaseTests.test_previous_binary_cannot_inherit_new_build_success) ... ok
+test_previous_header_in_new_source_copy_is_rejected (test_change_sync_case.ChangeCaseTests.test_previous_header_in_new_source_copy_is_rejected) ... ok
+test_previous_interface_csv_is_rejected (test_change_sync_case.ChangeCaseTests.test_previous_interface_csv_is_rejected) ... ok
+test_previous_netlist_in_new_evidence_copy_is_rejected (test_change_sync_case.ChangeCaseTests.test_previous_netlist_in_new_evidence_copy_is_rejected) ... ok
+test_allowed_remap_keeps_locks_and_invalidates_real_checks (test_changes.RevisionTests.test_allowed_remap_keeps_locks_and_invalidates_real_checks) ... ok
+test_candidate_cannot_drop_baseline_lock (test_changes.RevisionTests.test_candidate_cannot_drop_baseline_lock) ... ok
+test_cli_records_raw_input_identity_and_preserves_output (test_changes.RevisionTests.test_cli_records_raw_input_identity_and_preserves_output) ... 规格检查失败：[WinError 183] 当文件已存在时，无法创建该文件。: 'C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp8srxw2mg\\changes'
+ok
+test_deleting_a_locked_part_even_with_valid_new_topology_is_blocked (test_changes.RevisionTests.test_deleting_a_locked_part_even_with_valid_new_topology_is_blocked) ... ok
+test_equal_resolved_model_can_use_a_different_fact_id (test_changes.RevisionTests.test_equal_resolved_model_can_use_a_different_fact_id) ... ok
+test_generation_gate_rejects_before_eda_is_called (test_changes.RevisionTests.test_generation_gate_rejects_before_eda_is_called) ... ok
+test_hardware_only_revision_does_not_schedule_firmware (test_changes.RevisionTests.test_hardware_only_revision_does_not_schedule_firmware) ... ok
+test_invalid_or_legacy_inputs_do_not_silently_migrate (test_changes.RevisionTests.test_invalid_or_legacy_inputs_do_not_silently_migrate) ... ok
+test_model_fact_indirection_cannot_bypass_lock (test_changes.RevisionTests.test_model_fact_indirection_cannot_bypass_lock) ... ok
+test_plan_accepts_valid_baseline_and_records_comparison (test_changes.RevisionTests.test_plan_accepts_valid_baseline_and_records_comparison) ... ok
+test_reordering_records_and_locks_does_not_invalidate_checks (test_changes.RevisionTests.test_reordering_records_and_locks_does_not_invalidate_checks) ... ok
+test_same_model_fact_id_with_changed_value_is_blocked (test_changes.RevisionTests.test_same_model_fact_id_with_changed_value_is_blocked) ... ok
+test_bom_stock_has_only_real_parts_without_header_or_signature (test_jlc_bom.JlcBomTests.test_bom_stock_has_only_real_parts_without_header_or_signature) ... ok
+test_duplicate_cpl_designator_is_rejected (test_jlc_bom.JlcBomTests.test_duplicate_cpl_designator_is_rejected) ... ok
+test_existing_output_is_preserved (test_jlc_bom.JlcBomTests.test_existing_output_is_preserved) ... ok
+test_full_model_and_catalog_footprint_replace_ambiguous_export (test_jlc_bom.JlcBomTests.test_full_model_and_catalog_footprint_replace_ambiguous_export) ... ok
+test_part_suffix_mismatch_is_rejected (test_jlc_bom.JlcBomTests.test_part_suffix_mismatch_is_rejected) ... ok
+test_quantity_does_not_hide_missing_or_duplicate_reference (test_jlc_bom.JlcBomTests.test_quantity_does_not_hide_missing_or_duplicate_reference) ... ok
+test_signed_coordinates_and_rotation_remain_exact (test_jlc_bom.JlcBomTests.test_signed_coordinates_and_rotation_remain_exact) ... ok
+test_units_are_not_relabelled (test_jlc_bom.JlcBomTests.test_units_are_not_relabelled) ... ok
+test_unknown_c_number_is_rejected (test_jlc_bom.JlcBomTests.test_unknown_c_number_is_rejected) ... ok
+test_wrong_c_number_pair_is_rejected (test_jlc_bom.JlcBomTests.test_wrong_c_number_pair_is_rejected) ... ok
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+test_actual_counts_and_coverage (test_manufacturing_review.ManufacturingReviewTests.test_actual_counts_and_coverage) ... ok
+test_actual_geometric_minima (test_manufacturing_review.ManufacturingReviewTests.test_actual_geometric_minima) ... ok
+test_new_mask_opening_over_via_is_detected (test_manufacturing_review.ManufacturingReviewTests.test_new_mask_opening_over_via_is_detected) ... ok
+test_round_rectangle_macro_dimensions (test_manufacturing_review.ManufacturingReviewTests.test_round_rectangle_macro_dimensions) ... ok
+test_unhandled_mask_polarity_is_rejected (test_manufacturing_review.ManufacturingReviewTests.test_unhandled_mask_polarity_is_rejected) ... ok
+test_unknown_macro_is_rejected (test_manufacturing_review.ManufacturingReviewTests.test_unknown_macro_is_rejected) ... ok
+test_duplicate_drill_export (test_mixed_delivery.GerberGeometryTests.test_duplicate_drill_export) ... ok
+test_missing_header_drill (test_mixed_delivery.GerberGeometryTests.test_missing_header_drill) ... ok
+test_missing_top_routes (test_mixed_delivery.GerberGeometryTests.test_missing_top_routes) ... ok
+test_real_copper_connectivity (test_mixed_delivery.GerberGeometryTests.test_real_copper_connectivity) ... ok
+test_shifted_outline (test_mixed_delivery.GerberGeometryTests.test_shifted_outline) ... ok
+test_bad_antenna_placement (test_mixed_delivery.MixedDeliveryTests.test_bad_antenna_placement) ... ok
+test_changed_rules (test_mixed_delivery.MixedDeliveryTests.test_changed_rules) ... ok
+test_channel_order_changed (test_mixed_delivery.MixedDeliveryTests.test_channel_order_changed) ... ok
+test_controller_prelocked (test_mixed_delivery.MixedDeliveryTests.test_controller_prelocked) ... ok
+test_failed_drc_not_hidden_by_passed (test_mixed_delivery.MixedDeliveryTests.test_failed_drc_not_hidden_by_passed) ... ok
+test_incomplete_routing (test_mixed_delivery.MixedDeliveryTests.test_incomplete_routing) ... ok
+test_locked_header_replaced (test_mixed_delivery.MixedDeliveryTests.test_locked_header_replaced) ... ok
+test_real_case (test_mixed_delivery.MixedDeliveryTests.test_real_case) ... ok
+test_source_permission_dropped (test_mixed_delivery.MixedDeliveryTests.test_source_permission_dropped) ... ok
+test_stale_bin (test_mixed_delivery.MixedDeliveryTests.test_stale_bin) ... ok
+test_stale_built_source (test_mixed_delivery.MixedDeliveryTests.test_stale_built_source) ... ok
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)

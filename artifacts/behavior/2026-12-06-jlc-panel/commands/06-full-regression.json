@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T12:47:49.057450+00:00",
+  "environment_overrides": {
+    "PATH_prefix": "D:/Embedded/software/RedPanda-Cpp/mingw64/bin"
+  },
+  "stdout_sha256": "00181a42eb61db76c97ef5e0dbf06502819c635c9cfb0c86c9e38361e3e587a5",
+  "stderr_sha256": "f71fde6eec03329a232e2a6373b2828d4e978fadba691676fbca7d5462322412",
+  "exit_code": 4294967295,
+  "ended_at": "2026-12-06T12:49:15.843012+00:00"
+}

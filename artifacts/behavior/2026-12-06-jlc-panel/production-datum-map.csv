@@ -1,0 +1,11 @@
+Reference,Carrier X mm,Carrier Y mm,View
+NATIVE_ORIGIN_IN_CARRIER,14.60000,39.94000,Top; no mirror; no rotation
+U1_CENTER,40.00000,47.56000,Top; no mirror; no rotation
+U1_PHYSICAL_PAD_1,31.24970,56.45508,Top; no mirror; no rotation
+F1,4.00000,4.00000,Top; no mirror; no rotation
+F2,76.00000,4.00000,Top; no mirror; no rotation
+F3,4.00000,84.00000,Top; no mirror; no rotation
+H1,4.00000,16.00000,Top; no mirror; no rotation
+H2,76.00000,16.00000,Top; no mirror; no rotation
+H3,4.00000,72.00000,Top; no mirror; no rotation
+H4,76.00000,72.00000,Top; no mirror; no rotation

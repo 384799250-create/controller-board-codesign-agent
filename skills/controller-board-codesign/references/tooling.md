@@ -56,6 +56,8 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 
 ## 混合输入与PCB制造
 
+制造案例另有manufacturing/prepare_panel.py与panel-plan.json：从准确原fabrication.zip/坐标生成并独立核对本例1-up载框名义CAM，需已有shapely；draw_panel.py另需Pillow和明确字体生成SVG/PNG/毫米DXF。不是EDA自动拼板命令，不支持任意旋转/镜像/多联板。完整历史原制造包另在仓库/案例交付包中，便携Skill不含该大工程；读取runtime/docs/verification/2026-12-06-jlc-panel.md了解实际范围与未批准项。输入必须匹配原例哈希；其他产品须按其机械、电气和工厂条件重新设计。
+
 按runtime/docs/pcb-delivery.md继续要求的PCB/制造深度。runtime/examples/behavior/mixed-controller包含只锁定排针后实际推荐N8R8、总/子契约、适配固件和PCB JS/验收参考；它是宿主自拟基准，非已购实物或独立盲测。verify.py需完整案例证据；pcb/verify_gerber.py需shapely及实际Gerber/焊盘回读，独立构造铜连通图、检查孔注册与网间隔离，不只看passed标志。
 
 本例真实PCB 13器件/10网、58过孔/12排针孔、两层DRC完整通过、格式0错误/0警告/1跨文档info，保存重开与制造导出/独立几何检查已执行。参考源码12文件保持不变；新固件8MiB/QIO运行配置、80MHz Octal PSRAM已构建，ROM头DIO与运行QIO须分别记录。
