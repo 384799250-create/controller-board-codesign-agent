@@ -1,0 +1,208 @@
+{
+  "kind": "actual_authenticated_browser_dom_transcription",
+  "recorded_at": "2026-12-06T12:31:54.472754+00:00",
+  "observed_date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "entry": "https://www.jlc-smt.com/bom",
+  "result_page": "https://member.jlc.com/center/smt/home/component/bom-stock/",
+  "privacy": "Account identifiers, access IDs, tracking parameters and authentication data excluded",
+  "board_count": 2,
+  "board_count_purpose": "Minimum offered by site, only for matching validation; no manufacturing quantity commitment",
+  "attempts": [
+    {
+      "file": "prepared/bom-all.csv",
+      "encoding": "UTF-8 with signature",
+      "header": true,
+      "all_rows": 7,
+      "matched_real_skus": 6,
+      "unmatched_rows": 1,
+      "unmatched_model": "U+FEFF followed by Comment",
+      "unmatched_reference": "DESIGNATOR",
+      "sha256": "c0a1a7d3cbf56d02b43b9636ba8a76fc2bd03815073af1269322c2eba0a0d77e"
+    },
+    {
+      "file": "candidate-utf8-no-bom.csv",
+      "encoding": "UTF-8 without signature",
+      "header": true,
+      "all_rows": 7,
+      "matched_real_skus": 6,
+      "unmatched_rows": 1,
+      "unmatched_model": "Comment",
+      "unmatched_reference": "DESIGNATOR",
+      "sha256": "a1f684fba4cb954df33ff89cd6fba59e1e2d4d3dec90698f1c11f0ad43e669aa"
+    },
+    {
+      "file": "prepared-stock-entry/bom-stock-all.csv",
+      "encoding": "UTF-8 without signature",
+      "header": false,
+      "all_rows": 6,
+      "matched_real_skus": 6,
+      "unmatched_rows": 0,
+      "sha256": "6cdc2b89657bcb6ca77117afa123e6b3a9f7e5f0310f218de8e592f8c4963a99"
+    }
+  ],
+  "tabs": {
+    "all": 6,
+    "spot": 6,
+    "unmatched": 0,
+    "mail": 0,
+    "order_goods": 0,
+    "not_placed": 0
+  },
+  "items": [
+    {
+      "model": "CL10A105KB8NNNC",
+      "code": "C15849",
+      "package": "0603",
+      "designators": [
+        "C3"
+      ],
+      "library": "基础库",
+      "stock": 10840893,
+      "unit_price_cny": "0.0529",
+      "prepared_quantity": 20,
+      "subtotal_cny": "1.06",
+      "original_model": "CL10A105KB8NNNC",
+      "original_package": "0603",
+      "quantity_per_board": 1,
+      "matching": "系统匹配",
+      "channel": "现货",
+      "cart_quantity": 0
+    },
+    {
+      "model": "CL21A106KAYNNNE",
+      "code": "C15850",
+      "package": "0805",
+      "designators": [
+        "C1"
+      ],
+      "library": "基础库",
+      "stock": 7254033,
+      "unit_price_cny": "0.135",
+      "prepared_quantity": 20,
+      "subtotal_cny": "2.70",
+      "original_model": "CL21A106KAYNNNE",
+      "original_package": "0805",
+      "quantity_per_board": 1,
+      "matching": "系统匹配",
+      "channel": "现货",
+      "cart_quantity": 0
+    },
+    {
+      "model": "0603WAF1002T5E",
+      "code": "C25804",
+      "package": "0603",
+      "designators": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "library": "基础库",
+      "stock": 39348090,
+      "unit_price_cny": "0.0101",
+      "prepared_quantity": 22,
+      "subtotal_cny": "0.22",
+      "original_model": "0603WAF1002T5E",
+      "original_package": "0603",
+      "quantity_per_board": 6,
+      "matching": "系统匹配",
+      "channel": "现货",
+      "cart_quantity": 0
+    },
+    {
+      "model": "PZ254V-11-04P",
+      "code": "C492403",
+      "package": "插件,P=2.54mm",
+      "designators": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "library": "扩展库",
+      "stock": 67841,
+      "unit_price_cny": "0.157",
+      "prepared_quantity": 7,
+      "subtotal_cny": "1.10",
+      "original_model": "PZ254V-11-04P",
+      "original_package": "插件,P=2.54mm",
+      "quantity_per_board": 3,
+      "matching": "系统匹配",
+      "channel": "现货",
+      "cart_quantity": 0
+    },
+    {
+      "model": "CC0603KRX7R9BB104",
+      "code": "C14663",
+      "package": "0603",
+      "designators": [
+        "C2"
+      ],
+      "library": "基础库",
+      "stock": 15184866,
+      "unit_price_cny": "0.0311",
+      "prepared_quantity": 20,
+      "subtotal_cny": "0.62",
+      "original_model": "CC0603KRX7R9BB104",
+      "original_package": "0603",
+      "quantity_per_board": 1,
+      "matching": "系统匹配",
+      "channel": "现货",
+      "cart_quantity": 0
+    },
+    {
+      "model": "ESP32-S3-WROOM-1-N8R8",
+      "code": "C2913201",
+      "package": "SMD,25.5x18mm",
+      "designators": [
+        "U1"
+      ],
+      "library": "扩展库",
+      "stock": 8932,
+      "unit_price_cny": "30.82",
+      "prepared_quantity": 2,
+      "subtotal_cny": "61.64",
+      "original_model": "ESP32-S3-WROOM-1-N8R8",
+      "original_package": "SMD,25.5x18mm",
+      "quantity_per_board": 1,
+      "matching": "系统匹配",
+      "channel": "现货",
+      "cart_quantity": 0
+    }
+  ],
+  "expanded_resistor_designators": "R1,R2,R3,R4,R5,R6",
+  "quantity_tooltips": {
+    "C25804": "6个位号 * 贴2片 + 10个损耗 = 22PCS",
+    "C492403": "3个位号 * 贴2片 + 1个损耗 = 7PCS",
+    "C15850": "1个位号 * 贴2片 + 10个损耗 = 12PCS，不够最小贴装20PCS，按20PCS算。"
+  },
+  "estimates": {
+    "bom_parts_cny": "67.34",
+    "standard_smt_cny": "331.08",
+    "standard_smt_per_board_cny": "165.54",
+    "lead_time_display": "4天",
+    "meaning": "Transient website estimates; do not add estimates together without fee-scope review; not factory approval or confirmed order quote"
+  },
+  "downloads": {
+    "official_template": "Click produced no captured download; 20000ms event timeout",
+    "matched_bom_export": "Click produced no captured download; 15000ms event timeout",
+    "evidence_method": "Selected-field DOM transcription; not a claimed official downloaded file"
+  },
+  "cloud_state": {
+    "bom_matching_drafts_created": 3,
+    "original_failed_drafts": "Retained in account; no deletion or fake not-placed marking",
+    "cart": "not_modified; all six rows showed zero",
+    "orders": "not_created",
+    "stock_reservation": "not_run",
+    "payment": "not_run"
+  },
+  "limits": [
+    "BOM-stock matching only; SMT-order/CPL parsing not tested",
+    "THT part matching does not establish factory soldering service",
+    "Standard SMT processing panel/rails/MARK and antenna handling pending",
+    "D01 finished holes, D02 stencil/thermal vias, D03 panel, D04 rotation/assembly review unresolved",
+    "No physical test"
+  ]
+}

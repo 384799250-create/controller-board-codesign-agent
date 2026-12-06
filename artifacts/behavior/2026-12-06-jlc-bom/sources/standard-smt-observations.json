@@ -1,0 +1,24 @@
+{
+  "url": "https://www.jlc.com/portal/server_guide_30669.html",
+  "title": "SMT产品类型 分类说明",
+  "page_updated": "2026-08-31 11:02",
+  "observed_on": "2026-12-06 Asia/Shanghai",
+  "source": "Actual visible official browser text",
+  "economy": {
+    "reflow_temperature_c": "255 +/- 5",
+    "does_not_support": "Moisture-sensitive parts, among other listed restrictions"
+  },
+  "standard": {
+    "reflow_temperature_c": "240 +/- 5",
+    "processing_dimensions": "greater than 7 x 7 cm",
+    "required": "process rails and MARK fiducials"
+  },
+  "case_implications": [
+    "C2913201 is marked standard-only in the public SMT catalog",
+    "Module MSL3 and recommended source reflow also require process review; do not default to economy",
+    "Current 50.8 x 45.72 mm single PCB without fiducials/rails requires a supplier-approved processing panel/fixture solution",
+    "Product outline and antenna keepout remain fixed; panel design has not been created or approved"
+  ],
+  "authenticated_bom_match": "not_run",
+  "supplier_dfm": "not_run"
+}

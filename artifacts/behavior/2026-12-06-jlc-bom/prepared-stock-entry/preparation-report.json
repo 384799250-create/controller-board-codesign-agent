@@ -1,0 +1,140 @@
+{
+  "status": "local_import_files_prepared",
+  "source_files_sha256": {
+    "artifacts\\behavior\\2026-12-06-mixed-controller\\pcb\\release\\bom-utf8.tsv": "ee4f96701aaa236c2cf98c201965dee33aaa349ee117fe99ad5a9b5b58cf0f9f",
+    "artifacts\\behavior\\2026-12-06-mixed-controller\\pcb\\release\\placement-utf8.tsv": "e9c3f272bf700a7eeb8fddefc41e10053f11789a8e60f30862c0f84cc70c993d",
+    "artifacts\\behavior\\2026-12-06-jlc-bom\\catalog-observations.json": "8c4287ce2c3463691535eec0cc6f81bc408d386048a741b089e96dd2cb375b66"
+  },
+  "bom_fields": [
+    "Comment",
+    "Designator",
+    "Footprint",
+    "嘉立创元件编号"
+  ],
+  "quantity_basis": "One PCB; inferred from explicit designators, not quantity ordered",
+  "components_per_board": 13,
+  "smd_components": 10,
+  "tht_components": 3,
+  "recommended_smt_service": "standard",
+  "reason": "At least one selected SMD part is marked standard-only in observed public catalog",
+  "mappings": [
+    {
+      "code": "C15850",
+      "designators": [
+        "C1"
+      ],
+      "quantity_per_board": 1,
+      "original_comment": "10uF",
+      "prepared_comment": "CL21A106KAYNNNE",
+      "original_cad_footprint": "C0805",
+      "prepared_catalog_footprint": "0805",
+      "catalog_observed_at_utc": "2026-12-06T11:46:32.638Z"
+    },
+    {
+      "code": "C14663",
+      "designators": [
+        "C2"
+      ],
+      "quantity_per_board": 1,
+      "original_comment": "100nF",
+      "prepared_comment": "CC0603KRX7R9BB104",
+      "original_cad_footprint": "C0603",
+      "prepared_catalog_footprint": "0603",
+      "catalog_observed_at_utc": "2026-12-06T11:46:33.735Z"
+    },
+    {
+      "code": "C15849",
+      "designators": [
+        "C3"
+      ],
+      "quantity_per_board": 1,
+      "original_comment": "1uF",
+      "prepared_comment": "CL10A105KB8NNNC",
+      "original_cad_footprint": "C0603",
+      "prepared_catalog_footprint": "0603",
+      "catalog_observed_at_utc": "2026-12-06T11:47:51.653Z"
+    },
+    {
+      "code": "C492403",
+      "designators": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "quantity_per_board": 3,
+      "original_comment": "PZ254V-11-04P",
+      "prepared_comment": "PZ254V-11-04P",
+      "original_cad_footprint": "HDR-TH_4P-P2.54-V-M",
+      "prepared_catalog_footprint": "插件,P=2.54mm",
+      "catalog_observed_at_utc": "2026-12-06T11:46:32.139Z"
+    },
+    {
+      "code": "C25804",
+      "designators": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "quantity_per_board": 6,
+      "original_comment": "10kΩ",
+      "prepared_comment": "0603WAF1002T5E",
+      "original_cad_footprint": "R0603",
+      "prepared_catalog_footprint": "0603",
+      "catalog_observed_at_utc": "2026-12-06T11:46:35.710Z"
+    },
+    {
+      "code": "C2913201",
+      "designators": [
+        "U1"
+      ],
+      "quantity_per_board": 1,
+      "original_comment": "2.4GHz",
+      "prepared_comment": "ESP32-S3-WROOM-1-N8R8",
+      "original_cad_footprint": "WIRELM-SMD_ESP32-S3-WROOM-1",
+      "prepared_catalog_footprint": "SMD,25.5x18mm",
+      "catalog_observed_at_utc": "2026-12-06T11:44:54.524Z"
+    }
+  ],
+  "checks": {
+    "local_model_c_number_pairing": "passed",
+    "local_bom_cpl_designator_pairing": "passed",
+    "coordinates": "mm; signed coordinates and rotations retained; no origin translation",
+    "public_catalog": "recorded exact match; stock/price can change",
+    "official_template_download": "blocked_by_login; CSV follows visible official guide",
+    "authenticated_upload": "not_run",
+    "online_bom_match": "not_run",
+    "placement_preview": "not_run",
+    "supplier_dfm": "not_run",
+    "orders": "not_run",
+    "physical_test": "not_run"
+  },
+  "output_files_sha256": {
+    "bom-all.csv": "c0a1a7d3cbf56d02b43b9636ba8a76fc2bd03815073af1269322c2eba0a0d77e",
+    "bom-smd.csv": "60321619c3bebbe11a24d56d01e2aeb0c3d7d09e5fe72312d9e6e5b9f5074ab3",
+    "bom-stock-all.csv": "6cdc2b89657bcb6ca77117afa123e6b3a9f7e5f0310f218de8e592f8c4963a99",
+    "bom-stock-smd.csv": "1e83958d7826b41903c81801d691577198147e933e46c2aa288255c84961644a",
+    "bom-stock-tht.csv": "0c88d4cbe2bc0c8de3faefa1eb2a124d1cc89c2fc5711096cd9f13ba9ed6bc0c",
+    "bom-tht.csv": "3388ef81ae9599dd0173e329a72ce59d93db09a44e280f7b953c47ad874dd940",
+    "placement-smd.csv": "b321eaed894571d83440c45fbbe5c76077be7bedc490e753c0f91000eca8c4f2",
+    "placement-tht.csv": "edd0b6e9c497623d6d01feccc9235bf7f1f9d59de64f61284a2a1559ba26159c"
+  },
+  "bom_stock_import": {
+    "files": [
+      "bom-stock-all.csv",
+      "bom-stock-smd.csv",
+      "bom-stock-tht.csv"
+    ],
+    "header": false,
+    "encoding": "UTF-8 without signature",
+    "column_order": [
+      "Comment",
+      "Designator",
+      "Footprint",
+      "嘉立创元件编号"
+    ],
+    "scope": "JLC BOM-stock entry only; verify all rows after import; labeled bom-*.csv retained for review"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "updated_at": "2026-12-06T12:33:50.811751+00:00",
+  "status": "bom_stock_matching_verified; manufacturing_not_released",
+  "online_bom_upload": "actual",
+  "online_bom_match": "6 exact SKUs; 13 designators per board; 6 spot/0 unmatched",
+  "verified_file": "final-imports/bom-stock-all.csv",
+  "verified_file_sha256": "6cdc2b89657bcb6ca77117afa123e6b3a9f7e5f0310f218de8e592f8c4963a99",
+  "format_scope": "Headerless UTF-8 without signature for BOM-stock entry; not a universal SMT order format",
+  "local_tests": 146,
+  "adapter_tests": 10,
+  "skill_structure": "passed",
+  "source_pcb_firmware_hashes": "unchanged; original context hashes checked",
+  "installed_skill": {
+    "version": "0.7",
+    "files_verified": 227,
+    "status": "unchanged"
+  },
+  "historical_ready_zip": "unchanged",
+  "cloud_bom_drafts": 3,
+  "cart": "not_modified",
+  "orders": "not_created",
+  "payment": "not_run",
+  "official_downloads": "not captured; see authenticated-matching.json",
+  "cpl_preview": "not_run",
+  "factory_dfm": "not_run",
+  "processing_panel": "not designed/approved",
+  "physical_test": "not_run",
+  "next_step": "Standard SMT processing panel/rails/MARK with antenna handling, then CPL orientation and JLC D01-D04 engineering review"
+}

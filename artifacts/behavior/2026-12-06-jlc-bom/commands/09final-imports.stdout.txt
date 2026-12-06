@@ -1,0 +1,20 @@
+{
+  "status": "local_import_files_prepared",
+  "components_per_board": 13,
+  "smd_components": 10,
+  "tht_components": 3,
+  "recommended_smt_service": "standard",
+  "checks": {
+    "local_model_c_number_pairing": "passed",
+    "local_bom_cpl_designator_pairing": "passed",
+    "coordinates": "mm; signed coordinates and rotations retained; no origin translation",
+    "public_catalog": "recorded exact match; stock/price can change",
+    "official_template_download": "not_checked_by_local_adapter; see browser evidence",
+    "authenticated_upload": "not_run",
+    "online_bom_match": "not_run",
+    "placement_preview": "not_run",
+    "supplier_dfm": "not_run",
+    "orders": "not_run",
+    "physical_test": "not_run"
+  }
+}

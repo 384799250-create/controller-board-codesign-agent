@@ -1,0 +1,47 @@
+{
+  "url": "https://www.jlc.com/portal/server_guide_19337.html",
+  "title": "BOM清单格式规范解读",
+  "page_updated": "2025-08-04 15:17",
+  "observed_on": "2026-12-06 Asia/Shanghai",
+  "source": "Current visible official text and image table inspected in browser",
+  "rules": {
+    "formats": [
+      "XLS",
+      "XLSX",
+      "CSV"
+    ],
+    "required_fields": [
+      "Comment",
+      "Designator",
+      "Footprint"
+    ],
+    "recommended_part_number_field": "嘉立创元件编号",
+    "comment": "Complete manufacturer model including suffix; passive values with units are an alternative",
+    "designator": "Matches CPL, comma or space separators; no duplicates or notes",
+    "max_designators_per_row": 200,
+    "max_designator_cell_characters": 600,
+    "footprint": "Non-empty catalog package, no unrelated notes",
+    "exact_c_number": "Prioritized in matching; incorrect valid code may silently match wrong part"
+  },
+  "bom_page": {
+    "url": "https://www.jlc-smt.com/bom",
+    "size_limit": "less than 4MB",
+    "template_download": "Click produced passport.jlc.com/window/login modal; no file downloaded",
+    "authenticated_upload": "not_run"
+  },
+  "order_page": {
+    "url": "https://www.jlc-smt.com/order",
+    "note": "Select existing PCB order; BOM/CPL upload step and templates; login required; no order created"
+  },
+  "related_legacy_faq": {
+    "url": "https://www.jlc.com/portal/q6i17103.html",
+    "notes": [
+      "Standard production dimension guidance says 70x70mm output minimum; current PCB 50.8x45.72mm requires current panelization confirmation",
+      "Final panel/rails arrangement remains D03; no automatic outline enlargement"
+    ]
+  },
+  "errors_observed": [
+    "Initial broad textbox locator matched filter fields; no write occurred; retargeted actual search placeholder",
+    "Direct example image new tab was blocked by browser; inspected the embedded image on the official page instead"
+  ]
+}

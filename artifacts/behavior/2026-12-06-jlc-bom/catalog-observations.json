@@ -1,0 +1,86 @@
+{
+  "kind": "actual_public_browser_observation",
+  "authority": "JLC SMT China public component catalog",
+  "authentication": "not_logged_in",
+  "recording": "Selected field transcription from actual DOM observations in this chat, not a downloaded page archive",
+  "items": [
+    {
+      "code": "C2913201",
+      "model": "ESP32-S3-WROOM-1-N8R8",
+      "package": "SMD,25.5x18mm",
+      "library_type": "扩展库",
+      "standard_only": true,
+      "public_display_stock_pcs": 13018,
+      "public_display_price_1plus_cny": "30.82",
+      "observed_at_utc": "2026-12-06T11:44:54.524Z",
+      "url": "https://www.jlc-smt.com/lcsc/search?q=C2913201",
+      "evidence": "Rendered DOM product row in current browser; exact model/code/package read back; stock and price after async loading"
+    },
+    {
+      "code": "C15850",
+      "model": "CL21A106KAYNNNE",
+      "package": "0805",
+      "library_type": "基础库(免换料费)",
+      "standard_only": false,
+      "public_display_stock_pcs": 9185901,
+      "public_display_price_1plus_cny": "0.135",
+      "observed_at_utc": "2026-12-06T11:46:32.638Z",
+      "url": "https://www.jlc-smt.com/lcsc/search?q=C15850",
+      "evidence": "Rendered DOM product row in current browser; exact model/code/package read back; stock and price after async loading"
+    },
+    {
+      "code": "C14663",
+      "model": "CC0603KRX7R9BB104",
+      "package": "0603",
+      "library_type": "基础库(免换料费)",
+      "standard_only": false,
+      "public_display_stock_pcs": 33597173,
+      "public_display_price_1plus_cny": "0.0311",
+      "observed_at_utc": "2026-12-06T11:46:33.735Z",
+      "url": "https://www.jlc-smt.com/lcsc/search?q=C14663",
+      "evidence": "Rendered DOM product row in current browser; exact model/code/package read back; stock and price after async loading"
+    },
+    {
+      "code": "C15849",
+      "model": "CL10A105KB8NNNC",
+      "package": "0603",
+      "library_type": "基础库(免换料费)",
+      "standard_only": false,
+      "public_display_stock_pcs": 14156292,
+      "public_display_price_1plus_cny": "0.0529",
+      "observed_at_utc": "2026-12-06T11:47:51.653Z",
+      "url": "https://www.jlc-smt.com/lcsc/search?q=C15849",
+      "evidence": "Rendered DOM product row in current browser; exact model/code/package read back; stock and price after async loading"
+    },
+    {
+      "code": "C25804",
+      "model": "0603WAF1002T5E",
+      "package": "0603",
+      "library_type": "基础库(免换料费)",
+      "standard_only": false,
+      "public_display_stock_pcs": 49858963,
+      "public_display_price_1plus_cny": "0.0101",
+      "observed_at_utc": "2026-12-06T11:46:35.710Z",
+      "url": "https://www.jlc-smt.com/lcsc/search?q=C25804",
+      "evidence": "Rendered DOM product row in current browser; exact model/code/package read back; stock and price after async loading"
+    },
+    {
+      "code": "C492403",
+      "model": "PZ254V-11-04P",
+      "package": "插件,P=2.54mm",
+      "library_type": "扩展库",
+      "standard_only": false,
+      "public_display_stock_pcs": 69568,
+      "public_display_price_1plus_cny": "0.157",
+      "observed_at_utc": "2026-12-06T11:46:32.139Z",
+      "url": "https://www.jlc-smt.com/lcsc/search?q=C492403",
+      "evidence": "Rendered DOM product row in current browser; exact model/code/package read back; stock and price after async loading"
+    }
+  ],
+  "limits": [
+    "Price and stock are transient public displays; not a reserved quantity or formal quotation",
+    "Early no-results/---/0 states were async loading placeholders, not final availability",
+    "Public catalog presence does not replace authenticated BOM matching, assembly service review or purchase",
+    "C492403 is THT; catalog presence alone does not authorize direct-insertion service"
+  ]
+}

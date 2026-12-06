@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-12-06T11:50:35.352953+00:00",
+  "source_base_commit": "d4994db449392f762e6a4c57f2151fcc5d179af1",
+  "request": "Continue JLC-first BOM real matching and public availability checks for competition project",
+  "existing_local_document_changes": [
+    "AGENTS.md",
+    "README.md",
+    "docs/acceptance.md",
+    "docs/devlog.md",
+    "docs/scope.md",
+    "docs/jlc-delivery.md"
+  ],
+  "input_files_sha256": {
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/release/bom-utf8.tsv": "ee4f96701aaa236c2cf98c201965dee33aaa349ee117fe99ad5a9b5b58cf0f9f",
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/release/placement-utf8.tsv": "e9c3f272bf700a7eeb8fddefc41e10053f11789a8e60f30862c0f84cc70c993d",
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/release/fabrication.zip": "d03260ce6c8e5278da7c937b33f55f6f663fc2f841a8fb31da8aef517ae48be0",
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/final-project/pcb/PCB2.epcb2": "2f4adc7a674a94bd20fefbdf79c7f7b05f3ab72ed4c71451a4c1a0ea95cad7f2",
+    "artifacts/behavior/2026-12-06-mixed-controller/compiled/firmware.bin": "b62cef47e0484ab28136852316df3a42278f5dc0413e168391083406335d13df"
+  },
+  "browser": "Existing Edge profile; dedicated new tabs",
+  "website_logged_in": false,
+  "uploads": "not_run",
+  "orders": "not_run",
+  "physical_test": "not_run"
+}

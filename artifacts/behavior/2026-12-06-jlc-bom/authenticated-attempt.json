@@ -1,0 +1,16 @@
+{
+  "observed_at": "2026-12-06T12:04:26.9722356+00:00",
+  "login": "confirmed_by_authenticated_account_control; account identifier excluded",
+  "page": "https://www.jlc-smt.com/bom",
+  "official_template_download": "clicked; download event timed out after 20000ms; no usable file captured",
+  "upload_form": "BOM备料 selected by default; upload control reached; minimum displayed board count is 2; no count selected",
+  "file": "bom-all.csv",
+  "local_file_selection": "file chooser opened; setFiles blocked because Edge ChatGPT extension has not enabled Allow access to file URLs",
+  "online_upload": "not_completed",
+  "online_match": "not_run",
+  "order": "not_created",
+  "cart": "not_modified",
+  "payment": "not_run",
+  "next_action": "User enables Allow access to file URLs for ChatGPT extension in Edge, then resume same retained BOM tab",
+  "historical_progress": "progress.json and previous ZIP preserved unchanged"
+}
