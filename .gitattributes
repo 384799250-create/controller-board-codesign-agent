@@ -3,3 +3,4 @@ artifacts/schematic-generation/** -text -whitespace
 artifacts/selection/** -text -whitespace
 artifacts/recommendations/** -text -whitespace
 artifacts/runtime-matching/** -text -whitespace
+artifacts/skill-workflow/** -text -whitespace

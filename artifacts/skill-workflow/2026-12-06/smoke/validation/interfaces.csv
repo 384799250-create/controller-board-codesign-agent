@@ -1,0 +1,5 @@
+﻿net,net_kind,component,pin_id,pin_name,direction,firmware_symbols
+out_a,signal,main,gpio_a,GPIO4,output,
+out_a,signal,io_header,header_a,1,passive,
+out_b,signal,main,gpio_b,GPIO5,output,
+out_b,signal,io_header,header_b,2,passive,

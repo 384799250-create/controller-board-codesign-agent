@@ -1,0 +1,100 @@
+"""Portable distribution checks; these do not assert host-model behavior."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SkillPackageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory(prefix="codesign skill ")
+        cls.base = Path(cls.temp.name).resolve()
+        cls.bundle = cls.base / "portable skill"
+        cls.archive = cls.base / "skill.zip"
+        cls.caller = cls.base / "caller project"
+        cls.caller.mkdir()
+        # An unrelated caller module must not shadow the packaged tool.
+        (cls.caller / "codesign_agent.py").write_text("raise RuntimeError('wrong runtime')\n", encoding="utf-8")
+        cls.env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+        result = subprocess.run([sys.executable, str(ROOT / "tools/package-skill.py"),
+                                 "--output", str(cls.bundle), "--archive", str(cls.archive)],
+                                cwd=cls.caller, env=cls.env, capture_output=True, encoding="utf-8")
+        if result.returncode:
+            cls.temp.cleanup()
+            raise RuntimeError(result.stderr)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def run_tool(self, *args):
+        return subprocess.run([sys.executable, str(self.bundle / "scripts/run_tool.py"), *map(str, args)],
+                              cwd=self.caller, env=self.env, capture_output=True, encoding="utf-8")
+
+    def test_manifest_and_zip_preserve_source_and_historical_bytes(self):
+        manifest = json.loads((self.bundle / "package-manifest.json").read_text(encoding="utf-8"))
+        with zipfile.ZipFile(self.archive) as archive:
+            self.assertFalse(any("__pycache__" in p or p.endswith(".pyc") for p in archive.namelist()))
+            for name, digest in manifest["files_sha256"].items():
+                self.assertEqual(hashlib.sha256((self.bundle / name).read_bytes()).hexdigest(), digest, name)
+                self.assertEqual(hashlib.sha256(archive.read("esp32-codesign/" + name)).hexdigest(), digest, name)
+        index = json.loads((self.bundle / "runtime/codesign_agent/catalog/verification-cases.json").read_text(encoding="utf-8"))
+        for case in index["cases"]:
+            self.assertEqual(hashlib.sha256((self.bundle / "runtime" / case["report"]).read_bytes()).hexdigest(), case["sha256"])
+
+    def test_bundled_runtime_and_relative_outputs_work_outside_checkout(self):
+        locate = self.run_tool("locate")
+        self.assertEqual(locate.returncode, 0, locate.stderr)
+        self.assertEqual(Path(json.loads(locate.stdout)["runtime"]), self.bundle / "runtime")
+        inputs = self.bundle / "runtime/examples"
+        result = self.run_tool("select", inputs / "selection/s3_memory.json", "--output", "selection")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads((self.caller / "selection/selection-report.json").read_text(encoding="utf-8"))
+        history = report["recommendations"][0]["verification"]
+        self.assertEqual(history["historical_cases"][0]["status"], "schematic_verified")
+        self.assertTrue(all(v == "not_run" for v in history["this_project"].values()))
+        result = self.run_tool("validate", inputs / "hardware/s3_gpio_breakout.json", "--output", "validation")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.caller / "validation/design-contract.json").is_file())
+        result = self.run_tool("plan", inputs / "hardware/s3_n16r8_gpio.json",
+                               "--selection", inputs / "selection/s3_memory.json", "--choose-model",
+                               "ESP32-S3-WROOM-1-N16R8", "--output", "planning")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["eda"], "not_run")
+        plan = json.loads((self.caller / "planning/plan.json").read_text(encoding="utf-8"))
+        self.assertIsNone(plan["parts"][0]["lcsc_id"])
+        self.assertEqual(plan["module_configuration"]["flash_kib"], 16384)
+
+    def test_failure_codes_and_no_overwrite_are_preserved(self):
+        result = self.run_tool("validate", self.bundle / "runtime/examples/specs/missing_parameter.json",
+                               "--output", "blocked")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertFalse((self.caller / "blocked/design-contract.json").exists())
+        before = (self.caller / "blocked/report.json").read_bytes()
+        result = self.run_tool("validate", self.bundle / "runtime/examples/specs/normal.json", "--output", "blocked")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual((self.caller / "blocked/report.json").read_bytes(), before)
+        self.assertFalse((self.caller / "blocked/design-contract.json").exists())
+        result = subprocess.run([sys.executable, str(ROOT / "tools/package-skill.py"), "--output", str(self.bundle)],
+                                env=self.env, capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 2)
+
+    def test_source_bridge_locates_checkout(self):
+        result = subprocess.run([sys.executable, str(ROOT / "skills/esp32-codesign/scripts/run_tool.py"), "locate"],
+                                cwd=self.caller, env=self.env, capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(Path(json.loads(result.stdout)["runtime"]), ROOT)
+
+
+if __name__ == "__main__":
+    unittest.main()

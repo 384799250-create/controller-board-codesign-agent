@@ -1,0 +1,4 @@
+interface:
+  display_name: "ESP32 软硬件协同设计"
+  short_description: "从需求到 ESP32 选型、电路和配套固件，调用 EDA 工具并记录实际验证结果"
+  default_prompt: "使用 $esp32-codesign 分析我的需求，比较合适的 ESP32 型号，并按本次交付目标完成设计与验证。"

@@ -1,0 +1,85 @@
+"""Build a portable Skill folder and optional ZIP from explicit project resources."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def copy_tree(source, destination, suffixes):
+    for path in sorted(source.rglob("*")):
+        if path.is_file() and path.suffix in suffixes and "__pycache__" not in path.parts:
+            target = destination / path.relative_to(source)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
+
+
+def package(output, archive=None):
+    output = output.resolve()
+    archive = archive.resolve() if archive else None
+    if output.exists():
+        raise FileExistsError(f"Output already exists: {output}")
+    if archive and (archive.exists() or archive == output or output in archive.parents):
+        raise ValueError("Archive must be a new file outside the output folder")
+    index = json.loads((ROOT / "codesign_agent/catalog/verification-cases.json").read_text(encoding="utf-8"))
+    # Check historical evidence before producing a bundle that cites it.
+    for case in index["cases"]:
+        source = (ROOT / case["report"]).resolve()
+        if not source.is_relative_to(ROOT) or sha256(source) != case["sha256"]:
+            raise ValueError(f"Historical evidence missing or changed: {case['report']}")
+    base_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
+    output.mkdir(parents=True)
+    copy_tree(ROOT / "skills/esp32-codesign", output, {".md", ".yaml", ".py"})
+    runtime = output / "runtime"
+    copy_tree(ROOT / "codesign_agent", runtime / "codesign_agent", {".py", ".json", ".js"})
+    (runtime / "docs").mkdir(parents=True)
+    for name in ("specification.md", "module-selection.md", "runtime-matching.md", "schematic-generation.md"):
+        shutil.copyfile(ROOT / "docs" / name, runtime / "docs" / name)
+    copy_tree(ROOT / "docs/verification", runtime / "docs/verification", {".md"})
+    copy_tree(ROOT / "examples", runtime / "examples", {".md", ".json"})
+    for case in index["cases"]:
+        target = runtime / case["report"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / case["report"], target)
+    files = {p.relative_to(output).as_posix(): sha256(p) for p in sorted(output.rglob("*")) if p.is_file()}
+    manifest = {"skill": "esp32-codesign", "package_version": "0.1",
+                "core_base_commit": base_commit, "source_worktree_modified": dirty,
+                "identity_note": "Base commit identifies source history; file hashes identify actual packaged bytes, including uncommitted changes. Manifest excludes itself.",
+                "historical_evidence": "Only referenced generation reports bundled; full historical projects and logs remain in repository.",
+                "files_sha256": files}
+    (output / "package-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if archive:
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED) as bundle:
+            for path in sorted(output.rglob("*")):
+                if path.is_file():
+                    bundle.write(path, "esp32-codesign/" + path.relative_to(output).as_posix())
+    return {"output": str(output), "archive": str(archive) if archive else None, "file_count": len(files) + 1,
+            "core_base_commit": base_commit, "source_worktree_modified": dirty}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path, help="New portable Skill directory")
+    parser.add_argument("--archive", type=Path, help="Optional new ZIP file outside that directory")
+    args = parser.parse_args()
+    try:
+        result = package(args.output, args.archive)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.exit(2, str(error) + "\n")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

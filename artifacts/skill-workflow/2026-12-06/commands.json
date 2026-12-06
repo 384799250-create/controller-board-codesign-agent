@@ -1,0 +1,101 @@
+[
+  {
+    "case": "locate",
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\work\\skill-smoke-2026-12-06",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\esp32-codesign\\scripts\\run_tool.py",
+      "locate"
+    ],
+    "expected_exit_code": 0,
+    "exit_code": 0,
+    "stdout": "{\n  \"runtime\": \"C:\\\\Users\\\\Administrator\\\\.codex\\\\skills\\\\esp32-codesign\\\\runtime\",\n  \"docs\": \"C:\\\\Users\\\\Administrator\\\\.codex\\\\skills\\\\esp32-codesign\\\\runtime\\\\docs\",\n  \"examples\": \"C:\\\\Users\\\\Administrator\\\\.codex\\\\skills\\\\esp32-codesign\\\\runtime\\\\examples\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "case": "select",
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\work\\skill-smoke-2026-12-06",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\esp32-codesign\\scripts\\run_tool.py",
+      "select",
+      "request.json",
+      "--choose-model",
+      "ESP32-S3-WROOM-1-N16R8",
+      "--output",
+      "selection"
+    ],
+    "expected_exit_code": 0,
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"selected\",\n  \"selected\": \"ESP32-S3-WROOM-1-N16R8\",\n  \"primary_recommendation\": \"ESP32-S3-WROOM-1-N8R8\",\n  \"recommendations\": [\n    {\n      \"model\": \"ESP32-S3-WROOM-1-N8R8\",\n      \"role\": \"primary\",\n      \"why_consider\": \"按 Flash/SRAM/PSRAM 容量取满足需求的最小余量前沿，不推断价格或跨架构性能。\"\n    },\n    {\n      \"model\": \"ESP32-S3-WROOM-1-N16R8\",\n      \"role\": \"chosen\",\n      \"why_consider\": \"你已明确选择此型号，后续按它进行适配与验证。\"\n    }\n  ],\n  \"alternatives\": [\n    \"ESP32-S3-WROOM-1-N16R8\"\n  ],\n  \"questions\": [],\n  \"findings\": [],\n  \"handoff\": null\n}\n",
+    "stderr": ""
+  },
+  {
+    "case": "validate",
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\work\\skill-smoke-2026-12-06",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\esp32-codesign\\scripts\\run_tool.py",
+      "validate",
+      "spec.json",
+      "--output",
+      "validation"
+    ],
+    "expected_exit_code": 0,
+    "exit_code": 0,
+    "stdout": "{\n  \"report_version\": \"0.1\",\n  \"project\": {\n    \"id\": \"s3_n16r8_gpio\",\n    \"title\": \"ESP32-S3 N16R8 runtime library matching prototype\",\n    \"mode\": \"hardware_only\",\n    \"purpose\": \"design\"\n  },\n  \"status\": \"spec_checks_passed\",\n  \"counts\": {\n    \"errors\": 0,\n    \"blockers\": 0\n  },\n  \"findings\": [],\n  \"checks\": {\n    \"spec_consistency\": \"passed\",\n    \"part_support\": \"not_run\",\n    \"eda\": \"not_run\",\n    \"schematic_drc\": \"not_run\",\n    \"pcb_drc\": \"not_run\",\n    \"format\": \"not_run\",\n    \"firmware_build\": \"not_run\",\n    \"hardware_test\": \"not_run\"\n  },\n  \"limits\": [\n    \"仅校验输入声明之间的一致性；未独立核实型号、参数与证据来源。\",\n    \"未校验具体 ESP32-S3 模组的引脚可用性、启动脚、复用功能及外设时序。\",\n    \"电压检查为声明区间的保守包含检查；不替代 VIH/VIL、绝对最大值或电平转换设计。\",\n    \"电流与资源检查只使用输入列出的预算；未分析浪涌、温升、噪声或遗漏负载。\",\n    \"未执行器件支持库匹配、EDA 工程生成、ERC/DRC、固件生成/编译或实板测试。\"\n  ],\n  \"input_sha256\": \"dd87a8ebdabd10432d5994f8c24f84b32046f77a237dacc314ae27528754d597\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "case": "plan",
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\work\\skill-smoke-2026-12-06",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\esp32-codesign\\scripts\\run_tool.py",
+      "plan",
+      "spec.json",
+      "--selection",
+      "request.json",
+      "--choose-model",
+      "ESP32-S3-WROOM-1-N16R8",
+      "--output",
+      "planning"
+    ],
+    "expected_exit_code": 0,
+    "exit_code": 0,
+    "stdout": "{\"status\": \"plan_ready\", \"recipe\": \"esp32s3-external-io-family-v0.2\", \"parts\": 9, \"eda\": \"not_run\"}\n",
+    "stderr": ""
+  },
+  {
+    "case": "missing",
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\work\\skill-smoke-2026-12-06",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\esp32-codesign\\scripts\\run_tool.py",
+      "validate",
+      "missing.json",
+      "--output",
+      "blocked"
+    ],
+    "expected_exit_code": 1,
+    "exit_code": 1,
+    "stdout": "{\n  \"report_version\": \"0.1\",\n  \"project\": {\n    \"id\": \"missing_parameter\",\n    \"title\": \"合成单路数字输出接口\",\n    \"mode\": \"codesign\",\n    \"purpose\": \"test_fixture\"\n  },\n  \"status\": \"blocked\",\n  \"counts\": {\n    \"errors\": 0,\n    \"blockers\": 1\n  },\n  \"findings\": [\n    {\n      \"code\": \"UNRESOLVED_FACT\",\n      \"path\": \"/components/1/model_fact\",\n      \"message\": \"peripheral_model 状态为 unknown，不能作为已确认设计输入。\",\n      \"action\": \"请提供外设型号和可靠资料；不能按外观猜测。\",\n      \"severity\": \"blocker\"\n    }\n  ],\n  \"checks\": {\n    \"spec_consistency\": \"failed\",\n    \"part_support\": \"not_run\",\n    \"eda\": \"not_run\",\n    \"schematic_drc\": \"not_run\",\n    \"pcb_drc\": \"not_run\",\n    \"format\": \"not_run\",\n    \"firmware_build\": \"not_run\",\n    \"hardware_test\": \"not_run\"\n  },\n  \"limits\": [\n    \"仅校验输入声明之间的一致性；未独立核实型号、参数与证据来源。\",\n    \"未校验具体 ESP32-S3 模组的引脚可用性、启动脚、复用功能及外设时序。\",\n    \"电压检查为声明区间的保守包含检查；不替代 VIH/VIL、绝对最大值或电平转换设计。\",\n    \"电流与资源检查只使用输入列出的预算；未分析浪涌、温升、噪声或遗漏负载。\",\n    \"未执行器件支持库匹配、EDA 工程生成、ERC/DRC、固件生成/编译或实板测试。\"\n  ],\n  \"input_sha256\": \"1813772146d70ad7bb003f7d4c54e25780df79d25fac7dba6bff28a0cbce150f\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "case": "no-overwrite",
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\work\\skill-smoke-2026-12-06",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\esp32-codesign\\scripts\\run_tool.py",
+      "validate",
+      "spec.json",
+      "--output",
+      "blocked"
+    ],
+    "expected_exit_code": 2,
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "规格检查失败：[WinError 183] 当文件已存在时，无法创建该文件。: 'blocked'\n"
+  }
+]

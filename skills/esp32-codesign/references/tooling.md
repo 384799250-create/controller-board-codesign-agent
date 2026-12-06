@@ -1,0 +1,44 @@
+# 可复用工具入口
+
+Python 3.10+，运行代码仅依赖标准库。以 Skill 的绝对路径运行桥接脚本；不依赖仓库作为当前目录，不安装到用户项目中：
+
+```text
+python <skill>/scripts/run_tool.py locate
+python <skill>/scripts/run_tool.py --help
+python <skill>/scripts/run_tool.py select <request.json> --output <new-output-dir>
+python <skill>/scripts/run_tool.py validate <spec.json> --output <new-output-dir>
+python <skill>/scripts/run_tool.py plan <spec.json> --selection <request.json> --choose-model <exact-model> --output <new-output-dir>
+python <skill>/scripts/run_tool.py generate <spec.json> --selection <request.json> --choose-model <exact-model> --cli <detected-cli-path> --cache-dir <project-cache-dir> --output <new-output-dir>
+```
+
+`locate` 返回当前 runtime、docs 和 examples 路径。开发仓库中脚本使用仓库工具代码；发布包使用自身 runtime。输入、输出和相对缓存路径均相对于调用者项目目录，脚本不切换工作目录。输出目录必须新建，退出码原样保留。
+
+按需阅读 runtime 下的资料：
+
+| 任务 | 文档与示例 |
+| --- | --- |
+| 规格与状态/来源 | docs/specification.md；examples/specs 为合成测试，不当作真实设计 |
+| 准确型号选型/主备方案 | docs/module-selection.md；examples/selection/s3_memory.json |
+| 系列规划与实时匹配 | docs/runtime-matching.md；examples/hardware/s3_n16r8_gpio.json |
+| 生成、规则与输出 | docs/schematic-generation.md；examples/hardware/s3_gpio_breakout.json |
+
+示例只供理解格式。真实项目由 Agent 根据当前输入建立自己的资料与规格。
+
+## 当前确定性能力（2026-12-06）
+
+- 目录比较 34 个准确 ESP32 订货型号，涵盖经典 ESP32、C3、S3。主推荐与备选受同样硬约束；可选择未实板验证型号。未列目录不代表市场不存在。
+- 9 个 PCB 天线 ESP32-S3-WROOM-1 配置可尝试系列规则；只有 N8R8、N16R8 做过实际 EDA 端到端验证。1U、R16V、C3、经典系列等暂无该生成配方。
+- 当前电路为外接 3.0–3.6V 稳压、至少 500mA 供电能力，EN RC、启动上拉、去耦、供电/复位/启动与 UART 排针，以及 GPIO4–7 的 1–4 路数字输出接口原型。非完整产品板。
+- `plan` 不启动 EDA，也不确定 U1 的 CAD 身份；`generate` 实时匹配器件、全部逻辑脚与封装几何，生成工程/BOM/网表/PNG，回读网络、严格 DRC、格式和关闭重开。
+- 本阶段实际格式结果为 0 error / 1 warning（缺省 CANVAS）/ 1 info（跨文档引用）；严格原理图 DRC 通过单独记录。
+- 无通用固件生成/编译工具，无产品 PCB 或实板通过结论。这些工作可由宿主 Agent 在后续任务中实现并验证。
+
+这些是已有工具的边界，不是禁止 Agent 承接其他 ESP32 设计任务的规则。
+
+## EDA 环境与操作
+
+真实生成需要嘉立创 EDA 专业版、可访问的系统库及 HALF_OFFLINE 本地文件工程模式。当前适配器仅验证客户端 4.1.126.e878aa07，不硬编码用户安装路径，不自动切换软件模式。其他版本先核实兼容性再扩展，不能只去掉版本门禁。
+
+使用额外 EDA API 时，若环境有官方 easyeda-cli-skill，读取相关流程；否则以已安装 CLI 的帮助、API 文档和实际响应为依据。不要猜接口。Source 写入落盘、图页就绪、画布一致分别等待，最终保存并重开回读；只关闭任务自己创建的会话。失败或超时保留响应并核实状态，不能盲目重放有副作用的命令。
+
+CLI 的历史通过和包内摘要报告只供追溯；新项目须重新执行其要求的检查。包内保留目录引用的两份历史 generation-report 原始字节及哈希，不包含历史大工程全集；完整历史证据在项目仓库。

@@ -1,0 +1,242 @@
+{
+  "spec_version": "0.1",
+  "project": {
+    "id": "missing_parameter",
+    "title": "合成单路数字输出接口",
+    "mode": "codesign",
+    "purpose": "test_fixture"
+  },
+  "sources": [
+    {
+      "id": "fixture",
+      "kind": "test_fixture",
+      "description": "纯粹用于软件校验的虚构器件与参数；不对应任何真实 ESP32-S3 模组或实际硬件。"
+    },
+    {
+      "id": "requirement",
+      "kind": "requirement",
+      "description": "测试需求：数字输出控制外设，开机关闭，异常关闭，并以接口测试验收。"
+    }
+  ],
+  "facts": [
+    {
+      "id": "controller_model",
+      "status": "confirmed",
+      "value": "SYNTHETIC-CONTROLLER",
+      "sources": [
+        "fixture"
+      ],
+      "question": null
+    },
+    {
+      "id": "peripheral_model",
+      "status": "unknown",
+      "value": null,
+      "sources": [
+        "fixture"
+      ],
+      "question": "请提供外设型号和可靠资料；不能按外观猜测。"
+    },
+    {
+      "id": "v33",
+      "status": "confirmed",
+      "value": {
+        "min_v": 3.2,
+        "max_v": 3.4
+      },
+      "sources": [
+        "fixture"
+      ],
+      "question": null
+    },
+    {
+      "id": "v_input",
+      "status": "confirmed",
+      "value": {
+        "min_v": 0,
+        "max_v": 3.6
+      },
+      "sources": [
+        "fixture"
+      ],
+      "question": null
+    },
+    {
+      "id": "controller_ma",
+      "status": "confirmed",
+      "value": 100,
+      "sources": [
+        "fixture"
+      ],
+      "question": null
+    },
+    {
+      "id": "peripheral_ma",
+      "status": "confirmed",
+      "value": 20,
+      "sources": [
+        "fixture"
+      ],
+      "question": null
+    },
+    {
+      "id": "capacity_ma",
+      "status": "confirmed",
+      "value": 200,
+      "sources": [
+        "fixture"
+      ],
+      "question": null
+    },
+    {
+      "id": "channel_capacity",
+      "status": "confirmed",
+      "value": 1,
+      "sources": [
+        "fixture"
+      ],
+      "question": null
+    },
+    {
+      "id": "channel_demand",
+      "status": "confirmed",
+      "value": 1,
+      "sources": [
+        "fixture"
+      ],
+      "question": null
+    },
+    {
+      "id": "behavior",
+      "status": "confirmed",
+      "value": "接收开启/关闭命令；默认关闭。",
+      "sources": [
+        "requirement"
+      ],
+      "question": null
+    },
+    {
+      "id": "failure",
+      "status": "confirmed",
+      "value": "命令无效或控制超时时切换为关闭。",
+      "sources": [
+        "requirement"
+      ],
+      "question": null
+    },
+    {
+      "id": "acceptance",
+      "status": "confirmed",
+      "value": "独立检查上电关闭、开启、关闭和超时关闭四种状态。",
+      "sources": [
+        "requirement"
+      ],
+      "question": null
+    },
+    {
+      "id": "framework",
+      "status": "confirmed",
+      "value": "synthetic-framework-for-contract-test",
+      "sources": [
+        "fixture"
+      ],
+      "question": null
+    }
+  ],
+  "components": [
+    {
+      "id": "main",
+      "role": "controller",
+      "model_fact": "controller_model",
+      "rail": "logic",
+      "current_ma_fact": "controller_ma",
+      "supply_voltage_fact": "v_input"
+    },
+    {
+      "id": "output",
+      "role": "peripheral",
+      "model_fact": "peripheral_model",
+      "rail": "logic",
+      "current_ma_fact": "peripheral_ma",
+      "supply_voltage_fact": "v_input"
+    }
+  ],
+  "rails": [
+    {
+      "id": "logic",
+      "voltage_fact": "v33",
+      "capacity_ma_fact": "capacity_ma"
+    }
+  ],
+  "pins": [
+    {
+      "id": "main_out",
+      "component": "main",
+      "name": "OUT_A",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "v33"
+    },
+    {
+      "id": "device_in",
+      "component": "output",
+      "name": "ENABLE",
+      "kind": "signal",
+      "direction": "input",
+      "voltage_fact": "v_input"
+    }
+  ],
+  "nets": [
+    {
+      "id": "enable",
+      "kind": "signal",
+      "pins": [
+        "main_out",
+        "device_in"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "output_channels",
+      "capacity_fact": "channel_capacity",
+      "claims": [
+        {
+          "component": "output",
+          "units_fact": "channel_demand"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "id": "switch",
+      "description": "控制一个数字输入外设",
+      "components": [
+        "main",
+        "output"
+      ],
+      "nets": [
+        "enable"
+      ],
+      "behavior_fact": "behavior",
+      "failure_fact": "failure",
+      "acceptance_fact": "acceptance"
+    }
+  ],
+  "constraints": {
+    "mechanical_fact": null,
+    "cost_fact": null
+  },
+  "firmware": {
+    "framework_fact": "framework",
+    "reference_source": null,
+    "bindings": [
+      {
+        "symbol": "OUTPUT_ENABLE",
+        "net": "enable",
+        "controller_pin": "main_out"
+      }
+    ]
+  }
+}

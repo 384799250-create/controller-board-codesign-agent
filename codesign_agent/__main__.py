@@ -72,7 +72,7 @@ def write_outputs(output, data, report):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="ESP32 模组选型、规格检查、受限原理图规划与 EDA 生成（尚未接入模型）")
+    parser = argparse.ArgumentParser(description="ESP32 模组选型、规格检查、受限原理图规划与 EDA 生成（供宿主 Agent 或直接调用的确定性工具）")
     commands = parser.add_subparsers(dest="command", required=True)
     checker = commands.add_parser("validate", help="检查结构、来源引用、连接与声明预算")
     checker.add_argument("spec", type=Path)
