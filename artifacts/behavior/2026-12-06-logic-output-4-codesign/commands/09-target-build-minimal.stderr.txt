@@ -1,0 +1,4 @@
+Error! Failed to find the default IDF component with build information for generic files.
+Check that the `EXTRA_COMPONENT_DIRS` option is not overridden in your CMakeLists.txt.
+See an example with an extra component here https://docs.platformio.org/en/latest/frameworks/espidf.html#esp-idf-components
+========================= [FAILED] Took 13.58 seconds =========================

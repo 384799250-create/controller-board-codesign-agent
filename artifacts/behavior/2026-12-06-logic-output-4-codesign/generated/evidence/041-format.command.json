@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "format",
+    "validate",
+    "--file",
+    "C:/Users/Administrator/Documents/LCEDA-Pro/projects/Codesign-logic4_pulldown_hardware-64ed7d2d52/sch/Schematic1/P1.esch2",
+    "--max-problems",
+    "20"
+  ],
+  "started_at": "2026-12-06T06:45:14.759700+00:00"
+}

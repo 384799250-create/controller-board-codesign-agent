@@ -1,0 +1,28 @@
+{
+  "command": [
+    "D:/Embedded/software/RedPanda-Cpp/mingw64/bin/gcc.exe",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "examples/behavior/logic-output-4-codesign/firmware/src/logic_control.c",
+    "examples/behavior/logic-output-4-codesign/firmware/tests/test_logic.c",
+    "-I",
+    "examples/behavior/logic-output-4-codesign/firmware/src",
+    "-o",
+    "work/firmware-tooling/test_logic.exe"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T06:46:59.962221+00:00",
+  "environment_overrides": {
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONUTF8": "1",
+    "PLATFORMIO_CORE_DIR": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\pio-core",
+    "PLATFORMIO_SETTING_ENABLE_TELEMETRY": "No"
+  },
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T06:47:00.453721+00:00"
+}

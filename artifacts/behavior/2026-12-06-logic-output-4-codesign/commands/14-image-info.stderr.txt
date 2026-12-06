@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\firmware-tooling\pio-core\packages\tool-esptoolpy\esptool.py", line 31, in <module>
+    import esptool
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\firmware-tooling\pio-core\packages\tool-esptoolpy\esptool\__init__.py", line 41, in <module>
+    from esptool.cmds import (
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\firmware-tooling\pio-core\packages\tool-esptoolpy\esptool\cmds.py", line 14, in <module>
+    from .bin_image import ELFFile, ImageSegment, LoadFirmwareImage
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\firmware-tooling\pio-core\packages\tool-esptoolpy\esptool\bin_image.py", line 14, in <module>
+    from .loader import ESPLoader
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\firmware-tooling\pio-core\packages\tool-esptoolpy\esptool\loader.py", line 30, in <module>
+    import serial
+ModuleNotFoundError: No module named 'serial'

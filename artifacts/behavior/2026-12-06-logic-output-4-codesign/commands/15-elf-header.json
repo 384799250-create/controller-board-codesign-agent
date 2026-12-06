@@ -1,0 +1,20 @@
+{
+  "command": [
+    "work/firmware-tooling/pio-core/packages/toolchain-xtensa-esp-elf/bin/xtensa-esp32s3-elf-readelf.exe",
+    "-h",
+    "examples/behavior/logic-output-4-codesign/firmware/.pio/short2-build/n16r8/firmware.elf"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T06:59:29.958323+00:00",
+  "environment_overrides": {
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONUTF8": "1",
+    "PLATFORMIO_CORE_DIR": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\pio-core",
+    "PLATFORMIO_SETTING_ENABLE_TELEMETRY": "No"
+  },
+  "build_dir_override": null,
+  "stdout_sha256": "f4248f763a3bf3ee2535f5eada2c14d35f397274005f68caccf7601a16f8abf5",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T06:59:30.052322+00:00"
+}

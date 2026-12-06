@@ -1,0 +1,31 @@
+{
+  "parent_hardware_spec": "examples\\behavior\\logic-output-4\\design.json",
+  "parent_hardware_sha256": "d3b9be7f5131461ce398839d12aeeea174fc3644c8e6c8a00ec94b37e9007931",
+  "total_spec": "design.json",
+  "hardware_subspec": "hardware.json",
+  "unchanged_fields": [
+    "spec_version",
+    "sources",
+    "facts",
+    "components",
+    "rails",
+    "pins",
+    "nets",
+    "resources",
+    "functions",
+    "constraints",
+    "interface_bindings"
+  ],
+  "differences": {
+    "project": "same circuit, hardware subtask id/mode",
+    "workflow.generate_firmware": "false only in hardware subtask",
+    "firmware": "framework config retained in total, null in hardware subtask"
+  },
+  "firmware_tasks": [
+    "UART protocol and initialization",
+    "GPIO control and 5000ms lease",
+    "Flash/PSRAM configuration and actual build"
+  ],
+  "no_dropped_circuit_requirements": true,
+  "physical_board_present": false
+}

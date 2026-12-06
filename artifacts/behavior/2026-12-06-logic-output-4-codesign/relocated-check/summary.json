@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "project": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\outputs\\logic-output-4-codesign\\generated-final\\project\\Codesign-logic4_pulldown_hardware-c28db6899f.eprj3",
+  "parts": 13,
+  "nets": 10,
+  "strict_drc": "passed",
+  "owned_session_closed": true,
+  "project_bytes_unchanged": true
+}

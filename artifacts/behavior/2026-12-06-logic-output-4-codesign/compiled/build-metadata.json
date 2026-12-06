@@ -1,0 +1,56 @@
+{
+  "status": "target_build_passed",
+  "target": "esp32s3",
+  "sdk": "ESP-IDF 5.4.0",
+  "platformio": "6.1.18",
+  "platform": "espressif32 6.10.0",
+  "project_version": "0.1.0",
+  "application_binary_bytes": 217472,
+  "static_ram_bytes": 12956,
+  "linked_flash_bytes": 217076,
+  "app_partition_bytes": 3145728,
+  "expected_flash_bytes": 16777216,
+  "expected_psram_bytes": 8388608,
+  "psram_physical_detection": "not_run",
+  "build_command_record": "commands/13-target-build-child-short.json",
+  "elf_sha256": "6242b9e205133518300995e4a978b57eb528d78fb6a160d8eef97434a02661bc",
+  "binaries": {
+    "bootloader.bin": {
+      "bytes": 15584,
+      "sha256": "bd9ec3dae04d697bdb5a4e3fafd723448a99d363e9989b7215ce0d13f0cc54d6"
+    },
+    "firmware.bin": {
+      "bytes": 217472,
+      "sha256": "29595d49a3f0e17789d94baa9913846f6e1e287efa997b35da6594718a0ee143"
+    },
+    "partitions.bin": {
+      "bytes": 3072,
+      "sha256": "73c0b5c3e5fcba3a151cc70c453c93dd5f4798899e7f2f8cca76da1f32ffc501"
+    }
+  },
+  "packages": {
+    "framework-espidf": "3.50400.0",
+    "tool-cmake": "3.16.4",
+    "tool-esptoolpy": "1.40501.0",
+    "tool-idf": "1.0.1",
+    "tool-mconf": "1.4060000.20190628",
+    "tool-ninja": "1.9.0",
+    "tool-riscv32-esp-elf-gdb": "11.2.0+20220823",
+    "tool-scons": "4.40801.0",
+    "tool-xtensa-esp-elf-gdb": "11.2.0+20230208",
+    "toolchain-esp32ulp": "1.23800.240113",
+    "toolchain-riscv32-esp": "14.2.0+20241119",
+    "toolchain-xtensa-esp-elf": "14.2.0+20241119"
+  },
+  "hardware_bom_parts": 13,
+  "hardware_all_ten_nets_match": true,
+  "host_logic_tests": "passed",
+  "actual_sdk_contract_check": "passed",
+  "hardware_test": "not_run",
+  "upload": "not_run",
+  "pcb": "not_run",
+  "temporary_aliases": {
+    "V:": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\pio-core",
+    "W:": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\logic-output-4-codesign"
+  }
+}

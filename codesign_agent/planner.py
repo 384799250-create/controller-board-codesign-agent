@@ -1,6 +1,7 @@
 """Versioned, deliberately narrow recipe from checked spec to real EDA parts."""
 
 import json
+import copy
 from pathlib import Path
 import re
 
@@ -27,7 +28,7 @@ def build_plan(data):
     if any(data["constraints"].values()) or data["resources"]:
         raise PlanningError("UNSUPPORTED_CONSTRAINT: this recipe cannot satisfy mechanical/cost/resource requests")
     if len(data["components"]) != 2:
-        raise PlanningError("UNSUPPORTED_TOPOLOGY: exactly one module and one external IO header are supported")
+        return _pulldown_plan(data, catalog)
     facts = {fact["id"]: fact["value"] for fact in data["facts"]}
     controllers = [c for c in data["components"] if c["role"] == "controller"]
     headers = [c for c in data["components"] if c["role"] == "connector"]
@@ -127,6 +128,8 @@ def build_plan(data):
                 'psram_kib':family['variant']['psram_kib'],'psram_bus':family['variant']['psram_bus'],
                 'firmware_status':'not_generated'},
             "project": data["project"], "parts": parts, "nets": nets, "assignments": assignments,
+            "supply": {"min_v": voltage["min_v"], "max_v": voltage["max_v"],
+                       "capacity_ma": facts[rail["capacity_ma_fact"]]},
             "contract": design_contract(data), "sources": catalog["sources"],
             "unused_policy": "explicit NC only for unused module IO and unused J2 contacts; never power/EN/boot/UART",
             "limits": ["原理图接口原型，不是可直接生产的主控板。", "外接稳压电源；没有稳压器、USB口、ESD器件或自动下载电路。",
@@ -134,3 +137,81 @@ def build_plan(data):
                        "无外部负载、电流驱动或上电默认状态验证；GPIO 不可用于直接驱动大电流负载。",
                        "器件库的引脚电气类型有 Undefined，DRC 不能替代独立引脚与电气规则。",
                        "未生成 PCB 或固件，未执行编译、射频/时序/实板验证。"]}
+
+
+def _pulldown_plan(data, catalog):
+    """Explicitly support one exact 10k pulldown per output, not arbitrary extras."""
+    def reject(message):
+        raise PlanningError("UNSUPPORTED_TOPOLOGY: " + message)
+
+    facts = {f["id"]: f["value"] for f in data["facts"]}
+    controllers = [c for c in data["components"] if c["role"] == "controller"]
+    headers = [c for c in data["components"] if c["role"] == "connector"]
+    resistors = [c for c in data["components"] if c["role"] == "peripheral"]
+    if (data["spec_version"] != "0.2" or len(controllers) != 1 or len(headers) != 1
+            or not 1 <= len(resistors) <= 4 or len(resistors) + 2 != len(data["components"])):
+        reject("only a controller, header and 1-4 exact output pulldowns are supported")
+    main, header = controllers[0], headers[0]
+    if len(data["rails"]) != 1:
+        reject("one external regulated rail required")
+    rail = data["rails"][0]
+    ground_nets = [n for n in data["nets"] if n["kind"] == "ground"]
+    if len(ground_nets) != 1 or len(data["nets"]) != len(resistors) + 1:
+        reject("one shared ground plus one signal per pulldown required")
+    pins = {p["id"]: p for p in data["pins"]}
+    ground = ground_nets[0]
+    main_ground = [p for p in data["pins"] if p["component"] == main["id"] and p["kind"] == "ground"]
+    if len(main_ground) != 1 or main_ground[0]["name"] != "40" or main_ground[0]["direction"] != "passive":
+        reject("explicit controller physical ground pin 40 required")
+    resistor_pins, mapping = set(), []
+    for resistor in resistors:
+        if (facts[resistor["model_fact"]] != "0603WAF1002T5E_C25804" or resistor["rail"] != rail["id"]
+                or facts[resistor["current_ma_fact"]] < facts[rail["voltage_fact"]]["max_v"] / 10):
+            reject("exact C25804 10k resistor and its worst-case current budget required")
+        ends = [p for p in data["pins"] if p["component"] == resistor["id"]]
+        if len(ends) != 2 or {p["name"] for p in ends} != {"1", "2"} or any(p["direction"] != "passive" for p in ends):
+            reject("two passive resistor endpoints required")
+        signal = next(p for p in ends if p["name"] == "1")
+        earth = next(p for p in ends if p["name"] == "2")
+        if signal["kind"] != "signal" or earth["kind"] != "ground" or earth["id"] not in ground["pins"]:
+            reject("resistor pin 1 must be signal and pin 2 shared ground")
+        matches = [n for n in data["nets"] if n["kind"] == "signal" and signal["id"] in n["pins"]]
+        if len(matches) != 1 or len(matches[0]["pins"]) != 3:
+            reject("pulldown must join exactly one controller/header signal")
+        mapping.append((resistor, signal, earth, matches[0]))
+        resistor_pins.update(p["id"] for p in ends)
+    if len({n["id"] for _, _, _, n in mapping}) != len(resistors):
+        reject("one pulldown per output required")
+    if set(ground["pins"]) != {main_ground[0]["id"]} | {p["id"] for _, _, p, _ in mapping}:
+        reject("ground net contains unsupported endpoints")
+    # This projection is only for the checked base circuit. The returned plan
+    # retains the full original contract and explicitly adds every removed part/net.
+    base = copy.deepcopy(data)
+    extra_ids = {r["id"] for r in resistors}
+    base["components"] = [c for c in base["components"] if c["id"] not in extra_ids]
+    removed_pins = resistor_pins | {main_ground[0]["id"]}
+    base["pins"] = [p for p in base["pins"] if p["id"] not in removed_pins]
+    base["nets"] = [n for n in base["nets"] if n["id"] != ground["id"]]
+    for net in base["nets"]:
+        net["pins"] = [p for p in net["pins"] if p not in resistor_pins]
+    for function in base["functions"]:
+        function["components"] = [c for c in function["components"] if c not in extra_ids]
+        function["nets"] = [n for n in function["nets"] if n != ground["id"]]
+    base["workflow"]["locked_components"] = [c for c in base["workflow"]["locked_components"] if c not in extra_ids]
+    if not base["workflow"]["locked_components"]:
+        base["workflow"]["entry"] = "product_goal"  # Internal projection only; full contract remains unchanged.
+    plan = build_plan(base)
+    plan["contract"] = design_contract(data)
+    plan["recipe"] += "+10k-pulldowns-v0.1"
+    plan["pulldowns"] = []
+    plan["pulldown_ground_spec_net"] = ground["id"]
+    for i, (resistor, _, _, net) in enumerate(sorted(mapping, key=lambda item: item[3]["id"])):
+        designator = "R" + str(i + 3)
+        plan["parts"].append({"designator": designator, "lcsc_id": "C25804", "x": 1050, "y": 630 - i * 105,
+                              "expected": catalog["parts"]["C25804"]})
+        plan["nets"][net["id"].upper()].append(designator + ".1")
+        plan["nets"]["GND"].append(designator + ".2")
+        plan["pulldowns"].append({"component": resistor["id"], "designator": designator,
+                                  "net": net["id"].upper(), "resistance_ohm": 10000})
+    plan["limits"].append("输出增加 10k 下拉以偏置复位期间的高阻引脚；完整上下电波形和外部负载仍须实板验证。")
+    return plan

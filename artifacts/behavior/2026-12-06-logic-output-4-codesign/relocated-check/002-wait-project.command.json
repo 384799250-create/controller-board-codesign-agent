@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "invoke",
+    "--session",
+    "8820fd9e-80b4-484b-b3c3-320424bfad5f",
+    "--ext-uuid",
+    "eda",
+    "--timeout",
+    "90000",
+    "--code",
+    "return await eda.dmt_Project.waitForReady(__CLI__.args.path,5000);",
+    "--args",
+    "{\"path\":\"C:/Users/Administrator/Documents/Codex/2026-12-06/controller-board-codesign-handoff/outputs/logic-output-4-codesign/generated-final/project/Codesign-logic4_pulldown_hardware-c28db6899f.eprj3\"}"
+  ],
+  "started_at": "2026-12-06T07:12:20.984257+00:00"
+}

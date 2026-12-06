@@ -18,7 +18,8 @@ def sha256(path):
 
 def copy_tree(source, destination, suffixes):
     for path in sorted(source.rglob("*")):
-        if path.is_file() and path.suffix in suffixes and "__pycache__" not in path.parts:
+        if (path.is_file() and path.suffix in suffixes
+                and not {"__pycache__", ".pio", "build", "CMakeFiles"}.intersection(path.relative_to(source).parts)):
             target = destination / path.relative_to(source)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
@@ -47,13 +48,13 @@ def package(output, archive=None):
     for name in ("specification.md", "module-selection.md", "runtime-matching.md", "schematic-generation.md"):
         shutil.copyfile(ROOT / "docs" / name, runtime / "docs" / name)
     copy_tree(ROOT / "docs/verification", runtime / "docs/verification", {".md"})
-    copy_tree(ROOT / "examples", runtime / "examples", {".md", ".json"})
+    copy_tree(ROOT / "examples", runtime / "examples", {".md", ".json", ".py", ".c", ".h", ".ini", ".defaults", ".csv", ".txt", ".gitignore"})
     for case in index["cases"]:
         target = runtime / case["report"]
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / case["report"], target)
     files = {p.relative_to(output).as_posix(): sha256(p) for p in sorted(output.rglob("*")) if p.is_file()}
-    manifest = {"skill": "controller-board-codesign", "package_version": "0.2",
+    manifest = {"skill": "controller-board-codesign", "package_version": "0.3",
                 "core_base_commit": base_commit, "source_worktree_modified": dirty,
                 "identity_note": "Base commit identifies source history; file hashes identify actual packaged bytes, including uncommitted changes. Manifest excludes itself.",
                 "historical_evidence": "Only referenced generation reports bundled; full historical projects and logs remain in repository.",

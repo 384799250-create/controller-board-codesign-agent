@@ -1,0 +1,20 @@
+{
+  "status": "bounded_codesign_build_verified",
+  "source_base_commit": "95db258a46d4aa6b378c9866917181af552b8a56",
+  "firmware_build": "passed",
+  "host_c_logic": "passed",
+  "contract_actual_sdk_and_eda": "passed",
+  "schematic": "verified",
+  "hardware_parts": 13,
+  "hardware_nets": 10,
+  "python_tests": 81,
+  "js_tests": 13,
+  "firmware_image_bytes": 217472,
+  "static_ram_bytes": 12956,
+  "physical_upload": "not_run",
+  "physical_board": "not_run",
+  "physical_psram_size": "not_run",
+  "pcb": "not_run",
+  "exact_host_model_variant": "not_exposed_in_session",
+  "independent_blind_evaluation": false
+}

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_skill_package.py",
+    "-v"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T06:53:19.089786+00:00",
+  "environment_overrides": {
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONUTF8": "1",
+    "PLATFORMIO_CORE_DIR": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\pio-core",
+    "PLATFORMIO_SETTING_ENABLE_TELEMETRY": "No"
+  },
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "b526abe59a6a991ba385402a3c617971936c2bfc48bb65386c5bcd718e1f7516",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T06:53:22.690786+00:00"
+}

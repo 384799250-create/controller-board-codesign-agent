@@ -1,0 +1,66 @@
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Resolving n16r8 dependencies...
+Platform Manager: Installing espressif32 @ 6.10.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Platform Manager: espressif32@6.10.0 has been installed!
+Tool Manager: Installing platformio/toolchain-riscv32-esp @ 14.2.0+20241119
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+[WinError 5] 拒绝访问。: 'C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\pio-core\\.cache\\tmp\\pkg-installing-ayiqpi_r\\bin\\riscv32-esp-elf-ld.exe' 
+Please manually remove the file `C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\firmware-tooling\pio-core\.cache\tmp\pkg-installing-ayiqpi_r\bin\riscv32-esp-elf-ld.exe`
+[WinError 145] 目录不是空的。: 'C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\pio-core\\.cache\\tmp\\pkg-installing-ayiqpi_r\\bin' 
+Please manually remove the file `C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\firmware-tooling\pio-core\.cache\tmp\pkg-installing-ayiqpi_r\bin`
+[WinError 145] 目录不是空的。: 'C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\pio-core\\.cache\\tmp\\pkg-installing-ayiqpi_r' 
+Please manually remove the file `C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\firmware-tooling\pio-core\.cache\tmp\pkg-installing-ayiqpi_r`
+Tool Manager: toolchain-riscv32-esp@14.2.0+20241119 has been installed!
+Tool Manager: Installing platformio/toolchain-xtensa-esp-elf @ 14.2.0+20241119
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: toolchain-xtensa-esp-elf@14.2.0+20241119 has been installed!
+Tool Manager: Installing platformio/toolchain-esp32ulp @ ~1.23800.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: toolchain-esp32ulp@1.23800.240113 has been installed!
+Tool Manager: Installing espressif/tool-xtensa-esp-elf-gdb @ ~11.2.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-xtensa-esp-elf-gdb@11.2.0+20230208 has been installed!
+Tool Manager: Installing espressif/tool-riscv32-esp-elf-gdb @ ~11.2.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-riscv32-esp-elf-gdb@11.2.0+20220823 has been installed!
+Tool Manager: Installing platformio/framework-espidf @ ~3.50400.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: framework-espidf@3.50400.0 has been installed!
+Tool Manager: Installing platformio/tool-esptoolpy @ ~1.40501.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-esptoolpy@1.40501.0 has been installed!
+Tool Manager: Installing platformio/tool-cmake @ ~3.16.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-cmake@3.16.4 has been installed!
+Tool Manager: Installing platformio/tool-ninja @ ^1.7.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20%
+Tool Manager: tool-ninja@1.9.0 has been installed!
+Tool Manager: Installing platformio/tool-mconf @ ~1.4060000.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80%
+Tool Manager: tool-mconf@1.4060000.20190628 has been installed!
+Tool Manager: Installing platformio/tool-idf @ ~1.0.1
+Downloading 0% 10% 20%
+Unpacking 0% 10% 20%
+Tool Manager: tool-idf@1.0.1 has been installed!
+Tool Manager: Installing platformio/tool-scons @ ~4.40801.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-scons@4.40801.0 has been installed!

@@ -1,0 +1,2 @@
+*** [.pio\short-build\n16r8\rc\main.c.o] Source `C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\examples\behavior\logic-output-4-codesign\firmware\rc\main.c' not found, needed by target `.pio\short-build\n16r8\rc\main.c.o'.
+========================= [FAILED] Took 28.99 seconds =========================

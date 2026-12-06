@@ -32,7 +32,8 @@ python <skill>/scripts/run_tool.py generate <spec.json> --selection <request.jso
 - 当前电路为外接 3.0–3.6V 稳压、至少 500mA 供电能力，EN RC、启动上拉、去耦、供电/复位/启动与 UART 排针，以及 GPIO4–7 的 1–4 路数字输出接口原型。非完整产品板。
 - `plan` 不启动 EDA，也不确定 U1 的 CAD 身份；`generate` 实时匹配器件、全部逻辑脚与封装几何，生成工程/BOM/网表/PNG，回读网络、严格 DRC、格式和关闭重开。
 - 本阶段实际格式结果为 0 error / 1 warning（缺省 CANVAS）/ 1 info（跨文档引用）；严格原理图 DRC 通过单独记录。
-- 无通用固件生成/编译工具，无产品 PCB 或实板通过结论。这些工作可由宿主 Agent 在后续任务中实现并验证。
+- 可按 examples/behavior/logic-output-4-codesign/hardware.json 的显式拓扑，为每路输出增加一个精确 C25804 10k 下拉，保留所有器件/引脚/电流预算；新增实际 EDA 验证仅 N16R8、四路，13 器件/10 网络。其他拓扑仍拒绝，不是任意被动器件工具。
+- 宿主已完成一个无参考应用源码的四路 UART 固件案例（ESP-IDF 5.4.0/PlatformIO 6.1.18），含真实GPIO/UART驱动、主机逻辑测试与目标构建。源码/配置在 examples/behavior/logic-output-4-codesign/firmware；不代表已有通用固件生成器或任意需求已验证。包不含SDK、工具链或历史大工程；产品 PCB 与实板仍未通过。
 
 这些是已有工具的边界，不是禁止 Agent 承接其他 ESP32 设计任务的规则。
 

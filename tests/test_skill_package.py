@@ -106,6 +106,19 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(contract["workflow"]["reference_modification"], "forbidden")
         self.assertEqual(contract["interface_bindings"][0]["symbol"], "OUTPUT_ENABLE")
 
+    def test_codesign_sources_and_pulldown_plan_are_portable_without_build_cache(self):
+        case = self.bundle / "runtime/examples/behavior/logic-output-4-codesign"
+        for name in ("src/main.c", "src/logic_control.c", "src/logic_control.h", "src/board_config.h",
+                     "src/CMakeLists.txt", "CMakeLists.txt", "platformio.ini", "sdkconfig.defaults",
+                     "partitions.csv", "sync_contract.py", "tests/test_logic.c"):
+            self.assertTrue((case / "firmware" / name).is_file(), name)
+        self.assertFalse(any(".pio" in p.parts for p in self.bundle.rglob("*")))
+        result = self.run_tool("plan", case / "hardware.json", "--output", "pulldown-plan")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads((self.caller / "pulldown-plan/plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(plan["parts"]), 13)
+        self.assertEqual(len(plan["pulldowns"]), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

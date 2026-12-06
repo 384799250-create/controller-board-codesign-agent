@@ -1,0 +1,10 @@
+{
+  "backup": "C:\\Users\\Administrator\\.codex\\backups\\skills\\controller-board-codesign-2026-12-06-before-firmware-v03",
+  "old_package": "0.2",
+  "old_files": 66,
+  "new_package": "0.3",
+  "new_files": 93,
+  "all_hashes_match": true,
+  "custom_changes_detected": false,
+  "package_sha256": "43bad32f0a06682b330de4756fd10ee66876ef5c3afafa1ed8d774bc504c5103"
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "open",
+    "--path",
+    "C:/Users/Administrator/Documents/LCEDA-Pro/projects/Codesign-logic4_pulldown_hardware-c28db6899f/Codesign-logic4_pulldown_hardware-c28db6899f.eprj3",
+    "--headless",
+    "true"
+  ],
+  "started_at": "2026-12-06T06:50:47.753766+00:00"
+}

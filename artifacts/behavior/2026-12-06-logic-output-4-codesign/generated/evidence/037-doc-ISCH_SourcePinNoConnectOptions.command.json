@@ -1,0 +1,10 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "ISCH_SourcePinNoConnectOptions"
+  ],
+  "started_at": "2026-12-06T06:44:54.597196+00:00"
+}

@@ -50,3 +50,11 @@ python "$skillRoot/scripts/run_tool.py" --help
 Skill 已明确已有硬件、只有产品目标和混合入口，并独立处理固件交付、源码参考和修改约定。工具同时接受 v0.1 与 v0.2；新详细规格的共享绑定独立于固件产物，旧输入不自动迁移。包版本更新为 0.2，宿主无需固定脚本或子 Agent 才能执行开放设计。
 
 此阶段落实流程、数据表达和检查，未新增真实 EDA/固件/PCB/实板验收。见 [本阶段验证报告](verification/2026-12-06-workflow-options.md)；完整行为案例继续待执行。
+
+## 包0.3与四路固件案例（2026-12-06）
+
+后续已完成一例四路UART/GPIO新写固件、真实ESP-IDF构建和对应输出下拉原理图。包0.3增加案例C源码、头文件、CMake/PlatformIO/SDK默认配置及复核脚本，排除.pio/build缓存；不携带SDK、工具链或完整历史工程。旧案例文档保持验证当时的包说明，以本节描述当前打包范围。
+
+本机旧0.2清单66项未发现自定义改动，备份至 `C:/Users/Administrator/.codex/backups/skills/controller-board-codesign-2026-12-06-before-firmware-v03` 后更新。新清单93项哈希一致，源/安装结构校验、安装后扩展规划通过。包ZIP SHA256为 `43bad32f0a06682b330de4756fd10ee66876ef5c3afafa1ed8d774bc504c5103`，在本节/开发记录追加前构建，字节身份以清单为准。
+
+案例报告见[真实固件构建验证](verification/2026-12-06-firmware-codesign.md)。源规格仍为v0.2；包版本0.3不等于新数据格式，也不扩大实板/PCB通过状态。

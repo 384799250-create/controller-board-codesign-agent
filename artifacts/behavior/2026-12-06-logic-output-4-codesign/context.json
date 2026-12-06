@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-12-06T07:05:32.832858+00:00",
+  "host": "Codex desktop current chat",
+  "model_family": "GPT-6 (session identity)",
+  "exact_model": "not_exposed_in_session",
+  "delegation": "none",
+  "source_base_commit": "95db258a46d4aa6b378c9866917181af552b8a56",
+  "source_worktree_modified": true,
+  "origin": "User approved the proposed four-channel co-design case; concrete protocol and parameters written by current host in request.md",
+  "reference_application_firmware": null,
+  "framework_dependencies": "ESP-IDF SDK and PlatformIO; not a reference application firmware",
+  "request_sha256": "9cf8e87f2167b6164431aaed0babe0e1ddfec0c3737dbd5d4f5681a7be220af7",
+  "hardware_scope": "new schematic with 4x10k pulldowns; no PCB",
+  "physical_board_present": false
+}

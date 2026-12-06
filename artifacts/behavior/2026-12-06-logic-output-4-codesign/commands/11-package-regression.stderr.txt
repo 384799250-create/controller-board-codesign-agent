@@ -1,0 +1,11 @@
+test_bundled_runtime_and_relative_outputs_work_outside_checkout (test_skill_package.SkillPackageTests.test_bundled_runtime_and_relative_outputs_work_outside_checkout) ... ok
+test_codesign_sources_and_pulldown_plan_are_portable_without_build_cache (test_skill_package.SkillPackageTests.test_codesign_sources_and_pulldown_plan_are_portable_without_build_cache) ... ok
+test_failure_codes_and_no_overwrite_are_preserved (test_skill_package.SkillPackageTests.test_failure_codes_and_no_overwrite_are_preserved) ... ok
+test_manifest_and_zip_preserve_source_and_historical_bytes (test_skill_package.SkillPackageTests.test_manifest_and_zip_preserve_source_and_historical_bytes) ... ok
+test_source_bridge_locates_checkout (test_skill_package.SkillPackageTests.test_source_bridge_locates_checkout) ... ok
+test_v02_reference_only_hardware_survives_portable_validation (test_skill_package.SkillPackageTests.test_v02_reference_only_hardware_survives_portable_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.379s
+
+OK

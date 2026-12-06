@@ -1,0 +1,9 @@
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\firmware-tooling\pio-core\penv\.espidf-5.4.0\Scripts\python.exe -m pip install --upgrade pip
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\firmware-tooling\pio-core\penv\.espidf-5.4.0\Scripts\python.exe -m pip install --upgrade pip
+The command line is too long.
+*** [.pio\build\n16r8\sections.ld] Error 1
+========================= [FAILED] Took 209.09 seconds =========================

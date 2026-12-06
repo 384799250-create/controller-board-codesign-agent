@@ -73,12 +73,14 @@ for (const [endpoint,pin] of Object.entries(allPins)) {
   noConnect.push({endpoint,pinName:pin.pinName,reason:'not used by this limited interface recipe'});
 }
 for (const [text,x,y] of [
-  ['SCHEMATIC PROTOTYPE - EXTERNAL REGULATED 3.3V >=500mA',140,750],
+  [`SCHEMATIC PROTOTYPE - EXTERNAL ${plan.supply.min_v}..${plan.supply.max_v}V >=${plan.supply.capacity_ma}mA`,140,750],
   ['U1: '+plan.parts[0].expected.manufacturer_part,260,Math.max(580,plan.parts[0].y+geometries[plan.parts[0].lcsc_id].fullBBox.maxY+80)],
   ['J1: 3V3 / GND / EN / BOOT (1..4)',700,380],
   ['J2: digital outputs (1..4)',700,530],
   ['J3: 3V3 / GND / UART TX / RX (1..4)',700,680]])
   checked(await eda.sch_SourcePrimitiveText.add({...identity,text,x,y}));
+if (plan.pulldowns?.length)
+  checked(await eda.sch_SourcePrimitiveText.add({...identity,text:`R3..R${2+plan.pulldowns.length}: 10k pulldowns`,x:970,y:750}));
 const persistence = checked(await eda.sch_SourceDocument.waitForPersistReady({projectId:uuid}));
 const tab = await eda.dmt_EditorControl.openDocument(page.uuid);
 if (!tab || !(await eda.dmt_EditorControl.waitForDocumentReady(tab))) throw new Error('Document not ready');
