@@ -1,0 +1,3449 @@
+{
+  "selection_version": "0.1",
+  "report_version": "0.2",
+  "status": "blocked",
+  "basis": "declared_requirements_and_datasheet",
+  "evaluated_on": "2026-12-06",
+  "selected": null,
+  "alternatives": [],
+  "findings": [],
+  "questions": [
+    {
+      "path": "/requirements/purchase",
+      "question": "补充这些技术可行候选的有效报价，或明确缩小候选范围。",
+      "models": [
+        "ESP32-S3-WROOM-1-N4"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "model": "ESP32-S3-WROOM-1-N4",
+      "family": "esp32-s3",
+      "flash_kib": 4096,
+      "sram_kib": 512,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "needs_evidence",
+      "reasons": [
+        {
+          "code": "QUOTE_MISSING_OR_STALE",
+          "message": "缺少适用于采购数量且当前有效的报价。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1-N4R2",
+      "family": "esp32-s3",
+      "flash_kib": 4096,
+      "sram_kib": 512,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1-N4R8",
+      "family": "esp32-s3",
+      "flash_kib": 4096,
+      "sram_kib": 512,
+      "psram_kib": 8192,
+      "psram_bus": "octal",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 65
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [
+        35,
+        36,
+        37
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1-N8",
+      "family": "esp32-s3",
+      "flash_kib": 8192,
+      "sram_kib": 512,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1-N8R2",
+      "family": "esp32-s3",
+      "flash_kib": 8192,
+      "sram_kib": 512,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1-N8R8",
+      "family": "esp32-s3",
+      "flash_kib": 8192,
+      "sram_kib": 512,
+      "psram_kib": 8192,
+      "psram_bus": "octal",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 65
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [
+        35,
+        36,
+        37
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "limited_recipe"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1-N16",
+      "family": "esp32-s3",
+      "flash_kib": 16384,
+      "sram_kib": 512,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1-N16R2",
+      "family": "esp32-s3",
+      "flash_kib": 16384,
+      "sram_kib": 512,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1-N16R8",
+      "family": "esp32-s3",
+      "flash_kib": 16384,
+      "sram_kib": 512,
+      "psram_kib": 8192,
+      "psram_bus": "octal",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 65
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [
+        35,
+        36,
+        37
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1U-N4",
+      "family": "esp32-s3",
+      "flash_kib": 4096,
+      "sram_kib": 512,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1U-N4R2",
+      "family": "esp32-s3",
+      "flash_kib": 4096,
+      "sram_kib": 512,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1U-N4R8",
+      "family": "esp32-s3",
+      "flash_kib": 4096,
+      "sram_kib": 512,
+      "psram_kib": 8192,
+      "psram_bus": "octal",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 65
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [
+        35,
+        36,
+        37
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1U-N8",
+      "family": "esp32-s3",
+      "flash_kib": 8192,
+      "sram_kib": 512,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1U-N8R2",
+      "family": "esp32-s3",
+      "flash_kib": 8192,
+      "sram_kib": 512,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1U-N8R8",
+      "family": "esp32-s3",
+      "flash_kib": 8192,
+      "sram_kib": 512,
+      "psram_kib": 8192,
+      "psram_bus": "octal",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 65
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [
+        35,
+        36,
+        37
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1U-N16",
+      "family": "esp32-s3",
+      "flash_kib": 16384,
+      "sram_kib": 512,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1U-N16R2",
+      "family": "esp32-s3",
+      "flash_kib": 16384,
+      "sram_kib": 512,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1U-N16R8",
+      "family": "esp32-s3",
+      "flash_kib": 16384,
+      "sram_kib": 512,
+      "psram_kib": 8192,
+      "psram_bus": "octal",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 65
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        0,
+        3,
+        45,
+        46
+      ],
+      "unavailable_gpios": [
+        35,
+        36,
+        37
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "usb_device",
+        "usb_host",
+        "usb_serial_jtag"
+      ],
+      "source": "s3",
+      "core": "Xtensa LX7 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "s3"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "s3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-C3-WROOM-02-N4",
+      "family": "esp32-c3",
+      "flash_kib": 4096,
+      "sram_kib": 400,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        20,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        18,
+        19,
+        20,
+        21
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        2,
+        8,
+        9
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "usb_serial_jtag"
+      ],
+      "source": "c3",
+      "core": "RISC-V single-core",
+      "max_cpu_mhz": 160,
+      "status": "eligible",
+      "reasons": [],
+      "generation_support": "not_adapted",
+      "quote": {
+        "model": "ESP32-C3-WROOM-02-N4",
+        "unit_cny": 20,
+        "quantity": 10,
+        "available_quantity": 100,
+        "source": "test_quotes",
+        "as_of": "2026-12-06",
+        "valid_until": "2026-12-06"
+      }
+    },
+    {
+      "model": "ESP32-C3-WROOM-02-N8",
+      "family": "esp32-c3",
+      "flash_kib": 8192,
+      "sram_kib": 400,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        20,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        18,
+        19,
+        20,
+        21
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        2,
+        8,
+        9
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "usb_serial_jtag"
+      ],
+      "source": "c3",
+      "core": "RISC-V single-core",
+      "max_cpu_mhz": 160,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "c3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-C3-WROOM-02U-N4",
+      "family": "esp32-c3",
+      "flash_kib": 4096,
+      "sram_kib": 400,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        14.3,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        18,
+        19,
+        20,
+        21
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        2,
+        8,
+        9
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "usb_serial_jtag"
+      ],
+      "source": "c3",
+      "core": "RISC-V single-core",
+      "max_cpu_mhz": 160,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "c3"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "c3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-C3-WROOM-02U-N8",
+      "family": "esp32-c3",
+      "flash_kib": 8192,
+      "sram_kib": 400,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        14.3,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        18,
+        19,
+        20,
+        21
+      ],
+      "input_only_gpios": [],
+      "strapping_gpios": [
+        2,
+        8,
+        9
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "usb_serial_jtag"
+      ],
+      "source": "c3",
+      "core": "RISC-V single-core",
+      "max_cpu_mhz": 160,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "c3"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "c3"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32E-N4",
+      "family": "esp32",
+      "flash_kib": 4096,
+      "sram_kib": 520,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32E-N4R2",
+      "family": "esp32",
+      "flash_kib": 4096,
+      "sram_kib": 520,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [
+        16
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32E-N8",
+      "family": "esp32",
+      "flash_kib": 8192,
+      "sram_kib": 520,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32E-N8R2",
+      "family": "esp32",
+      "flash_kib": 8192,
+      "sram_kib": 520,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [
+        16
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32E-N16",
+      "family": "esp32",
+      "flash_kib": 16384,
+      "sram_kib": 520,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32E-N16R2",
+      "family": "esp32",
+      "flash_kib": 16384,
+      "sram_kib": 520,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "pcb",
+      "size_mm": [
+        18,
+        25.5,
+        3.1
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [
+        16
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32UE-N4",
+      "family": "esp32",
+      "flash_kib": 4096,
+      "sram_kib": 520,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32UE-N4R2",
+      "family": "esp32",
+      "flash_kib": 4096,
+      "sram_kib": 520,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [
+        16
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32UE-N8",
+      "family": "esp32",
+      "flash_kib": 8192,
+      "sram_kib": 520,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32UE-N8R2",
+      "family": "esp32",
+      "flash_kib": 8192,
+      "sram_kib": 520,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [
+        16
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32UE-N16",
+      "family": "esp32",
+      "flash_kib": 16384,
+      "sram_kib": 520,
+      "psram_kib": 0,
+      "psram_bus": "none",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    },
+    {
+      "model": "ESP32-WROOM-32UE-N16R2",
+      "family": "esp32",
+      "flash_kib": 16384,
+      "sram_kib": 520,
+      "psram_kib": 2048,
+      "psram_bus": "quad",
+      "antenna": "external",
+      "size_mm": [
+        18,
+        19.2,
+        3.2
+      ],
+      "supply_v": {
+        "min": 3.0,
+        "max": 3.6
+      },
+      "ambient_c": {
+        "min": -40,
+        "max": 85
+      },
+      "exposed_gpios": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ],
+      "input_only_gpios": [
+        34,
+        35,
+        36,
+        39
+      ],
+      "strapping_gpios": [
+        0,
+        2,
+        5,
+        12,
+        15
+      ],
+      "unavailable_gpios": [
+        16
+      ],
+      "features": [
+        "wifi_2_4ghz",
+        "ble",
+        "uart",
+        "i2c",
+        "spi",
+        "i2s",
+        "pwm",
+        "adc",
+        "dual_core",
+        "bluetooth_classic"
+      ],
+      "source": "classic",
+      "core": "Xtensa LX6 dual-core",
+      "max_cpu_mhz": 240,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "MODEL_SCOPE",
+          "message": "不在限定候选内。",
+          "source": "classic"
+        },
+        {
+          "code": "ANTENNA",
+          "message": "天线形式不符。",
+          "source": "classic"
+        }
+      ],
+      "generation_support": "not_adapted"
+    }
+  ],
+  "catalog_sources": [
+    {
+      "id": "s3",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+      "version": "1.8",
+      "pages": [
+        2,
+        3,
+        4,
+        11,
+        12,
+        13
+      ],
+      "retrieved_on": "2026-12-06",
+      "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435"
+    },
+    {
+      "id": "c3",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-wroom-02_datasheet_en.pdf",
+      "version": "1.7",
+      "pages": [
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "retrieved_on": "2026-12-06",
+      "sha256": "622db737a711a75e89185aed850f3854c77d515c32ddf0ba9886653663cfdabe"
+    },
+    {
+      "id": "classic",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf",
+      "version": "2.1",
+      "pages": [
+        2,
+        3,
+        11,
+        12,
+        13
+      ],
+      "retrieved_on": "2026-12-06",
+      "sha256": "4c7a345d1c1bfec34c38665639e39a7f43b79a35a12f6adcc2c7c0f83850f8b8"
+    }
+  ],
+  "catalog_version": "0.1",
+  "catalog_sha256": "1e86bc9e15bf165eb07e91ced694f4b50520f44513d5bfd71cc16a354644b318",
+  "limits": [
+    "仅比较已核实目录中的 ESP32 模组，不覆盖所有 ESP32，也不覆盖 STM32、裸片或开发板。",
+    "推荐依据为声明需求与数据手册；运行内存、实时性能、功耗、软件迁移和外设并发/复用尚未验证。",
+    "SRAM 为物理总容量（C3 其中 16KiB 用于缓存），不是应用可分配空间；需求预算须另含系统/缓存/预留。",
+    "体积仅检查模组本体长宽高；没有计算天线净空、外接天线、连接器或整板面积。",
+    "价格和库存仅依据输入报价，未自动查询市场；单价不含天线、外围、PCB、税费或运费。",
+    "默认禁止绑带脚用于普通 GPIO；R8 按未启用 ECC 的 65°C/8MiB 配置筛选，不自动启用 ECC。",
+    "选型支持不等于原理图生成支持；目前只有 ESP32-S3-WROOM-1-N8R8 有受限生成配方。"
+  ],
+  "primary_recommendation": null,
+  "recommendations": [],
+  "checks": {
+    "selection": "evaluated",
+    "eda": "not_run",
+    "firmware_build": "not_run",
+    "hardware_test": "not_run"
+  },
+  "project": {
+    "id": "missing_quote",
+    "title": "missing_quote",
+    "purpose": "test_fixture"
+  },
+  "confirmed_requirements": {
+    "families": [
+      "esp32",
+      "esp32-c3",
+      "esp32-s3"
+    ],
+    "allowed_models": [
+      "ESP32-C3-WROOM-02-N4",
+      "ESP32-S3-WROOM-1-N4"
+    ],
+    "requested_model": null,
+    "min_flash_kib": 4096,
+    "min_sram_kib": 128,
+    "min_psram_kib": 0,
+    "antenna": "pcb",
+    "ambient_c": {
+      "min": -10,
+      "max": 50
+    },
+    "supply_v": {
+      "min": 3.2,
+      "max": 3.4
+    },
+    "max_size_mm": null,
+    "required_features": [
+      "wifi_2_4ghz"
+    ],
+    "gpios": [
+      {
+        "gpio": 4,
+        "direction": "output"
+      }
+    ],
+    "objective": "lowest_quoted_price",
+    "purchase": {
+      "quantity": 10,
+      "max_unit_cny": 25,
+      "quotes": [
+        {
+          "model": "ESP32-C3-WROOM-02-N4",
+          "unit_cny": 20,
+          "quantity": 10,
+          "available_quantity": 100,
+          "source": "test_quotes",
+          "as_of": "2026-12-06",
+          "valid_until": "2026-12-06"
+        }
+      ]
+    }
+  },
+  "requirement_facts": {
+    "families": {
+      "status": "confirmed",
+      "value": [
+        "esp32",
+        "esp32-c3",
+        "esp32-s3"
+      ],
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "allowed_models": {
+      "status": "confirmed",
+      "value": [
+        "ESP32-C3-WROOM-02-N4",
+        "ESP32-S3-WROOM-1-N4"
+      ],
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "requested_model": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "min_flash_kib": {
+      "status": "confirmed",
+      "value": 4096,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "min_sram_kib": {
+      "status": "confirmed",
+      "value": 128,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "min_psram_kib": {
+      "status": "confirmed",
+      "value": 0,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "antenna": {
+      "status": "confirmed",
+      "value": "pcb",
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "ambient_c": {
+      "status": "confirmed",
+      "value": {
+        "min": -10,
+        "max": 50
+      },
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "supply_v": {
+      "status": "confirmed",
+      "value": {
+        "min": 3.2,
+        "max": 3.4
+      },
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "max_size_mm": {
+      "status": "confirmed",
+      "value": null,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "required_features": {
+      "status": "confirmed",
+      "value": [
+        "wifi_2_4ghz"
+      ],
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "gpios": {
+      "status": "confirmed",
+      "value": [
+        {
+          "gpio": 4,
+          "direction": "output"
+        }
+      ],
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "objective": {
+      "status": "confirmed",
+      "value": "lowest_quoted_price",
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    "purchase": {
+      "status": "confirmed",
+      "value": {
+        "quantity": 10,
+        "max_unit_cny": 25,
+        "quotes": [
+          {
+            "model": "ESP32-C3-WROOM-02-N4",
+            "unit_cny": 20,
+            "quantity": 10,
+            "available_quantity": 100,
+            "source": "test_quotes",
+            "as_of": "2026-12-06",
+            "valid_until": "2026-12-06"
+          }
+        ]
+      },
+      "sources": [
+        "test_quotes"
+      ],
+      "question": null
+    }
+  },
+  "requirement_sources": [
+    {
+      "id": "requirements",
+      "kind": "requirement",
+      "description": "Independent engineering validation case. Explicit resource-capacity floors include planned system/reserve space; no firmware image or measured heap is claimed. No active market price or stock requirement."
+    },
+    {
+      "id": "test_quotes",
+      "kind": "test_fixture",
+      "description": "Synthetic price/stock regression fixture, not a market quote."
+    }
+  ],
+  "input_sha256": "58eebcb3d641d7246d839b7b7e2d6b6e5b63739252cadb0ad7245e926c417c96"
+}

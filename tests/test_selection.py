@@ -108,7 +108,8 @@ class SelectionTests(unittest.TestCase):
         report=choose(example('antenna_choice'))
         self.assertEqual(report['status'],'needs_choice')
         self.assertIsNone(report['selected'])
-        self.assertEqual(len(report['alternatives']),2)
+        self.assertEqual(len(report['objective_finalists']),2)
+        self.assertIsNone(report['primary_recommendation'])
 
     def test_price_requires_complete_current_quantity_specific_quotes(self):
         report=choose(example('quoted_choice'))

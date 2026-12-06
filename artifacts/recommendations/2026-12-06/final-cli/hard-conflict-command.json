@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "codesign_agent",
+    "select",
+    "examples/selection/gpio35.json",
+    "--choose-model",
+    "ESP32-S3-WROOM-1-N8R8",
+    "--output",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\recommendations\\2026-12-06\\final-cli\\hard-conflict"
+  ],
+  "started_at": "2026-12-06T03:36:32.775440+00:00",
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "规格检查失败：CHOICE_NOT_ELIGIBLE: model does not satisfy the current request\r\n"
+}

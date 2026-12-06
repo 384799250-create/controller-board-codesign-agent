@@ -81,21 +81,24 @@ def main(argv=None):
     planner.add_argument("spec", type=Path)
     planner.add_argument("--output", type=Path, required=True)
     planner.add_argument("--selection", type=Path, help="先执行选型并核对规格中的型号与需求")
+    planner.add_argument("--choose-model", help="从选型需求允许的候选中明确选择型号；需同时提供 --selection")
     generator = commands.add_parser("generate", help="通过本机 EDA CLI 创建、回读并验证原理图")
     generator.add_argument("spec", type=Path)
     generator.add_argument("--cli", type=Path, required=True)
     generator.add_argument("--output", type=Path, required=True)
     generator.add_argument("--selection", type=Path, help="先执行选型门禁；阻止不支持或不一致的生成")
+    generator.add_argument("--choose-model", help="明确选择型号；需同时提供 --selection")
     selector = commands.add_parser("select", help="按官方资料比较受支持的 ESP32 模组，不启动 EDA")
     selector.add_argument("spec", type=Path, help="选型需求 JSON")
     selector.add_argument("--output", type=Path, required=True)
     selector.add_argument("--design-spec", type=Path, help="检查能否交给已有原理图规格模板；不自动改写锁定型号")
+    selector.add_argument("--choose-model", help="明确选择满足需求的准确型号；推荐理由及主推荐仍保留")
     args = parser.parse_args(argv)
     try:
         data, digest = read_spec(args.spec)
         if args.command == "select":
             from .selection import prepare_handoff, select_modules, selection_markdown
-            report = select_modules(data)
+            report = select_modules(data,chosen_model=args.choose_model)
             report["input_sha256"] = digest
             selected_spec = None
             if args.design_spec is not None:
@@ -108,14 +111,18 @@ def main(argv=None):
             if selected_spec is not None:
                 write_json(args.output/"selected-spec.json",selected_spec)
             print(json.dumps({"status":report["status"],"selected":report["selected"]["model"] if report["selected"] else None,
+                "primary_recommendation":report["primary_recommendation"],
+                "recommendations":[{"model":p["model"],"role":p["role"],"why_consider":p["why_consider"]} for p in report["recommendations"]],
                 "alternatives":report["alternatives"],"questions":report["questions"],"findings":report["findings"],
                 "handoff":report.get("handoff")},ensure_ascii=False,indent=2))
-            return 2 if report["status"]=="invalid" else 0 if report["status"]=="recommended" and report.get("handoff",{}).get("status")!="blocked" else 1
+            return 2 if report["status"]=="invalid" else 0 if report["status"] in ("recommended","selected") and report.get("handoff",{}).get("status")!="blocked" else 1
         selection = None
+        if args.command in ("plan","generate") and args.choose_model is not None and args.selection is None:
+            raise ValueError("CHOICE_REQUIRES_SELECTION: --choose-model requires --selection")
         if args.command in ("plan","generate") and args.selection is not None:
             from .selection import check_selection_for_spec, select_modules
             request, request_digest = read_spec(args.selection)
-            selection = select_modules(request)
+            selection = select_modules(request,chosen_model=args.choose_model)
             selection["input_sha256"] = request_digest
             check_selection_for_spec(data,selection)
         if args.command == "plan":

@@ -1,0 +1,47 @@
+{
+  "eda": "not_run",
+  "firmware_build": "not_run",
+  "hardware_test": "not_run",
+  "runs": [
+    {
+      "case": "primary",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "choose-untested",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "adaptation-needed",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "known-recipe",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "wifi-options",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "tie",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "resolve-tie",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "hard-conflict",
+      "exit_code": 2,
+      "passed": true
+    }
+  ]
+}

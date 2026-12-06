@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "codesign_agent",
+    "select",
+    "examples/selection/antenna_choice.json",
+    "--output",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\recommendations\\2026-12-06\\cli\\tie"
+  ],
+  "started_at": "2026-12-06T03:34:44.713265+00:00",
+  "exit_code": 1,
+  "stdout": "{\r\n  \"status\": \"needs_choice\",\r\n  \"selected\": null,\r\n  \"primary_recommendation\": null,\r\n  \"recommendations\": [\r\n    {\r\n      \"model\": \"ESP32-C3-WROOM-02-N4\",\r\n      \"role\": \"tied\",\r\n      \"why_consider\": \"在当前目标下并列，尚无依据决定哪个更合适。\"\r\n    },\r\n    {\r\n      \"model\": \"ESP32-C3-WROOM-02U-N4\",\r\n      \"role\": \"tied\",\r\n      \"why_consider\": \"在当前目标下并列，尚无依据决定哪个更合适。\"\r\n    },\r\n    {\r\n      \"model\": \"ESP32-C3-WROOM-02-N8\",\r\n      \"role\": \"alternative\",\r\n      \"why_consider\": \"Flash 容量余量更大，适合需求进一步增长时评估。\"\r\n    },\r\n    {\r\n      \"model\": \"ESP32-S3-WROOM-1-N8R8\",\r\n      \"role\": \"alternative\",\r\n      \"why_consider\": \"已有受限生成配方，可评估能否复用已有开发基础。\"\r\n    }\r\n  ],\r\n  \"alternatives\": [\r\n    \"ESP32-C3-WROOM-02-N4\",\r\n    \"ESP32-C3-WROOM-02U-N4\",\r\n    \"ESP32-C3-WROOM-02-N8\",\r\n    \"ESP32-S3-WROOM-1-N8R8\"\r\n  ],\r\n  \"questions\": [\r\n    {\r\n      \"path\": \"/requirements/requested_model\",\r\n      \"question\": \"候选之间存在并列或取舍，请补充天线/家族/预算限制，或明确选择一个准确型号。\",\r\n      \"models\": [\r\n        \"ESP32-C3-WROOM-02-N4\",\r\n        \"ESP32-C3-WROOM-02U-N4\"\r\n      ]\r\n    }\r\n  ],\r\n  \"findings\": [],\r\n  \"handoff\": null\r\n}\r\n",
+  "stderr": ""
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "codesign_agent",
+    "select",
+    "examples/selection/wifi_small.json",
+    "--output",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\recommendations\\2026-12-06\\cli\\wifi-options"
+  ],
+  "started_at": "2026-12-06T03:34:44.629254+00:00",
+  "exit_code": 0,
+  "stdout": "{\r\n  \"status\": \"recommended\",\r\n  \"selected\": \"ESP32-C3-WROOM-02-N4\",\r\n  \"primary_recommendation\": \"ESP32-C3-WROOM-02-N4\",\r\n  \"recommendations\": [\r\n    {\r\n      \"model\": \"ESP32-C3-WROOM-02-N4\",\r\n      \"role\": \"primary\",\r\n      \"why_consider\": \"按 Flash/SRAM/PSRAM 容量取满足需求的最小余量前沿，不推断价格或跨架构性能。\"\r\n    },\r\n    {\r\n      \"model\": \"ESP32-C3-WROOM-02-N8\",\r\n      \"role\": \"alternative\",\r\n      \"why_consider\": \"Flash 容量余量更大，适合需求进一步增长时评估。\"\r\n    },\r\n    {\r\n      \"model\": \"ESP32-S3-WROOM-1-N8R8\",\r\n      \"role\": \"alternative\",\r\n      \"why_consider\": \"已有受限生成配方，可评估能否复用已有开发基础。\"\r\n    },\r\n    {\r\n      \"model\": \"ESP32-S3-WROOM-1-N4\",\r\n      \"role\": \"alternative\",\r\n      \"why_consider\": \"另一种满足当前需求的 ESP32 家族，可比较功能、尺寸及软件适配取舍。\"\r\n    }\r\n  ],\r\n  \"alternatives\": [\r\n    \"ESP32-C3-WROOM-02-N8\",\r\n    \"ESP32-S3-WROOM-1-N8R8\",\r\n    \"ESP32-S3-WROOM-1-N4\"\r\n  ],\r\n  \"questions\": [],\r\n  \"findings\": [],\r\n  \"handoff\": null\r\n}\r\n",
+  "stderr": ""
+}

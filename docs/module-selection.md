@@ -1,4 +1,4 @@
-# ESP32 模组选型 v0.1
+# ESP32 模组选型与方案比较 v0.2
 
 选型放在原理图规划之前：先记录需求和来源，再筛选候选，解释推荐、排除与待确认项。当前只覆盖 ESP32；STM32 按用户要求留到后续开发。没有接入自然语言模型，需求仍以结构化 JSON 提供。
 
@@ -42,16 +42,18 @@ SRAM 是物理总容量，不是应用可分配内存：例如 C3 的 400KiB 中
 
 ## 推荐规则
 
-先执行全部硬约束。任何被排除的候选都有具体原因及资料来源。
+先执行全部硬约束。任何被排除的候选都有具体原因及资料来源。报告给出主推荐及最多三个有明确差异的备选，分别说明优势、取舍、验证状态和选定后的验证计划；合适的备选不足三个时不凑数。
 
 - `least_memory_surplus`：在满足需求的候选中，比较 Flash/SRAM/PSRAM 容量。只有另一个候选三项容量都不大于它且至少一项更小时，才将它从最小余量前沿移除。没有把容量当作价格，也没有按字母顺序打破并列。
 - `lowest_quoted_price`：按限定候选的有效报价比较采购单价。必须有适用于采购数量、当天有效且带来源的报价和库存声明。技术可行候选只要有一项缺报价，就暂停推荐并要求补证据，或明确缩小候选范围。
 - 指定型号：仍检查全部约束；不符合时报告 no_match，不悄悄换成 N8R8。
-- 只有一个最终候选时推荐；多个并列候选时列出需要用户决定的取舍。
+- 主推荐继续由用户目标决定，不因某型号已有配方就偏向它。备选考虑同家族的 Flash/PSRAM 余量、有效报价、已有配方、另一种允许的天线或其他允许家族。
+- 只有一个目标最优候选时确定主推荐；多个并列时没有唯一主推荐，列出取舍。名字排序只用于稳定展示，不代表优劣。
+- 所有主推荐/备选必须满足同样的硬约束。更大容量不自动代表更便宜或更高性能；开发便利只作为明确说明的取舍，不给虚构综合分数。
 
 报价每条含 model/unit_cny/quantity/available_quantity/source/as_of/valid_until。日期格式 YYYY-MM-DD，起止日期均包含在内，CLI 按北京时间的当前日期判断。不得把合成报价当作市场价格，也不把芯片/模组单价当成完整主板成本。
 
-状态：`recommended` 推荐、`needs_choice` 有并列取舍、`blocked` 缺证据、`no_match` 当前目录无匹配项、`invalid` 格式或引用错误。无匹配只针对当前目录及配置范围，不等于市场不存在可用器件。
+状态：`recommended` 有唯一主推荐、`selected` 已明确选择、`needs_choice` 有并列取舍、`blocked` 缺证据、`no_match` 当前目录无匹配项、`invalid` 格式或引用错误。无匹配只针对当前目录及配置范围，不等于市场不存在可用器件。
 
 ## 命令和工程交接
 
@@ -67,7 +69,15 @@ python -m codesign_agent plan work/s3-selection/selected-spec.json --selection e
 python -m codesign_agent generate work/s3-selection/selected-spec.json --selection examples/selection/s3_memory.json --cli "D:/Embedded/software/LCEDA-Pro/lceda-pro.exe" --output work/s3-generated-selected
 ```
 
-输出目录必须不存在。`select` 成功退出 0；缺证据、并列、无匹配或工程交接阻断退出 1；无效输入/文件等错误退出 2。`plan/generate --selection` 门禁失败退出 2，启动 EDA 前阻断。不加 `--selection` 的原有命令仍表示使用明确指定型号的旧入口，不会暗中进行自动选型。
+可用 `--choose-model` 选择任何满足需求的目录型号，包括摘要未展开的候选；已确认的指定型号与其他硬约束仍须遵守。选择会保留原主推荐与比较理由。
+
+```powershell
+python -m codesign_agent select examples/selection/s3_memory.json --choose-model ESP32-S3-WROOM-1-N16R8 --output work/chosen-n16r8
+```
+
+未做过实板测试不是禁止推荐或选择的理由。N16R8 可以被选择并获得适配/验证计划，但当前尚无生成配方，不能声称已自动生成工程。`plan/generate` 也支持 `--choose-model`，须同时提供 `--selection`。唯一主推荐时保留原来的自动交接入口，不增加人工审批步骤。
+
+输出目录必须不存在。`select` 推荐或明确选择成功退出 0；缺证据、并列、无匹配或工程交接阻断退出 1；无效输入/文件等错误退出 2。`plan/generate --selection` 门禁失败退出 2，启动 EDA 前阻断。不加 `--selection` 的原有命令仍表示使用明确指定型号的旧入口，不会暗中进行自动选型。
 
 **选型支持与生成支持分别记录。** 34 个型号都有资料比较支持；只有 ESP32-S3-WROOM-1-N8R8 有当前受限原理图配方。推荐 C3/经典 ESP32/1U 后，报告 `generation_support=not_adapted`，不创建虚假工程，也不改回 N8R8。模块和 GPIO 的 EDA 适配应逐项验证。
 
@@ -76,3 +86,13 @@ python -m codesign_agent generate work/s3-selection/selected-spec.json --selecti
 报价示例为合成测试。`tools/run-selection-examples.py --output NEWDIR` 按 expected.json 记录的固定日期回放 11 个案例，不能用它宣称今天的最低市场价。正常 `select` 使用当前日期，没有绕过过期检查的 CLI 参数。
 
 实际结果见[选型验证报告](verification/2026-12-06-module-selection.md)。
+
+## 验证状态与报告字段
+
+输入仍用 selection_version=0.1，输出增加 report_version=0.2。primary_recommendation 为主推荐；recommendations 是展开的方案及优劣；objective_finalists 保留原目标下全部并列候选。v0.2 的 alternatives 改为展开的非主推荐型号，读取旧报告的程序应依据 report_version 区分。
+
+每个方案的 verification 分别记录资料核对、生成配方支持、带范围和哈希的历史案例，以及 this_project 的未执行状态。历史报告由 catalog/verification-cases.json 指向真实记录；哈希不匹配时标记 hash_mismatch，不引用为通过。缺少历史案例不会阻断资料推荐。
+
+历史原理图通过只适用于记录的电路和版本，不是整个型号在所有项目中都已通过。选型快照不回写后续结果；新工程的实际检查状态应查看独立 generation-report.json。固件编译与实板状态单独记录。
+
+当前 next_steps 是选定后的工作计划，不代表适配/测试已经执行，也尚未自动补齐未支持型号的配方。查看[多方案比较验证](verification/2026-12-06-recommendations.md)。

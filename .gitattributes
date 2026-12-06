@@ -1,3 +1,4 @@
 # Preserve original CLI whitespace and the exact bytes covered by checksums.
 artifacts/schematic-generation/** -text -whitespace
 artifacts/selection/** -text -whitespace
+artifacts/recommendations/** -text -whitespace

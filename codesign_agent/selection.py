@@ -10,6 +10,7 @@ import re
 
 from .planner import build_plan
 from .spec import validate
+from .recommendations import apply_choice, build_recommendations
 
 
 CATALOG = Path(__file__).with_name('catalog') / 'esp32-selection.json'
@@ -41,16 +42,17 @@ def _strings(value):
     return isinstance(value, list) and all(isinstance(x, str) and x for x in value) and len(value) == len(set(value))
 
 
-def select_modules(request, *, today=None):
+def select_modules(request, *, today=None, chosen_model=None):
     today = today or datetime.now(timezone(timedelta(hours=8))).date()
     catalog_bytes = CATALOG.read_bytes()
     catalog = json.loads(catalog_bytes)
     models = {v['model']: v for v in catalog['variants']}
     findings, questions, candidates = [], [], []
-    report = {'selection_version':'0.1', 'status':'invalid', 'basis':'declared_requirements_and_datasheet',
+    report = {'selection_version':'0.1', 'report_version':'0.2', 'status':'invalid', 'basis':'declared_requirements_and_datasheet',
               'evaluated_on':today.isoformat(), 'selected':None, 'alternatives':[], 'findings':findings,
               'questions':questions, 'candidates':candidates, 'catalog_sources':catalog['sources'],
               'catalog_version':catalog['catalog_version'], 'catalog_sha256':hashlib.sha256(catalog_bytes).hexdigest(), 'limits':LIMITS,
+              'primary_recommendation':None,'recommendations':[],
               'checks':{'selection':'not_run', 'eda':'not_run', 'firmware_build':'not_run', 'hardware_test':'not_run'}}
 
     def add(code, path, message):
@@ -253,17 +255,19 @@ def select_modules(request, *, today=None):
             all(q[k] <= p[k] for k in dimensions) and any(q[k] < p[k] for k in dimensions) for q in eligible)]
         rationale = '按 Flash/SRAM/PSRAM 容量取满足需求的最小余量前沿，不推断价格或跨架构性能。'
     report.update(rationale=rationale, alternatives=sorted(p['model'] for p in finalists))
+    build_recommendations(report,eligible,finalists)
     if len(finalists) != 1:
         report.update(status='needs_choice')
-        questions.append({'path':'/requirements/requested_model','question':'候选之间存在并列或取舍，请补充天线/家族/预算限制，或指定一个准确型号。','models':report['alternatives']})
-        return report
+        questions.append({'path':'/requirements/requested_model','question':'候选之间存在并列或取舍，请补充天线/家族/预算限制，或明确选择一个准确型号。','models':report['objective_finalists']})
+        return apply_choice(report,chosen_model) if chosen_model is not None else report
     selected = finalists[0]
     report.update(status='recommended', selected=selected)
-    return report
+    report['selection_decision']={'method':'objective_unique','model':selected['model']}
+    return apply_choice(report,chosen_model) if chosen_model is not None else report
 
 
 def check_selection_for_spec(data, selection):
-    if selection['status'] != 'recommended':
+    if selection['status'] not in ('recommended','selected'):
         raise ValueError('SELECTION_GATE: '+selection['status'])
     if selection['project']['purpose'] != 'design':
         raise ValueError('SYNTHETIC_SELECTION: cannot drive a real design')
@@ -302,9 +306,15 @@ def selection_markdown(report):
     def text(value):
         return str(value).replace('|','\\|').replace('\n',' ')
     lines=['# ESP32 模组选型报告', '', '状态：`'+report['status']+'`', '']
+    primary=report.get('primary_recommendation')
+    if primary:
+        lines += ['主推荐：**'+primary+'**', '']
     if report['selected']:
         p=report['selected']
-        lines += ['推荐型号：**'+p['model']+'**', '', report['rationale'], '',
+        label='已明确选择' if report['status']=='selected' else '当前推荐'
+        if report['status']=='selected' or not primary:
+            lines += [label+'：**'+p['model']+'**', '']
+        lines += [report['rationale'], '',
                   f"Flash {p['flash_kib']/1024:g}MiB / SRAM {p['sram_kib']}KiB / PSRAM {p['psram_kib']/1024:g}MiB；天线 {p['antenna']}。", '',
                   '原理图生成支持：`'+p['generation_support']+'`。', '']
     if report.get('handoff'):
@@ -315,6 +325,31 @@ def selection_markdown(report):
         lines += ['- 待确认 '+text(item['path'])+'：'+text(item['question'])]
         if item.get('models'):
             lines += ['  候选：'+', '.join(item['models'])]
+    if report.get('recommendations'):
+        roles={'primary':'主推荐','alternative':'备选','tied':'并列待选','chosen':'已选择'}
+        lines += ['', '## 推荐与备选', '',
+                  '以下型号均满足当前声明的硬约束。先选型，再按项目完成工程适配和验证。历史案例不作为本项目的通过结果。', '',
+                  '| 定位 | 型号 | 考虑它的理由 | 工程准备情况 |', '| --- | --- | --- | --- |']
+        for option in report['recommendations']:
+            support='已有受限配方，需检查本项目覆盖范围' if option['verification']['generation_support']=='limited_recipe' else '需要适配原理图配方'
+            lines += [f"| {roles[option['role']]} | {option['model']} | {text(option['why_consider'])} | {support} |"]
+        if report.get('recommendation_overflow'):
+            lines += ['', f"另有 {report['recommendation_overflow']} 个并列型号未在摘要展开，完整名单见待确认项和 objective_finalists。"]
+        for option in report['recommendations']:
+            lines += ['', '### '+roles[option['role']]+'：'+option['model'], '', '优势与适用条件：', '']
+            lines += ['- '+text(item) for item in option['advantages']]
+            lines += ['', '取舍与待核实事项：', '']+['- '+text(item) for item in option['tradeoffs']]
+            lines += ['', '验证状态：官方资料已核对；本项目的原理图、编译和实板检查均未执行。', '']
+            cases=option['verification']['historical_cases']
+            if not cases:
+                lines += ['没有可引用的历史工程验证案例；这不阻止资料选型和明确选择。', '']
+            for case in cases:
+                lines += ['历史案例：'+text(case['scope']), '',
+                          '证据状态：`'+case['status']+'`；记录：`'+text(case['report'])+'`。', '']
+                fmt=case.get('format_summary')
+                if fmt:
+                    lines += [f"历史格式诊断：{fmt['error']} error / {fmt['warning']} warning / {fmt['info']} info。", '']
+            lines += ['选定后的验证计划：', '']+[f'{i}. '+text(step) for i,step in enumerate(option['next_steps'],1)]
     if report['candidates']:
         lines += ['', '## 实际比较结果', '', '| 型号 | Flash / PSRAM (MiB) | SRAM (KiB) | 天线 | 状态与原因 |',
                   '| --- | --- | --- | --- | --- |']

@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "cases": [
+    {
+      "model": "ESP32-S3-WROOM-1-N8R8",
+      "recipe": "esp32s3-external-io-v0.1",
+      "report": "artifacts/selection/2026-12-06/selected-eda/generation-report.json",
+      "sha256": "9bd4499ac09b84d82c01bed7990b6ce8097b1dfdf53ea2b0e5d228cf2b5709e8",
+      "scope": "外接稳压 3.3V 的 GPIO4/5 接口原型，9 器件、8 网络；不代表其他电路已验证。"
+    }
+  ]
+}
