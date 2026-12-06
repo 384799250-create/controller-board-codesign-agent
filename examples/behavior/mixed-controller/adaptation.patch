@@ -1,0 +1,69 @@
+--- reference/CMakeLists.txt
++++ firmware/CMakeLists.txt
+@@ -1,5 +1,5 @@
+ cmake_minimum_required(VERSION 3.16)
+ set(COMPONENTS src __pio_env)
+-set(PROJECT_VER "0.1.0")
++set(PROJECT_VER "0.3.0")
+ include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+-project(logic_output_4)
++project(mixed_controller)
+--- reference/platformio.ini
++++ firmware/platformio.ini
+@@ -1,13 +1,13 @@
+ [platformio]
+-default_envs = n16r8
++default_envs = n8r8
+ 
+-[env:n16r8]
++[env:n8r8]
+ platform = espressif32@6.10.0
+ framework = espidf
+ platform_packages =
+     platformio/framework-espidf@3.50400.0
+     platformio/toolchain-xtensa-esp-elf@14.2.0+20241119
+-board = codesign_n16r8
++board = codesign_n8r8
+ board_build.partitions = partitions.csv
+ monitor_speed = 115200
+ upload_speed = 460800
+--- reference/sdkconfig.defaults
++++ firmware/sdkconfig.defaults
+@@ -1,7 +1,7 @@
+ CONFIG_IDF_TARGET="esp32s3"
+ CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+ CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+-CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
++CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+ CONFIG_SPIRAM=y
+ CONFIG_SPIRAM_MODE_OCT=y
+ CONFIG_SPIRAM_SPEED_80M=y
+--- reference/boards/codesign_n16r8.json
++++ firmware/boards/codesign_n8r8.json
+@@ -1,8 +1,22 @@
+ {
+-  "name": "Codesign ESP32-S3-WROOM-1-N16R8 UART prototype",
++  "name": "Mixed-input ESP32-S3-WROOM-1-N8R8 logic controller",
+   "vendor": "Controller board codesign case",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+-  "build": {"mcu": "esp32s3", "f_cpu": "240000000L", "f_flash": "80000000L", "flash_mode": "qio", "core": "esp32"},
+-  "frameworks": ["espidf"],
+-  "upload": {"flash_size": "16MB", "maximum_size": 16777216, "maximum_ram_size": 327680, "require_upload_port": true, "speed": 460800}
++  "build": {
++    "mcu": "esp32s3",
++    "f_cpu": "240000000L",
++    "f_flash": "80000000L",
++    "flash_mode": "qio",
++    "core": "esp32"
++  },
++  "frameworks": [
++    "espidf"
++  ],
++  "upload": {
++    "flash_size": "8MB",
++    "maximum_size": 8388608,
++    "maximum_ram_size": 327680,
++    "require_upload_port": true,
++    "speed": 460800
++  }
+ }

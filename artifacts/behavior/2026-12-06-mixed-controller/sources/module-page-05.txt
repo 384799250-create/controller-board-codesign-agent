@@ -1,0 +1,43 @@
+Contents
+Contents
+1 Module Overview 2
+1.1 Features 2
+1.2 Series Comparison 3
+1.3 Applications 4
+2 Block Diagram 9
+3 Pin Definitions 10
+3.1 Pin Layout 10
+3.2 Pin Description 11
+4 Boot Configurations 13
+4.1 Chip Boot Mode Control 14
+4.2 VDD_SPI Voltage Control 15
+4.3 ROM Messages Printing Control 15
+4.4 JTAG Signal Source Control 15
+4.5 Chip Power-up and Reset 16
+5 Peripherals 17
+5.1 Peripheral Overview 17
+5.2 Peripheral Description 17
+5.2.1 Connectivity Interface 17
+5.2.1.1 UART Controller 17
+5.2.1.2 I2C Interface 18
+5.2.1.3 I2S Interface 18
+5.2.1.4 LCD and Camera Controller 19
+5.2.1.5 Serial Peripheral Interface (SPI) 19
+5.2.1.6 Two-Wire Automotive Interface (TWAI®) 21
+5.2.1.7 USB 2.0 OTG Full-Speed Interface 21
+5.2.1.8 USB Serial/JTAG Controller 22
+5.2.1.9 SD/MMC Host Controller 23
+5.2.1.10 Motor Control PWM (MCPWM) 24
+5.2.1.11 Remote Control Peripheral (RMT) 24
+5.2.1.12 Pulse Count Controller (PCNT) 25
+5.2.2 Analog Signal Processing 25
+5.2.2.1 SAR ADC 25
+5.2.2.2 Temperature Sensor 25
+5.2.2.3 Touch Sensor 26
+6 Electrical Characteristics 27
+6.1 Absolute Maximum Ratings 27
+6.2 Recommended Operating Conditions 27
+6.3 DC Characteristics (3.3 V, 25 °C) 27
+Espressif Systems 5
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

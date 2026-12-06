@@ -1,0 +1,36 @@
+5 Peripherals
+– Slave mode
+• Can choose integrated transceiver or external transceiver
+• Utilizing integrated transceiver with USB Serial/JTAG by time-division multiplexing when only integrated
+transceiver is used
+• Support USB OTG using one of the transceivers while USB Serial/JTAG using the other one when both
+integrated transceiver or external transceiver are used
+Device Mode Features
+• Endpoint number 0 always present (bi-directional, consisting of EP0 IN and EP0 OUT)
+• Six additional endpoints (endpoint numbers 1 to 6), configurable as IN or OUT
+• Maximum of five IN endpoints concurrently active at any time (including EP0 IN)
+• All OUT endpoints share a single RX FIFO
+• Each IN endpoint has a dedicated TX FIFO
+Host Mode Features
+• Eight channels (pipes)
+– A control pipe consists of two channels (IN and OUT), as IN and OUT transactions must be handled
+separately. Only Control transfer type is supported.
+– Each of the other seven channels is dynamically configurable to be IN or OUT, and supports Bulk,
+Isochronous, and Interrupt transfer types.
+• All channels share an RX FIFO, non-periodic TX FIFO, and periodic TX FIFO. The size of each FIFO is
+configurable.
+For details, seeESP32-S3 T echnical Reference Manual> ChapterUSB On- The-Go.
+Pin Assignment
+For details, seeESP32-S3 Series Datasheet> SectionPeripheral Pin Assignment.
+5.2. 1.8 USB Serial/ JT AG Controller
+ESP32-S3 integrates a USB Serial/JTAG controller.
+Feature List
+• USB Full-speed device.
+• Can be configured to either use internal USB PHY of ESP32-S3 or external PHY via GPIO matrix.
+• Fixed function device, hardwired for CDC-ACM (Communication Device Class - Abstract Control Model)
+and JTAG adapter functionality.
+• Two OUT Endpoints, three IN Endpoints in addition to Control Endpoint 0; Up to 64-byte data payload
+size.
+Espressif Systems 22
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

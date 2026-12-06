@@ -45,16 +45,19 @@ def package(output, archive=None):
     runtime = output / "runtime"
     copy_tree(ROOT / "codesign_agent", runtime / "codesign_agent", {".py", ".json", ".js"})
     (runtime / "docs").mkdir(parents=True)
-    for name in ("specification.md", "module-selection.md", "runtime-matching.md", "schematic-generation.md", "changes.md"):
+    for name in ("specification.md", "module-selection.md", "runtime-matching.md", "schematic-generation.md", "changes.md", "pcb-delivery.md"):
         shutil.copyfile(ROOT / "docs" / name, runtime / "docs" / name)
     copy_tree(ROOT / "docs/verification", runtime / "docs/verification", {".md"})
-    copy_tree(ROOT / "examples", runtime / "examples", {".md", ".json", ".py", ".c", ".h", ".ini", ".defaults", ".csv", ".txt", ".projbuild", ".patch", ".gitignore"})
+    copy_tree(ROOT / "examples", runtime / "examples", {".md", ".json", ".py", ".c", ".h", ".ini", ".defaults", ".csv", ".txt", ".projbuild", ".patch", ".gitignore", ".js"})
+    repair = runtime / "tools/cli-probe/normalize-pcb-config.py"
+    repair.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "tools/cli-probe/normalize-pcb-config.py", repair)
     for case in index["cases"]:
         target = runtime / case["report"]
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / case["report"], target)
     files = {p.relative_to(output).as_posix(): sha256(p) for p in sorted(output.rglob("*")) if p.is_file()}
-    manifest = {"skill": "controller-board-codesign", "package_version": "0.6",
+    manifest = {"skill": "controller-board-codesign", "package_version": "0.7",
                 "core_base_commit": base_commit, "source_worktree_modified": dirty,
                 "identity_note": "Base commit identifies source history; file hashes identify actual packaged bytes, including uncommitted changes. Manifest excludes itself.",
                 "historical_evidence": "Only referenced generation reports bundled; full historical projects and logs remain in repository.",

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "invoke",
+    "--session",
+    "a58fdf4e-face-4b4f-9dbb-2c3f28cc9d16",
+    "--ext-uuid",
+    "eda",
+    "--timeout",
+    "90000",
+    "--code-file",
+    "examples/behavior/mixed-controller/pcb/fix-polygons.js",
+    "--args",
+    "{\"pcbId\":\"fc726fcad029e211\",\"outlineId\":\"2315bb6962d07c54\"}"
+  ],
+  "started_at": "2026-12-06T09:26:45.067470+00:00"
+}

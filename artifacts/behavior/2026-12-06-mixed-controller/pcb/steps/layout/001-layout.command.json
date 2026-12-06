@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "invoke",
+    "--session",
+    "a58fdf4e-face-4b4f-9dbb-2c3f28cc9d16",
+    "--ext-uuid",
+    "eda",
+    "--timeout",
+    "90000",
+    "--code-file",
+    "examples/behavior/mixed-controller/pcb/layout.js",
+    "--args",
+    "{\"pcbId\":\"fc726fcad029e211\",\"plan\":{\"unit\":\"mil\",\"outline\":{\"x\":0,\"y\":-1100,\"width\":2000,\"height\":1800},\"placements\":{\"U1\":[1000,300,0],\"J1\":[350,-900,0],\"J2\":[1000,-900,0],\"J3\":[1700,-900,0],\"C1\":[380,630,0],\"C2\":[555,600,180],\"C3\":[545,470,180],\"R1\":[545,540,0],\"R2\":[1450,30,90],\"R3\":[850,-680,90],\"R4\":[950,-680,90],\"R5\":[1050,-680,90],\"R6\":[1150,-680,90]},\"signal_width\":10,\"power_width\":20,\"via_hole\":12,\"via_diameter\":24,\"antenna\":{\"module_y\":300,\"body_top\":650.471,\"zone_depth\":236.2205,\"baseboard_top\":700},\"notes\":[\"Two-layer FR4 about 1.6mm/1oz verified from stackup\",\"Antenna region is outside the base board; enclosure clearance >=15mm remains required\",\"External regulated 3.3V only; no USB or automatic download\",\"PCB design and DRC do not prove RF/power/physical function\"]}}"
+  ],
+  "started_at": "2026-12-06T09:21:35.156849+00:00"
+}

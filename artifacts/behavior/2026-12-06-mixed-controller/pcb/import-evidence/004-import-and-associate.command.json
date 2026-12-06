@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "invoke",
+    "--session",
+    "a58fdf4e-face-4b4f-9dbb-2c3f28cc9d16",
+    "--ext-uuid",
+    "eda",
+    "--timeout",
+    "90000",
+    "--code-file",
+    "C:/Users/Administrator/Documents/Codex/2026-12-05/k-l-k/outputs/esp32s3-codesign-agent/examples/behavior/mixed-controller/pcb/import.js",
+    "--args",
+    "{\"schematicId\":\"f9ec7a220b404800\"}"
+  ],
+  "started_at": "2026-12-06T09:14:38.811265+00:00"
+}

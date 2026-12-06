@@ -1,0 +1,86 @@
+2 Block Diagram
+2 Block Diagram
+ESP32-S3
+ESP32-S3R2
+ESP32-S3R8
+ESP32-S3R16V
+RF Matching
+40 MHz
+Crystal3V3
+ESP32-S3-WROOM-1U
+EN GPIOs
+Antenna
+RF Matching
+40 MHz
+Crystal3V3
+ESP32-S3-WROOM-1
+EN GPIOs
+Antenna
+QSPI FlashSPICS0
+SPICLK
+SPID
+SPIQ
+SPIHD
+SPIWP
+VDD_SPI
+QSPI FlashSPICS0
+SPICLK
+SPID
+SPIQ
+SPIHD
+SPIWP
+VDD_SPI
+PSRAM(opt.)
+(QSPI/OSPI)
+PSRAM(opt.)
+(QSPI/OSPI)
+ESP32-S3
+ESP32-S3R2
+ESP32-S3R8
+ESP32-S3R16V
+Figure 2-1. ESP32-S3-WROOM-1 Block Diagram
+ESP32-S3
+ESP32-S3R2
+ESP32-S3R8
+ESP32-S3R16V
+RF Matching
+40 MHz
+Crystal3V3
+ESP32-S3-WROOM-1U
+EN GPIOs
+Antenna
+RF Matching
+40 MHz
+Crystal3V3
+ESP32-S3-WROOM-1
+EN GPIOs
+Antenna
+QSPI FlashSPICS0
+SPICLK
+SPID
+SPIQ
+SPIHD
+SPIWP
+VDD_SPI
+QSPI FlashSPICS0
+SPICLK
+SPID
+SPIQ
+SPIHD
+SPIWP
+VDD_SPI
+PSRAM(opt.)
+(QSPI/OSPI)
+PSRAM(opt.)
+(QSPI/OSPI)
+ESP32-S3
+ESP32-S3R2
+ESP32-S3R8
+ESP32-S3R16V
+Figure 2-2. ESP32-S3-WROOM-1U Block Diagram
+Note:
+Forthepinmappingbetweenthechipandthein-packagePSRAM,pleasereferto ESP32-S3 Series Datasheet>Table
+Pin Mapping Between Chip and In-package Flash/PSRAM .
+Espressif Systems 9
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

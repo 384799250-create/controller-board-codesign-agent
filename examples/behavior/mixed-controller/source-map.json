@@ -1,0 +1,92 @@
+{
+  "reference": "own previous logic-output-4-codesign application; not upstream Basic Console",
+  "commit": "04eb077ac0f6671f06ef25bf59e905634e0fbf98",
+  "original_files": 12,
+  "new_support_script": "firmware/sync_contract.py (adapted prior checker for this reference and 8MiB module)",
+  "files": [
+    {
+      "source": ".gitignore",
+      "destination": ".gitignore",
+      "reference_sha256": "f384f04faf1a94c11fa4e6d7d9969e5a2a88ebd9c625f803256fb65a6c4798a0",
+      "adapted_sha256": "865fbba6d52f07266076e3e38e9a7dccb661863e776debdfd5006a44017ca7d0",
+      "action": "adapted"
+    },
+    {
+      "source": "CMakeLists.txt",
+      "destination": "CMakeLists.txt",
+      "reference_sha256": "69ac52ea51a7e3ffaac1573790c8336a958fda29046f4612b6cfb089ee43f268",
+      "adapted_sha256": "b4b9c8d9598e0f0ffb0aafd5cc294b8c4b07a0d128ee74216f69c35d871e059b",
+      "action": "adapted"
+    },
+    {
+      "source": "partitions.csv",
+      "destination": "partitions.csv",
+      "reference_sha256": "71a3cb900540499c102c022634fd4458ae7fdc8a873f9f1ad87c8b53818fa224",
+      "adapted_sha256": "71a3cb900540499c102c022634fd4458ae7fdc8a873f9f1ad87c8b53818fa224",
+      "action": "retained"
+    },
+    {
+      "source": "platformio.ini",
+      "destination": "platformio.ini",
+      "reference_sha256": "75cf9c6909a5ff7b5272c9377f118a99e9ab0354e10305a003b9887eb3e6299b",
+      "adapted_sha256": "0fe19b8d773ebe8773c3f705028bc90568936423e0b6a3d1b816fc92729180f1",
+      "action": "adapted"
+    },
+    {
+      "source": "sdkconfig.defaults",
+      "destination": "sdkconfig.defaults",
+      "reference_sha256": "76a426a467d173c719ef0f04734949703e9780ee3e8f74ea6730335ee2cfe3f0",
+      "adapted_sha256": "ac8ee4510d5df3b622e1dda5bcc5213c7f8d7527e40d7a36f9b35bf1eab4cdff",
+      "action": "adapted"
+    },
+    {
+      "source": "boards/codesign_n16r8.json",
+      "destination": "boards/codesign_n8r8.json",
+      "reference_sha256": "025ddfd0b32b184e87439575373de5d4ff1d4b1528309f10050396af8bb9d8fc",
+      "adapted_sha256": "096471643c4dab6d9afffdbf493fe7fbc570f181462c80c5399527e98783826e",
+      "action": "adapted"
+    },
+    {
+      "source": "src/board_config.h",
+      "destination": "src/board_config.h",
+      "reference_sha256": "c0f7bcc24660f6f73acc816a559cf90c28b859d7b43ffc810af7ca7481961f3c",
+      "adapted_sha256": "c0f7bcc24660f6f73acc816a559cf90c28b859d7b43ffc810af7ca7481961f3c",
+      "action": "retained"
+    },
+    {
+      "source": "src/CMakeLists.txt",
+      "destination": "src/CMakeLists.txt",
+      "reference_sha256": "8694473ecdc6a33458558387c3dfe9fe7fb5889c6be744d8fd301ef1b20859f8",
+      "adapted_sha256": "8694473ecdc6a33458558387c3dfe9fe7fb5889c6be744d8fd301ef1b20859f8",
+      "action": "retained"
+    },
+    {
+      "source": "src/logic_control.c",
+      "destination": "src/logic_control.c",
+      "reference_sha256": "e684b77e5a8d2a5ccb42e761c255b858876e1d1e6156e4878ef41bdd53fc87b1",
+      "adapted_sha256": "e684b77e5a8d2a5ccb42e761c255b858876e1d1e6156e4878ef41bdd53fc87b1",
+      "action": "retained"
+    },
+    {
+      "source": "src/logic_control.h",
+      "destination": "src/logic_control.h",
+      "reference_sha256": "bd9273c8dfa80cbcb1e3eb634eb37a862882dc671c1a801e0d63b9b5fb8ec02f",
+      "adapted_sha256": "bd9273c8dfa80cbcb1e3eb634eb37a862882dc671c1a801e0d63b9b5fb8ec02f",
+      "action": "retained"
+    },
+    {
+      "source": "src/main.c",
+      "destination": "src/main.c",
+      "reference_sha256": "c0df9373651b6a0fd190f010e18a3ac9c0375f55af1f233a3408ea39d29581a8",
+      "adapted_sha256": "c0df9373651b6a0fd190f010e18a3ac9c0375f55af1f233a3408ea39d29581a8",
+      "action": "retained"
+    },
+    {
+      "source": "tests/test_logic.c",
+      "destination": "tests/test_logic.c",
+      "reference_sha256": "b27366d5251e1988fedeeb1f707298fd1ee1f735b4c59fa0705d14bd96bb399e",
+      "adapted_sha256": "b27366d5251e1988fedeeb1f707298fd1ee1f735b4c59fa0705d14bd96bb399e",
+      "action": "retained"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+11 PCB Layout Recommendations
+11 PCB Layout Recommendations
+11. 1 PCB Land Pattern
+This section provides the following resources for your reference:
+• Figures for recommended PCB land patterns with all the dimensions needed for PCB design. See Figure
+11-1 ESP32-S3-WROOM-1 Recommended PCB Land Pattern and Figure11-2 ESP32-S3-WROOM-1U
+Recommended PCB Land Pattern.
+• Source files of recommended PCB land patterns to measure dimensions not covered in Figure11-1and
+Figure11-2. You can view the source files forESP32-S3-WROOM-1andESP32-S3-WROOM-1Uwith
+AutodeskViewer.
+• 3D models ofESP32-S3-WROOM-1andESP32-S3-WROOM-1U. Please make sure that you download the
+3D model file in .STEP format (beware that some browsers might add .txt).
+Antenna Area
+1
+15 26
+40
+18
+25.5
+40 x1.5
+40 x0.9
+1.5
+3.7
+0.9
+0.9
+3.7
+7.5
+1.27 6
+0.5
+ESP32-S3-WROOM-1U Land Pattern
+1
+15
+18
+26
+1.5
+19.2
+40 x1.5
+1.27
+40 x0.9
+40
+0.5
+0.5
+3.7
+3.7
+0.9
+0.9
+7.5
+0.5
+Unit: mm
+Copper
+Via for thermal pad
+Unit: mm
+Copper
+Via for thermal pad
+7.49
+10.29
+0.5
+0.5
+2.015 2.015
+1.27
+17.5
+10.29
+16.51
+1.27
+2.015 2.015
+17.5
+16.51
+1.19
+Figure 11-1. ESP32-S3-WROOM-1 Recommended PCB Land Pattern
+Espressif Systems 45
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

@@ -164,5 +164,24 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
+    def test_mixed_pcb_recipe_and_config_repair_are_portable(self):
+        case = self.bundle / "runtime/examples/behavior/mixed-controller"
+        for name in ("pcb/import.js", "pcb/layout.js", "pcb/layout-plan.json", "pcb/route-start.js",
+                     "pcb/route-status.js", "pcb/readback.js", "pcb/export.js", "pcb/verify_gerber.py",
+                     "source-map.json", "physical-test.md", "firmware/sync_contract.py"):
+            self.assertTrue((case / name).is_file(), name)
+        self.assertTrue((self.bundle / "runtime/docs/pcb-delivery.md").is_file())
+        self.assertTrue((self.bundle / "runtime/tools/cli-probe/normalize-pcb-config.py").is_file())
+        result = self.run_tool("validate", case / "design.json", "--output", "mixed-total")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        contract = json.loads((self.caller / "mixed-total/design-contract.json").read_text(encoding="utf-8"))
+        self.assertEqual(contract["workflow"]["locked_components"], ["output_header"])
+        self.assertEqual(contract["workflow"]["entry"], "mixed")
+        self.assertTrue(contract["workflow"]["generate_firmware"])
+        result = subprocess.run([sys.executable, str(case / "firmware/sync_contract.py")], cwd=self.caller,
+                                env=self.env, capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

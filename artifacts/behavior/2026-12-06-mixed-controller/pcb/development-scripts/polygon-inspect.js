@@ -1,0 +1,1 @@
+const list=[];for(const p of await eda.pcb_PrimitivePour.getAll()){const poly=p.getState_ComplexPolygon();list.push({id:p.getState_PrimitiveId(),center:await poly.getCenter(),discrete:await poly.discretize()});}return {list};

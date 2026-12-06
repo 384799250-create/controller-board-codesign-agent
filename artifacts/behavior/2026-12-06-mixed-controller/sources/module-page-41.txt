@@ -1,0 +1,169 @@
+9 Peripheral Schematics
+9 Peripheral Schematics
+This is the typical application circuit of the module connected with peripheral components (for example,
+power supply, antenna, reset button, JTAG interface, and UART interface).
+5
+5
+4
+4
+3
+3
+2
+2
+1
+1
+D D
+C C
+B B
+A A
+NC: No component.
+X1: ESR = Max. 70 Kȍ
+For ESP32-S3-WROOM-1-N16R16V and ESP32-S3-WROOM-1U-N16R1 6V, IO47/IO48 operates in the 1.8V voltage domain.
+EN
+IO42 TMS
+IO41 TDI
+IO37
+IO36
+IO38
+IO40 TDO
+IO39 TCK
+TXD0
+RXD0
+IO35
+IO48
+IO47
+IO12
+IO13
+IO3
+IO6
+IO7
+IO9
+IO10
+IO11
+IO15
+IO16
+IO14
+IO21
+IO17
+IO18
+USB_D-
+USB_D+
+IO1
+IO2
+IO45
+IO4
+IO5
+IO0
+EN
+IO19
+IO20
+IO46
+IO8
+GND
+GND GND
+VDD33 GND GND
+GND
+GND
+GND
+VDD33
+GNDGND
+GND
+GND
+C3
+0.1uF
+JP4
+Boot Option
+11 22
+SW1
+C4 12pF(NC)
+U1
+ESP32-S3-WROOM-1/ESP32-S3-WROOM-1U
+GND1
+3V32
+EN3
+IO44
+IO55
+IO66
+IO77
+IO158
+IO169
+IO1710
+IO1811
+IO1913
+IO2014
+IO812
+GND 40
+IO1 39
+IO2 38
+TXD0 37
+RXD0 36
+IO42 35
+IO41 34
+IO40 33
+IO39 32
+IO38 31
+IO37 30
+IO36 29
+IO35 28
+IO0 27
+IO4616
+IO917
+IO1018
+IO1119
+IO1220
+IO1321
+IO1422
+IO2123
+IO4724
+IO4825
+IO315
+IO4526
+EPAD 41
+R7 0
+R4 0
+C2 TBD
+X1
+32.768KHz(NC)
+12
+R2 NC
+R5 0(NC)
+R1 TBD
+C5
+TBD
+R3 0(NC)
+JP1
+UART
+11
+22
+33
+44
+C1
+22uF
+C8 0.1uF
+R6 0
+JP3
+USB OTG
+1 1
+2 2
+JP2
+JTAG
+11
+22
+33
+44
+C7 12pF(NC)
+C6
+TBD
+Figure 9-1. Peripheral Schematics
+• Soldering the EPAD to the ground of the base board is not a must, however, it can optimize thermal
+performance. If you choose to solder it, please apply the correct amount of soldering paste. Too much
+solderingpastemayincreasethegapbetweenthemoduleandthebaseboard. Asaresult,theadhesion
+between other pins and the baseboard may be poor.
+• To ensure that the power supply to the ESP32-S3 chip is stable during power-up, it is advised to add an
+RC delay circuit at the EN pin. The recommended setting for the RC delay circuit is usually R = 10 kΩand
+C = 1µF. However, specific parameters should be adjusted based on the power-up timing of the module
+and the power-up and reset sequence timing of the chip. For ESP32-S3’s power-up and reset sequence
+timing diagram, please refer Section4.5 Chip Power-up and Reset.
+Espressif Systems 41
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

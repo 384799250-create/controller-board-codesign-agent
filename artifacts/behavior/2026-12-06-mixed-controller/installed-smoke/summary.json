@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "outside_checkout": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\mixed-installed-smoke",
+  "calls": 7,
+  "installed_source_against_actual_artifacts": "passed",
+  "fresh_independent_gerber": "passed",
+  "installed_hashes": "passed"
+}

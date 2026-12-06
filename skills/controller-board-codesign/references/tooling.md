@@ -1,6 +1,6 @@
 # 可复用工具入口
 
-Python 3.10+，运行代码仅依赖标准库。以 Skill 的绝对路径运行桥接脚本；不依赖仓库作为当前目录，不安装到用户项目中：
+Python 3.10+，核心规格/选型/原理图工具仅依赖标准库。混合案例的独立Gerber几何检查另需shapely；按任务确认环境，不自动安装。以 Skill 的绝对路径运行桥接脚本；不依赖仓库作为当前目录，不安装到用户项目中：
 
 ```text
 python <skill>/scripts/run_tool.py locate
@@ -32,8 +32,8 @@ python <skill>/scripts/run_tool.py generate <spec.json> --selection <request.jso
 - 当前电路为外接 3.0–3.6V 稳压、至少 500mA 供电能力，EN RC、启动上拉、去耦、供电/复位/启动与 UART 排针，以及 GPIO4–7 的 1–4 路数字输出接口原型。非完整产品板。
 - `plan` 不启动 EDA，也不确定 U1 的 CAD 身份；`generate` 实时匹配器件、全部逻辑脚与封装几何，生成工程/BOM/网表/PNG，回读网络、严格 DRC、格式和关闭重开。
 - 本阶段实际格式结果为 0 error / 1 warning（缺省 CANVAS）/ 1 info（跨文档引用）；严格原理图 DRC 通过单独记录。
-- 可按 examples/behavior/logic-output-4-codesign/hardware.json 的显式拓扑，为每路输出增加一个精确 C25804 10k 下拉，保留所有器件/引脚/电流预算；新增实际 EDA 验证仅 N16R8、四路，13 器件/10 网络。其他拓扑仍拒绝，不是任意被动器件工具。
-- 宿主已完成一个无参考应用源码的四路 UART 固件案例（ESP-IDF 5.4.0/PlatformIO 6.1.18），含真实GPIO/UART驱动、主机逻辑测试与目标构建。源码/配置在 examples/behavior/logic-output-4-codesign/firmware；不代表已有通用固件生成器或任意需求已验证。包不含SDK、工具链或历史大工程；产品 PCB 与实板仍未通过。
+- 可按 examples/behavior/logic-output-4-codesign/hardware.json 的显式拓扑，为每路输出增加一个精确 C25804 10k 下拉，保留所有器件/引脚/电流预算；实际 EDA 验证含 N16R8 及后续 mixed-controller 的 N8R8、四路，13 器件/10 网络。其他拓扑仍拒绝，不是任意被动器件工具。
+- 宿主已完成一个无参考应用源码的四路 UART 固件案例（ESP-IDF 5.4.0/PlatformIO 6.1.18），含真实GPIO/UART驱动、主机逻辑测试与目标构建。源码/配置在 examples/behavior/logic-output-4-codesign/firmware；不代表已有通用固件生成器或任意需求已验证。包不含SDK、工具链或历史大工程；该无参考案例未做PCB或实板；后续mixed-controller另有PCB证据，实板仍未执行。
 - 只读参考源码、仅硬件案例在 examples/behavior/reference-console：固定ESP-IDF Basic Console提交，静态核对ESP32-S3默认UART配置与新工程，28份参考文件哈希不变。USB、自定义UART及其他配置不继承结论；参考固件未生成/修改/编译。verify.py是该案例的离线复核器，需仓库/交付包中的完整证据，不是通用C/Kconfig解析器。
 
 这些是已有工具的边界，不是禁止 Agent 承接其他 ESP32 设计任务的规则。
@@ -53,3 +53,11 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 ## 需求变更
 
 `changes <new-spec> --baseline <previous-spec> --output <new-dir>`列出锁定冲突和受影响绑定/复验任务。validate、plan、generate可加同一--baseline，在EDA前阻断冲突。运行细节见runtime/docs/changes.md，案例examples/behavior/change-sync；sync_interfaces.py只为本例同步GPIO头文件。新工程重生成与目标构建后再验收，不宣称无损增量修改或通用固件变更传播。
+
+## 混合输入与PCB制造
+
+按runtime/docs/pcb-delivery.md继续要求的PCB/制造深度。runtime/examples/behavior/mixed-controller包含只锁定排针后实际推荐N8R8、总/子契约、适配固件和PCB JS/验收参考；它是宿主自拟基准，非已购实物或独立盲测。verify.py需完整案例证据；pcb/verify_gerber.py需shapely及实际Gerber/焊盘回读，独立构造铜连通图、检查孔注册与网间隔离，不只看passed标志。
+
+本例真实PCB 13器件/10网、58过孔/12排针孔、两层DRC完整通过、格式0错误/0警告/1跨文档info，保存重开与制造导出/独立几何检查已执行。参考源码12文件保持不变；新固件8MiB/QIO运行配置、80MHz Octal PSRAM已构建，ROM头DIO与运行QIO须分别记录。
+
+样例含import/layout/route-start/route-status/silkscreen/designators/readback/export.js；参数按当前工程和官方API核实，不能对已有板重复create。没有通用PCB generate子命令。4.1.126已知稀疏配置修复工具随包在runtime/tools/cli-probe/normalize-pcb-config.py，只处理关闭副本，使用显式版本与preference来源，保留前后字节与审计。制造原始包的via-only钻孔是合并PTH文件子集，交付fabrication.zip仅保留合并文件，BOM/坐标原UTF-16另提供UTF-8。physical-test.md是待执行表，所有实板项not_run。

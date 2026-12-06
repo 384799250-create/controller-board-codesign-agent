@@ -1,0 +1,10 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "IPCB_PrimitivePad"
+  ],
+  "started_at": "2026-12-06T09:13:33.880447+00:00"
+}

@@ -1,0 +1,61 @@
+{
+  "status": "not_run",
+  "reason": "No fabricated/assembled hardware for this case",
+  "ordered": false,
+  "paid": false,
+  "serial_ports_accessed": false,
+  "flashed": false,
+  "checks": [
+    {
+      "id": "P01",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "P02",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "P03",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "P04",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "P05",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "P06",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "P07",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "P08",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "P09",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "P10",
+      "status": "not_run",
+      "evidence": null
+    }
+  ],
+  "procedure": "examples/behavior/mixed-controller/physical-test.md"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "method": "independent Gerber copper union + plated-hole graph + native pad registration",
+  "parts": 13,
+  "connected_contacts": 50,
+  "nets": 10,
+  "plated_holes": 70,
+  "vias": 58,
+  "header_holes": 12,
+  "outline_mm": [
+    50.8,
+    45.72
+  ],
+  "copper_outside_outline": false,
+  "duplicate_drilling": false,
+  "physical_test": "not_run"
+}

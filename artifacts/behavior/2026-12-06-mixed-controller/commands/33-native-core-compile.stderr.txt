@@ -1,0 +1,4 @@
+examples/behavior/mixed-controller/firmware/tests/test_logic.c:1:10: fatal error: logic_control.h: No such file or directory
+    1 | #include "logic_control.h"
+      |          ^~~~~~~~~~~~~~~~~
+compilation terminated.

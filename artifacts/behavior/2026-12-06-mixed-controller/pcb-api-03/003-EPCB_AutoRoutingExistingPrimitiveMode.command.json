@@ -1,0 +1,10 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "EPCB_AutoRoutingExistingPrimitiveMode"
+  ],
+  "started_at": "2026-12-06T09:13:27.475676+00:00"
+}

@@ -1,0 +1,46 @@
+5 Peripherals
+T able 7-13 – cont’d from previous page
+Parameter Description Min T yp Max Unit
+Co-channel C/I F = F0 MHz — 8 — dB
+Adjacent channel selectivity C/I
+F = F0 + 2 MHz — 4 — dB
+F = F0 – 2 MHz — 4 — dB
+F = F0 + 4 MHz — –27 — dB
+F = F0 – 4 MHz — –27 — dB
+F = F0 + 6 MHz — –38 — dB
+F = F0 – 6 MHz — –38 — dB
+F >F0 + 6 MHz — –41 — dB
+F >F0 – 6 MHz — –41 — dB
+Image frequency — — –27 — dB
+Adjacent channel to image frequency F = Fimage + 2 MHz — –38 — dBF = Fimage – 2 MHz — 4 — dB
+Out-of-band blocking performance
+30 MHz~2000 MHz — –15 — dBm
+2003 MHz~2399 MHz — –21 — dBm
+2484 MHz~2997 MHz — –21 — dBm
+3000 MHz~12.75 GHz — –9 — dBm
+Intermodulation — — –29 — dBm
+T able 7-14. Bluetooth LE - Receiver Characteristics - 125 Kbps
+Parameter Description Min T yp Max Unit
+Sensitivity @30.8% PER — — –103.5 — dBm
+Maximumreceivedsignal@30.8%PER — — 8 — dBm
+Co-channel C/I F = F0 MHz — 4 — dB
+Adjacent channel selectivity C/I
+F = F0 + 1 MHz — 1 — dB
+F = F0 – 1 MHz — 2 — dB
+F = F0 + 2 MHz — –26 — dB
+F = F0 – 2 MHz — –26 — dB
+F = F0 + 3 MHz — –36 — dB
+F = F0 – 3 MHz — –39 — dB
+F >F0 + 3 MHz — –42 — dB
+F >F0 – 3 MHz — –43 — dB
+Image frequency — — –42 — dB
+Adjacent channel to image frequency F = Fimage + 1 MHz — –43 — dBF = Fimage – 1 MHz — –36 — dB
+T able 7-15. Bluetooth LE - Receiver Characteristics - 500 Kbps
+Parameter Description Min T yp Max Unit
+Sensitivity @30.8% PER — — –100 — dBm
+Maximumreceivedsignal@30.8%PER — — 8 — dBm
+Co-channel C/I F = F0 MHz — 4 — dB
+Cont’d on next page
+Espressif Systems 37
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

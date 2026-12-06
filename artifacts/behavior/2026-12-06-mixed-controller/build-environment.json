@@ -1,0 +1,70 @@
+{
+  "mappings": {
+    "V:": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\pio-core",
+    "W:": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\mixed-controller"
+  },
+  "created": [
+    "V:",
+    "W:"
+  ],
+  "removed": [
+    "W:",
+    "V:"
+  ],
+  "build_environment": {
+    "PLATFORMIO_CORE_DIR": "V:/",
+    "PLATFORMIO_BUILD_DIR": "W:/firmware/.pio/mixed-build",
+    "PLATFORMIO_SETTING_ENABLE_TELEMETRY": "No"
+  },
+  "package_versions": {
+    "framework-espidf": "3.50400.0",
+    "tool-cmake": "3.16.4",
+    "tool-esptoolpy": "1.40501.0",
+    "tool-idf": "1.0.1",
+    "tool-mconf": "1.4060000.20190628",
+    "tool-ninja": "1.9.0",
+    "tool-riscv32-esp-elf-gdb": "11.2.0+20220823",
+    "tool-scons": "4.40801.0",
+    "tool-xtensa-esp-elf-gdb": "11.2.0+20230208",
+    "toolchain-esp32ulp": "1.23800.240113",
+    "toolchain-riscv32-esp": "14.2.0+20241119",
+    "toolchain-xtensa-esp-elf": "14.2.0+20241119"
+  },
+  "sdk_source_hashes": {
+    "components/esp_driver_uart/src/uart.c": "550a243951e6c210f747e8f7304bef57d7064ee675ac65e8fc686e0088572b1e",
+    "components/esp_driver_gpio/src/gpio.c": "760c9c5ebbe18c79a6943317d3ae3f900de70dedb514ba931b91d353f0cdacf3",
+    "components/soc/esp32s3/include/soc/uart_pins.h": "9df8b98293d4dab3b3beb491ca9073347947b3d435facc7504b9a1510951c78b"
+  },
+  "command": [
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\venv\\Scripts\\python.exe",
+    "-m",
+    "platformio",
+    "run",
+    "--project-dir",
+    "W:/firmware",
+    "-e",
+    "n8r8"
+  ],
+  "build_exit_code": 0,
+  "build_source_bytes_unchanged": true,
+  "output_files_sha256": {
+    "bootloader.bin": "55c7ebd9d76fd6b5fa5efbf9827b22fe9504a65c40b869e5a526c5718e5da1fe",
+    "firmware.bin": "b62cef47e0484ab28136852316df3a42278f5dc0413e168391083406335d13df",
+    "firmware.elf": "eaedfb56c7ca2557e1af1984be3ad527d1e87f1b6525c162780612629f3e461a",
+    "flasher_args.json": "e2c3e172844ee220483a161197b384dbe435562ab2bcb2759374efd183d16037",
+    "partitions.bin": "73c0b5c3e5fcba3a151cc70c453c93dd5f4798899e7f2f8cca76da1f32ffc501",
+    "project_description.json": "e9353c7fbd0bb00c7cf85791f343c538e71aa29fa709e17aadb3d203b50fb165",
+    "sdkconfig.h": "cd96ecec6b27f3b070fea750d936506eb31dc56109a0d2abed315cc91c363272",
+    "sdkconfig.resolved.txt": "a0fe7953d0cfa1df5a3507f701de28bd0e4f5982ac5f5f84d6a890d33b3a9a1e"
+  },
+  "output_files_bytes": {
+    "bootloader.bin": 15584,
+    "firmware.bin": 217472,
+    "firmware.elf": 3410980,
+    "flasher_args.json": 947,
+    "partitions.bin": 3072,
+    "project_description.json": 103358,
+    "sdkconfig.h": 35613,
+    "sdkconfig.resolved.txt": 46129
+  }
+}

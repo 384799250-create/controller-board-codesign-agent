@@ -1,0 +1,62 @@
+{
+  "client_version": "4.1.126.e878aa07",
+  "input_sha256": "305cb1a04b99ee8abf1b9b581d34ccb6cc6183867aeb8a82d9fc9465f141458a",
+  "output_sha256": "2f4adc7a674a94bd20fefbdf79c7f7b05f3ab72ed4c71451a4c1a0ea95cad7f2",
+  "change_count": 5,
+  "changes": [
+    {
+      "line": 894,
+      "document": "fc726fcad029e211",
+      "id": "PREFERENCE",
+      "field": "preferenceConfig",
+      "value": "",
+      "source": "explicit caller-supplied preference source"
+    },
+    {
+      "line": 899,
+      "document": "fc726fcad029e211",
+      "id": "[\"PRIMITIVE\",\"DRC\",0]",
+      "field": "display",
+      "value": true,
+      "source": [
+        "PRIMITIVE",
+        "ALL",
+        0
+      ]
+    },
+    {
+      "line": 900,
+      "document": "fc726fcad029e211",
+      "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]",
+      "field": "display",
+      "value": true,
+      "source": [
+        "PRIMITIVE",
+        "PROHIBITEDREGION"
+      ]
+    },
+    {
+      "line": 901,
+      "document": "fc726fcad029e211",
+      "id": "[\"PRIMITIVE\",\"BOARDSHAPE\",0]",
+      "field": "display",
+      "value": true,
+      "source": [
+        "PRIMITIVE",
+        "ALL",
+        0
+      ]
+    },
+    {
+      "line": 902,
+      "document": "fc726fcad029e211",
+      "id": "[\"PRIMITIVE\",\"PARTITION\",0]",
+      "field": "display",
+      "value": false,
+      "source": [
+        "PRIMITIVE",
+        "PARTITION"
+      ]
+    }
+  ]
+}

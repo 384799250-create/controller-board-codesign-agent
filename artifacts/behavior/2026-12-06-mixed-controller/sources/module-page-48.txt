@@ -1,0 +1,8 @@
+12 Product Handling
+12.4 Ultrasonic Vibration
+Avoid exposing Espressif modules to vibration from ultrasonic equipment, such as ultrasonic welders or
+ultrasoniccleaners. Thisvibrationmayinduceresonanceinthein-modulecrystalandleadtoitsmalfunctionor
+even failure. As a consequence,the module may stop working or its performance may deteriorate .
+Espressif Systems 48
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

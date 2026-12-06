@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\mixed-close-format.py", line 4, in <module>
+    p=Path('artifacts/behavior/2026-12-06-mixed-controller');s=json.loads((p/'pcb/state.json').read_text());c=Client('D:/Embedded/software/LCEDA-Pro/lceda-pro.exe',p/'pcb/close-format');print(c.call('close',['close','--session',s['session_id']]))
+                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\codesign_agent\eda_runner.py", line 47, in call
+    raise EdaError(f"CLI {name}: " + json.dumps(response.get("error", {}),ensure_ascii=False))
+codesign_agent.eda_runner.EdaError: CLI close: {"code": "UNKNOWN_COMMAND", "message": "Unknown command: close"}

@@ -1,0 +1,10 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_PrimitivePad"
+  ],
+  "started_at": "2026-12-06T09:09:31.303254+00:00"
+}

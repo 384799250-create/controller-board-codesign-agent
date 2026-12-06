@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python",
+    "tools/package-skill.py",
+    "--output",
+    "dist/controller-board-codesign-mixed-v0.7",
+    "--archive",
+    "dist/controller-board-codesign-mixed-v0.7.zip"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T09:54:28.867900+00:00",
+  "environment_overrides": {
+    "PATH_prefix": "D:/Embedded/software/RedPanda-Cpp/mingw64/bin"
+  },
+  "stdout_sha256": "0d6254a1ca6508d7df640e7fa5b78e64afd25f15d0fe919631d6596d60ecf95e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T09:54:30.825491+00:00"
+}

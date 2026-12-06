@@ -1,0 +1,38 @@
+5 Peripherals
+– Configurable read and write data bit order: most-significant bit (MSB) first, or least-significant bit
+(LSB) first
+– As a master
+* Supports 2-line full-duplex communication with clock frequency up to 80 MHz
+* Full-duplex 8-line SPI mode supports single data rate (SDR) only
+* Supports 1-, 2-, 4-, 8-line half-duplex communication with clock frequency up to 80 MHz
+* Half-duplex 8-line SPI mode supports both single data rate (up to 80 MHz) and double data rate
+(up to 40 MHz)
+* Provides six SPI_CS pins for connection with six independent SPI slaves
+* Configurable CS setup time and hold time
+– As a slave
+* Supports 2-line full-duplex communication with clock frequency up to 60 MHz
+* Supports 1-, 2-, 4-line half-duplex communication with clock frequency up to 60 MHz
+* Full-duplex and half-duplex 8-line SPI mode supports single data rate (SDR) only
+• SPI3:
+– Supports operation as a master or slave
+– Connects to a DMA channel allocated by the GDMA controller
+– Supports Single SPI, Dual SPI, Quad SPI, and QPI modes
+– Configurable clock polarity (CPOL) and phase (CPHA)
+– Configurable clock frequency
+– Data transmission is in bytes
+– Configurable read and write data bit order: most-significant bit (MSB) first, or least-significant bit
+(LSB) first
+– As a master
+* Supports 2-line full-duplex communication with clock frequency up to 80 MHz
+* Supports 1-, 2-, 4-line half-duplex communication with clock frequency up to 80 MHz
+* Provides three SPI_CS pins for connection with three independent SPI slaves
+* Configurable CS setup time and hold time
+– As a slave
+* Supports 2-line full-duplex communication with clock frequency up to 60 MHz
+* Supports 1-, 2-, 4-line half-duplex communication with clock frequency up to 60 MHz
+For details, seeESP32-S3 T echnical Reference Manual> ChapterSPI Controller.
+Pin Assignment
+For details, seeESP32-S3 Series Datasheet> SectionPeripheral Pin Assignment.
+Espressif Systems 20
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

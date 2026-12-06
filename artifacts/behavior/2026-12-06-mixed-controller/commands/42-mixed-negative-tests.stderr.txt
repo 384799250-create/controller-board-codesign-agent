@@ -1,0 +1,23 @@
+test_duplicate_drill_export (test_mixed_delivery.GerberGeometryTests.test_duplicate_drill_export) ... ok
+test_missing_header_drill (test_mixed_delivery.GerberGeometryTests.test_missing_header_drill) ... C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+ok
+test_missing_top_routes (test_mixed_delivery.GerberGeometryTests.test_missing_top_routes) ... ok
+test_real_copper_connectivity (test_mixed_delivery.GerberGeometryTests.test_real_copper_connectivity) ... ok
+test_shifted_outline (test_mixed_delivery.GerberGeometryTests.test_shifted_outline) ... ok
+test_bad_antenna_placement (test_mixed_delivery.MixedDeliveryTests.test_bad_antenna_placement) ... ok
+test_changed_rules (test_mixed_delivery.MixedDeliveryTests.test_changed_rules) ... ok
+test_channel_order_changed (test_mixed_delivery.MixedDeliveryTests.test_channel_order_changed) ... ok
+test_controller_prelocked (test_mixed_delivery.MixedDeliveryTests.test_controller_prelocked) ... ok
+test_failed_drc_not_hidden_by_passed (test_mixed_delivery.MixedDeliveryTests.test_failed_drc_not_hidden_by_passed) ... ok
+test_incomplete_routing (test_mixed_delivery.MixedDeliveryTests.test_incomplete_routing) ... ok
+test_locked_header_replaced (test_mixed_delivery.MixedDeliveryTests.test_locked_header_replaced) ... ok
+test_real_case (test_mixed_delivery.MixedDeliveryTests.test_real_case) ... ok
+test_source_permission_dropped (test_mixed_delivery.MixedDeliveryTests.test_source_permission_dropped) ... ok
+test_stale_bin (test_mixed_delivery.MixedDeliveryTests.test_stale_bin) ... ok
+test_stale_built_source (test_mixed_delivery.MixedDeliveryTests.test_stale_built_source) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 16.385s
+
+OK

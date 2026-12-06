@@ -1,0 +1,31 @@
+Contents
+6.4 Current Consumption Characteristics 28
+6.4.1 Current Consumption in Active Mode 28
+6.4.2 Current Consumption in Other Modes 29
+6.5 Memory Specifications 30
+7 RF Characteristics 32
+7.1 Wi-Fi Radio 32
+7.1.1 Wi-Fi RF Transmitter (TX) Characteristics 32
+7.1.2 Wi-Fi RF Receiver (RX) Characteristics 33
+7.2 Bluetooth LE Radio 34
+7.2.1 Bluetooth LE RF Transmitter (TX) Characteristics 35
+7.2.2 Bluetooth LE RF Receiver (RX) Characteristics 36
+8 Module Schematics 39
+9 Peripheral Schematics 41
+10 Physical Dimensions 42
+10.1 Module Dimensions 42
+10.2 Dimensions of External Antenna Connector 43
+11 PCB Layout Recommendations 45
+11.1 PCB Land Pattern 45
+11.2 Module Placement for PCB Design 46
+12 Product Handling 47
+12.1 Storage Conditions 47
+12.2 Electrostatic Discharge (ESD) 47
+12.3 Reflow Profile 47
+12.4 Ultrasonic Vibration 48
+Datasheet Versioning 49
+Related Documentation and Resources 50
+Revision History 51
+Espressif Systems 6
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

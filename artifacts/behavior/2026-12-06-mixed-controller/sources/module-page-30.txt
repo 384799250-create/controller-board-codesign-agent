@@ -1,0 +1,44 @@
+5 Peripherals
+T able 6-7 . Current Consumption in Low-Power Modes
+Work mode Description T yp (µA)
+Light-sleep1 VDD_SPI and Wi-Fi are powered down, and all GPIOs are high-impedance.240
+Deep-sleep
+The ULP co-processor
+is powered on2
+ULP-FSM 170
+ULP-RISC-V 190
+ULP sensor-monitored pattern3 18
+RTC memory and RTC peripherals are powered up. 8
+RTC memory is powered up. RTC peripherals are powered down. 7
+Power off EN is set to low level. The chip is shut down. 1
+1 InLight-sleepmode,allrelatedSPIpinsarepulledup. ForchipsembeddedwithPSRAM,pleaseadd
+corresponding PSRAM consumption values, e.g., 140µA for 8 MB 8-line PSRAM (3.3 V), 200µA for
+8 MB 8-line PSRAM (1.8 V) and 40µA for 2 MB 4-line PSRAM (3.3 V).
+2During Deep-sleep, when the ULP co-processor is powered on, peripherals such as GPIO and I2C
+are able to operate.
+3The “ULP sensor-monitored pattern” refers to the mode where the ULP coprocessor or the sensor
+worksperiodically. Whentouchsensorsworkwithadutycycleof1%,thetypicalcurrentconsumption
+is 18µA.
+6.5 Memory Specifications
+The data below is sourced from the memory vendor datasheet. These values are guaranteed through design
+and/or characterization but are not fully tested in production. Devices are shipped with the memory
+erased.
+T able 6-8. Flash Specifications
+Parameter Description Min T yp Max Unit
+VCC Power supply voltage (1.8 V) 1.65 1.80 2.00 VPower supply voltage (3.3 V) 2.7 3.3 3.6 V
+FC Maximum clock frequency 80 — — MHz
+— Program/erase cycles 100,000 — — cycles
+TRET Data retention time 20 — — years
+TP P Page program time — 0.8 5 ms
+TSE Sector erase time (4 KB) — 70 500 ms
+TBE 1 Block erase time (32 KB) — 0.2 2 s
+TBE 2 Block erase time (64 KB) — 0.3 3 s
+TCE
+Chip erase time (16 Mb) — 7 20 s
+Chip erase time (32 Mb) — 20 60 s
+Chip erase time (64 Mb) — 25 100 s
+Chip erase time (128 Mb) — 60 200 s
+Chip erase time (256 Mb) — 70 300 s
+Espressif Systems 30
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

@@ -1,0 +1,36 @@
+5 Peripherals
+• Gradual increase or decrease of duty cycle, useful for the LED RGB color-fading generator
+For details, seeESP32-S3 T echnical Reference Manual> ChapterLED PWM Controller.
+Pin Assignment
+For details, seeESP32-S3 Series Datasheet> SectionPeripheral Pin Assignment.
+5.2. 1. 10 Motor Control PWM (MCPWM)
+ESP32-S3 integrates two MCPWMs that can be used to drive digital motors and smart light. Each MCPWM
+peripheral has one clock divider (prescaler), three PWM timers, three PWM operators, and a capture module.
+PWM timers are used for generating timing references. The PWM operators generate desired waveform based
+on the timing references. Any PWM operator can be configured to use the timing references of any PWM
+timers. Different PWM operators can use the same PWM timer’s timing references to produce related PWM
+signals. PWM operators can also use different PWM timers’ values to produce the PWM signals that work
+alone. Different PWM timers can also be synchronized together.
+For details, seeESP32-S3 T echnical Reference Manual> ChapterMotor Control PWM.
+Pin Assignment
+For details, seeESP32-S3 Series Datasheet> SectionPeripheral Pin Assignment.
+5.2. 1. 11 Remote Control Peripheral (RMT)
+The Remote Control Peripheral (RMT) is designed to send and receive infrared remote control signals.
+Feature List
+• Four TX channels
+• Four RX channels
+• Support multiple channels (programmable) transmitting data simultaneously
+• Eight channels share a 384 x 32-bit RAM
+• Support modulation on TX pulses
+• Support filtering and demodulation on RX pulses
+• Wrap TX mode
+• Wrap RX mode
+• Continuous TX mode
+• DMA access for TX mode on channel 3
+• DMA access for RX mode on channel 7
+For details, seeESP32-S3 T echnical Reference Manual> ChapterRemote Control Peripheral.
+Pin Assignment
+For details, seeESP32-S3 Series Datasheet> SectionPeripheral Pin Assignment.
+Espressif Systems 24
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

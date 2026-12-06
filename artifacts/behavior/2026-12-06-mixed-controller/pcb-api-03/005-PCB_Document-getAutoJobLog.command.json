@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_Document",
+    "--method-name",
+    "getAutoJobLog"
+  ],
+  "started_at": "2026-12-06T09:13:29.281566+00:00"
+}

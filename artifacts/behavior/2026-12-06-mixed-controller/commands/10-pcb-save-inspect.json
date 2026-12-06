@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "work/mixed-pcb-step.py",
+    "save-inspect",
+    "examples/behavior/mixed-controller/pcb/save-inspect.js"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T09:22:14.460559+00:00",
+  "environment_overrides": {
+    "PATH_prefix": "D:/Embedded/software/RedPanda-Cpp/mingw64/bin"
+  },
+  "stdout_sha256": "85189451f6d1ccbe937022836fd654797ef7f03086a44bc8d28b655e19f371a4",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T09:22:17.860726+00:00"
+}

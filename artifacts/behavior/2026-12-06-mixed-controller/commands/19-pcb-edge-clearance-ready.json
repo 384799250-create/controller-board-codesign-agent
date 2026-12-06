@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python",
+    "work/mixed-pcb-step.py",
+    "edge-fix3",
+    "examples/behavior/mixed-controller/pcb/edge-fix.js",
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/edge-fix-args.json"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T09:36:30.113153+00:00",
+  "environment_overrides": {
+    "PATH_prefix": "D:/Embedded/software/RedPanda-Cpp/mingw64/bin"
+  },
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "ec07394e2ee14deff8201099f6d3b63078e7d5b65acc444e251e8da89f67a9cb",
+  "exit_code": 1,
+  "ended_at": "2026-12-06T09:36:31.168116+00:00"
+}

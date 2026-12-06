@@ -1,0 +1,17 @@
+10 Physical Dimensions
+The external antenna used for ESP32-S3-WROOM-1U during certification testing is the first generation
+monopole antenna, with material code TFPD05H08750011.
+The module does not include an external antenna upon shipment. If needed, select a suitable external
+antenna based on the product’s usage environment and performance requirements.
+It is recommended to select an antenna that meets the following requirements:
+• 2.4 GHz band
+• 50 Ωimpedance
+• The maximum gain does not exceed 2.33 dBi, the gain of the antenna used for certification
+• The connector matches the specifications shown in Figure10-3 Dimensions of External Antenna
+Connector
+Note:
+Ifyouuseanexternalantennaofadifferenttypeorgain,additionaltesting,suchasEMC,mayberequiredbeyondthe
+existing antenna test reports for Espressif modules. Specific requirements depend on the certification type.
+Espressif Systems 44
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

@@ -1,0 +1,19 @@
+List of Figures
+List of Figures
+2-1 ESP32-S3-WROOM-1 Block Diagram 9
+2-2 ESP32-S3-WROOM-1U Block Diagram 9
+3-1 Pin Layout (Top View) 10
+4-1 Visualization of Timing Parameters for the Strapping Pins 14
+4-2 Visualization of Timing Parameters for Power-up and Reset 16
+8-1 ESP32-S3-WROOM-1 Schematics 39
+8-2 ESP32-S3-WROOM-1U Schematics 40
+9-1 Peripheral Schematics 41
+10-1 ESP32-S3-WROOM-1 Physical Dimensions 42
+10-2 ESP32-S3-WROOM-1U Physical Dimensions 42
+10-3 Dimensions of External Antenna Connector 43
+11-1 ESP32-S3-WROOM-1 Recommended PCB Land Pattern 45
+11-2 ESP32-S3-WROOM-1U Recommended PCB Land Pattern 46
+12-1 Reflow Profile 47
+Espressif Systems 8
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

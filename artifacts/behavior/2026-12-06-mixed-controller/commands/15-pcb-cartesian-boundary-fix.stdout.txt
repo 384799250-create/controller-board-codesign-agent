@@ -1,0 +1,1 @@
+{"status": "call_returned", "step": "cartesian-fix", "keys": ["rebuilt", "centers", "drc", "ratlines"]}

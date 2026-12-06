@@ -1,0 +1,1 @@
+{"status": "passed", "outputs": [4, 5, 6, 7], "timeout_ms": 5000, "hardware_export_checked": true, "actual_sdkconfig_checked": true}

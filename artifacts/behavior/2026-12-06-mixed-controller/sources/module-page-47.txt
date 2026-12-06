@@ -1,0 +1,48 @@
+12 Product Handling
+12 Product Handling
+12. 1 Storage Conditions
+The products sealed in moisture barrier bags (MBB) should be stored in a non-condensing atmospheric
+environment of < 40 °C and 90%RH. The module is rated at the moisture sensitivity level (MSL) of 3.
+After unpacking, the module must be soldered within 168 hours with the factory conditions 25±5 °C and
+60%RH. If the above conditions are not met, the module needs to be baked.
+12.2 Electrostatic Discharge (ESD)
+• Human body model (HBM): ±2000 V
+• Charged-device model (CDM): ±500 V
+12.3 Reflow Profile
+Solder the module in a single reflow.
+50 1000
+150
+200
+250
+200
+100
+50
+150 250
+   
+Time (s)
+217
+25
+Preheating
+150 – 200 °C
+60 – 120 s
+Ramp-up
+25 – 150 °C
+60 – 90 s
+1 – 3 °C/s
+Soldering
+＞ 217 °C
+60 – 90 s
+Peak temperature: 235 – 250 °C
+Peak time: 30 – 70 s
+Soldering time: ＞ 30 s
+Solder: Sn-Ag-Cu (SAC/three.case/zero.case/five.case) lead-free solder
+T emperature (°C)
+180
+230
+Cooling
+＜ 180 °C
+–5 ~ –1 °C/s
+Figure 12-1. Reflow Profile
+Espressif Systems 47
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

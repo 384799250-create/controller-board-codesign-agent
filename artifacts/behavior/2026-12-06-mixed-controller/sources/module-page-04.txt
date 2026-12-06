@@ -1,0 +1,40 @@
+1 Module Overview
+2For customization of ESP32-S3-WROOM-1-H4, ESP32-S3-WROOM-1U-H4, and ESP32-S3-WROOM-1U-
+N16R16VA, pleasecontactus.
+3By default, the SPI flash on the module operates at a maximum clock frequency of 80 MHz and does
+not support the auto suspend feature. If you have a requirement for a higher flash clock frequency of
+120 MHz or if you need the flash auto suspend feature, pleasecontactus.
+4The modules use PSRAM integrated in the chip’s package. For specifications, refer to Section6.5
+Memory Specifications.
+5Ambient temperature specifies the recommended temperature range of the environment immediately
+outside the Espressif module.
+6For details, refer to Section10.1 Module Dimensions.
+7Please note that the VDD_SPI voltage is 1.8 V for ESP32-S3-WROOM-1-N16R16VA and ESP32-S3-
+WROOM-1U-N16R16VA only.
+At the core of the modules is an ESP32-S3 series of SoC, an Xtensa® 32-bit LX7 CPU that operates at up to
+240 MHz. You can power off the CPU and make use of the low-power co-processor to constantly monitor the
+peripherals for changes or crossing of thresholds.
+Note:
+For more information on ESP32-S3, please refer toESP32-S3 Series Datasheet.
+For chip revision identification, ESP-IDF release that supports a specific chip revision, and other information on chip
+revisions, please refer toESP32-S3 Series SoC Errata > SectionChip Revision Identification.
+1.3 Applications
+• Smart Home
+• Industrial Automation
+• Health Care
+• Consumer Electronics
+• Smart Agriculture
+• POS Machines
+• Service Robot
+• Audio Devices
+• Generic Low-power IoT Sensor Hubs
+• Generic Low-power IoT Data Loggers
+• Cameras for Video Streaming
+• USB Devices
+• Speech Recognition
+• Image Recognition
+• Wi-Fi + Bluetooth Networking Card
+• Touch and Proximity Sensing
+Espressif Systems 4
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

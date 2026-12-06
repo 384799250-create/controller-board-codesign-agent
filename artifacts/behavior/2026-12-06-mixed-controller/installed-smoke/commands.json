@@ -1,0 +1,97 @@
+[
+  {
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+      "locate"
+    ],
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\mixed-installed-smoke",
+    "exit_code": 0,
+    "stdout_sha256": "644ca69e7c983c6be7d096dd6c74400a167d88fd20893aa0078e0707ea157945",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+      "select",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\behavior\\mixed-controller\\selection.json",
+      "--output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\mixed-installed-smoke\\selection"
+    ],
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\mixed-installed-smoke",
+    "exit_code": 0,
+    "stdout_sha256": "b50ab4d2dfa7c44cc0a394fdaae0b0f8f65b0d137fc0002fe014b390dd4fa5bb",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+      "validate",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\behavior\\mixed-controller\\design.json",
+      "--output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\mixed-installed-smoke\\validation"
+    ],
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\mixed-installed-smoke",
+    "exit_code": 0,
+    "stdout_sha256": "2022591d07b143d82330faebc58c3c4d91b02e38050dc0a02ec720935c1ce5e6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+      "plan",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\behavior\\mixed-controller\\hardware.json",
+      "--selection",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\behavior\\mixed-controller\\selection.json",
+      "--output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\mixed-installed-smoke\\plan"
+    ],
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\mixed-installed-smoke",
+    "exit_code": 0,
+    "stdout_sha256": "c70d07aeca63480e8ad29a152decf64139c613d8aa8535979599add69f66689b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\behavior\\mixed-controller\\firmware\\sync_contract.py",
+      "--hardware-output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-mixed-controller\\generated",
+      "--sdkconfig",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-mixed-controller\\compiled\\sdkconfig.resolved.txt"
+    ],
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\mixed-installed-smoke",
+    "exit_code": 0,
+    "stdout_sha256": "087d1c73ee79cd3140df6009b0d9ca9cf7130d2bca6e5888c32e604c3a2aef50",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\behavior\\mixed-controller\\verify.py",
+      "--evidence",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-mixed-controller"
+    ],
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\mixed-installed-smoke",
+    "exit_code": 0,
+    "stdout_sha256": "cdf3f566f879c290a62192e2fa52ae08b710948cd53e49f2878ac766fd3359eb",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\behavior\\mixed-controller\\pcb\\verify_gerber.py",
+      "--folder",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-mixed-controller\\pcb\\release",
+      "--readback",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-mixed-controller\\pcb\\reopened-readback.json"
+    ],
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\mixed-installed-smoke",
+    "exit_code": 0,
+    "stdout_sha256": "a2c242cbd92b60accb849010c3b3434e2b3d5f58588d639d2b0f95e0cdd744f4",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

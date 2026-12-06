@@ -1,0 +1,47 @@
+5 Peripherals
+T able 7-11. Bluetooth LE - T ransmitter Characteristics - 500 Kbps
+Parameter Description Min T yp Max Unit
+Carrier frequency offset and drift
+Max |fn|n=0, 1, 2, ..k — 0.80 — kHz
+Max |f0 − fn| — 1.00 — kHz
+|fn − fn−3| — 0.85 — kHz
+|f0 − f3| — 0.34 — kHz
+Modulation characteristics
+∆ f 2avg — 213.00 — kHz
+Min ∆ f 2max (for at least
+99.9% of all∆ f 2max) — 196.00 — kHz
+In-band spurious emissions
+±2 MHz offset — –37.00 — dBm
+±3 MHz offset — –42.00 — dBm
+>±3 MHz offset — –44.00 — dBm
+7 .2.2 Bluetooth LE RF Receiver (RX) Characteristics
+T able 7-12. Bluetooth LE - Receiver Characteristics - 1 Mbps
+Parameter Description Min T yp Max Unit
+Sensitivity @30.8% PER — — –96.5 — dBm
+Maximumreceivedsignal@30.8%PER — — 8 — dBm
+Co-channel C/I F = F0 MHz — 8 — dB
+Adjacent channel selectivity C/I
+F = F0 + 1 MHz — 4 — dB
+F = F0 – 1 MHz — 4 — dB
+F = F0 + 2 MHz — –23 — dB
+F = F0 – 2 MHz — –23 — dB
+F = F0 + 3 MHz — –34 — dB
+F = F0 – 3 MHz — –34 — dB
+F >F0 + 3 MHz — –36 — dB
+F >F0 – 3 MHz — –37 — dB
+Image frequency — — –36 — dB
+Adjacent channel to image frequency F = Fimage + 1 MHz — –39 — dBF = Fimage – 1 MHz — –34 — dB
+Out-of-band blocking performance
+30 MHz~2000 MHz — –12 — dBm
+2003 MHz~2399 MHz — –18 — dBm
+2484 MHz~2997 MHz — –16 — dBm
+3000 MHz~12.75 GHz — –10 — dBm
+Intermodulation — — –29 — dBm
+T able 7-13. Bluetooth LE - Receiver Characteristics - 2 Mbps
+Parameter Description Min T yp Max Unit
+Sensitivity @30.8% PER — — –92 — dBm
+Maximumreceivedsignal@30.8%PER — — 3 — dBm
+Cont’d on next page
+Espressif Systems 36
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

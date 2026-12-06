@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\mixed-close-format2.py", line 6, in <module>
+    v=c.call('format',['format','validate','--file',str(file),'--max-problems','20']);(p/'pcb/format-before.json').write_text(json.dumps(v,indent=2));print(json.dumps(v,ensure_ascii=True)[:6000])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\codesign_agent\eda_runner.py", line 47, in call
+    raise EdaError(f"CLI {name}: " + json.dumps(response.get("error", {}),ensure_ascii=False))
+codesign_agent.eda_runner.EdaError: CLI format: {"code": "FORMAT_VALIDATE_FAILED", "message": "ENOENT: no such file or directory, open 'C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-mixed-controller\\pcb\\project\\Codesign-mixed_hw-c574713f34.eprj3\\pcb\\PCB2.epcb2'"}

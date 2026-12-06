@@ -1,0 +1,38 @@
+5 Peripherals
+VIH_nRST
+Chip reset release voltage (EN voltage is
+within the specified range) 0.75 × VDD1 — VDD1 + 0.3 V
+VIL_nRST
+Chip reset voltage (EN voltage is within the
+specified range) –0.3 — 0.25 × VDD1 V
+1 VDD – voltage from a power pin of a respective power domain.
+2VOH and VOL are measured using high-impedance load.
+6.4 Current Consumption Characteristics
+6.4. 1 Current Consumption in Active Mode
+With the use of advanced power-management technologies, the module can switch between different power
+modes. For details on different power modes, please refer toESP32-S3 Series Datasheet> SectionPower
+Management Unit.
+The current consumption measurements are taken with a 3.3 V supply at 25 °C ambient temperature.
+TX current consumption is rated at a 100% duty cycle.
+RX current consumption is rated when the peripherals are disabled and the CPU idle.
+T able 6-4. Current Consumption for Wi-Fi (2.4 GHz) in Active Mode
+Work Mode RF Condition Description Peak (mA)
+Active (RF working)
+TX
+802.11b, 1 Mbps, @20.5 dBm 355
+802.11g, 54 Mbps, @18 dBm 297
+802.11n, HT20, MCS 7, @17.5 dBm 286
+802.11n, HT40, MCS 7, @17 dBm 285
+RX 802.11b/g/n, HT20 95802.11n, HT40 97
+T able 6-5. Current Consumption for Bluetooth LE in Active Mode
+Work Mode RF Condition Description Peak (mA)
+Active (RF working)
+TX
+Bluetooth LE @ 20.0 dBm 344
+Bluetooth LE @ 9.0 dBm 202
+Bluetooth LE @ 0 dBm 187
+Bluetooth LE @ –15.0 dBm 119
+RX Bluetooth LE 93
+Espressif Systems 28
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

@@ -1,0 +1,5 @@
+const t=await eda.dmt_EditorControl.openDocument(__CLI__.args.pcbId);await eda.dmt_EditorControl.waitForDocumentReady(t);
+async function encode(file){if(!file?.size)throw new Error('Empty export');const b64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});return {name:file.name,size:file.size,b64};}
+const result={};
+for(const [name,get]of [['gerber',()=>eda.pcb_ManufactureData.getGerberFile('mixed-controller-r01-gerber')],['pdf',()=>eda.pcb_ManufactureData.getPdfFile('mixed-controller-r01-layout')],['bom',()=>eda.pcb_ManufactureData.getBomFile('mixed-controller-r01-bom','csv')],['placement',()=>eda.pcb_ManufactureData.getPickAndPlaceFile('mixed-controller-r01-placement','csv','mm')],['netlist',()=>eda.pcb_ManufactureData.getNetlistFile('mixed-controller-r01-netlist','JLCEDA')],['ipc356',()=>eda.pcb_ManufactureData.getIpcD356AFile('mixed-controller-r01-ipc356')]]) result[name]=await encode(await get());
+return result;

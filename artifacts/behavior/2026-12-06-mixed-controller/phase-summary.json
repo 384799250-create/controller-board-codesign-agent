@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-12-06T09:57:02.116913+00:00",
+  "source_base_commit": "04eb077ac0f6671f06ef25bf59e905634e0fbf98",
+  "case": "host-authored bounded mixed input benchmark",
+  "entry": "mixed",
+  "initial_locks": [
+    "output_header"
+  ],
+  "recommended_controller": "ESP32-S3-WROOM-1-N8R8",
+  "module_lcsc": "C2913201",
+  "generate_firmware": true,
+  "reference_source": "own previous logic-output-4-codesign application",
+  "reference_originals_unchanged": 12,
+  "new_copy_modification": "allowed",
+  "checks": {
+    "total_spec": "passed",
+    "hardware_spec": "passed",
+    "schematic": {
+      "parts": 13,
+      "nets": 10,
+      "strict_drc": "passed",
+      "format": {
+        "error": 0,
+        "warning": 1,
+        "info": 1
+      },
+      "reopen": "passed"
+    },
+    "firmware": {
+      "target_build": "passed",
+      "native_core": "compiled_and_executed_passed",
+      "image_info": "passed",
+      "sdk_and_netlist": "passed",
+      "bin_bytes": 217472,
+      "linked_flash_bytes": 217072,
+      "static_ram_bytes": 12948,
+      "physical_flash_mib": 8,
+      "octal_psram_mib": 8,
+      "physical_runtime": "not_run"
+    },
+    "pcb": {
+      "parts": 13,
+      "nets": 10,
+      "pads": 79,
+      "lines": 189,
+      "vias": 58,
+      "layers": 2,
+      "outline_mm": [
+        50.8,
+        45.72
+      ],
+      "thickness_mm": 1.6,
+      "copper_oz": 1,
+      "detailed_drc": "passed",
+      "strict_format": {
+        "error": 0,
+        "warning": 0,
+        "info": 1
+      },
+      "reopen": "passed",
+      "file_bytes_unchanged": true,
+      "manufacture_exports": "passed",
+      "independent_gerber_copper_graph": "passed",
+      "connected_contacts": 50,
+      "plated_holes": 70,
+      "duplicate_drilling": false
+    },
+    "python_tests": 130,
+    "case_tests": 16,
+    "owned_sessions_closed": 5,
+    "hardware_test": "not_run",
+    "hardware_reason": "No fabricated/assembled hardware",
+    "flash_upload": "not_run",
+    "factory_dfm": "not_run",
+    "rf": "not_run",
+    "js_tests": "not_rerun_this_phase",
+    "delivery_reopen": "passed",
+    "delivery_offline_source_and_geometry": "passed"
+  },
+  "skill_package": {
+    "version": "0.7",
+    "manifest_files": 227,
+    "zip_sha256": "504b849adae5856de2bf1e0598d9658a362ce280d7befea19180c5909e68c581"
+  },
+  "limits": [
+    "Single low-voltage high-impedance logic controller benchmark; no generic arbitrary PCB generator",
+    "No physical hardware, RF/EMC or factory acceptance",
+    "No software installation, order, payment, serial access or flash upload"
+  ],
+  "finalized_at": "2026-12-06T11:04:30.316200+00:00"
+}

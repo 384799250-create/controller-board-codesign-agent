@@ -1,0 +1,28 @@
+{
+  "total_spec": "design.json",
+  "hardware_subspec": "hardware.json",
+  "initial_locked_components": [
+    "output_header"
+  ],
+  "recommended_controller": "ESP32-S3-WROOM-1-N8R8",
+  "unchanged_fields": [
+    "spec_version",
+    "sources",
+    "facts",
+    "components",
+    "rails",
+    "pins",
+    "nets",
+    "resources",
+    "functions",
+    "constraints",
+    "interface_bindings"
+  ],
+  "differences": {
+    "project": "hardware subtask mode/id",
+    "workflow.generate_firmware": "false only for hardware subtask",
+    "firmware": "framework retained in total, null in subtask"
+  },
+  "no_dropped_circuit_requirements": true,
+  "pcb_and_firmware_tasks_retained": true
+}

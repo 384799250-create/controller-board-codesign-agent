@@ -1,0 +1,32 @@
+4 Boot Configurations
+In SPI Boot mode, the ROM bootloader loads and executes the program from SPI flash to boot the
+system.
+In Joint Download Boot mode, users can download binary files into flash using UART0 or USB interface. It is
+also possible to download binary files into SRAM and execute it from SRAM.
+In addition to SPI Boot and Joint Download Boot modes, ESP32-S3 also supports SPI Download Boot mode.
+For details, please seeESP32-S3 T echnical Reference Manual> ChapterChip Boot Control.
+4.2 VDD_SPI Voltage Control
+Depending on the value of EFUSE_VDD_SPI_FORCE, the voltage can be controlled in two ways.
+T able 4-4. VDD_SPI Voltage Control
+VDD_SPI power source2 Voltage EFUSE_ VDD_SPI_FORCE GPIO45 EFUSE_ VDD_SPI_ TIEH
+VDD3P3_RTC via RSP I 3.3 V 0 0 IgnoredFlash Voltage Regulator 1.8 V 1
+Flash Voltage Regulator 1.8 V 1 Ignored 0VDD3P3_RTC via RSP I 3.3 V 1
+1 Boldmarks the default value and configuration.
+2See ESP32-S3 Series Datasheet> SectionPower Scheme.
+4.3 ROM Messages Printing Control
+During boot process the messages by the ROM code can be printed to:
+• (Default) UART0 and USB Serial/ JT AG controller
+• USB Serial/JTAG controller
+• UART0
+TheROMmessagesprintingtoUARTorUSBSerial/JTAGcontrollercanberespectivelydisabledbyconfiguring
+registers and eFuse. For detailed information, please refer toESP32-S3 T echnical Reference Manual>
+Chapter Chip Boot Control.
+4.4 JT AG Signal Source Control
+ThestrappingpinGPIO3canbeusedtocontrolthesourceofJTAGsignalsduringtheearlybootprocess. This
+pin does not have any internal pull resistors and the strapping value must be controlled by the external circuit
+that cannot be in a high impedance state.
+As Table4-5 shows, GPIO3 is used in combination with EFUSE_DIS_PAD_JTAG, EFUSE_DIS_USB_JTAG, and
+EFUSE_STRAP_JTAG_SEL.
+Espressif Systems 15
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

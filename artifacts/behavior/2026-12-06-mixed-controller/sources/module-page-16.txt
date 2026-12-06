@@ -1,0 +1,37 @@
+4 Boot Configurations
+T able 4-5. JT AG Signal Source Control
+JT AG Signal Source EFUSE_DIS_PAD_JT AGEFUSE_DIS_USB_JT AGEFUSE_STRAP _JT AG_SELGPIO3
+USB Serial/ JT AG Controller
+0 0 0 Ignored
+0 0 1 1
+1 0 Ignored Ignored
+JTAG pins2 0 0 1 00 1 Ignored Ignored
+JTAG is disabled 1 1 Ignored Ignored
+1 Boldmarks the default value and configuration.
+2JTAG pins refer to MTDI, MTCK, MTMS, and MTDO.
+4.5 Chip Power-up and Reset
+Once the power is supplied to the chip, its power rails need a short time to stabilize. After that, EN – the pin
+used for power-up and reset – is pulled high to activate the chip. For information on EN as well as power-up
+and reset timing, see Figure4-2and Table4-6.
+VIL_nRST
+tST BL tRST
+2.8 V
+VDDA,
+VDD3P3,
+VDD3P3_RTC,
+VDD3P3_CPU
+EN
+Figure 4-2. Visualization of Timing Parameters for Power-up and Reset
+T able 4-6. Description of Timing Parameters for Power-up and Reset
+Parameter Description Min (µs)
+tST BL
+Time reserved for the power rails of VDDA, VDD3P3,
+VDD3P3_RTC, and VDD3P3_CPU to stabilize before the EN
+pin is pulled high to activate the chip
+50
+tRST
+Time reserved for EN to stay below VIL_nRST to reset the chip
+(see Table6-3) 50
+Espressif Systems 16
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

@@ -1,0 +1,12 @@
+{
+  "status": "verified_closed",
+  "initial_state": "state.json (historical session registration)",
+  "final_project": "pcb/final-project",
+  "checks": {
+    "drc": "passed",
+    "format": "passed",
+    "reopen": "passed",
+    "independent_gerber": "passed",
+    "physical_test": "not_run"
+  }
+}

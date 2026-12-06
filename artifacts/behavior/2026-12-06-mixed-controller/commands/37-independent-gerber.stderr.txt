@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\examples\behavior\mixed-controller\pcb\verify_gerber.py", line 104, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--folder',type=Path,required=True);p.add_argument('--readback',type=Path,required=True);a=p.parse_args();print(json.dumps(verify(a.folder,a.readback),indent=2))
+                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\examples\behavior\mixed-controller\pcb\verify_gerber.py", line 63, in verify
+    top=copper(z.read('Gerber_TopLayer.GTL').decode());bottom=copper(z.read('Gerber_BottomLayer.GBL').decode())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\examples\behavior\mixed-controller\pcb\verify_gerber.py", line 26, in copper
+    p=Polygon(points);need(p.is_valid,'Invalid region contour');shape=shape.symmetric_difference(p)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\examples\behavior\mixed-controller\pcb\verify_gerber.py", line 9, in need
+    if not v:raise ValueError(msg)
+             ^^^^^^^^^^^^^^^^^^^^^
+ValueError: Invalid region contour

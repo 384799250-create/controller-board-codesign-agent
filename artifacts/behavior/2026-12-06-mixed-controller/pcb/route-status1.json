@@ -1,0 +1,181 @@
+{
+  "status": {
+    "jobId": "fe-auto-mxbndsd1-2h02ya",
+    "state": "completed",
+    "progress": 100,
+    "partial": false
+  },
+  "log": {
+    "logs": [
+      {
+        "at": 1796549829589,
+        "level": "info",
+        "message": "读取板模型 2%"
+      },
+      {
+        "at": 1796549829635,
+        "level": "info",
+        "message": "板模型就绪：2 层、79 焊盘、10 网络"
+      },
+      {
+        "at": 1796549829635,
+        "level": "info",
+        "message": "布线计算 10%"
+      },
+      {
+        "at": 1796549829670,
+        "level": "info",
+        "message": "布线计算 20%"
+      },
+      {
+        "at": 1796549830220,
+        "level": "info",
+        "message": "   0.0 grid 405 x 366 pitch 5.0000 routing layers 1,2 nets 10 pairs 0 width tiers 10/20/24"
+      },
+      {
+        "at": 1796549830220,
+        "level": "info",
+        "message": "   0.0 auto-cal: mm->mil clr 6/6 neck 10 via 24/12 minPadGap 23.7 "
+      },
+      {
+        "at": 1796549830220,
+        "level": "info",
+        "message": "   0.0 existing copper kept: wires 42 skipped 0"
+      },
+      {
+        "at": 1796549830220,
+        "level": "info",
+        "message": "   0.0 sealed precheck: none (7ms)"
+      },
+      {
+        "at": 1796549830220,
+        "level": "info",
+        "message": "   0.0 thermal pad vias 0 reserved pin escapes 0"
+      },
+      {
+        "at": 1796549830220,
+        "level": "info",
+        "message": "   0.0 decoupling: bound 0 failed "
+      },
+      {
+        "at": 1796549830220,
+        "level": "info",
+        "message": "   0.0 local nets 0 failed "
+      },
+      {
+        "at": 1796549830220,
+        "level": "info",
+        "message": "   0.0 pairs done, edges 0 failed 0 pair states 0"
+      },
+      {
+        "at": 1796549830220,
+        "level": "info",
+        "message": "   0.1 net OUT_3 open after first pass"
+      },
+      {
+        "at": 1796549830220,
+        "level": "info",
+        "message": "   0.2 net OUT_4 open after first pass"
+      },
+      {
+        "at": 1796549830220,
+        "level": "info",
+        "message": "   0.5 pathfinder converged at pass 1 reroutes 1"
+      },
+      {
+        "at": 1796549830224,
+        "level": "info",
+        "message": "   0.5 net round 0 open -"
+      },
+      {
+        "at": 1796549830224,
+        "level": "info",
+        "message": "   0.6 segs 214 vias 18 len 24068 violations 0 open GND(17) planeOpen - expanded 636979 -> routes.json"
+      },
+      {
+        "at": 1796549830224,
+        "level": "info",
+        "message": "布线算法已在 Worker 内完成，耗时 589ms"
+      },
+      {
+        "at": 1796549830224,
+        "level": "info",
+        "message": "布线完成，共 13 条过程日志"
+      },
+      {
+        "at": 1796549830224,
+        "level": "info",
+        "message": "几何清洗 88%"
+      },
+      {
+        "at": 1796549830264,
+        "level": "info",
+        "message": "几何清洗：折叠极短段 0，合并共线段 46"
+      },
+      {
+        "at": 1796549830266,
+        "level": "info",
+        "message": "写回画布 92%"
+      },
+      {
+        "at": 1796549830266,
+        "level": "info",
+        "message": "写回-createVias 93%"
+      },
+      {
+        "at": 1796549830267,
+        "level": "info",
+        "message": "写回-createVias 93%"
+      },
+      {
+        "at": 1796549830291,
+        "level": "info",
+        "message": "写回-createLines 96%"
+      },
+      {
+        "at": 1796549830294,
+        "level": "info",
+        "message": "写回-createLines 96%"
+      },
+      {
+        "at": 1796549830404,
+        "level": "info",
+        "message": "写回-createLines 97%"
+      },
+      {
+        "at": 1796549830511,
+        "level": "info",
+        "message": "写回-createLines 98%"
+      },
+      {
+        "at": 1796549830622,
+        "level": "info",
+        "message": "写回-createLines 99%"
+      },
+      {
+        "at": 1796549830624,
+        "level": "info",
+        "message": "写回-pour 99%"
+      },
+      {
+        "at": 1796549830917,
+        "level": "info",
+        "message": "写回-done 100%"
+      },
+      {
+        "at": 1796549830930,
+        "level": "info",
+        "message": "已写回：过孔 18、导线 152、新建铺铜 0、重建铺铜 2"
+      },
+      {
+        "at": 1796549830930,
+        "level": "info",
+        "message": "极速引擎布线完成"
+      }
+    ],
+    "result": null,
+    "progress": {
+      "progress": 1
+    }
+  }
+}

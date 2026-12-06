@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_PrimitiveComponent",
+    "--method-name",
+    "getAll"
+  ],
+  "started_at": "2026-12-06T09:39:58.117469+00:00"
+}

@@ -1,0 +1,2 @@
+
+{"ok":false,"error":{"code":"DOC_QUERY_FAILED","message":"[help] eda 命名空间下不存在类型：PCB_PrimitiveText; did you mean: SCH_PrimitiveText, PCB_Primitive?"}}

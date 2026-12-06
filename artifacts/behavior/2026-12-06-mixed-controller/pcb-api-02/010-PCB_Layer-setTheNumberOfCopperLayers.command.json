@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_Layer",
+    "--method-name",
+    "setTheNumberOfCopperLayers"
+  ],
+  "started_at": "2026-12-06T09:11:39.256805+00:00"
+}

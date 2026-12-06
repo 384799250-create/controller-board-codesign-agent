@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_Document",
+    "--method-name",
+    "autoRouting"
+  ],
+  "started_at": "2026-12-06T09:11:33.816656+00:00"
+}

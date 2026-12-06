@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\mixed-pcb-step.py", line 8, in <module>
+    value=client.invoke(tag,state['session_id'],code_file=code,args=args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\codesign_agent\eda_runner.py", line 55, in invoke
+    return self.call(name, command)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\codesign_agent\eda_runner.py", line 47, in call
+    raise EdaError(f"CLI {name}: " + json.dumps(response.get("error", {}),ensure_ascii=False))
+codesign_agent.eda_runner.EdaError: CLI edge-fix2: {"code": "EXECUTION_ERROR", "message": "Cannot read properties of undefined (reading 'isAsync')", "cause": {"name": "TypeError"}}

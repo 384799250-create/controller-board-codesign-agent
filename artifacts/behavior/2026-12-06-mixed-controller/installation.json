@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-06T09:54:54.992973+00:00",
+  "previous_version": "0.6",
+  "previous_files": 187,
+  "previous_hashes": "passed",
+  "custom_extras": [],
+  "backup": "C:\\Users\\Administrator\\.codex\\backups\\skills\\controller-board-codesign-2026-12-06-before-mixed-v07",
+  "version": "0.7",
+  "manifest_files": 227,
+  "installed": "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign",
+  "package_archive_sha256": "504b849adae5856de2bf1e0598d9658a362ce280d7befea19180c5909e68c581",
+  "new_hashes": "passed",
+  "manifest_copied_last": true,
+  "source_structure": "passed",
+  "installed_structure": "passed",
+  "outside_checkout_calls": 7,
+  "outside_checkout_smoke": "passed",
+  "fresh_installed_gerber": "passed"
+}

@@ -1,0 +1,7 @@
+{
+  "raw_gerber_sha256": "2e6af47a1107744ef1eee8830a660ed7e27f86719464414cd5d00cfc714d3651",
+  "fabrication_sha256": "d03260ce6c8e5278da7c937b33f55f6f663fc2f841a8fb31da8aef517ae48be0",
+  "removed_redundant_drill": "Drill_PTH_Through_Via.DRL (subset of combined plated drill)",
+  "original_preserved": true,
+  "units": "mm; original Cartesian signed Y coordinates; no origin translation"
+}

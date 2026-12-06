@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "examples/behavior/mixed-controller/verify.py",
+    "--evidence",
+    "artifacts/behavior/2026-12-06-mixed-controller"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T09:47:53.475460+00:00",
+  "environment_overrides": {
+    "PATH_prefix": "D:/Embedded/software/RedPanda-Cpp/mingw64/bin"
+  },
+  "stdout_sha256": "cdf3f566f879c290a62192e2fa52ae08b710948cd53e49f2878ac766fd3359eb",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T09:47:53.581214+00:00"
+}

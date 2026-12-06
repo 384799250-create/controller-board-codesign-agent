@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"changed":["C1","C2","C3","R1","R2","U1"],"drc":{"state":"passed","totalCount":0,"failedItems":0,"violations":[],"checkedAt":1796550020149,"groups":[{"name":"Clearance Error","count":0},{"name":"Clearance Error in the same footprint","count":0},{"name":"Physical Error","count":0},{"name":"Differential Pair Error","count":0},{"name":"Connection Error","count":0},{"name":"Netlist Error","count":0},{"name":"Panel Interference","count":0},{"name":"Creepage Error","count":0}]}},"logs":[],"durationMs":2064}

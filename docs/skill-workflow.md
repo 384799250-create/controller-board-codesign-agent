@@ -78,3 +78,7 @@ Skill 已明确已有硬件、只有产品目标和混合入口，并独立处�
 新增changes命令、validate/plan/generate --baseline、版本比较文档和change-sync案例/头文件同步工具。包0.6包含原版/候选基线和源代码，排除SDK/.pio缓存/完整证据。旧输入不改写，新调用须由宿主传入实际前版；保护不是自动读取任意历史。
 
 更新前检查本机0.5清单141项及额外文件，完整备份至 `.codex/backups/skills/controller-board-codesign-2026-12-06-before-change-v06`。最终包文件数、安装/结构/仓库外比较与实际产物复核在本阶段installation.json和installed-smoke。参见[变更同步验证](verification/2026-12-06-change-sync.md)。
+
+## 包0.7与混合输入/PCB制造
+
+新增mixed-controller和docs/pcb-delivery.md，完整记录锁定排针、主控推荐到实际原理图/可选固件副本/PCB制造任务。包纳入examples中的.js及4.1.126配置修复工具，保持排除SDK/工具链/.pio/大工程。独立Gerber检查另需shapely，不影响标准库核心工具。完整证据另交付，便携Skill不能在缺少实际证据时自行声称通过。安装前核对0.6的187项清单及额外文件并完整备份，更新清单最后写入；实际身份与安装/仓库外检查见本轮installation.json。

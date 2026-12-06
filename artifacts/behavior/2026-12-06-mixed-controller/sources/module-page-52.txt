@@ -1,0 +1,35 @@
+Revision History
+Cont’d from previous page
+Date Version Release notes
+2023-11-24 v1.3
+• Added the new module variants ESP32-S3-WROOM-1-N16R16VA and
+ESP32-S3-WROOM-1U-N16R16VA, and updated the related information
+• Updated table notes to Table1-2 ESP32-S3-WROOM-1U Series Compari-
+son
+• Updated Section4.1 Chip Boot Mode Control
+• Updated the module schematics in Section8 Module Schematics
+• Updated the physical dimensions figure in Section10.1 Module Dimen-
+sions
+• Other minor updates
+2023-03-07 v1.2
+• Update SectionStrapping Pins
+• Update Section6.4 Current Consumption Characteristics
+• UpdatetheminimumvalueofRFtransmitpowerinSection 7.2.1Bluetooth
+LE RF T ransmitter (TX) Characteristics
+• Update descriptions in Section9 Peripheral Schematics
+• Add descriptions in Section11.1 PCB Land Pattern
+• Update Section12.4
+• Other minor changes
+2022-07-22 v1.1
+• Update Table1-1and Table1-2
+• Other minor updates
+2022-04-21 v1.0
+• Update Bluetooth LE RF data
+• Update power consumption data in Table6-7
+• Add certification and test information
+• Update SectionStrapping Pins
+2021-10-29 v0.6 Overall update for chip evision 1
+2021-07-19 v0.5.1 Preliminary release, for chip revision 0
+Espressif Systems 52
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

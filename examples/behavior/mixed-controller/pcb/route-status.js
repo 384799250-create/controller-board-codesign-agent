@@ -1,0 +1,1 @@
+const t=await eda.dmt_EditorControl.openDocument(__CLI__.args.pcbId);await eda.dmt_EditorControl.waitForDocumentReady(t);return {status:await eda.pcb_Document.getAutoJobStatus(__CLI__.args.jobId),log:await eda.pcb_Document.getAutoJobLog(__CLI__.args.jobId)};

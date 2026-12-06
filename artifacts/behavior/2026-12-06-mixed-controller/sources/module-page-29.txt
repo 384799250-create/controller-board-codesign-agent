@@ -1,0 +1,55 @@
+5 Peripherals
+Note:
+The content below is excerpted from SectionCurrent Consumption in Other Modes in ESP32-S3 Series Datasheet.
+6.4.2 Current Consumption in Other Modes
+Please note that if the chip embedded has in-package PSRAM, the current consumption of the module might
+be higher compared to the measurements below.
+T able 6-6. Current Consumption in Modem-sleep Mode
+Work mode
+Frequency
+(MHz) Description
+T yp1
+(mA)
+T yp2
+(mA)
+Modem-sleep3
+40
+WAITI (Dual core in idle state) 13.2 18.8
+Single core running 32-bit data access instructions, the
+other core in idle state 16.2 21.8
+Dual core running 32-bit data access instructions 18.7 24.4
+Single core running 128-bit data access instructions, the
+other core in idle state 19.9 25.4
+Dual core running 128-bit data access instructions 23.0 28.8
+80
+WAITI 22.0 36.1
+Single core running 32-bit data access instructions, the
+other core in idle state 28.4 42.6
+Dual core running 32-bit data access instructions 33.1 47.3
+Single core running 128-bit data access instructions, the
+other core in idle state 35.1 49.6
+Dual core running 128-bit data access instructions 41.8 56.3
+160
+WAITI 27.6 42.3
+Single core running 32-bit data access instructions, the
+other core in idle state 39.9 54.6
+Dual core running 32-bit data access instructions 49.6 64.1
+Single core running 128-bit data access instructions, the
+other core in idle state 54.4 69.2
+Dual core running 128-bit data access instructions 66.7 81.1
+240
+WAITI 32.9 47.6
+Single core running 32-bit data access instructions, the
+other core in idle state 51.2 65.9
+Dual core running 32-bit data access instructions 66.2 81.3
+Single core running 128-bit data access instructions, the
+other core in idle state 72.4 87.9
+Dual core running 128-bit data access instructions 91.7 107.9
+1 Current consumption when all peripheral clocks aredisabled.
+2Current consumption when all peripheral clocks areenabled. In practice, the current consumption might be
+different depending on which peripherals are enabled.
+3In Modem-sleep mode, Wi-Fi is clock gated, and the current consumption might be higher when accessing
+flash. For a flash rated at 80 Mbit/s, in SPI 2-line mode the consumption is 10 mA.
+Espressif Systems 29
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

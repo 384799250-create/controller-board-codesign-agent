@@ -31,3 +31,7 @@ python tools/run-spec-examples.py
 ## 使用时匹配的新型号
 
 `hardware/s3_n16r8_gpio.json` 把选定主控声明为 N16R8，没有写入 C 编号/符号/封装 UUID。运行 generate 后实时匹配，复用系列基础电路并回读验证；详细命令见[运行时匹配](../docs/runtime-matching.md)。
+
+## 混合输入与制造实际案例
+
+[behavior/mixed-controller](behavior/mixed-controller/README.md)从锁定C492403排针、主控未定出发，实际推荐N8R8并完成原理图、参考应用副本构建、两层PCB及制造文件验证。独立导出铜连通/钻孔检查与负向案例另有实际记录，实板仍待执行；不替代三个完整产品的广泛验收。

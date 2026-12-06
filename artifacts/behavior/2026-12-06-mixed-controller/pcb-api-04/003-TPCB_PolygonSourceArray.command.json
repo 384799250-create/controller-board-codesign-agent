@@ -1,0 +1,10 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "TPCB_PolygonSourceArray"
+  ],
+  "started_at": "2026-12-06T09:25:43.967058+00:00"
+}

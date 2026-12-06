@@ -1,0 +1,17 @@
+{
+  "source_base_commit": "04eb077ac0f6671f06ef25bf59e905634e0fbf98",
+  "host": "Codex desktop current chat",
+  "model_family": "GPT-6 (session identity)",
+  "exact_model": "not_exposed_in_session",
+  "delegation": "none",
+  "input": "host-authored mixed benchmark after explicit user instruction",
+  "locked_before_selection": [
+    "output_header"
+  ],
+  "controller_locked_before_selection": false,
+  "physical_hardware_present": false,
+  "pcb_requested": true,
+  "manufacturing_files_requested": true,
+  "hardware_test": "pending_hardware_not_available",
+  "request_sha256": "ce840f666ce214fc9d2a45cb1b5fe10eb7d4d387c2049502814f16d75f832a1b"
+}

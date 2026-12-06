@@ -1,0 +1,24 @@
+3 Pin Definitions
+T able 3-1 – cont’d from previous page
+Name No. T ypea Function
+IO39 32 I/O/T MTCK, GPIO39, CLK_OUT3, SUBSPICS1
+IO40 33 I/O/T MTDO, GPIO40, CLK_OUT2
+IO41 34 I/O/T MTDI, GPIO41, CLK_OUT1
+IO42 35 I/O/T MTMS, GPIO42
+RXD0 36 I/O/T U0RXD, GPIO44, CLK_OUT2
+TXD0 37 I/O/T U0TXD, GPIO43, CLK_OUT1
+IO2 38 I/O/T RTC_GPIO2, GPIO2, TOUCH2, ADC1_CH1
+IO1 39 I/O/T RTC_GPIO1,GPIO1, TOUCH1, ADC1_CH0
+GND 40 P GND
+EPAD 41 P GND
+aP: powersupply; I: input; O: output; T: high impedance. Pin functionsin bold fontarethe default
+pin functions. For pin 28∼30, the default function is decided by eFuse bit.
+bFormoduleswithOctalSPIPSRAM,i.e.,modulesembeddedwithESP32-S3R8orESP32-S3R16V,
+pins IO35, IO36, and IO37 are connected to the Octal SPI PSRAM and are not available for other
+uses.
+cFormodulesembedded with ESP32-S3R16V,as the VDD_SPIvoltage ofthe ESP32-S3R16V chip
+is set to 1.8 V, the working voltage for GPIO47 and GPIO48 is also 1.8 V, which is different from
+other GPIOs.
+Espressif Systems 12
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

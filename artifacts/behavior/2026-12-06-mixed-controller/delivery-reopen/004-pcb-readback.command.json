@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "invoke",
+    "--session",
+    "a87d117e-df8d-40a3-ada2-9be945ffb129",
+    "--ext-uuid",
+    "eda",
+    "--timeout",
+    "90000",
+    "--code",
+    "const t=await eda.dmt_EditorControl.openDocument(__CLI__.args.pcbId);await eda.dmt_EditorControl.waitForDocumentReady(t);\nconst components=[];for(const c of await eda.pcb_PrimitiveComponent.getAll())components.push({id:c.getState_PrimitiveId(),designator:c.getState_Designator(),x:c.getState_X(),y:c.getState_Y(),rotation:c.getState_Rotation(),pads:(await c.getAllPins()).map(p=>({id:p.getState_PrimitiveId(),number:p.getState_PadNumber(),net:p.getState_Net(),x:p.getState_X(),y:p.getState_Y(),rotation:p.getState_Rotation(),layer:p.getState_Layer(),pad:p.getState_Pad(),hole:p.getState_Hole()}))});\nconst lines=(await eda.pcb_PrimitiveLine.getAll()).map(l=>({id:l.getState_PrimitiveId(),net:l.getState_Net(),layer:l.getState_Layer(),x:l.getState_StartX(),y:l.getState_StartY(),ex:l.getState_EndX(),ey:l.getState_EndY(),width:l.getState_LineWidth()}));\nconst vias=(await eda.pcb_PrimitiveVia.getAll()).map(v=>({id:v.getState_PrimitiveId(),x:v.getState_X(),y:v.getState_Y(),net:v.getState_Net(),hole:v.getState_HoleDiameter(),diameter:v.getState_Diameter()}));\nconst pours=(await eda.pcb_PrimitivePour.getAll()).map(p=>({net:p.getState_Net(),layer:p.getState_Layer(),source:p.getState_ComplexPolygon().getSource()}));\nreturn {components,lines,vias,pours,stackup:await eda.pcb_Layer.getStackup(),rules:await eda.pcb_Drc.getCurrentRuleConfiguration(),drc:await eda.pcb_Drc.checkDetailed({includeGroups:true}),saved:null};\n",
+    "--args",
+    "{\"pcbId\":\"fc726fcad029e211\"}"
+  ],
+  "started_at": "2026-12-06T09:57:37.872239+00:00"
+}

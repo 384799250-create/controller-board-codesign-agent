@@ -1,0 +1,17 @@
+5 Peripherals
+T able 7-15 – cont’d from previous page
+Parameter Description Min T yp Max Unit
+Adjacent channel selectivity C/I
+F = F0 + 1 MHz — 1 — dB
+F = F0 – 1 MHz — 0 — dB
+F = F0 + 2 MHz — –24 — dB
+F = F0 – 2 MHz — –24 — dB
+F = F0 + 3 MHz — –37 — dB
+F = F0 – 3 MHz — –39 — dB
+F >F0 + 3 MHz — –38 — dB
+F >F0 – 3 MHz — –42 — dB
+Image frequency — — –38 — dB
+Adjacent channel to image frequency F = Fimage + 1 MHz — –42 — dBF = Fimage – 1 MHz — –37 — dB
+Espressif Systems 38
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

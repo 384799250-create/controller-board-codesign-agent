@@ -1,0 +1,10 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_ManufactureData"
+  ],
+  "started_at": "2026-12-06T09:09:29.173860+00:00"
+}

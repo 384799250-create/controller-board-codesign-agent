@@ -1,0 +1,124 @@
+10 Physical Dimensions
+10 Physical Dimensions
+10. 1 Module Dimensions
+25.5±0.2
+1.5
+1.27
+16.51
+40 x 0.9
+40 x 0.9
+3.1±0.15
+Top View Side View Bottom View
+18±0.2
+15.8
+17.6
+40 x 0.45 1
+1.05
+0.8
+40 x 0.85
+0.5
+3.7
+40 x Ø0.55
+6
+0.9
+Ø0.5
+Unit: mm
+13.97 1.27 2.015
+ESP32-S3-WROOM-1U Dimensions
+1.5
+1.27
+16.51
+40 x 0.9
+Top View Bottom View
+18±0.2
+40 x 0.45 40 x 0.85
+0.5
+3.7
+10.75
+15.65
+17.5
+0.9
+Side View
+40 x 0.9
+19.2±0.2
+40 x Ø0.55
+0.8
+1.08
+1.1 2.46
+3
+1.27
+3.2±0.15
+Unit: mm
+13.97 2.015
+13.1
+Ø0.5 7.5
+10.29
+0.9
+3.7
+0.9
+3.7
+10.29 7.5
+Figure 10-1. ESP32-S3-WROOM-1 Physical Dimensions
+25.5±0.2
+1.5
+1.27
+16.51
+40 x 0.9
+40 x 0.9
+3.1±0.15
+Top View Side View Bottom View
+18±0.2
+15.8
+17.6
+40 x 0.45 1
+1.05
+0.8
+40 x 0.85
+0.5
+3.7
+40 x Ø0.55
+6
+0.9
+Ø0.5
+Unit: mm
+13.97 1.27 2.015
+ESP32-S3-WROOM-1U Dimensions
+1.5
+1.27
+16.51
+40 x 0.9
+Top View Bottom View
+18±0.2
+40 x 0.45 40 x 0.85
+0.5
+3.7
+10.75
+15.65
+17.5
+0.9
+Side View
+40 x 0.9
+19.2±0.2
+40 x Ø0.55
+0.8
+1.08
+1.1 2.46
+3
+1.27
+3.2±0.15
+Unit: mm
+13.97 2.015
+13.1
+Ø0.5 7.5
+10.29
+0.9
+3.7
+0.9
+3.7
+10.29 7.5
+Figure 10-2. ESP32-S3-WROOM-1U Physical Dimensions
+Note:
+For information about tape, reel, and product marking, please refer toESP32-S3 Module Packaging Information.
+Espressif Systems 42
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

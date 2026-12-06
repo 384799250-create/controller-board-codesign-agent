@@ -1,0 +1,34 @@
+5 Peripherals
+• Special character AT_CMD detection
+• RS485 protocol
+• IrDA protocol
+• High-speed data communication using GDMA
+• UART as wake-up source
+• Software and hardware flow control
+For details, seeESP32-S3 T echnical Reference Manual> ChapterUART Controller.
+Pin Assignment
+For details, seeESP32-S3 Series Datasheet> SectionPeripheral Pin Assignment.
+5.2. 1.2 I2C Interface
+ESP32-S3 has two I2C bus interfaces which are used for I2C master mode or slave mode, depending on the
+user’s configuration.
+Feature List
+• Standard mode (100 kbit/s)
+• Fast mode (400 kbit/s)
+• Up to 800 kbit/s (constrained by SCL and SDA pull-up strength)
+• 7-bit and 10-bit addressing mode
+• Double addressing mode (slave addressing and slave register addressing)
+The hardware provides a command abstraction layer to simplify the usage of the I2C peripheral.
+For details, seeESP32-S3 T echnical Reference Manual> ChapterI2C Controller.
+Pin Assignment
+For details, seeESP32-S3 Series Datasheet> SectionPeripheral Pin Assignment.
+5.2. 1.3 I2S Interface
+ESP32-S3 includes two standard I2S interfaces. They can operate in master mode or slave mode, in
+full-duplex mode or half-duplex communication mode, and can be configured to operate with an 8-bit, 16-bit,
+24-bit, or 32-bit resolution as an input or output channel. BCK clock frequency, from 10 kHz up to 40 MHz, is
+supported.
+The I2S interface has a dedicated DMA controller. It supports TDM PCM, TDM MSB alignment, TDM LSB
+alignment, TDM Phillips, and PDM interface.
+For details, seeESP32-S3 T echnical Reference Manual> ChapterI2S Controller.
+Espressif Systems 18
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

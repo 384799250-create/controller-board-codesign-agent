@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python",
+    "examples/behavior/mixed-controller/pcb/verify_gerber.py",
+    "--folder",
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/release",
+    "--readback",
+    "artifacts/behavior/2026-12-06-mixed-controller/pcb/reopened-readback.json"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T09:45:19.082648+00:00",
+  "environment_overrides": {
+    "PATH_prefix": "D:/Embedded/software/RedPanda-Cpp/mingw64/bin"
+  },
+  "stdout_sha256": "a2c242cbd92b60accb849010c3b3434e2b3d5f58588d639d2b0f95e0cdd744f4",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T09:45:27.425769+00:00"
+}

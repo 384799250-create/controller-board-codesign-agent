@@ -1,0 +1,13 @@
+10 Physical Dimensions
+10.2 Dimensions of External Antenna Connector
+ESP32-S3-WROOM-1U uses the first generation external antenna connector as shown in Figure10-3
+Dimensions of External Antenna Connector. This connector is compatible with the following
+connectors:
+• U.FL Series connector from Hirose
+• MHF I connector from I-PEX
+• AMC connector from Amphenol
+Unit: mm
+Figure 10-3. Dimensions of External Antenna Connector
+Espressif Systems 43
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

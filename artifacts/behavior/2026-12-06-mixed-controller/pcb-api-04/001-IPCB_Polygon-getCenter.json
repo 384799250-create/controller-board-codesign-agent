@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"title":"获取单多边形中心点","visibility":"beta","params":[],"returns":{"type":"ISYS_MathPoint","inlineType":{"type":"object","properties":{"x":{"type":"number","x-tsType":"number","x-itemType":"property","$comment":"X 坐标"},"y":{"type":"number","x-tsType":"number","x-itemType":"property","$comment":"Y 坐标"}},"required":["x","y"],"additionalProperties":false,"x-visibility":"public","$comment":"离散点"}},"isAsync":true},"logs":[],"durationMs":156}

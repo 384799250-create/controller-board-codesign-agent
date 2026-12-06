@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"title":"获取自动布线 / 自动布局作业日志","remarks":"以结构化形式返回单个自动布线 / 自动布局作业的日志\n\n以 {@link EPCB_AutoRoutingOptimization.ULTRA_FAST} 启动的作业：`logs` 为布线过程日志，`progress` 由进度百分比组装，\n`result` 恒为 `null`（该模式不上报迭代快照）\n\nADD since EDA v4.1.79","visibility":"beta","recommendedFor":[{"role":"cli","note":"按作业 ID 读取结构化日志，便于定位布通率与失败原因"}],"params":[{"name":"jobId","type":"string","description":"作业 ID","required":true}],"returns":{"type":"IPCB_AutoJobSnapshot","description":"作业日志条目列表"},"isAsync":true},"logs":[],"durationMs":142}

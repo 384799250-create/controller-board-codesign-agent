@@ -1,0 +1,23 @@
+{
+  "kind": "host_authored_mixed_input",
+  "physical_hardware_present": false,
+  "locked": [
+    {
+      "id": "output_header",
+      "model": "PZ254V-11-04P_C492403",
+      "lcsc_id": "C492403",
+      "pins": {
+        "1": "OUTPUT_1",
+        "2": "OUTPUT_2",
+        "3": "OUTPUT_3",
+        "4": "OUTPUT_4"
+      }
+    }
+  ],
+  "to_recommend": [
+    "controller",
+    "support components",
+    "GPIO assignment",
+    "PCB layout"
+  ]
+}

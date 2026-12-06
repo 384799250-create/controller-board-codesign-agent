@@ -1,0 +1,1 @@
+Delivered source/artifacts and fresh Gerber geometry passed outside checkout

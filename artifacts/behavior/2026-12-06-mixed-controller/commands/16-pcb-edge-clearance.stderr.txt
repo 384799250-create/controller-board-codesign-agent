@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\mixed-pcb-step.py", line 5, in <module>
+    assert not folder.exists(),'Inspect previous result before replay';folder.mkdir(parents=True);snapshot=folder/'operation.js';snapshot.write_bytes(code.read_bytes());code=snapshot;client=Client('D:/Embedded/software/LCEDA-Pro/lceda-pro.exe',folder)
+                                                                                                                                                      ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'examples\\behavior\\mixed-controller\\pcb\\edge-fix.js'

@@ -1,0 +1,39 @@
+4 Boot Configurations
+any other way. It makes the strapping pin values available during the entire chip operation, and the pins are
+freed up to be used as regular IO pins after reset.
+The timing of signals connected to the strapping pins should adhere to thesetup time and hold time
+specifications in Table4-2and Figure4-1.
+T able 4-2. Description of Timing Parameters for the Strapping Pins
+Parameter Description Min (ms)
+tSU
+Setup time isthetimereservedforthepowerrailstostabilizebe-
+fore the EN pin is pulled high to activate the chip. 0
+tH
+Hold time is the time reserved for the chip to read the strapping
+pinvaluesafterENisalreadyhigh andbeforethesepinsstartop-
+erating as regular IO pins.
+3
+Strapping pin
+VIL_nRST
+VIH
+tSU tH
+EN
+Figure 4-1. Visualization of Timing Parameters for the Strapping Pins
+4. 1 Chip Boot Mode Control
+GPIO0 and GPIO46 control the boot mode after the reset is released. See Table4-3 Chip Boot Mode
+Control.
+T able 4-3. Chip Boot Mode Control
+Boot Mode GPIO0 GPIO46
+SPI Boot 1 Any value
+Joint Download Boot2 0 0
+1 Bold marks the default value and configura-
+tion.
+2JointDownloadBootmodesupportsthefol-
+lowing download methods:
+•USB Download Boot:
+–USB-Serial-JTAG Download Boot
+–USB-OTG Download Boot
+•UART Download Boot
+Espressif Systems 14
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

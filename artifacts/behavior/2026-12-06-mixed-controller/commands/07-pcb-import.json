@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python",
+    "work/mixed-pcb-init.py"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T09:14:33.281412+00:00",
+  "environment_overrides": {
+    "PATH_prefix": "D:/Embedded/software/RedPanda-Cpp/mingw64/bin"
+  },
+  "stdout_sha256": "1e6680a52b29fe491ed50657102bbcd851b17541c4a0be02291bfeb9d61dc814",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T09:14:46.393788+00:00"
+}

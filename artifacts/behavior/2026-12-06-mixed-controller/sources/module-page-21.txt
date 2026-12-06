@@ -1,0 +1,35 @@
+5 Peripherals
+5.2. 1.6 T wo-Wire Automotive Interface (TWAI®)
+The Two-Wire Automotive Interface (TWAI®) is a multi-master, multi-cast communication protocol with error
+detection and signaling as well as inbuilt message priorities and arbitration.
+Feature List
+• Compatible with ISO 11898-1 protocol (CAN Specification 2.0)
+• Standard frame format (11-bit ID) and extended frame format (29-bit ID)
+• Bit rates from 1 Kbit/s to 1 Mbit/s
+• Multiple modes of operation:
+– Normal
+– Listen Only
+– Self-Test (no acknowledgment required)
+• 64-byte receive FIFO
+• Acceptance filter (single and dual filter modes)
+• Error detection and handling:
+– Error counters
+– Configurable error interrupt threshold
+– Error code capture
+– Arbitration lost capture
+For details, seeESP32-S3 T echnical Reference Manual> ChapterT wo-wire Automotive Interface.
+Pin Assignment
+For details, seeESP32-S3 Series Datasheet> SectionPeripheral Pin Assignment.
+5.2. 1.7 USB 2.0 OTG Full-Speed Interface
+ESP32-S3 features a full-speed USB OTG interface along with an integrated transceiver. The USB OTG
+interface complies with the USB 2.0 specification.
+General Features
+• FS and LS data rates
+• HNP and SRP as A-device or B-device
+• Dynamic FIFO (DFIFO) sizing
+• Multiple modes of memory access
+– Scatter/Gather DMA mode
+– Buffer DMA mode
+Espressif Systems 21
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

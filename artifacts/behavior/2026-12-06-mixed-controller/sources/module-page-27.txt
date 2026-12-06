@@ -1,0 +1,43 @@
+5 Peripherals
+6 Electrical Characteristics
+6. 1 Absolute Maximum Ratings
+Stresses above those listed in Table6-1 Absolute Maximum Ratings may cause permanent damage to the
+device. These are stress ratings only and functional operation of the device at these or any other conditions
+beyond those indicated under Table6-2 Recommended Operating Conditions is not implied. Exposure to
+absolute-maximum-rated conditions for extended periods may affect device reliability.
+T able 6-1. Absolute Maximum Ratings
+Symbol Parameter Min Max Unit
+VDD33 Power supply voltage –0.3 3.6 V
+TST ORE Storage temperature –40 105 °C
+6.2 Recommended Operating Conditions
+T able 6-2. Recommended Operating Conditions
+Symbol Parameter Min T yp Max Unit
+VDD33 Power supply voltage 3.0 3.3 3.6 V
+IV DD Current delivered by external power supply 0.5 — — A
+TA Operating ambient temperature
+65 °C version
+–40 —
+65
+°C85 °C version 85
+105 °C version 105
+6.3 DC Characteristics (3.3 V , 25 °C)
+T able 6-3. DC Characteristics (3.3 V , 25 °C)
+Parameter Description Min T yp Max Unit
+CIN Pin capacitance — 2 — pF
+VIH High-level input voltage 0.75 × VDD1 — VDD1 + 0.3 V
+VIL Low-level input voltage –0.3 — 0.25 × VDD1 V
+IIH High-level input current — — 50 nA
+IIL Low-level input current — — 50 nA
+VOH 2 High-level output voltage 0.8 × VDD1 — — V
+VOL 2 Low-level output voltage — — 0.1 × VDD1 V
+IOH
+High-level source current (VDD1 = 3.3 V,
+VOH >= 2.64 V, PAD_DRIVER = 3) — 40 — mA
+IOL
+Low-level sink current (VDD1 = 3.3 V, VOL =
+0.495 V, PAD_DRIVER = 3) — 28 — mA
+RP U Internal weak pull-up resistor — 45 — kΩ
+RP D Internal weak pull-down resistor — 45 — kΩ
+Espressif Systems 27
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

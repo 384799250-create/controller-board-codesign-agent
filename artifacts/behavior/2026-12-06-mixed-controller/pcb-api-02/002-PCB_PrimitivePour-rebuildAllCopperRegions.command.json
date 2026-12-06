@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "PCB_PrimitivePour",
+    "--method-name",
+    "rebuildAllCopperRegions"
+  ],
+  "started_at": "2026-12-06T09:11:31.984788+00:00"
+}

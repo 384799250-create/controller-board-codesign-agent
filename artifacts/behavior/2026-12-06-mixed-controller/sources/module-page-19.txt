@@ -1,0 +1,36 @@
+5 Peripherals
+Pin Assignment
+For details, seeESP32-S3 Series Datasheet> SectionPeripheral Pin Assignment.
+5.2. 1.4 LCD and Camera Controller
+The LCD and Camera controller of ESP32-S3 consists of a LCD module and a camera module.
+The LCD module is designed to send parallel video data signals, and its bus supports 8-bit~16-bit parallel
+RGB, I8080, and MOTO6800 interfaces. These interfaces operate at 40 MHz or lower, and support conversion
+among RGB565, YUV422, YUV420, and YUV411.
+The camera module is designed to receive parallel video data signals, and its bus supports an 8-bit~16-bit
+DVP image sensor, with clock frequency of up to 40 MHz. The camera interface supports conversion among
+RGB565, YUV422, YUV420, and YUV411.
+For details, seeESP32-S3 T echnical Reference Manual> ChapterLCD and Camera Controller.
+Pin Assignment
+For details, seeESP32-S3 Series Datasheet> SectionPeripheral Pin Assignment.
+5.2. 1.5 Serial Peripheral Interface (SPI)
+ESP32-S3 has the following SPI interfaces:
+• SPI0usedbyESP32-S3’sGDMAcontrollerandcachetoaccessin-packageoroff-packageflash/PSRAM
+• SPI1used by the CPU to access in-package or off-package flash/PSRAM
+• SPI2is a general purpose SPI controller with access to a DMA channel allocated by the GDMA controller
+• SPI3is a general purpose SPI controller with access to a DMA channel allocated by the GDMA controller
+Feature List
+• SPI0 and SPI1:
+– Supports Single SPI, Dual SPI, Quad SPI, Octal SPI, QPI, and OPI modes
+– 8-line SPI mode supports single data rate (SDR) and double data rate (DDR)
+– Configurable clock frequency with a maximum of 120 MHz for 8-line SPI SDR/DDR modes
+– Data transmission is in bytes
+• SPI2:
+– Supports operation as a master or slave
+– Connects to a DMA channel allocated by the GDMA controller
+– Supports Single SPI, Dual SPI, Quad SPI, Octal SPI, QPI, and OPI modes
+– Configurable clock polarity (CPOL) and phase (CPHA)
+– Configurable clock frequency
+– Data transmission is in bytes
+Espressif Systems 19
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

@@ -1,0 +1,17 @@
+{
+  "status": "bounded_mixed_delivery_verified",
+  "entry": "mixed",
+  "initial_locks": [
+    "output_header"
+  ],
+  "recommended_controller": "ESP32-S3-WROOM-1-N8R8",
+  "parts": 13,
+  "nets": 10,
+  "firmware_build": "passed",
+  "pcb_drc": "passed",
+  "pcb_format": "passed",
+  "manufacturing_geometry": "independently checked in recorded command 38; rerun pcb/verify_gerber.py for a fresh geometry check",
+  "physical_test": "not_run",
+  "physical_reason": "No fabricated/assembled hardware available",
+  "firmware_bytes": 217472
+}

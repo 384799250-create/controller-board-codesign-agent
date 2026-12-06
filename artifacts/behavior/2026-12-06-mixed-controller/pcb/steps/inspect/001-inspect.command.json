@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "invoke",
+    "--session",
+    "a58fdf4e-face-4b4f-9dbb-2c3f28cc9d16",
+    "--ext-uuid",
+    "eda",
+    "--timeout",
+    "90000",
+    "--code-file",
+    "examples/behavior/mixed-controller/pcb/inspect.js",
+    "--args",
+    "{\"pcbId\":\"fc726fcad029e211\"}"
+  ],
+  "started_at": "2026-12-06T09:19:04.226295+00:00"
+}

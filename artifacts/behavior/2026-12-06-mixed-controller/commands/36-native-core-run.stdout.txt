@@ -1,0 +1,1 @@
+PASS: init, 4 channels, invalid commands, CRLF/fragmentation, heartbeat, lease boundary, oversized/binary frames, resync, all-off

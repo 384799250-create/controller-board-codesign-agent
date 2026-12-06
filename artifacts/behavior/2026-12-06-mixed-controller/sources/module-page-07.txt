@@ -1,0 +1,38 @@
+List of Tables
+List of T ables
+1-1 ESP32-S3-WROOM-1 Series Comparison1 3
+1-2 ESP32-S3-WROOM-1U Series Comparison 3
+3-1 Pin Definitions 11
+4-1 Default Configuration of Strapping Pins 13
+4-2 Description of Timing Parameters for the Strapping Pins 14
+4-3 Chip Boot Mode Control 14
+4-4 VDD_SPI Voltage Control 15
+4-5 JTAG Signal Source Control 16
+4-6 Description of Timing Parameters for Power-up and Reset 16
+6-1 Absolute Maximum Ratings 27
+6-2 Recommended Operating Conditions 27
+6-3 DC Characteristics (3.3 V, 25 °C) 27
+6-4 Current Consumption for Wi-Fi (2.4 GHz) in Active Mode 28
+6-5 Current Consumption for Bluetooth LE in Active Mode 28
+6-6 Current Consumption in Modem-sleep Mode 29
+6-7 Current Consumption in Low-Power Modes 30
+6-8 Flash Specifications 30
+6-9 PSRAM Specifications 31
+7-1 Wi-Fi RF Characteristics 32
+7-2 TX Power with Spectral Mask and EVM Meeting 802.11 Standards 32
+7-3 TX EVM Test1 32
+7-4 RX Sensitivity 33
+7-5 Maximum RX Level 34
+7-6 RX Adjacent Channel Rejection 34
+7-7 Bluetooth LE RF Characteristics 34
+7-8 Bluetooth LE - Transmitter Characteristics - 1 Mbps 35
+7-9 Bluetooth LE - Transmitter Characteristics - 2 Mbps 35
+7-10 Bluetooth LE - Transmitter Characteristics - 125 Kbps 35
+7-11 Bluetooth LE - Transmitter Characteristics - 500 Kbps 36
+7-12 Bluetooth LE - Receiver Characteristics - 1 Mbps 36
+7-13 Bluetooth LE - Receiver Characteristics - 2 Mbps 36
+7-14 Bluetooth LE - Receiver Characteristics - 125 Kbps 37
+7-15 Bluetooth LE - Receiver Characteristics - 500 Kbps 37
+Espressif Systems 7
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

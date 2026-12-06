@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "session": "9096eced-5305-4ff9-b8bf-16b6f43a0bfe",
+  "owned_session_closed": true,
+  "project_bytes_unchanged": true,
+  "project_files_sha256": {
+    "Codesign-mixed_hw-c574713f34.eprj3": "dfaef2556f8479e90260ddf635bc66fbd56f899cf42199586b90010d5edae160",
+    "eprj3-intro.md": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f",
+    "panel/Panel1.epan2": "32ee78f5f79e1f13dfd4770e8e6366152be0d16e2f1b37134c61ec82f1122c70",
+    "pcb/PCB1.epcb2": "ffceada7a63428805617be7fc0ab4090addad3b40cf9d0ed18ed0349e18eb958",
+    "pcb/PCB2.epcb2": "2f4adc7a674a94bd20fefbdf79c7f7b05f3ab72ed4c71451a4c1a0ea95cad7f2",
+    "sch/Schematic1/P1.esch2": "ddc2f7fb06ea9fd694f4bf53db2edc286a6808ce0cf376e4069431421afe453e",
+    "sch/Schematic1/Schematic1.ecfg": "d9ff4c4a2031ece245d6e5cf0ff9968ddada186b75bb8a4c9c1845d011f09a7f",
+    "sch/Schematic1_1/P1.esch2": "73544e4e10a4925e5c1ad1b505bfdf51add34aa7f3ee1381c22bf68f2bece6b6",
+    "sch/Schematic1_1/Schematic1_1.ecfg": "c60fa8752cdf449360a8fc62ed469474397a712aabdfad3fccb089ddd3694f8d"
+  }
+}

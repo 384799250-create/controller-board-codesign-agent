@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "IPCB_Polygon",
+    "--method-name",
+    "getCenter"
+  ],
+  "started_at": "2026-12-06T09:25:42.049352+00:00"
+}

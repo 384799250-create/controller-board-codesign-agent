@@ -1,0 +1,8 @@
+{
+  "name": "Codesign ESP32-S3-WROOM-1-N16R8 UART prototype",
+  "vendor": "Controller board codesign case",
+  "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+  "build": {"mcu": "esp32s3", "f_cpu": "240000000L", "f_flash": "80000000L", "flash_mode": "qio", "core": "esp32"},
+  "frameworks": ["espidf"],
+  "upload": {"flash_size": "16MB", "maximum_size": 16777216, "maximum_ram_size": 327680, "require_upload_port": true, "speed": 460800}
+}

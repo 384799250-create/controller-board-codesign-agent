@@ -1,0 +1,44 @@
+Revision History
+Revision History
+Date Version Release notes
+2026-03-02 v1.8
+• Updated “Ordering Code” to “Part Number” globally
+• Updatedthe Pin Assignment partforeachsubsectioninSection 5.2 Pe-
+ripheral Description
+• Added a note in Section5.2.1.9 SD/MMC Host Controller
+• Updated Table6-7 Current Consumption in Low-Power Modes
+2025-11-18 v1.7 • Added Table6-5 Current Consumption for Bluetooth LE in Active Mode
+2025-07-25 v1.6
+• Added Section4.5 Chip Power-up and Reset
+• Added Section6.5 Memory Specifications
+• Added the external antenna information for certification in Section10.2
+Dimensions of External Antenna Connector
+• Added SectionDatasheet Versioning
+• Other minor changes
+2025-06-10 v1.5
+• Added a note about the pin mapping between the chip and the in-
+package flash/PSRAN in Section2 Block Diagram
+2024-11-14 v1.4
+• RenamedmodulevariantsESP32-S3-WROOM-1-N16R16VandESP32-S3-
+WROOM-1U-N16R16V to ESP32-S3-WROOM-1-N16R16VA and ESP32-S3-
+WROOM-1U-N16R16VA
+• Added a reference to the chip revision information in the note in Section
+Section1.2 Series Comparison
+• Updated Section1.3 Applications
+• RestructuredthepreviousSection Strapping PinsasSection 4 Boot Con-
+figurations
+• Added Section5.2 Peripheral Description
+• Divided SectionElectrical Characteristics into Section6 Electrical Char-
+acteristicsand Section7 RF Characteristicswith updated formatting and
+wording
+• DividedSection Physical Dimensions and PCB Land Pattern intoSection
+10 Physical Dimensionsand11 PCB Layout Recommendationsandadded
+Section11.2 Module Placement for PCB Design
+• Added the 3D model link of ESP32-S3-WROOM-1U in Section11.1 PCB
+Land Pattern
+• Updated Figure12-1 Reflow Profile
+• Other minor updates to formatting and wording
+Cont’d on next page
+Espressif Systems 51
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

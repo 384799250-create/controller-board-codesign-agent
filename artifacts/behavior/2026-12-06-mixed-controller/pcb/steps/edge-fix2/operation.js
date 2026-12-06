@@ -1,0 +1,2 @@
+for(const s of __CLI__.args.segments)await eda.pcb_PrimitiveLine.modify(s.id,{startY:s.startY,endY:s.endY});
+await eda.pcb_PrimitivePour.rebuildAllCopperRegions();await eda.pcb_Document.save();return {drc:await eda.pcb_Drc.checkDetailed({includeGroups:true})};

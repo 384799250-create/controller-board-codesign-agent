@@ -1,0 +1,23 @@
+{
+  "status": "recommended",
+  "selected": "ESP32-S3-WROOM-1-N8R8",
+  "primary_recommendation": "ESP32-S3-WROOM-1-N8R8",
+  "recommendations": [
+    {
+      "model": "ESP32-S3-WROOM-1-N8R8",
+      "role": "primary",
+      "why_consider": "按 Flash/SRAM/PSRAM 容量取满足需求的最小余量前沿，不推断价格或跨架构性能。"
+    },
+    {
+      "model": "ESP32-S3-WROOM-1-N16R8",
+      "role": "alternative",
+      "why_consider": "Flash 容量余量更大，适合需求进一步增长时评估。"
+    }
+  ],
+  "alternatives": [
+    "ESP32-S3-WROOM-1-N16R8"
+  ],
+  "questions": [],
+  "findings": [],
+  "handoff": null
+}

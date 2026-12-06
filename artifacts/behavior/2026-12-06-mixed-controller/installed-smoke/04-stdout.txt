@@ -1,0 +1,1 @@
+{"status": "plan_ready", "recipe": "esp32s3-external-io-family-v0.2+10k-pulldowns-v0.1", "parts": 13, "eda": "not_run"}

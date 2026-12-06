@@ -1,0 +1,3 @@
+const tab=await eda.dmt_EditorControl.openDocument(__CLI__.args.pcbId);if(!tab || !(await eda.dmt_EditorControl.waitForDocumentReady(tab)))throw new Error('Not ready');
+const job=await eda.pcb_Document.startAutoRouting({optimization:2,existingPrimitiveMode:'keep',engineConfig:{grid:{pitch:5},rules:{width:10,clearance:6,padClearance:6,edge:10,holeToHole:12,via:{d:24,h:12}},layers:[{id:1,dir:'V'},{id:2,dir:'H'}],classes:[{name:'POWER',nets:['VDD33'],width:24,priority:20},{name:'GROUND',nets:['GND'],width:20},{name:'SIGNALS',nets:['EN','BOOT','UART_RX','UART_TX','OUT_1','OUT_2','OUT_3','OUT_4'],width:10}]}});
+if(!job?.jobId)throw new Error('No routing job ID');return {jobId:job.jobId,started:true};

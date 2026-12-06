@@ -1,0 +1,52 @@
+5 Peripherals
+7 .2. 1 Bluetooth LE RF T ransmitter (TX) Characteristics
+T able 7-8. Bluetooth LE - T ransmitter Characteristics - 1 Mbps
+Parameter Description Min T yp Max Unit
+Carrier frequency offset and drift
+Max |fn|n=0, 1, 2, ..k — 2.50 — kHz
+Max |f0 − fn| — 2.00 — kHz
+Max |fn − fn−5| — 1.40 — kHz
+|f1 − f0| — 1.00 — kHz
+Modulation characteristics
+∆ f 1avg — 249.00 — kHz
+Min ∆ f 2max (for at least
+99.9% of all∆ f 2max) — 198.00 — kHz
+∆ f 2avg/∆ f 1avg — 0.86 — —
+In-band spurious emissions
+±2 MHz offset — –37.00 — dBm
+±3 MHz offset — –42.00 — dBm
+>±3 MHz offset — –44.00 — dBm
+T able 7-9. Bluetooth LE - T ransmitter Characteristics - 2 Mbps
+Parameter Description Min T yp Max Unit
+Carrier frequency offset and drift
+Max |fn|n=0, 1, 2, ..k — 2.50 — kHz
+Max |f0 − fn| — 2.00 — kHz
+Max |fn − fn−5| — 1.40 — kHz
+|f1 − f0| — 1.00 — kHz
+Modulation characteristics
+∆ f 1avg — 499.00 — kHz
+Min ∆ f 2max (for at least
+99.9% of all∆ f 2max) — 416.00 — kHz
+∆ f 2avg/∆ f 1avg — 0.89 — —
+In-band spurious emissions
+±4 MHz offset — –42.00 — dBm
+±5 MHz offset — –44.00 — dBm
+>±5 MHz offset — –47.00 — dBm
+T able 7-10. Bluetooth LE - T ransmitter Characteristics - 125 Kbps
+Parameter Description Min T yp Max Unit
+Carrier frequency offset and drift
+Max |fn|n=0, 1, 2, ..k — 0.80 — kHz
+Max |f0 − fn| — 1.00 — kHz
+|fn − fn−3| — 0.30 — kHz
+|f0 − f3| — 1.00 — kHz
+Modulation characteristics
+∆ f 1avg — 248.00 — kHz
+Min ∆ f 1max (for at least
+99.9% of all∆ f 1max) — 222.00 — kHz
+In-band spurious emissions
+±2 MHz offset — –37.00 — dBm
+±3 MHz offset — –42.00 — dBm
+>±3 MHz offset — –44.00 — dBm
+Espressif Systems 35
+Submit Documentation Feedback
+ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8

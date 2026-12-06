@@ -1,0 +1,52 @@
+{
+  "owned_session_count": 5,
+  "all_owned_closed": true,
+  "owned_sessions": [
+    {
+      "sessionId": "509cb05f-077a-46ec-a8a4-df1934e8041c",
+      "renderId": 45,
+      "status": "closed",
+      "headless": true,
+      "origin": "cli",
+      "path": null,
+      "title": null
+    },
+    {
+      "sessionId": "510b9915-468f-438e-aad7-dfe640f98899",
+      "renderId": 46,
+      "status": "closed",
+      "headless": true,
+      "origin": "cli",
+      "path": "C:/Users/Administrator/Documents/LCEDA-Pro/projects/Codesign-mixed_hw-c574713f34/Codesign-mixed_hw-c574713f34.eprj3",
+      "title": null
+    },
+    {
+      "sessionId": "a58fdf4e-face-4b4f-9dbb-2c3f28cc9d16",
+      "renderId": 47,
+      "status": "closed",
+      "headless": true,
+      "origin": "cli",
+      "path": "C:/Users/Administrator/Documents/Codex/2026-12-05/k-l-k/outputs/esp32s3-codesign-agent/artifacts/behavior/2026-12-06-mixed-controller/pcb/project/Codesign-mixed_hw-c574713f34.eprj3",
+      "title": null
+    },
+    {
+      "sessionId": "9096eced-5305-4ff9-b8bf-16b6f43a0bfe",
+      "renderId": 48,
+      "status": "closed",
+      "headless": true,
+      "origin": "cli",
+      "path": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\artifacts\\behavior\\2026-12-06-mixed-controller\\pcb\\final-project\\Codesign-mixed_hw-c574713f34.eprj3",
+      "title": null
+    },
+    {
+      "sessionId": "a87d117e-df8d-40a3-ada2-9be945ffb129",
+      "renderId": 49,
+      "status": "closed",
+      "headless": true,
+      "origin": "cli",
+      "path": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\outputs\\mixed-controller\\pcb\\final-project\\Codesign-mixed_hw-c574713f34.eprj3",
+      "title": null
+    }
+  ],
+  "other_sessions_untouched": true
+}

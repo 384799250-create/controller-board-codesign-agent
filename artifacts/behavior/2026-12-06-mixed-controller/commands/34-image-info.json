@@ -1,0 +1,19 @@
+{
+  "command": [
+    "work/firmware-tooling/venv/Scripts/python.exe",
+    "work/firmware-tooling/pio-core/packages/tool-esptoolpy/esptool.py",
+    "--chip",
+    "esp32s3",
+    "image_info",
+    "artifacts/behavior/2026-12-06-mixed-controller/compiled/firmware.bin"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T09:42:43.783169+00:00",
+  "environment_overrides": {
+    "PATH_prefix": "D:/Embedded/software/RedPanda-Cpp/mingw64/bin"
+  },
+  "stdout_sha256": "84b6117b7eb35f52ed19fbd308a59fdd4a910d9cccce7a160df1fd05c903f667",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T09:42:43.924973+00:00"
+}

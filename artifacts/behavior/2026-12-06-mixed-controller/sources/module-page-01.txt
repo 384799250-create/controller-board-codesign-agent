@@ -1,0 +1,11 @@
+ESP32-S3-WROOM-1
+ESP32-S3-WROOM-1U
+Datasheet Version 1.8
+2.4 GHz Wi-Fi (802. 11b/ g/n) and Bluetooth® 5 module
+Built around ESP32-S3 series of SoCs, Xtensa ® dual-core 32-bit LX7 microprocessor
+Flash up to 16 MB, PSRAM up to 16 MB
+Up to 36 GPIOs, rich set of peripherals
+On-board PCB antenna or external antenna connector
+ESP32-S3-WROOM-1
+ ESP32-S3-WROOM-1U
+www.espressif.com
