@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "SCH_ManufactureData",
+    "--method-name",
+    "getNetlistFile"
+  ],
+  "started_at": "2026-12-06T02:31:46.217030+00:00"
+}

@@ -1,0 +1,2 @@
+
+{"ok":false,"error":{"code":"EXECUTION_ERROR","message":"Schematic DRC did not pass: [{\"type\":\"warn\",\"rule\":\"ATTRMATCHCODE\",\"primitives\":[{\"primitiveId\":\"74c5efc8992d554b\",\"sheet\":\"25442339832b2a23\",\"name\":\"C2($1I9)\"}]}]","cause":{"name":"Error"}}}

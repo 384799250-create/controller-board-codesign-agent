@@ -1,0 +1,15 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "invoke",
+    "--session",
+    "c3045530-729d-42c5-9ba5-d7b9613b7af4",
+    "--ext-uuid",
+    "eda",
+    "--timeout",
+    "90000",
+    "--code-file",
+    "C:/Users/Administrator/Documents/Codex/2026-12-05/k-l-k/outputs/esp32s3-codesign-agent/artifacts/schematic-generation/2026-12-06/final-gpio6/evidence/operation.js"
+  ],
+  "started_at": "2026-12-06T02:31:52.692077+00:00"
+}

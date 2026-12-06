@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "SCH_Document",
+    "--method-name",
+    "waitForAllDocsConsistent"
+  ],
+  "started_at": "2026-12-06T02:20:51.636072+00:00"
+}

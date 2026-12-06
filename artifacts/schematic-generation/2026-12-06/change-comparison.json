@@ -1,0 +1,29 @@
+{
+  "basis": "actual generation-report netlists, each independently read back after reopening",
+  "status": "passed",
+  "changed_nets": {
+    "OUT_A": {
+      "before": [
+        "J2.1",
+        "U1.4"
+      ],
+      "after": [
+        "J2.1",
+        "U1.6"
+      ]
+    }
+  },
+  "unchanged_nets": [
+    "BOOT",
+    "EN",
+    "GND",
+    "OUT_B",
+    "UART_RX",
+    "UART_TX",
+    "VDD33"
+  ],
+  "input_sha256": [
+    "4995e29cf259812b336e32f0a70f21187c13b075f469b20cb3ad33cd3d0c2cc8",
+    "0ec044a39052f26da0ad78d81d99a06534265654d301aaafda0996a6998798e9"
+  ]
+}

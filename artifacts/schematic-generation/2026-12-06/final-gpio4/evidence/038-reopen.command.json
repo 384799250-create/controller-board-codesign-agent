@@ -1,0 +1,11 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "open",
+    "--path",
+    "C:/Users/Administrator/Documents/LCEDA-Pro/projects/Codesign-s3_gpio_breakout-7c98463e45/Codesign-s3_gpio_breakout-7c98463e45.eprj3",
+    "--headless",
+    "true"
+  ],
+  "started_at": "2026-12-06T02:30:45.152968+00:00"
+}

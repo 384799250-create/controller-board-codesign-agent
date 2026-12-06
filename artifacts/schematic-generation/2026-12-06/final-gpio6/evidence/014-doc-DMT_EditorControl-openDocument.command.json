@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "DMT_EditorControl",
+    "--method-name",
+    "openDocument"
+  ],
+  "started_at": "2026-12-06T02:31:35.571894+00:00"
+}

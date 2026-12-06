@@ -1,3 +1,2 @@
-# Preserve generated EDA projects and original execution evidence byte-for-byte.
-artifacts/cli-probe/** -text
-docs/verification/evidence/** -text
+# Preserve original CLI whitespace and the exact bytes covered by checksums.
+artifacts/schematic-generation/** -text -whitespace

@@ -1,0 +1,26 @@
+{
+  "status": "failed",
+  "recipe": "esp32s3-external-io-v0.1",
+  "checks": {
+    "spec_consistency": "passed",
+    "part_support": "passed_for_recipe",
+    "library_identity": "not_run",
+    "eda": "not_run",
+    "schematic_drc": "not_run",
+    "format": "not_run",
+    "reopen": "not_run",
+    "pcb": "not_run",
+    "firmware_build": "not_run",
+    "hardware_test": "not_run"
+  },
+  "limits": [
+    "原理图接口原型，不是可直接生产的主控板。",
+    "外接稳压电源；没有稳压器、USB口、ESD器件或自动下载电路。",
+    "EN 的 10k/1uF 与 10uF/100nF 供电去耦为参考值，仍需实板时序和供电测试。",
+    "无外部负载、电流驱动或上电默认状态验证；GPIO 不可用于直接驱动大电流负载。",
+    "器件库的引脚电气类型有 Undefined，DRC 不能替代独立引脚与电气规则。",
+    "未生成 PCB 或固件，未执行编译、射频/时序/实板验证。"
+  ],
+  "error": "CLI generate: {\"code\": \"EXECUTION_ERROR\", \"message\": \"Schematic DRC did not pass: [{\\\"type\\\":\\\"warn\\\",\\\"rule\\\":\\\"ATTRMATCHCODE\\\",\\\"primitives\\\":[{\\\"primitiveId\\\":\\\"74c5efc8992d554b\\\",\\\"sheet\\\":\\\"25442339832b2a23\\\",\\\"name\\\":\\\"C2($1I9)\\\"}]}]\", \"cause\": {\"name\": \"Error\"}}",
+  "session_cleanup": "passed"
+}

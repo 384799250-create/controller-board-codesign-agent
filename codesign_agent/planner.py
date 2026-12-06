@@ -1,0 +1,127 @@
+"""Versioned, deliberately narrow recipe from checked spec to real EDA parts."""
+
+import json
+from pathlib import Path
+import re
+
+from .spec import design_contract, validate
+
+
+CATALOG = Path(__file__).with_name("catalog") / "esp32s3-n8r8.json"
+
+
+class PlanningError(ValueError):
+    pass
+
+
+def build_plan(data):
+    report = validate(data)
+    if report["status"] != "spec_checks_passed":
+        raise PlanningError("SPEC_GATE: " + ", ".join(sorted({item["code"] for item in report["findings"]})))
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    if data["project"]["purpose"] != "design":
+        raise PlanningError("SYNTHETIC_SPEC: real engineering generation rejects synthetic fixtures")
+    if data["project"]["mode"] != "hardware_only":
+        raise PlanningError("UNSUPPORTED_MODE: schematic recipe implements hardware_only; firmware generation is not implemented")
+    if any(data["constraints"].values()) or data["resources"]:
+        raise PlanningError("UNSUPPORTED_CONSTRAINT: this recipe cannot satisfy mechanical/cost/resource requests")
+    if len(data["components"]) != 2:
+        raise PlanningError("UNSUPPORTED_TOPOLOGY: exactly one module and one external IO header are supported")
+    facts = {fact["id"]: fact["value"] for fact in data["facts"]}
+    controllers = [c for c in data["components"] if c["role"] == "controller"]
+    headers = [c for c in data["components"] if c["role"] == "connector"]
+    if len(controllers) != 1 or len(headers) != 1:
+        raise PlanningError("UNSUPPORTED_TOPOLOGY: one controller and one connector are required")
+    main, header = controllers[0], headers[0]
+    if facts[main["model_fact"]] != catalog["module"] or facts[header["model_fact"]] != catalog["connector_model"]:
+        raise PlanningError("UNSUPPORTED_MODEL: exact pinned model names are required; no fuzzy substitution")
+    if len(data["rails"]) != 1 or main["rail"] != data["rails"][0]["id"] or header["rail"] != main["rail"]:
+        raise PlanningError("UNSUPPORTED_SUPPLY: one external regulated supply is supported")
+    rail = data["rails"][0]
+    voltage = facts[rail["voltage_fact"]]
+    if voltage["min_v"] < catalog["supply_v"]["min_v"] or voltage["max_v"] > catalog["supply_v"]["max_v"]:
+        raise PlanningError("MODULE_SUPPLY_RANGE: ESP32-S3-WROOM-1 requires 3.0 to 3.6 V")
+    if facts[rail["capacity_ma_fact"]] < catalog["minimum_supply_capacity_ma"]:
+        raise PlanningError("MODULE_SUPPLY_CAPACITY: external supply capability must be at least 500 mA")
+    if facts[main["current_ma_fact"]] < catalog["minimum_supply_capacity_ma"] or facts[header["current_ma_fact"]] != 0:
+        raise PlanningError("LOAD_SCOPE: reserve >=500 mA for module; IO header does not power any external load")
+    for component in (main, header):
+        interval = facts[component["supply_voltage_fact"]]
+        if interval["min_v"] < 3.0 or interval["max_v"] > 3.6:
+            raise PlanningError("MODEL_PARAMETER_MISMATCH: declared supply limits exceed pinned module recipe")
+    pins = {pin["id"]: pin for pin in data["pins"]}
+    selected, selected_headers, selected_pins = set(), set(), set()
+    assignments = []
+    if not 1 <= len(data["nets"]) <= 4:
+        raise PlanningError("IO_COUNT: recipe supports 1 to 4 GPIO header connections")
+    for net in data["nets"]:
+        if net["kind"] != "signal" or len(net["pins"]) != 2:
+            raise PlanningError("UNSUPPORTED_NET: recipe accepts only two-endpoint IO signals")
+        ends = [pins[key] for key in net["pins"]]
+        module_pins = [pin for pin in ends if pin["component"] == main["id"]]
+        header_pins = [pin for pin in ends if pin["component"] == header["id"]]
+        if len(module_pins) != 1 or len(header_pins) != 1:
+            raise PlanningError("UNSUPPORTED_NET: connect a controller GPIO directly to a header contact")
+        pin, contact = module_pins[0], header_pins[0]
+        match = re.fullmatch(r"(?:GPIO|IO)([0-9]+)", pin["name"])
+        if not match or pin["kind"] != "gpio" or pin["direction"] != "output":
+            raise PlanningError("GPIO_SCOPE: only explicitly declared digital outputs are supported in this recipe")
+        gpio = int(match.group(1))
+        if str(gpio) in catalog["unavailable_gpio"]:
+            raise PlanningError(f"PSRAM_PIN: GPIO{gpio} is occupied by Octal PSRAM on this exact model")
+        if str(gpio) in catalog["reserved_gpio"]:
+            raise PlanningError(f"RESERVED_PIN: GPIO{gpio}: {catalog['reserved_gpio'][str(gpio)]}")
+        if gpio not in catalog["generic_gpio_allowlist"]:
+            raise PlanningError(f"UNSUPPORTED_GPIO: GPIO{gpio}; current recipe allowlist is {catalog['generic_gpio_allowlist']}")
+        if gpio in selected:
+            raise PlanningError("GPIO_ALIAS_CONFLICT: IO/GPIO spelling aliases refer to the same physical pin")
+        if contact["name"] not in ("1", "2", "3", "4") or contact["kind"] != "signal" or contact["direction"] != "passive":
+            raise PlanningError("HEADER_PIN: passive contact 1..4 required")
+        if contact["name"] in selected_headers:
+            raise PlanningError("HEADER_ALIAS_CONFLICT: repeated header contact")
+        signal_voltage = facts[pin["voltage_fact"]]
+        if signal_voltage["min_v"] != 0 or signal_voltage["max_v"] != voltage["max_v"]:
+            raise PlanningError("GPIO_VOLTAGE: declare the full digital envelope from 0 V to supply maximum")
+        canonical_net = net["id"].upper()
+        if canonical_net in {"VDD33", "GND", "EN", "BOOT", "UART_TX", "UART_RX"}:
+            raise PlanningError("RESERVED_NET: input net collides with a fixed recipe network")
+        if canonical_net in {item["net"] for item in assignments}:
+            raise PlanningError("NET_ALIAS_CONFLICT: case-folded net names collide in the editor")
+        selected.add(gpio)
+        selected_headers.add(contact["name"])
+        selected_pins.update(net["pins"])
+        assignments.append({"spec_net": net["id"], "net": canonical_net, "gpio": gpio,
+                            "module_pin": next(number for number, name in catalog["parts"]["C2913201"]["pins"].items()
+                                               if name == "IO" + str(gpio)), "header_pin": contact["name"]})
+    if selected_pins != set(pins):
+        raise PlanningError("UNMAPPED_PINS: recipe cannot silently ignore extra declared pins")
+    if {net for function in data["functions"] for net in function["nets"]} != {net["id"] for net in data["nets"]}:
+        raise PlanningError("UNUSED_NET: every requested IO net must belong to a declared function")
+
+    def part(designator, lcsc, x, y):
+        return {"designator": designator, "lcsc_id": lcsc, "x": x, "y": y,
+                "expected": catalog["parts"][lcsc]}
+
+    parts = [part("U1", "C2913201", 350, 400), part("J1", "C492403", 750, 320),
+             part("J2", "C492403", 750, 470), part("J3", "C492403", 750, 620),
+             part("R1", "C25804", 200, 650), part("R2", "C25804", 680, 220),
+             part("C1", "C15850", 200, 220), part("C2", "C14663", 440, 220),
+             part("C3", "C15849", 440, 650)]
+    nets = {
+        "VDD33": ["U1.2", "J1.1", "J3.1", "R1.1", "R2.1", "C1.1", "C2.1"],
+        "GND": ["U1.1", "U1.40", "U1.41", "J1.2", "J3.2", "C1.2", "C2.2", "C3.2"],
+        "EN": ["U1.3", "J1.3", "R1.2", "C3.1"],
+        "BOOT": ["U1.27", "J1.4", "R2.2"],
+        "UART_TX": ["U1.37", "J3.3"], "UART_RX": ["U1.36", "J3.4"],
+    }
+    for assignment in assignments:
+        nets[assignment["net"]] = ["U1." + assignment["module_pin"], "J2." + assignment["header_pin"]]
+    return {"plan_version": "0.1", "recipe": catalog["recipe"], "tested_cli": catalog["tested_cli"],
+            "project": data["project"], "parts": parts, "nets": nets, "assignments": assignments,
+            "contract": design_contract(data), "sources": catalog["sources"],
+            "unused_policy": "explicit NC only for unused module IO and unused J2 contacts; never power/EN/boot/UART",
+            "limits": ["原理图接口原型，不是可直接生产的主控板。", "外接稳压电源；没有稳压器、USB口、ESD器件或自动下载电路。",
+                       "EN 的 10k/1uF 与 10uF/100nF 供电去耦为参考值，仍需实板时序和供电测试。",
+                       "无外部负载、电流驱动或上电默认状态验证；GPIO 不可用于直接驱动大电流负载。",
+                       "器件库的引脚电气类型有 Undefined，DRC 不能替代独立引脚与电气规则。",
+                       "未生成 PCB 或固件，未执行编译、射频/时序/实板验证。"]}

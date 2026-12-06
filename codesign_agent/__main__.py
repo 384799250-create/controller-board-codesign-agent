@@ -1,4 +1,4 @@
-"""Offline entry point: python -m codesign_agent validate SPEC.json."""
+"""Entry points for spec checks, planning, and real schematic generation."""
 
 import argparse
 import csv
@@ -72,14 +72,37 @@ def write_outputs(output, data, report):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="ESP32-S3 协同设计规格检查（不执行 EDA 或模型）")
+    parser = argparse.ArgumentParser(description="ESP32-S3 规格检查、受限原理图规划与 EDA 生成（尚未接入模型）")
     commands = parser.add_subparsers(dest="command", required=True)
     checker = commands.add_parser("validate", help="检查结构、来源引用、连接与声明预算")
     checker.add_argument("spec", type=Path)
     checker.add_argument("--output", type=Path, help="输出到一个尚不存在的目录")
+    planner = commands.add_parser("plan", help="检查真实器件支持范围并输出受限原理图规划（不启动 EDA）")
+    planner.add_argument("spec", type=Path)
+    planner.add_argument("--output", type=Path, required=True)
+    generator = commands.add_parser("generate", help="通过本机 EDA CLI 创建、回读并验证原理图")
+    generator.add_argument("spec", type=Path)
+    generator.add_argument("--cli", type=Path, required=True)
+    generator.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         data, digest = read_spec(args.spec)
+        if args.command == "plan":
+            from .planner import build_plan
+            plan = build_plan(data)
+            args.output.mkdir(parents=True,exist_ok=False)
+            write_json(args.output/"plan.json",plan)
+            print(json.dumps({"status":"plan_ready","recipe":plan["recipe"],"parts":len(plan["parts"]),"eda":"not_run"},ensure_ascii=False))
+            return 0
+        if args.command == "generate":
+            from .eda_runner import EdaError, generate
+            try:
+                report = generate(data,args.cli,args.output)
+            except EdaError as error:
+                print("EDA 生成失败："+str(error),file=sys.stderr)
+                return 2
+            print(json.dumps(report,ensure_ascii=False,indent=2))
+            return 0
         report = validate(data)
         report["input_sha256"] = digest
         if args.output is not None:

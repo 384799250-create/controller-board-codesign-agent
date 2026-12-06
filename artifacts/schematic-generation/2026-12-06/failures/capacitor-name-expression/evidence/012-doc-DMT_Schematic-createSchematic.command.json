@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "DMT_Schematic",
+    "--method-name",
+    "createSchematic"
+  ],
+  "started_at": "2026-12-06T02:20:42.734849+00:00"
+}

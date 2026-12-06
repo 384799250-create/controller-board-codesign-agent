@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "SCH_SourcePin",
+    "--method-name",
+    "getGeometry"
+  ],
+  "started_at": "2026-12-06T02:20:48.116487+00:00"
+}

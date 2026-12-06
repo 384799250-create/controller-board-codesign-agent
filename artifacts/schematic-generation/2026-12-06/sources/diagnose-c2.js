@@ -1,0 +1,14 @@
+const projectId=(await eda.dmt_Project.getCurrentProjectInfo()).uuid;
+const id={projectId,schematicName:'Schematic1',pageName:'P1'};
+const c=await eda.sch_SourcePrimitiveComponent.get({...id,designator:'C2'});
+if(!c.ok)throw Error(JSON.stringify(c));
+const reserved=new Set(['Symbol','SymbolName','Device','DeviceName','Devices','Footprint','FootprintName','Footprints','Unique ID']);
+const properties=Object.fromEntries(Object.entries(c.value.properties).filter(([k])=>!reserved.has(k)));
+properties.Name='={Value}';
+const update=await eda.sch_SourcePrimitiveComponent.update({...id,primitiveId:c.value.primitiveId,properties});
+if(!update.ok)throw Error(JSON.stringify(update));
+const persist=await eda.sch_SourceDocument.waitForPersistReady({projectId});
+const tab=await eda.dmt_EditorControl.openDocument('25442339832b2a23');
+await eda.dmt_EditorControl.waitForDocumentReady(tab);
+const consistency=await eda.sch_Document.waitForAllDocsConsistent({timeoutMs:60000});
+return {update,persist,consistency,read:await eda.sch_SourcePrimitiveComponent.get({...id,designator:'C2'}),drc:await eda.sch_Drc.check(true,false,true)};

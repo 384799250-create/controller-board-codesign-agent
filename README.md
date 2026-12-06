@@ -8,13 +8,14 @@
 
 ## 当前状态
 
-截至 2026-12-06，CLI 最小工程能力验证与规格校验模块 v0.1 已完成，完整产品 Agent 尚未实现。
+截至 2026-12-06，CLI 最小工程能力验证、规格校验与受限原理图生成路径已完成，完整产品 Agent 尚未实现。
 
 - 已完成：在嘉立创 EDA 专业版 `4.1.126.e878aa07` 上，通过真实 CLI 创建两电阻测试工程，验证原理图连接、BOM/网表/图片导出、PCB 导入/放置/简单走线/板框、DRC、Gerber、增量改名和保存重开。
 - 已修复：为 `4.1.126.e878aa07` 的已知稀疏配置记录添加工程兼容补全，PCB 严格格式检查由 5 error 变为 0 error、0 warning；重开与实际编辑保存后仍通过。原始输出和修复审计均保留。
 - 已记录限制：修复只验证了上述版本与样本；自动布局、自动布线、复杂电气约束和实板功能未验证。
 - 新增规格检查入口：统一记录硬件、来源、功能与固件接口；检测缺参、引脚重复、电压/预算冲突并输出共享契约。提供 15 项测试及 6 个可运行合成案例。
-- 尚未完成：模型编排/Skill、真实器件支持库、由规格驱动的 EDA/固件生成、产品实板验证。
+- 新增真实器件支持与 EDA 适配器：固定 ESP32-S3-WROOM-1-N8R8 和外接稳压供电的 GPIO 接口配方；由规格生成可编辑原理图、BOM、网表和图片，执行完整连接比对、严格 DRC、格式检查与重开复验。GPIO4 改 GPIO6 的独立生成已纳入验证。
+- 尚未完成：模型编排/Skill、配套固件生成与编译、产品 PCB 与实板验证；当前原理图生成范围有限。
 - 机器猫仅在后续验证阶段使用，不参与当前架构、数据格式和器件范围设计。
 - CLI 探针和规格模块案例不等于完整产品 Agent，也不代表已完成三个正式端到端产品验收案例。
 
@@ -44,7 +45,7 @@ GameBud 汤姆猫智能玩偶的主控替换仅作为未来验证案例。当前
 
 1. 已完成：CLI 最小工程读写、连接回读、规则检查与导出验证。
 2. 已完成：统一设计规格与声明层校验模块；使用通用合成数据验证。
-3. 下一步：独立选择首版受支持的模组和电路模块，接入规格到 EDA 工程的生成路径。
+3. 已完成受限版本：独立选择真实模组和基础电路模块，接通规格到原理图的生成路径；器件扩展继续按配方单独验证。
 4. 按相同契约实现配套固件与构建，接入模型编排/Skill。
 5. 实现需求变更追踪，形成至少三个可复现的端到端产品案例。
 6. 工具能力稳定后再进行机器猫等真实设备验证、制造与实板测试。
@@ -56,6 +57,8 @@ GameBud 汤姆猫智能玩偶的主控替换仅作为未来验证案例。当前
 - [首版范围草案](docs/scope.md)
 - [模块架构草案](docs/architecture.md)
 - [统一设计规格 v0.1 与命令行用法](docs/specification.md)
+- [受限原理图生成与使用范围](docs/schematic-generation.md)
+- [原理图生成验证报告（2026-12-06）](docs/verification/2026-12-06-schematic-generation.md)
 - [目标验收表](docs/acceptance.md)
 - [开发记录](docs/devlog.md)
 - [CLI 环境预检报告（2026-12-05）](docs/verification/2026-12-05-cli-preflight.md)
@@ -75,7 +78,16 @@ python tools/run-spec-examples.py
 python -m unittest discover -s tests -v
 ```
 
-`--output` 使用新的目录，避免覆盖旧结果。正常输入输出检查报告、共享设计契约与接口表；缺参或冲突只输出问题报告。参数与退出码详见 [规格说明](docs/specification.md)。这些命令不调用模型、生成 EDA 或编译固件。
+`--output` 使用新的目录，避免覆盖旧结果。正常输入输出检查报告、共享设计契约与接口表；缺参或冲突只输出问题报告。参数与退出码详见 [规格说明](docs/specification.md)。以上三个命令不调用模型、生成 EDA 或编译固件。
+
+真实器件规划与工程生成另有入口：
+
+```powershell
+python -m codesign_agent plan examples/hardware/s3_gpio_breakout.json --output work/s3-plan
+python -m codesign_agent generate examples/hardware/s3_gpio_breakout.json --cli "D:/Embedded/software/LCEDA-Pro/lceda-pro.exe" --output work/s3-generated
+```
+
+`--cli` 改为本机实际安装路径；当前配方仅验证 `4.1.126.e878aa07`，其他版本会阻断。生成需要本机嘉立创 EDA 专业版和可用系统库，详见[使用说明](docs/schematic-generation.md)。
 
 也可按 [CLI 复验说明](tools/cli-probe/README.md)打开已有测试工程并执行真实回读与规则检查。模型编排与完整 Agent 入口仍待实现；不得以预设输出替代工程执行结果。
 

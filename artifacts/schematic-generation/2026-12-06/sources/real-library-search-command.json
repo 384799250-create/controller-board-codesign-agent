@@ -1,0 +1,13 @@
+{
+  "arguments": [
+    "invoke",
+    "--session",
+    "9b193f22-84d9-4b9c-9c66-b1890bed31a1",
+    "--ext-uuid",
+    "eda",
+    "--code",
+    "return await eda.lib_Device.batchSearchDevices({queries:[{wd:\"ESP32-S3-WROOM-1-N8R8\",limit:3},{wd:\"HDR-M-2.54_1x4\",limit:2},{wd:\"0603 10k C25804\",limit:1},{wd:\"0603 100nF C14663\",limit:1}]});"
+  ],
+  "exitCode": 1,
+  "startedAt": "2026-12-06T02:05:21.1444358+00:00"
+}

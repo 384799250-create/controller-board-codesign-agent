@@ -1,0 +1,180 @@
+{
+  "catalog_version": "0.1",
+  "recipe": "esp32s3-external-io-v0.1",
+  "tested_cli": "4.1.126.e878aa07",
+  "scope": "schematic_generation_only; not a production-qualified board",
+  "module": "ESP32-S3-WROOM-1-N8R8",
+  "module_lcsc": "C2913201",
+  "connector_model": "PZ254V-11-04P_C492403",
+  "supply_v": {
+    "min_v": 3.0,
+    "max_v": 3.6
+  },
+  "minimum_supply_capacity_ma": 500,
+  "generic_gpio_allowlist": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "unavailable_gpio": {
+    "35": "Octal PSRAM",
+    "36": "Octal PSRAM",
+    "37": "Octal PSRAM"
+  },
+  "reserved_gpio": {
+    "0": "Boot strapping / download",
+    "3": "JTAG strapping",
+    "45": "VDD_SPI strapping",
+    "46": "Boot strapping",
+    "19": "USB D-",
+    "20": "USB D+",
+    "43": "UART TX",
+    "44": "UART RX"
+  },
+  "sources": [
+    {
+      "id": "module_datasheet",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+      "version": "1.8",
+      "pages": [
+        11,
+        12,
+        41
+      ],
+      "retrieved_on": "2026-12-06",
+      "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435"
+    },
+    {
+      "id": "hardware_guidelines",
+      "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
+      "retrieved_on": "2026-12-06",
+      "applied": "external supply >=500mA, input bulk capacitor >=10uF; EN RC recommendation cross-checked against module datasheet p41"
+    },
+    {
+      "id": "library",
+      "description": "Actual JLCEDA getByLcscIds and LIB_Symbol.getGeometry readback on 2026-12-06; default symbol electric direction is not treated as a reliable electrical rule."
+    }
+  ],
+  "parts": {
+    "C2913201": {
+      "lcsc_id": "C2913201",
+      "name": "ESP32-S3-WROOM-1-N8R8",
+      "manufacturer_part": "ESP32-S3-WROOM-1-N8R8",
+      "symbol_uuid": "0f5b8bcd233d4b90baae01db6ffbd66d",
+      "footprint_uuid": "bacdc9b3530d4b9ca5f35adac008b474",
+      "pins": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "EN",
+        "4": "IO4",
+        "5": "IO5",
+        "6": "IO6",
+        "7": "IO7",
+        "8": "IO15",
+        "9": "IO16",
+        "10": "IO17",
+        "11": "IO18",
+        "12": "IO8",
+        "13": "IO19",
+        "14": "IO20",
+        "15": "IO3",
+        "16": "IO46",
+        "17": "IO9",
+        "18": "IO10",
+        "19": "IO11",
+        "20": "IO12",
+        "21": "IO13",
+        "22": "IO14",
+        "23": "IO21",
+        "24": "IO47",
+        "25": "IO48",
+        "26": "IO45",
+        "27": "IO0",
+        "28": "IO35",
+        "29": "IO36",
+        "30": "IO37",
+        "31": "IO38",
+        "32": "IO39",
+        "33": "IO40",
+        "34": "IO41",
+        "35": "IO42",
+        "36": "RXD0",
+        "37": "TXD0",
+        "38": "IO2",
+        "39": "IO1",
+        "40": "GND",
+        "41": "GND"
+      },
+      "device_uuid": "f1c4b28a063f4c649ca8e2a2600c5103",
+      "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "C492403": {
+      "lcsc_id": "C492403",
+      "name": "PZ254V-11-04P_C492403",
+      "manufacturer_part": "PZ254V-11-04P",
+      "symbol_uuid": "9ec93f639a874ee58b76ff14fa75d4ac",
+      "footprint_uuid": "55a1ecf332f24bc1b8208f936e198213",
+      "pins": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "device_uuid": "a8ab073886ea4fd18b9f67493056e243",
+      "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "C25804": {
+      "lcsc_id": "C25804",
+      "name": "0603WAF1002T5E",
+      "manufacturer_part": "0603WAF1002T5E",
+      "symbol_uuid": "e23085a8f904493eb2ce369cbc1b267c",
+      "footprint_uuid": "50b4943912284dab97752312e589e9e2",
+      "pins": {
+        "2": "2",
+        "1": "1"
+      },
+      "device_uuid": "b948db94476e4027ac8953235755ec96",
+      "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "C14663": {
+      "lcsc_id": "C14663",
+      "name": "CC0603KRX7R9BB104",
+      "manufacturer_part": "CC0603KRX7R9BB104",
+      "symbol_uuid": "061a2c804ac94030b09af596bddca03c",
+      "footprint_uuid": "76d6c29a47804db487f8a92b2621751b",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      },
+      "device_uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "C15850": {
+      "lcsc_id": "C15850",
+      "name": "CL21A106KAYNNNE_C15850",
+      "manufacturer_part": "CL21A106KAYNNNE",
+      "symbol_uuid": "5f9529790e034d94aefbb6c46308260a",
+      "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
+      "pins": {
+        "2": "2",
+        "1": "1"
+      },
+      "device_uuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+      "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "C15849": {
+      "lcsc_id": "C15849",
+      "name": "CL10A105KB8NNNC",
+      "manufacturer_part": "CL10A105KB8NNNC",
+      "symbol_uuid": "e92a0c4e0c82442c95b9f681928ac7a5",
+      "footprint_uuid": "76d6c29a47804db487f8a92b2621751b",
+      "pins": {
+        "2": "2",
+        "1": "1"
+      },
+      "device_uuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+    }
+  }
+}

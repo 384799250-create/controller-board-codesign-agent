@@ -1,0 +1,248 @@
+{
+  "spec_version": "0.1",
+  "project": {
+    "id": "s3_gpio_breakout",
+    "title": "ESP32-S3 external-power GPIO interface prototype",
+    "mode": "hardware_only",
+    "purpose": "design"
+  },
+  "sources": [
+    {
+      "id": "module_datasheet",
+      "kind": "datasheet",
+      "description": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf v1.8 pp11-12,41"
+    },
+    {
+      "id": "library",
+      "kind": "reference",
+      "description": "Pinned real LCSC module C2913201 and header C492403; symbol pin mappings checked via EDA."
+    },
+    {
+      "id": "requirements",
+      "kind": "requirement",
+      "description": "Engineering validation specification, not end-user hardware: external regulated 3.3V +/-0.1V with >=600mA capability; reserve 500mA for module. Header load is unspecified and must not be used to power a peripheral from this budget. Expose GPIO4 and GPIO5 with UART and boot/reset access. No firmware or PCB is requested in this stage."
+    }
+  ],
+  "facts": [
+    {
+      "id": "module_model",
+      "status": "confirmed",
+      "value": "ESP32-S3-WROOM-1-N8R8",
+      "sources": [
+        "module_datasheet"
+      ],
+      "question": null
+    },
+    {
+      "id": "header_model",
+      "status": "confirmed",
+      "value": "PZ254V-11-04P_C492403",
+      "sources": [
+        "library"
+      ],
+      "question": null
+    },
+    {
+      "id": "supply_range",
+      "status": "confirmed",
+      "value": {
+        "min_v": 3.2,
+        "max_v": 3.4
+      },
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "allowed_supply",
+      "status": "confirmed",
+      "value": {
+        "min_v": 3.0,
+        "max_v": 3.6
+      },
+      "sources": [
+        "module_datasheet"
+      ],
+      "question": null
+    },
+    {
+      "id": "signal_range",
+      "status": "confirmed",
+      "value": {
+        "min_v": 0,
+        "max_v": 3.4
+      },
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "logic_accept",
+      "status": "confirmed",
+      "value": {
+        "min_v": 0,
+        "max_v": 3.6
+      },
+      "sources": [
+        "module_datasheet"
+      ],
+      "question": null
+    },
+    {
+      "id": "module_budget_ma",
+      "status": "confirmed",
+      "value": 500,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "header_budget_ma",
+      "status": "confirmed",
+      "value": 0,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "supply_capacity_ma",
+      "status": "confirmed",
+      "value": 600,
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "behavior",
+      "status": "confirmed",
+      "value": "Route two declared GPIO outputs to external header pins; no runtime behavior is implemented.",
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "failure",
+      "status": "confirmed",
+      "value": "Hardware interface prototype only; leave external load disconnected until firmware startup state and current limits are separately validated.",
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    },
+    {
+      "id": "acceptance",
+      "status": "confirmed",
+      "value": "Read back GPIO4 to header pin1 and GPIO5 to header pin2 from the actual generated netlist; re-open and repeat checks.",
+      "sources": [
+        "requirements"
+      ],
+      "question": null
+    }
+  ],
+  "components": [
+    {
+      "id": "main",
+      "role": "controller",
+      "model_fact": "module_model",
+      "rail": "logic",
+      "current_ma_fact": "module_budget_ma",
+      "supply_voltage_fact": "allowed_supply"
+    },
+    {
+      "id": "io_header",
+      "role": "connector",
+      "model_fact": "header_model",
+      "rail": "logic",
+      "current_ma_fact": "header_budget_ma",
+      "supply_voltage_fact": "allowed_supply"
+    }
+  ],
+  "rails": [
+    {
+      "id": "logic",
+      "voltage_fact": "supply_range",
+      "capacity_ma_fact": "supply_capacity_ma"
+    }
+  ],
+  "pins": [
+    {
+      "id": "gpio_a",
+      "component": "main",
+      "name": "GPIO4",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "gpio_b",
+      "component": "main",
+      "name": "GPIO5",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "header_a",
+      "component": "io_header",
+      "name": "1",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "logic_accept"
+    },
+    {
+      "id": "header_b",
+      "component": "io_header",
+      "name": "2",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "logic_accept"
+    }
+  ],
+  "nets": [
+    {
+      "id": "out_a",
+      "kind": "signal",
+      "pins": [
+        "gpio_a",
+        "header_a"
+      ]
+    },
+    {
+      "id": "out_b",
+      "kind": "signal",
+      "pins": [
+        "gpio_b",
+        "header_b"
+      ]
+    }
+  ],
+  "resources": [],
+  "functions": [
+    {
+      "id": "external_io",
+      "description": "Expose selected controller GPIO through a connector",
+      "components": [
+        "main",
+        "io_header"
+      ],
+      "nets": [
+        "out_a",
+        "out_b"
+      ],
+      "behavior_fact": "behavior",
+      "failure_fact": "failure",
+      "acceptance_fact": "acceptance"
+    }
+  ],
+  "constraints": {
+    "mechanical_fact": null,
+    "cost_fact": null
+  },
+  "firmware": null
+}

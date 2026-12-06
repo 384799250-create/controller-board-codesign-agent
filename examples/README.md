@@ -17,3 +17,9 @@ python tools/run-spec-examples.py
 实现时每个案例附输入文件、工具与模型版本、安装和运行命令、预期结果及实际日志。预期结果不能作为真实工具输出替代执行。
 
 后续补充真实硬件的仅硬件模式和第二组不同需求，验证工具可复用性。当前设计和模块测试不以机器猫为前提。
+
+## 真实器件原理图适配器案例
+
+`hardware/s3_gpio_breakout.json` 使用已核实的真实模组与排针，声明外接电源和 GPIO4/5 接口；`hardware/s3_gpio_changed.json` 改为 GPIO6/5。它们用于验证受限原理图配方，不是完整产品或实板可运行案例。
+
+运行方法和范围见[原理图说明](../docs/schematic-generation.md)，[实际执行证据](../artifacts/schematic-generation/2026-12-06/README.md)与预期值分开保存。

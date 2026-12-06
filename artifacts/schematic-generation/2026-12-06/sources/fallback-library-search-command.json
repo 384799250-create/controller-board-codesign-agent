@@ -1,0 +1,13 @@
+{
+  "arguments": [
+    "invoke",
+    "--session",
+    "9b193f22-84d9-4b9c-9c66-b1890bed31a1",
+    "--ext-uuid",
+    "eda",
+    "--code",
+    "const results={};for(const key of [\"ESP32-S3-WROOM-1-N8R8\",\"HDR-M-2.54_1x4\"]){try{results[key]=await eda.lib_Device.search(key,undefined,undefined,undefined,3,1);}catch(e){results[key]={error:e.message,code:e.code};}}return results;"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-06T02:05:56.5864536+00:00"
+}

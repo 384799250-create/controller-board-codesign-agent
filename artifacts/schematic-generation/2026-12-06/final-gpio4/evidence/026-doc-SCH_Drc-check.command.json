@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "SCH_Drc",
+    "--method-name",
+    "check"
+  ],
+  "started_at": "2026-12-06T02:30:26.703407+00:00"
+}

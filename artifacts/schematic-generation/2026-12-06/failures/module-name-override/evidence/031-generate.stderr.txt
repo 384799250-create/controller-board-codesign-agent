@@ -1,0 +1,1 @@
+EXECUTION_ERROR: Schematic DRC did not pass: [{"type":"warn","rule":"ATTRMATCHCODE","primitives":[{"primitiveId":"1cfac38a5c7d439f","sheet":"a059cce20182facd","name":"U1($1I2)"}]}]
