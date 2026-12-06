@@ -1,0 +1,27 @@
+{
+  "status": "not_flashed",
+  "note": "Resolved delivery filenames; original build-generated flasher_args.json retains build-tree names. No upload command executed.",
+  "chip": "esp32s3",
+  "flash_settings": {
+    "flash_mode": "dio",
+    "flash_size": "4MB",
+    "flash_freq": "40m"
+  },
+  "files": [
+    {
+      "offset": "0x0",
+      "file": "compiled/bootloader.bin",
+      "sha256": "efe378658580b2481614b0cc1f85c3b2e01ead87f9c59207dba4d6955939bcc3"
+    },
+    {
+      "offset": "0x8000",
+      "file": "compiled/partitions.bin",
+      "sha256": "fae6936d3bd399be12ec5fbfbf9c1fbbd57dee5dce46dbf1fb97798d96ec9241"
+    },
+    {
+      "offset": "0x10000",
+      "file": "compiled/firmware.bin",
+      "sha256": "7d71252e3d78d60722e34ec732ef17c3f15ff351c04b8ad3dddb46519902df07"
+    }
+  ]
+}

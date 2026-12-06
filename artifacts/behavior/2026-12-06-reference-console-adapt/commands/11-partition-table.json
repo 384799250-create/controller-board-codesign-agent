@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python",
+    "work/firmware-tooling/pio-core/packages/framework-espidf/components/partition_table/gen_esp32part.py",
+    "artifacts/behavior/2026-12-06-reference-console-adapt/compiled/partitions.bin"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T08:14:45.806458+00:00",
+  "environment_overrides": {
+    "PATH_prefix": "D:/Embedded/software/RedPanda-Cpp/mingw64/bin"
+  },
+  "stdout_sha256": "c129c56b35d249740477c5e1dd97797ce07ce0f58743d38f8493292377abe285",
+  "stderr_sha256": "3824d0380a7a15d6b382de81de102b9470312b98c38196e4bb8cf88c419ebd51",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T08:14:45.911979+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-06T08:20:40.365779+00:00",
+  "previous_version": "0.4",
+  "previous_files": 100,
+  "old_hashes": "passed",
+  "custom_extras": [],
+  "backup": "C:\\Users\\Administrator\\.codex\\backups\\skills\\controller-board-codesign-2026-12-06-before-adapt-v05",
+  "new_version": "0.5",
+  "new_files": 139,
+  "installed": "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign",
+  "package_archive_sha256": "1c54d4fba139cf3887ee2ed78a4df6b993488bc07271e02a733b960ee2130b1a",
+  "new_hashes": "passed",
+  "manifest_copied_last": true
+}

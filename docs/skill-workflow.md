@@ -64,3 +64,11 @@ Skill 已明确已有硬件、只有产品目标和混合入口，并独立处�
 包0.4增加Basic Console只读参考/仅硬件案例输入、宿主分析、限定复核器与工作流说明。便携包不含28份上游快照或完整EDA证据，离线复核需本仓库证据或完整案例交付；不能以缺少证据的便携包单独声称复验通过。
 
 更新前检查本机0.3清单93项及额外文件，完整备份至 `.codex/backups/skills/controller-board-codesign-2026-12-06-before-reference-v04`。包的实际文件和源码基点由package-manifest.json记录；打包后阶段收尾证据另存，不改写历史包。安装、结构校验、仓库外validate/plan及哈希核对见 `artifacts/behavior/2026-12-06-reference-console/installation.json`。具体案例范围见[只读参考验证报告](verification/2026-12-06-reference-console.md)。
+
+## 包0.5与参考固件适配（2026-12-06）
+
+包0.5增加reference-console-adapt示例、本地参考组件和实际适配源码，纳入Kconfig.projbuild、LICENSE及.patch；包仍排除SDK/工具链/.pio缓存和完整阶段证据。新增包测试检查这些构建必需文件与适配父规格的独立选择。数据格式仍为v0.2。
+
+本机0.4清单100项核对后完整备份至 `.codex/backups/skills/controller-board-codesign-2026-12-06-before-adapt-v05`，再以清单最后写入方式更新。源/安装结构、仓库外validate/plan、包清单与ZIP结果见本阶段installation.json。报告见[参考固件适配验证](verification/2026-12-06-reference-console-adapt.md)。
+
+0.5最终包包含.gitignore显式点文件匹配，141项清单；首次139项包因该文件遗漏未通过安装后源码清单复核，原包与失败证据保留。完整0.4备份与首次0.5备份分别留存，最终安装和ZIP字节身份见本阶段installation.json、packaging-repair.json。

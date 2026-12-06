@@ -1,0 +1,15 @@
+{
+  "source_base_commit": "36a17f8826d923b751fd49e59daba7c492634bff",
+  "host": "Codex desktop current chat",
+  "model_family": "GPT-6 (session identity)",
+  "exact_model": "not_exposed_in_session",
+  "delegation": "none",
+  "request": "host-authored bounded adaptation after user approved suggested fourth combination",
+  "request_sha256": "e1c443e65d4fc3e9b665296608abb682d12640cb5977cd5a96b61af00057d8a4",
+  "upstream_commit": "67c1de1eebe095d554d281952fde63c16ee2dca0",
+  "reference_original_policy": "unchanged; previous forbidden snapshot preserved",
+  "new_working_copy_modification": "allowed",
+  "generate_firmware": true,
+  "physical_board_present": false,
+  "pcb_requested": false
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "open",
+    "--path",
+    "C:/Users/Administrator/Documents/Codex/2026-12-06/controller-board-codesign-handoff/outputs/reference-console-adapt/generated/project/Codesign-ref_adapt_hw-4c642f799e.eprj3",
+    "--headless",
+    "true"
+  ],
+  "started_at": "2026-12-06T08:23:08.270219+00:00"
+}

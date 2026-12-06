@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\work\adapt-installed-smoke.py", line 18, in <module>
+    cmd=[sys.executable,str(case.parent/'verify.py'),'--evidence',str(stage)];p=subprocess.run(cmd,cwd=out,capture_output=True);(e/'04-verify-stdout.txt').write_bytes(p.stdout);(e/'04-verify-stderr.txt').write_bytes(p.stderr);assert p.returncode==0,p.stdout
+                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^
+AssertionError: b'{"status": "failed", "error": "[Errno 2] No such file or directory: \'C:\\\\\\\\Users\\\\\\\\Administrator\\\\\\\\.codex\\\\\\\\skills\\\\\\\\controller-board-codesign\\\\\\\\runtime\\\\\\\\examples\\\\\\\\behavior\\\\\\\\reference-console-adapt\\\\\\\\firmware\\\\\\\\.gitignore\'"}\r\n'

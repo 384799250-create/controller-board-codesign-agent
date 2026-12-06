@@ -45,3 +45,7 @@ python <skill>/scripts/run_tool.py generate <spec.json> --selection <request.jso
 使用额外 EDA API 时，若环境有官方 easyeda-cli-skill，读取相关流程；否则以已安装 CLI 的帮助、API 文档和实际响应为依据。不要猜接口。Source 写入落盘、图页就绪、画布一致分别等待，最终保存并重开回读；只关闭任务自己创建的会话。失败或超时保留响应并核实状态，不能盲目重放有副作用的命令。
 
 CLI 的历史通过和包内摘要报告只供追溯；新项目须重新执行其要求的检查。包内保留目录引用的两份历史 generation-report 原始字节及哈希，不包含历史大工程全集；完整历史证据在项目仓库。
+
+## 参考固件适配案例
+
+examples/behavior/reference-console-adapt保留真实Basic Console并新增board_set/board_status/board_clear；在新工作副本中允许修改，历史28份参考原件保持不变。保留help/系统/Wi-Fi/NVS，不注册可改GPIO的睡眠命令；不含前例5000ms超时。实际ESP-IDF目标构建与13器件/10网络原理图已执行，4MiB/DIO/40MHz、PSRAM未启用；16MiB物理容量分别记录。upstream-map.json及adaptation.patch记录来源和变更。复核需仓库或完整交付证据，PCB/实板未执行。

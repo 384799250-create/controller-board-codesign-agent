@@ -1,0 +1,22 @@
+{
+  "name": "N16R8 Basic Console adaptation, 4MiB firmware profile",
+  "vendor": "Controller board codesign case",
+  "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+  "build": {
+    "mcu": "esp32s3",
+    "f_cpu": "240000000L",
+    "f_flash": "40000000L",
+    "flash_mode": "dio",
+    "core": "esp32"
+  },
+  "frameworks": [
+    "espidf"
+  ],
+  "upload": {
+    "flash_size": "4MB",
+    "maximum_size": 4194304,
+    "maximum_ram_size": 327680,
+    "require_upload_port": true,
+    "speed": 460800
+  }
+}

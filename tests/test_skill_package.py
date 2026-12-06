@@ -133,5 +133,20 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(len(contract["workflow"]["locked_components"]), 6)
 
 
+    def test_adapted_console_preserves_upstream_config_license_and_local_components(self):
+        case = self.bundle / "runtime/examples/behavior/reference-console-adapt"
+        for name in ("src/Kconfig.projbuild", "LICENSE", ".gitignore", "components/cmd_system/cmd_system_common.c",
+                     "components/cmd_wifi/cmd_wifi.c", "components/cmd_nvs/cmd_nvs.c",
+                     "src/board_commands.c", "src/board_control.c", "partitions.csv"):
+            self.assertTrue((case / "firmware" / name).is_file(), name)
+        self.assertTrue((case / "adaptation.patch").is_file())
+        result = self.run_tool("validate", case / "design.json", "--output", "adapt-total-validation")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        contract = json.loads((self.caller / "adapt-total-validation/design-contract.json").read_text(encoding="utf-8"))
+        self.assertTrue(contract["workflow"]["generate_firmware"])
+        self.assertEqual(contract["workflow"]["reference_modification"], "allowed")
+        self.assertEqual(contract["firmware"], {"framework_fact": "framework"})
+
+
 if __name__ == "__main__":
     unittest.main()

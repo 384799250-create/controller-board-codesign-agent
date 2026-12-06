@@ -1,0 +1,31 @@
+test_actual_sdk_from_previous_no_console_case_is_rejected (test_reference_console_adapt.ReferenceAdaptTests.test_actual_sdk_from_previous_no_console_case_is_rejected) ... ok
+test_binary_byte_change_in_scratch_copy_is_detected (test_reference_console_adapt.ReferenceAdaptTests.test_binary_byte_change_in_scratch_copy_is_detected) ... ok
+test_changed_pin_in_delivery_copy_is_detected (test_reference_console_adapt.ReferenceAdaptTests.test_changed_pin_in_delivery_copy_is_detected) ... ok
+test_original_upstream_byte_change_in_scratch_copy_is_detected (test_reference_console_adapt.ReferenceAdaptTests.test_original_upstream_byte_change_in_scratch_copy_is_detected) ... ok
+test_real_adaptation_artifacts_and_original_reference (test_reference_console_adapt.ReferenceAdaptTests.test_real_adaptation_artifacts_and_original_reference) ... ok
+test_reference_permission_cannot_be_inherited_from_previous_readonly_case (test_reference_console_adapt.ReferenceAdaptTests.test_reference_permission_cannot_be_inherited_from_previous_readonly_case) ... ERROR
+
+======================================================================
+ERROR: test_reference_permission_cannot_be_inherited_from_previous_readonly_case (test_reference_console_adapt.ReferenceAdaptTests.test_reference_permission_cannot_be_inherited_from_previous_readonly_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\tests\test_reference_console_adapt.py", line 34, in test_reference_permission_cannot_be_inherited_from_previous_readonly_case
+    verifier.verify(EVIDENCE, case)
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\examples\behavior\reference-console-adapt\verify.py", line 44, in verify
+    expected = load(case / "acceptance.json")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\Codex\2026-12-05\k-l-k\outputs\esp32s3-codesign-agent\examples\behavior\reference-console-adapt\verify.py", line 12, in load
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmpr8qk62w9\\acceptance.json'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.984s
+
+FAILED (errors=1)

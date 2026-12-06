@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\outputs\\reference-console-adapt\\case-inputs\\verify.py",
+    "--evidence",
+    "."
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\outputs\\reference-console-adapt",
+  "exit_code": 0,
+  "stdout_sha256": "8443d0eb55ab4c1160f8244ad0a558c22f4ee3cdceb7fc33d9fb5de5e021a697",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

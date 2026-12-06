@@ -1,0 +1,11 @@
+test_actual_sdk_from_previous_no_console_case_is_rejected (test_reference_console_adapt.ReferenceAdaptTests.test_actual_sdk_from_previous_no_console_case_is_rejected) ... ok
+test_binary_byte_change_in_scratch_copy_is_detected (test_reference_console_adapt.ReferenceAdaptTests.test_binary_byte_change_in_scratch_copy_is_detected) ... ok
+test_changed_pin_in_delivery_copy_is_detected (test_reference_console_adapt.ReferenceAdaptTests.test_changed_pin_in_delivery_copy_is_detected) ... ok
+test_original_upstream_byte_change_in_scratch_copy_is_detected (test_reference_console_adapt.ReferenceAdaptTests.test_original_upstream_byte_change_in_scratch_copy_is_detected) ... ok
+test_real_adaptation_artifacts_and_original_reference (test_reference_console_adapt.ReferenceAdaptTests.test_real_adaptation_artifacts_and_original_reference) ... ok
+test_reference_permission_cannot_be_inherited_from_previous_readonly_case (test_reference_console_adapt.ReferenceAdaptTests.test_reference_permission_cannot_be_inherited_from_previous_readonly_case) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.044s
+
+OK

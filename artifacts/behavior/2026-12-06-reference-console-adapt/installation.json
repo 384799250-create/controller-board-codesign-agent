@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-06T08:22:34.547786+00:00",
+  "previous_version": "0.5-first-candidate",
+  "previous_files": 139,
+  "old_hashes": "passed",
+  "custom_extras": [],
+  "backup": "C:\\Users\\Administrator\\.codex\\backups\\skills\\controller-board-codesign-2026-12-06-before-adapt-v05-packagefix",
+  "new_version": "0.5",
+  "new_files": 141,
+  "installed": "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign",
+  "package_archive_sha256": "8fe97aad1f21c7bb53d8b8ad345ece5b9cdbc3c07fcd9602b040fd0e8584661d",
+  "new_hashes": "passed",
+  "manifest_copied_last": true,
+  "source_structure": "passed",
+  "installed_structure": "passed_same_SKILL_bytes_as_structure_check_19",
+  "outside_checkout_smoke": "passed",
+  "outside_checkout_tool_calls": 3,
+  "outside_checkout_source_artifact_verification": "passed",
+  "independent_choices_preserved": true,
+  "final_hashes": "passed",
+  "initial_installation_preserved": "installation-initial.json",
+  "package_repair": "packaging-repair.json"
+}

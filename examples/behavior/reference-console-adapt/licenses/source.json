@@ -1,0 +1,14 @@
+[
+  {
+    "source": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\pio-core\\packages\\framework-espidf\\components\\esp_wifi\\lib\\LICENSE",
+    "destination": "licenses/esp_wifi/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "sdk_package": "framework-espidf@3.50400.0"
+  },
+  {
+    "source": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\firmware-tooling\\pio-core\\packages\\framework-espidf\\components\\esp_phy\\lib\\LICENSE",
+    "destination": "licenses/esp_phy/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "sdk_package": "framework-espidf@3.50400.0"
+  }
+]

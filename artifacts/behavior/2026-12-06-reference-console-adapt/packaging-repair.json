@@ -1,0 +1,14 @@
+{
+  "failure": "Installed-source verification found .gitignore missing from the first package: Path.suffix for a dotfile is empty.",
+  "first_package_sha256": "1c54d4fba139cf3887ee2ed78a4df6b993488bc07271e02a733b960ee2130b1a",
+  "first_manifest_files": 139,
+  "fix": "Treat .gitignore as an explicit filename, retain Kconfig.projbuild/LICENSE/patch; add packaged-file regression assertion.",
+  "final_package_sha256": "8fe97aad1f21c7bb53d8b8ad345ece5b9cdbc3c07fcd9602b040fd0e8584661d",
+  "final_manifest_files": 141,
+  "regression": "95 passed after fix",
+  "initial_installation": "installation-initial.json",
+  "final_installation": "installation.json",
+  "initial_smoke": "installed-smoke",
+  "final_smoke": "installed-smoke-final",
+  "final_smoke_result": "passed"
+}

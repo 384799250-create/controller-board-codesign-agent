@@ -1,0 +1,1 @@
+{"status": "failed", "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\Administrator\\\\.codex\\\\skills\\\\controller-board-codesign\\\\runtime\\\\examples\\\\behavior\\\\reference-console-adapt\\\\firmware\\\\.gitignore'"}

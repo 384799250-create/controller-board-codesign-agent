@@ -47,3 +47,9 @@
 [Basic Console案例](verification/2026-12-06-reference-console.md)由宿主固定真实上游提交与28份文件，沿配置分支、宏/API、SDK/SoC和实际网表追溯默认UART。共享契约保留来源和forbidden修改约定，同时firmware=null、generate_firmware=false；已有生成器无需新固件功能即可完成硬件任务。
 
 本例复核器只检查宿主记录的特定配置和真实产物，不是通用C/Kconfig分析器。未提供实际sdkconfig/BIN时仅给条件性静态结论；模组物理16MiB和上游配置4MiB分别记录。未编译或执行参考程序，不继承其他案例的构建/实板状态。
+
+## 参考实现的可修改副本（2026-12-06）
+
+[Basic Console适配案例](verification/2026-12-06-reference-console-adapt.md)验证adapt_firmware + generate_firmware=true。历史只读参考保留，在本轮允许修改的新副本中增加GPIO命令；逐文件上游映射和补丁区分保留、修改、新增与停用功能。没有修改SDK、重用旧工程成功状态或放宽硬件生成器门禁。
+
+父规格保留固件任务，硬件子规格保留所有共享电路/功能和allowed参考关系，仅关闭子任务的固件交付。实际SDK/镜像/分区与EDA分开核对。包0.5补充Kconfig.projbuild、LICENSE和.patch，使实际适配配置与许可证可以随源包分发；不携带SDK或构建缓存。
