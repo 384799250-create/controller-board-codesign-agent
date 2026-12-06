@@ -1,0 +1,11 @@
+test_custom_uart_pins_conflict_with_fixed_board (test_reference_console.ReferenceConsoleTests.test_custom_uart_pins_conflict_with_fixed_board) ... ok
+test_default_flash_profile_is_not_replaced_by_prior_firmware_config (test_reference_console.ReferenceConsoleTests.test_default_flash_profile_is_not_replaced_by_prior_firmware_config) ... ok
+test_original_source_and_hardware_only_reference_case (test_reference_console.ReferenceConsoleTests.test_original_source_and_hardware_only_reference_case) ... ok
+test_reference_byte_change_in_scratch_copy_is_detected (test_reference_console.ReferenceConsoleTests.test_reference_byte_change_in_scratch_copy_is_detected) ... ok
+test_reference_modification_permission_cannot_be_dropped (test_reference_console.ReferenceConsoleTests.test_reference_modification_permission_cannot_be_dropped) ... ok
+test_usb_profile_is_not_silently_substituted_with_uart (test_reference_console.ReferenceConsoleTests.test_usb_profile_is_not_silently_substituted_with_uart) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.337s
+
+OK

@@ -1,0 +1,184 @@
+{
+  "analysis_version": "0.1",
+  "repository": "https://github.com/espressif/esp-idf",
+  "commit": "67c1de1eebe095d554d281952fde63c16ee2dca0",
+  "tag": "v5.4",
+  "reference_modification": "forbidden",
+  "provenance": {
+    "method": "host static analysis of relevant target/SDK defaults; not generated sdkconfig",
+    "target_selection": "ESP32-S3 from locked N16R8 design",
+    "custom_configuration_provided": false,
+    "binary_provided": false,
+    "reference_build": "not_run"
+  },
+  "profile": {
+    "name": "esp32s3-upstream-default-uart",
+    "target": "esp32s3",
+    "transport": "uart_default",
+    "uart": {
+      "channel": 0,
+      "tx_gpio": 43,
+      "rx_gpio": 44,
+      "baud": 115200,
+      "data_bits": 8,
+      "parity": "none",
+      "stop_bits": 1,
+      "flow_control": "none"
+    },
+    "secondary_console": "none",
+    "declared_flash_bytes": 4194304,
+    "history_enabled": true,
+    "history_storage_bytes": 1048576,
+    "psram_required_by_application": false
+  },
+  "partitions": [
+    {
+      "name": "nvs",
+      "offset": 36864,
+      "size": 24576
+    },
+    {
+      "name": "phy_init",
+      "offset": 61440,
+      "size": 4096
+    },
+    {
+      "name": "factory",
+      "offset": 65536,
+      "size": 1048576
+    },
+    {
+      "name": "storage",
+      "offset": 1114112,
+      "size": 1048576
+    }
+  ],
+  "partition_resolution": "Static calculation of sequential CSV offsets, not a generated partition binary",
+  "conditions": [
+    "Matching ordinary ESP32-S3 ROM/bootloader default UART0 mux; no custom routing or sdkconfig overrides.",
+    "Reference Flash profile uses 4MiB address space on a 16MiB physical module; unused space does not imply a configuration change.",
+    "Application image fit within the 1MiB factory partition is unknown until a future reference build."
+  ],
+  "uncovered": [
+    "USB CDC/USB Serial-JTAG transport requires connector, D+/D- routing and protection design.",
+    "Custom UART pins/other UART channels require a different mapping.",
+    "Arbitrary GPIO wakeup needs per-pin eligibility and external trigger verification.",
+    "Wi-Fi/RF, power transients, UART wakeup timing, Flash history and runtime stability are not physically tested.",
+    "GPIO4-7 are exposed but are not reference firmware four-channel outputs."
+  ],
+  "evidence": [
+    {
+      "subject": "application transport branch",
+      "path": "examples/system/console/basic/main/console_example_main.c",
+      "lines": [
+        105
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/main/console_example_main.c#L105"
+    },
+    {
+      "subject": "dependency source paths",
+      "path": "examples/system/console/basic/main/idf_component.yml",
+      "lines": [
+        2
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/main/idf_component.yml#L2"
+    },
+    {
+      "subject": "example defaults",
+      "path": "examples/system/console/basic/sdkconfig.defaults",
+      "lines": [
+        17
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/sdkconfig.defaults#L17"
+    },
+    {
+      "subject": "history default",
+      "path": "examples/system/console/basic/main/Kconfig.projbuild",
+      "lines": [
+        3
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/main/Kconfig.projbuild#L3"
+    },
+    {
+      "subject": "console transport default",
+      "path": "components/esp_system/Kconfig",
+      "lines": [
+        218
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/components/esp_system/Kconfig#L218"
+    },
+    {
+      "subject": "UART default argument semantics",
+      "path": "components/console/esp_console.h",
+      "lines": [
+        88,
+        96
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/components/console/esp_console.h#L88"
+    },
+    {
+      "subject": "8N1 format",
+      "path": "components/console/esp_console_repl_chip.c",
+      "lines": [
+        224
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/components/console/esp_console_repl_chip.c#L224"
+    },
+    {
+      "subject": "pin mux preservation",
+      "path": "components/esp_driver_uart/src/uart.c",
+      "lines": [
+        749
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/components/esp_driver_uart/src/uart.c#L749"
+    },
+    {
+      "subject": "S3 TX pin",
+      "path": "components/soc/esp32s3/include/soc/uart_pins.h",
+      "lines": [
+        24
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/components/soc/esp32s3/include/soc/uart_pins.h#L24"
+    },
+    {
+      "subject": "S3 RX pin",
+      "path": "components/soc/esp32s3/include/soc/uart_pins.h",
+      "lines": [
+        23
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/components/soc/esp32s3/include/soc/uart_pins.h#L23"
+    },
+    {
+      "subject": "bootloader default/custom distinction",
+      "path": "components/bootloader_support/src/bootloader_console.c",
+      "lines": [
+        49
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/components/bootloader_support/src/bootloader_console.c#L49"
+    },
+    {
+      "subject": "flow control zero value",
+      "path": "components/hal/include/hal/uart_types.h",
+      "lines": [
+        87
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/components/hal/include/hal/uart_types.h#L87"
+    },
+    {
+      "subject": "optional WiFi",
+      "path": "components/esp_wifi/Kconfig",
+      "lines": [
+        5
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/components/esp_wifi/Kconfig#L5"
+    },
+    {
+      "subject": "optional GPIO wakeup",
+      "path": "examples/system/console/advanced/components/cmd_system/cmd_system_sleep.c",
+      "lines": [
+        75
+      ],
+      "url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_system/cmd_system_sleep.c#L75"
+    }
+  ]
+}

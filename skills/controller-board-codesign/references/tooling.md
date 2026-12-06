@@ -34,6 +34,7 @@ python <skill>/scripts/run_tool.py generate <spec.json> --selection <request.jso
 - 本阶段实际格式结果为 0 error / 1 warning（缺省 CANVAS）/ 1 info（跨文档引用）；严格原理图 DRC 通过单独记录。
 - 可按 examples/behavior/logic-output-4-codesign/hardware.json 的显式拓扑，为每路输出增加一个精确 C25804 10k 下拉，保留所有器件/引脚/电流预算；新增实际 EDA 验证仅 N16R8、四路，13 器件/10 网络。其他拓扑仍拒绝，不是任意被动器件工具。
 - 宿主已完成一个无参考应用源码的四路 UART 固件案例（ESP-IDF 5.4.0/PlatformIO 6.1.18），含真实GPIO/UART驱动、主机逻辑测试与目标构建。源码/配置在 examples/behavior/logic-output-4-codesign/firmware；不代表已有通用固件生成器或任意需求已验证。包不含SDK、工具链或历史大工程；产品 PCB 与实板仍未通过。
+- 只读参考源码、仅硬件案例在 examples/behavior/reference-console：固定ESP-IDF Basic Console提交，静态核对ESP32-S3默认UART配置与新工程，28份参考文件哈希不变。USB、自定义UART及其他配置不继承结论；参考固件未生成/修改/编译。verify.py是该案例的离线复核器，需仓库/交付包中的完整证据，不是通用C/Kconfig解析器。
 
 这些是已有工具的边界，不是禁止 Agent 承接其他 ESP32 设计任务的规则。
 

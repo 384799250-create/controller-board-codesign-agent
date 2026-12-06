@@ -1,0 +1,1938 @@
+{
+  "plan_version": "0.2",
+  "recipe": "esp32s3-external-io-family-v0.2+10k-pulldowns-v0.1",
+  "tested_cli": "4.1.126.e878aa07",
+  "module_request": {
+    "model": "ESP32-S3-WROOM-1-N16R8",
+    "family": {
+      "profile_version": "0.1",
+      "family": "esp32-s3-wroom-1",
+      "recipe": "esp32s3-external-io-family-v0.2",
+      "model_pattern": "ESP32-S3-WROOM-1-N(4|8|16)(R(2|8))?",
+      "trusted_library_uuid": "0819f05c4eef4c71ace90d822a990e87",
+      "manufacturer": "ESPRESSIF",
+      "pin_map": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "EN",
+        "4": "IO4",
+        "5": "IO5",
+        "6": "IO6",
+        "7": "IO7",
+        "8": "IO15",
+        "9": "IO16",
+        "10": "IO17",
+        "11": "IO18",
+        "12": "IO8",
+        "13": "IO19",
+        "14": "IO20",
+        "15": "IO3",
+        "16": "IO46",
+        "17": "IO9",
+        "18": "IO10",
+        "19": "IO11",
+        "20": "IO12",
+        "21": "IO13",
+        "22": "IO14",
+        "23": "IO21",
+        "24": "IO47",
+        "25": "IO48",
+        "26": "IO45",
+        "27": "IO0",
+        "28": "IO35",
+        "29": "IO36",
+        "30": "IO37",
+        "31": "IO38",
+        "32": "IO39",
+        "33": "IO40",
+        "34": "IO41",
+        "35": "IO42",
+        "36": "RXD0",
+        "37": "TXD0",
+        "38": "IO2",
+        "39": "IO1",
+        "40": "GND",
+        "41": "GND"
+      },
+      "symbol_envelope": {
+        "min_x": -110,
+        "max_x": 110,
+        "min_y": -165,
+        "max_y": 165
+      },
+      "footprint_geometry": {
+        "bodyBBox": {
+          "minX": -359.331,
+          "minY": -365.002,
+          "maxX": 360,
+          "maxY": 650.471
+        },
+        "pads": [
+          {
+            "padNumber": "1",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": 350.195,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "2",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": 300.195,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "3",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": 250.195,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "4",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": 200.195,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "5",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": 150.195,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "6",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": 100.195,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "7",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": 50.195,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "8",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": 0.195,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "9",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": -49.805,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "10",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": -99.805,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "11",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": -149.805,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "12",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": -199.805,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "13",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": -249.805,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "14",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -344.49,
+            "y": -299.805,
+            "rotation": 0,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "15",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -275,
+            "y": -350.195,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "16",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -225,
+            "y": -350.195,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "17",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -175,
+            "y": -350.195,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "18",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -125,
+            "y": -350.195,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "19",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -75,
+            "y": -350.195,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "20",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -25,
+            "y": -350.195,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "21",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 25,
+            "y": -350.195,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "22",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 75,
+            "y": -350.195,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "23",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 125,
+            "y": -350.195,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "24",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 175,
+            "y": -350.195,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "25",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 225,
+            "y": -350.195,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "26",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 275,
+            "y": -349.015,
+            "rotation": 90,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "27",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": -299.805,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "28",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": -249.805,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "29",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": -199.805,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "30",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": -149.805,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "31",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": -99.805,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "32",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": -49.805,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "33",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": 0.195,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "34",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": 50.195,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "35",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": 100.195,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "36",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": 150.195,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "37",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": 200.195,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "38",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": 250.195,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "39",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": 300.195,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "40",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": 344.49,
+            "y": 350.195,
+            "rotation": 180,
+            "width": 59.055,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "41",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -114.18,
+            "y": -8.865,
+            "rotation": 90,
+            "width": 35.433,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "41",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -114.18,
+            "y": 46.255,
+            "rotation": 90,
+            "width": 35.433,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "41",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -114.18,
+            "y": 101.375,
+            "rotation": 90,
+            "width": 35.433,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "41",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -59.06,
+            "y": -8.865,
+            "rotation": 90,
+            "width": 35.433,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "41",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -59.06,
+            "y": 46.255,
+            "rotation": 90,
+            "width": 35.433,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "41",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -59.06,
+            "y": 101.375,
+            "rotation": 90,
+            "width": 35.433,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "41",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -3.94,
+            "y": -8.865,
+            "rotation": 90,
+            "width": 35.433,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "41",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -3.94,
+            "y": 46.255,
+            "rotation": 90,
+            "width": 35.433,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "41",
+            "shape": "RECT",
+            "type": "NORMAL",
+            "plated": true,
+            "x": -3.94,
+            "y": 101.375,
+            "rotation": 90,
+            "width": 35.433,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          }
+        ]
+      },
+      "generic_gpio_allowlist": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "reserved_gpio": {
+        "0": "Boot strapping / download",
+        "3": "JTAG strapping",
+        "45": "VDD_SPI strapping",
+        "46": "Boot strapping",
+        "19": "USB D-",
+        "20": "USB D+",
+        "43": "UART TX",
+        "44": "UART RX"
+      },
+      "minimum_supply_capacity_ma": 500,
+      "sources": [
+        {
+          "id": "module_datasheet",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+          "version": "1.8",
+          "pages": [
+            11,
+            12,
+            41
+          ],
+          "retrieved_on": "2026-12-06",
+          "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435"
+        },
+        {
+          "id": "hardware_guidelines",
+          "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
+          "retrieved_on": "2026-12-06",
+          "applied": "external supply >=500mA, input bulk capacitor >=10uF; EN RC recommendation cross-checked against module datasheet p41"
+        },
+        {
+          "id": "library",
+          "description": "Actual JLCEDA getByLcscIds and LIB_Symbol.getGeometry readback on 2026-12-06; default symbol electric direction is not treated as a reliable electrical rule."
+        }
+      ],
+      "limits": [
+        "Only PCB-antenna WROOM-1 variants in the reviewed ordering catalog. WROOM-1U and R16V need other family rules.",
+        "Identical pads and body bounds are required; this is not a PCB routing or RF validation."
+      ],
+      "profile_sha256": "2712f79dbb302e6341925f03ebe6ef78c9ab71929efc5a6059aeca5496f4b36e",
+      "variant": {
+        "model": "ESP32-S3-WROOM-1-N16R8",
+        "family": "esp32-s3",
+        "flash_kib": 16384,
+        "sram_kib": 512,
+        "psram_kib": 8192,
+        "psram_bus": "octal",
+        "antenna": "pcb",
+        "size_mm": [
+          18,
+          25.5,
+          3.1
+        ],
+        "supply_v": {
+          "min": 3.0,
+          "max": 3.6
+        },
+        "ambient_c": {
+          "min": -40,
+          "max": 65
+        },
+        "exposed_gpios": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ],
+        "input_only_gpios": [],
+        "strapping_gpios": [
+          0,
+          3,
+          45,
+          46
+        ],
+        "unavailable_gpios": [
+          35,
+          36,
+          37
+        ],
+        "features": [
+          "wifi_2_4ghz",
+          "ble",
+          "uart",
+          "i2c",
+          "spi",
+          "i2s",
+          "pwm",
+          "adc",
+          "dual_core",
+          "usb_device",
+          "usb_host",
+          "usb_serial_jtag"
+        ],
+        "source": "s3",
+        "core": "Xtensa LX7 dual-core",
+        "max_cpu_mhz": 240
+      }
+    }
+  },
+  "module_configuration": {
+    "model": "ESP32-S3-WROOM-1-N16R8",
+    "target": "esp32s3",
+    "flash_kib": 16384,
+    "psram_kib": 8192,
+    "psram_bus": "octal",
+    "firmware_status": "not_generated"
+  },
+  "project": {
+    "id": "ref_console",
+    "title": "Read-only ESP-IDF console UART carrier",
+    "mode": "hardware_only",
+    "purpose": "design"
+  },
+  "parts": [
+    {
+      "designator": "U1",
+      "lcsc_id": "C2913202",
+      "model": "ESP32-S3-WROOM-1-N16R8",
+      "resolution": "matched",
+      "x": 350,
+      "y": 400,
+      "expected": {
+        "lcsc_id": "C2913202",
+        "name": "ESP32-S3-WROOM-1-N16R8",
+        "manufacturer_part": "ESP32-S3-WROOM-1-N16R8",
+        "symbol_uuid": "ab6d2b3511b74d39abd52c51ea67bd67",
+        "footprint_uuid": "bacdc9b3530d4b9ca5f35adac008b474",
+        "device_uuid": "701a1177d7184d1bbf7f86d69d9385c2",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87",
+        "pins": {
+          "1": "GND",
+          "2": "3V3",
+          "3": "EN",
+          "4": "IO4",
+          "5": "IO5",
+          "6": "IO6",
+          "7": "IO7",
+          "8": "IO15",
+          "9": "IO16",
+          "10": "IO17",
+          "11": "IO18",
+          "12": "IO8",
+          "13": "IO19",
+          "14": "IO20",
+          "15": "IO3",
+          "16": "IO46",
+          "17": "IO9",
+          "18": "IO10",
+          "19": "IO11",
+          "20": "IO12",
+          "21": "IO13",
+          "22": "IO14",
+          "23": "IO21",
+          "24": "IO47",
+          "25": "IO48",
+          "26": "IO45",
+          "27": "IO0",
+          "28": "IO35",
+          "29": "IO36",
+          "30": "IO37",
+          "31": "IO38",
+          "32": "IO39",
+          "33": "IO40",
+          "34": "IO41",
+          "35": "IO42",
+          "36": "RXD0",
+          "37": "TXD0",
+          "38": "IO2",
+          "39": "IO1",
+          "40": "GND",
+          "41": "GND"
+        }
+      }
+    },
+    {
+      "designator": "J1",
+      "lcsc_id": "C492403",
+      "x": 750,
+      "y": 320,
+      "expected": {
+        "lcsc_id": "C492403",
+        "name": "PZ254V-11-04P_C492403",
+        "manufacturer_part": "PZ254V-11-04P",
+        "symbol_uuid": "9ec93f639a874ee58b76ff14fa75d4ac",
+        "footprint_uuid": "55a1ecf332f24bc1b8208f936e198213",
+        "pins": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "device_uuid": "a8ab073886ea4fd18b9f67493056e243",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    },
+    {
+      "designator": "J2",
+      "lcsc_id": "C492403",
+      "x": 750,
+      "y": 470,
+      "expected": {
+        "lcsc_id": "C492403",
+        "name": "PZ254V-11-04P_C492403",
+        "manufacturer_part": "PZ254V-11-04P",
+        "symbol_uuid": "9ec93f639a874ee58b76ff14fa75d4ac",
+        "footprint_uuid": "55a1ecf332f24bc1b8208f936e198213",
+        "pins": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "device_uuid": "a8ab073886ea4fd18b9f67493056e243",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    },
+    {
+      "designator": "J3",
+      "lcsc_id": "C492403",
+      "x": 750,
+      "y": 620,
+      "expected": {
+        "lcsc_id": "C492403",
+        "name": "PZ254V-11-04P_C492403",
+        "manufacturer_part": "PZ254V-11-04P",
+        "symbol_uuid": "9ec93f639a874ee58b76ff14fa75d4ac",
+        "footprint_uuid": "55a1ecf332f24bc1b8208f936e198213",
+        "pins": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "device_uuid": "a8ab073886ea4fd18b9f67493056e243",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    },
+    {
+      "designator": "R1",
+      "lcsc_id": "C25804",
+      "x": 200,
+      "y": 650,
+      "expected": {
+        "lcsc_id": "C25804",
+        "name": "0603WAF1002T5E",
+        "manufacturer_part": "0603WAF1002T5E",
+        "symbol_uuid": "e23085a8f904493eb2ce369cbc1b267c",
+        "footprint_uuid": "50b4943912284dab97752312e589e9e2",
+        "pins": {
+          "2": "2",
+          "1": "1"
+        },
+        "device_uuid": "b948db94476e4027ac8953235755ec96",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    },
+    {
+      "designator": "R2",
+      "lcsc_id": "C25804",
+      "x": 680,
+      "y": 220,
+      "expected": {
+        "lcsc_id": "C25804",
+        "name": "0603WAF1002T5E",
+        "manufacturer_part": "0603WAF1002T5E",
+        "symbol_uuid": "e23085a8f904493eb2ce369cbc1b267c",
+        "footprint_uuid": "50b4943912284dab97752312e589e9e2",
+        "pins": {
+          "2": "2",
+          "1": "1"
+        },
+        "device_uuid": "b948db94476e4027ac8953235755ec96",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    },
+    {
+      "designator": "C1",
+      "lcsc_id": "C15850",
+      "x": 200,
+      "y": 220,
+      "expected": {
+        "lcsc_id": "C15850",
+        "name": "CL21A106KAYNNNE_C15850",
+        "manufacturer_part": "CL21A106KAYNNNE",
+        "symbol_uuid": "5f9529790e034d94aefbb6c46308260a",
+        "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
+        "pins": {
+          "2": "2",
+          "1": "1"
+        },
+        "device_uuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    },
+    {
+      "designator": "C2",
+      "lcsc_id": "C14663",
+      "x": 440,
+      "y": 220,
+      "expected": {
+        "lcsc_id": "C14663",
+        "name": "CC0603KRX7R9BB104",
+        "manufacturer_part": "CC0603KRX7R9BB104",
+        "symbol_uuid": "061a2c804ac94030b09af596bddca03c",
+        "footprint_uuid": "76d6c29a47804db487f8a92b2621751b",
+        "pins": {
+          "1": "1",
+          "2": "2"
+        },
+        "device_uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    },
+    {
+      "designator": "C3",
+      "lcsc_id": "C15849",
+      "x": 440,
+      "y": 650,
+      "expected": {
+        "lcsc_id": "C15849",
+        "name": "CL10A105KB8NNNC",
+        "manufacturer_part": "CL10A105KB8NNNC",
+        "symbol_uuid": "e92a0c4e0c82442c95b9f681928ac7a5",
+        "footprint_uuid": "76d6c29a47804db487f8a92b2621751b",
+        "pins": {
+          "2": "2",
+          "1": "1"
+        },
+        "device_uuid": "f4744ff7405a46a48e360c2c6fadeca3",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    },
+    {
+      "designator": "R3",
+      "lcsc_id": "C25804",
+      "x": 1050,
+      "y": 630,
+      "expected": {
+        "lcsc_id": "C25804",
+        "name": "0603WAF1002T5E",
+        "manufacturer_part": "0603WAF1002T5E",
+        "symbol_uuid": "e23085a8f904493eb2ce369cbc1b267c",
+        "footprint_uuid": "50b4943912284dab97752312e589e9e2",
+        "pins": {
+          "2": "2",
+          "1": "1"
+        },
+        "device_uuid": "b948db94476e4027ac8953235755ec96",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    },
+    {
+      "designator": "R4",
+      "lcsc_id": "C25804",
+      "x": 1050,
+      "y": 525,
+      "expected": {
+        "lcsc_id": "C25804",
+        "name": "0603WAF1002T5E",
+        "manufacturer_part": "0603WAF1002T5E",
+        "symbol_uuid": "e23085a8f904493eb2ce369cbc1b267c",
+        "footprint_uuid": "50b4943912284dab97752312e589e9e2",
+        "pins": {
+          "2": "2",
+          "1": "1"
+        },
+        "device_uuid": "b948db94476e4027ac8953235755ec96",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    },
+    {
+      "designator": "R5",
+      "lcsc_id": "C25804",
+      "x": 1050,
+      "y": 420,
+      "expected": {
+        "lcsc_id": "C25804",
+        "name": "0603WAF1002T5E",
+        "manufacturer_part": "0603WAF1002T5E",
+        "symbol_uuid": "e23085a8f904493eb2ce369cbc1b267c",
+        "footprint_uuid": "50b4943912284dab97752312e589e9e2",
+        "pins": {
+          "2": "2",
+          "1": "1"
+        },
+        "device_uuid": "b948db94476e4027ac8953235755ec96",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    },
+    {
+      "designator": "R6",
+      "lcsc_id": "C25804",
+      "x": 1050,
+      "y": 315,
+      "expected": {
+        "lcsc_id": "C25804",
+        "name": "0603WAF1002T5E",
+        "manufacturer_part": "0603WAF1002T5E",
+        "symbol_uuid": "e23085a8f904493eb2ce369cbc1b267c",
+        "footprint_uuid": "50b4943912284dab97752312e589e9e2",
+        "pins": {
+          "2": "2",
+          "1": "1"
+        },
+        "device_uuid": "b948db94476e4027ac8953235755ec96",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87"
+      }
+    }
+  ],
+  "nets": {
+    "VDD33": [
+      "U1.2",
+      "J1.1",
+      "J3.1",
+      "R1.1",
+      "R2.1",
+      "C1.1",
+      "C2.1"
+    ],
+    "GND": [
+      "U1.1",
+      "U1.40",
+      "U1.41",
+      "J1.2",
+      "J3.2",
+      "C1.2",
+      "C2.2",
+      "C3.2",
+      "R3.2",
+      "R4.2",
+      "R5.2",
+      "R6.2"
+    ],
+    "EN": [
+      "U1.3",
+      "J1.3",
+      "R1.2",
+      "C3.1"
+    ],
+    "BOOT": [
+      "U1.27",
+      "J1.4",
+      "R2.2"
+    ],
+    "UART_TX": [
+      "U1.37",
+      "J3.3"
+    ],
+    "UART_RX": [
+      "U1.36",
+      "J3.4"
+    ],
+    "OUT_1": [
+      "U1.4",
+      "J2.1",
+      "R3.1"
+    ],
+    "OUT_2": [
+      "U1.5",
+      "J2.2",
+      "R4.1"
+    ],
+    "OUT_3": [
+      "U1.6",
+      "J2.3",
+      "R5.1"
+    ],
+    "OUT_4": [
+      "U1.7",
+      "J2.4",
+      "R6.1"
+    ]
+  },
+  "assignments": [
+    {
+      "spec_net": "out_1",
+      "net": "OUT_1",
+      "gpio": 4,
+      "module_pin": "4",
+      "header_pin": "1"
+    },
+    {
+      "spec_net": "out_2",
+      "net": "OUT_2",
+      "gpio": 5,
+      "module_pin": "5",
+      "header_pin": "2"
+    },
+    {
+      "spec_net": "out_3",
+      "net": "OUT_3",
+      "gpio": 6,
+      "module_pin": "6",
+      "header_pin": "3"
+    },
+    {
+      "spec_net": "out_4",
+      "net": "OUT_4",
+      "gpio": 7,
+      "module_pin": "7",
+      "header_pin": "4"
+    }
+  ],
+  "supply": {
+    "min_v": 3.2,
+    "max_v": 3.4,
+    "capacity_ma": 600
+  },
+  "contract": {
+    "contract_version": "0.2",
+    "project": {
+      "id": "ref_console",
+      "title": "Read-only ESP-IDF console UART carrier",
+      "mode": "hardware_only",
+      "purpose": "design"
+    },
+    "basis": "declared_spec_only",
+    "facts": [
+      {
+        "id": "selected_model",
+        "status": "confirmed",
+        "value": "ESP32-S3-WROOM-1-N16R8",
+        "sources": [
+          "selection_result",
+          "module_datasheet"
+        ],
+        "question": null
+      },
+      {
+        "id": "header_model",
+        "status": "confirmed",
+        "value": "PZ254V-11-04P_C492403",
+        "sources": [
+          "design_decision",
+          "library_profile"
+        ],
+        "question": null
+      },
+      {
+        "id": "supply_range",
+        "status": "confirmed",
+        "value": {
+          "min_v": 3.2,
+          "max_v": 3.4
+        },
+        "sources": [
+          "benchmark_request"
+        ],
+        "question": null
+      },
+      {
+        "id": "allowed_supply",
+        "status": "confirmed",
+        "value": {
+          "min_v": 3.0,
+          "max_v": 3.6
+        },
+        "sources": [
+          "module_datasheet"
+        ],
+        "question": null
+      },
+      {
+        "id": "signal_range",
+        "status": "confirmed",
+        "value": {
+          "min_v": 0,
+          "max_v": 3.4
+        },
+        "sources": [
+          "benchmark_request",
+          "design_decision"
+        ],
+        "question": null
+      },
+      {
+        "id": "contact_envelope",
+        "status": "confirmed",
+        "value": {
+          "min_v": 0,
+          "max_v": 3.6
+        },
+        "sources": [
+          "design_decision"
+        ],
+        "question": null
+      },
+      {
+        "id": "controller_ma",
+        "status": "confirmed",
+        "value": 500,
+        "sources": [
+          "benchmark_request"
+        ],
+        "question": null
+      },
+      {
+        "id": "header_ma",
+        "status": "confirmed",
+        "value": 0,
+        "sources": [
+          "benchmark_request"
+        ],
+        "question": null
+      },
+      {
+        "id": "capacity_ma",
+        "status": "confirmed",
+        "value": 600,
+        "sources": [
+          "benchmark_request"
+        ],
+        "question": null
+      },
+      {
+        "id": "behavior",
+        "status": "confirmed",
+        "value": "Provide UART0 console carrier at GPIO43 TX/J3.3 and GPIO44 RX/J3.4 under the selected upstream default-UART profile. GPIO4-7 header is reserved expansion, not a four-channel function of reference firmware.",
+        "sources": [
+          "reference_console",
+          "case_requirements"
+        ],
+        "question": null
+      },
+      {
+        "id": "failure",
+        "status": "confirmed",
+        "value": "USB console and remapped UART profiles are incompatible with this wiring. Do not modify reference source or inherit an earlier compiled sdkconfig. GPIO sleep wakeup needs separate wiring/configuration verification.",
+        "sources": [
+          "reference_console",
+          "case_requirements"
+        ],
+        "question": null
+      },
+      {
+        "id": "acceptance",
+        "status": "confirmed",
+        "value": "Verify frozen source hashes unchanged, reference profile and UART mapping against newly generated real netlist; verify all 13 parts/10 nets, strict DRC, format and reopen. No firmware source generation/build or physical test.",
+        "sources": [
+          "reference_console",
+          "case_requirements"
+        ],
+        "question": null
+      },
+      {
+        "id": "framework",
+        "status": "confirmed",
+        "value": "ESP-IDF v5.4 commit 67c1de1eebe095d554d281952fde63c16ee2dca0 (reference only; not a generated firmware configuration)",
+        "sources": [
+          "reference_console"
+        ],
+        "question": null
+      },
+      {
+        "id": "pd_model",
+        "status": "confirmed",
+        "value": "0603WAF1002T5E_C25804",
+        "sources": [
+          "library_profile"
+        ],
+        "question": null
+      },
+      {
+        "id": "pd_budget_ma",
+        "status": "confirmed",
+        "value": 0.34,
+        "sources": [
+          "case_requirements"
+        ],
+        "question": null
+      },
+      {
+        "id": "ground_voltage",
+        "status": "confirmed",
+        "value": {
+          "min_v": 0,
+          "max_v": 0
+        },
+        "sources": [
+          "case_requirements"
+        ],
+        "question": null
+      },
+      {
+        "id": "uart_tx_gpio",
+        "status": "confirmed",
+        "value": 43,
+        "sources": [
+          "reference_console"
+        ],
+        "question": null
+      },
+      {
+        "id": "uart_rx_gpio",
+        "status": "confirmed",
+        "value": 44,
+        "sources": [
+          "reference_console"
+        ],
+        "question": null
+      },
+      {
+        "id": "uart_baud",
+        "status": "confirmed",
+        "value": 115200,
+        "sources": [
+          "reference_console"
+        ],
+        "question": null
+      }
+    ],
+    "sources": [
+      {
+        "id": "benchmark_request",
+        "kind": "requirement",
+        "description": "request.md: agent-authored engineering benchmark authorized for workflow validation. No owned hardware or application performance is claimed."
+      },
+      {
+        "id": "selection_result",
+        "kind": "reference",
+        "description": "artifacts/behavior/2026-12-06-logic-output-4/selection-utf8/selection-report.json: unique feasible catalog candidate, selected by capacity floors and PCB antenna."
+      },
+      {
+        "id": "module_datasheet",
+        "kind": "datasheet",
+        "description": "Espressif ESP32-S3-WROOM-1/1U v1.8 PDF pp2-3 (features/capacity/temperature), pp11-13 (GPIO and strapping). Previously verified official excerpts read in this run: artifacts/selection/2026-12-06/sources/s3-excerpts.txt. No fresh PDF download in this run."
+      },
+      {
+        "id": "library_profile",
+        "kind": "reference",
+        "description": "codesign_agent/catalog/esp32s3-n8r8.json: pinned header C492403 and support components; all actual identities rechecked in the new EDA operation."
+      },
+      {
+        "id": "design_decision",
+        "kind": "requirement",
+        "description": "design-notes.md: host chooses GPIO4-7 and four-pin header; contact envelope is an analysis declaration, not a measured input threshold. GPIO endpoints are not powered loads."
+      },
+      {
+        "id": "case_requirements",
+        "kind": "requirement",
+        "description": "reference-console/request.md: user-approved read-only firmware-reference hardware validation; existing hardware is a locked prior design, not an actual board."
+      },
+      {
+        "id": "espidf_framework",
+        "kind": "datasheet",
+        "description": "Immutable ESP-IDF 67c1de1eebe095d554d281952fde63c16ee2dca0 source snapshot; framework dependencies are analyzed, not executed or built."
+      },
+      {
+        "id": "reference_console",
+        "kind": "reference",
+        "description": "https://github.com/espressif/esp-idf/tree/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic ; complete selected file hashes in artifacts/behavior/2026-12-06-reference-console/source-manifest.json; modification forbidden; selected conditional ESP32-S3/default-UART profile in reference-analysis.json."
+      }
+    ],
+    "components": [
+      {
+        "id": "controller",
+        "role": "controller",
+        "model_fact": "selected_model",
+        "rail": "logic",
+        "current_ma_fact": "controller_ma",
+        "supply_voltage_fact": "allowed_supply"
+      },
+      {
+        "id": "output_header",
+        "role": "connector",
+        "model_fact": "header_model",
+        "rail": "logic",
+        "current_ma_fact": "header_ma",
+        "supply_voltage_fact": "allowed_supply"
+      },
+      {
+        "id": "pulldown_1",
+        "role": "peripheral",
+        "model_fact": "pd_model",
+        "rail": "logic",
+        "current_ma_fact": "pd_budget_ma",
+        "supply_voltage_fact": "allowed_supply"
+      },
+      {
+        "id": "pulldown_2",
+        "role": "peripheral",
+        "model_fact": "pd_model",
+        "rail": "logic",
+        "current_ma_fact": "pd_budget_ma",
+        "supply_voltage_fact": "allowed_supply"
+      },
+      {
+        "id": "pulldown_3",
+        "role": "peripheral",
+        "model_fact": "pd_model",
+        "rail": "logic",
+        "current_ma_fact": "pd_budget_ma",
+        "supply_voltage_fact": "allowed_supply"
+      },
+      {
+        "id": "pulldown_4",
+        "role": "peripheral",
+        "model_fact": "pd_model",
+        "rail": "logic",
+        "current_ma_fact": "pd_budget_ma",
+        "supply_voltage_fact": "allowed_supply"
+      }
+    ],
+    "rails": [
+      {
+        "id": "logic",
+        "voltage_fact": "supply_range",
+        "capacity_ma_fact": "capacity_ma"
+      }
+    ],
+    "pins": [
+      {
+        "id": "gpio_4",
+        "component": "controller",
+        "name": "GPIO4",
+        "kind": "gpio",
+        "direction": "output",
+        "voltage_fact": "signal_range"
+      },
+      {
+        "id": "contact_1",
+        "component": "output_header",
+        "name": "1",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      },
+      {
+        "id": "gpio_5",
+        "component": "controller",
+        "name": "GPIO5",
+        "kind": "gpio",
+        "direction": "output",
+        "voltage_fact": "signal_range"
+      },
+      {
+        "id": "contact_2",
+        "component": "output_header",
+        "name": "2",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      },
+      {
+        "id": "gpio_6",
+        "component": "controller",
+        "name": "GPIO6",
+        "kind": "gpio",
+        "direction": "output",
+        "voltage_fact": "signal_range"
+      },
+      {
+        "id": "contact_3",
+        "component": "output_header",
+        "name": "3",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      },
+      {
+        "id": "gpio_7",
+        "component": "controller",
+        "name": "GPIO7",
+        "kind": "gpio",
+        "direction": "output",
+        "voltage_fact": "signal_range"
+      },
+      {
+        "id": "contact_4",
+        "component": "output_header",
+        "name": "4",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      },
+      {
+        "id": "controller_gnd",
+        "component": "controller",
+        "name": "40",
+        "kind": "ground",
+        "direction": "passive",
+        "voltage_fact": "ground_voltage"
+      },
+      {
+        "id": "pulldown_1_sig",
+        "component": "pulldown_1",
+        "name": "1",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      },
+      {
+        "id": "pulldown_1_gnd",
+        "component": "pulldown_1",
+        "name": "2",
+        "kind": "ground",
+        "direction": "passive",
+        "voltage_fact": "ground_voltage"
+      },
+      {
+        "id": "pulldown_2_sig",
+        "component": "pulldown_2",
+        "name": "1",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      },
+      {
+        "id": "pulldown_2_gnd",
+        "component": "pulldown_2",
+        "name": "2",
+        "kind": "ground",
+        "direction": "passive",
+        "voltage_fact": "ground_voltage"
+      },
+      {
+        "id": "pulldown_3_sig",
+        "component": "pulldown_3",
+        "name": "1",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      },
+      {
+        "id": "pulldown_3_gnd",
+        "component": "pulldown_3",
+        "name": "2",
+        "kind": "ground",
+        "direction": "passive",
+        "voltage_fact": "ground_voltage"
+      },
+      {
+        "id": "pulldown_4_sig",
+        "component": "pulldown_4",
+        "name": "1",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      },
+      {
+        "id": "pulldown_4_gnd",
+        "component": "pulldown_4",
+        "name": "2",
+        "kind": "ground",
+        "direction": "passive",
+        "voltage_fact": "ground_voltage"
+      }
+    ],
+    "nets": [
+      {
+        "id": "out_1",
+        "kind": "signal",
+        "pins": [
+          "gpio_4",
+          "contact_1",
+          "pulldown_1_sig"
+        ]
+      },
+      {
+        "id": "out_2",
+        "kind": "signal",
+        "pins": [
+          "gpio_5",
+          "contact_2",
+          "pulldown_2_sig"
+        ]
+      },
+      {
+        "id": "out_3",
+        "kind": "signal",
+        "pins": [
+          "gpio_6",
+          "contact_3",
+          "pulldown_3_sig"
+        ]
+      },
+      {
+        "id": "out_4",
+        "kind": "signal",
+        "pins": [
+          "gpio_7",
+          "contact_4",
+          "pulldown_4_sig"
+        ]
+      },
+      {
+        "id": "output_ground",
+        "kind": "ground",
+        "pins": [
+          "controller_gnd",
+          "pulldown_1_gnd",
+          "pulldown_2_gnd",
+          "pulldown_3_gnd",
+          "pulldown_4_gnd"
+        ]
+      }
+    ],
+    "resources": [],
+    "functions": [
+      {
+        "id": "logic_outputs",
+        "description": "Four GPIO measurement interface channels",
+        "components": [
+          "controller",
+          "output_header",
+          "pulldown_1",
+          "pulldown_2",
+          "pulldown_3",
+          "pulldown_4"
+        ],
+        "nets": [
+          "out_1",
+          "out_2",
+          "out_3",
+          "out_4",
+          "output_ground"
+        ],
+        "behavior_fact": "behavior",
+        "failure_fact": "failure",
+        "acceptance_fact": "acceptance"
+      }
+    ],
+    "constraints": {
+      "mechanical_fact": null,
+      "cost_fact": null
+    },
+    "firmware": null,
+    "checks_not_run": {
+      "part_support": "not_run",
+      "eda": "not_run",
+      "schematic_drc": "not_run",
+      "pcb_drc": "not_run",
+      "format": "not_run",
+      "firmware_build": "not_run",
+      "hardware_test": "not_run"
+    },
+    "workflow": {
+      "entry": "existing_hardware",
+      "locked_components": [
+        "controller",
+        "output_header",
+        "pulldown_1",
+        "pulldown_2",
+        "pulldown_3",
+        "pulldown_4"
+      ],
+      "generate_firmware": false,
+      "reference_source": "reference_console",
+      "reference_modification": "forbidden"
+    },
+    "interface_bindings": [
+      {
+        "symbol": "EXPANSION_1",
+        "net": "out_1",
+        "controller_pin": "gpio_4"
+      },
+      {
+        "symbol": "EXPANSION_2",
+        "net": "out_2",
+        "controller_pin": "gpio_5"
+      },
+      {
+        "symbol": "EXPANSION_3",
+        "net": "out_3",
+        "controller_pin": "gpio_6"
+      },
+      {
+        "symbol": "EXPANSION_4",
+        "net": "out_4",
+        "controller_pin": "gpio_7"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "module_datasheet",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+      "version": "1.8",
+      "pages": [
+        11,
+        12,
+        41
+      ],
+      "retrieved_on": "2026-12-06",
+      "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435"
+    },
+    {
+      "id": "hardware_guidelines",
+      "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
+      "retrieved_on": "2026-12-06",
+      "applied": "external supply >=500mA, input bulk capacitor >=10uF; EN RC recommendation cross-checked against module datasheet p41"
+    },
+    {
+      "id": "library",
+      "description": "Actual JLCEDA getByLcscIds and LIB_Symbol.getGeometry readback on 2026-12-06; default symbol electric direction is not treated as a reliable electrical rule."
+    }
+  ],
+  "unused_policy": "explicit NC only for unused module IO and unused J2 contacts; never power/EN/boot/UART",
+  "limits": [
+    "原理图接口原型，不是可直接生产的主控板。",
+    "外接稳压电源；没有稳压器、USB口、ESD器件或自动下载电路。",
+    "EN 的 10k/1uF 与 10uF/100nF 供电去耦为参考值，仍需实板时序和供电测试。",
+    "无外部负载、电流驱动或上电默认状态验证；GPIO 不可用于直接驱动大电流负载。",
+    "器件库的引脚电气类型有 Undefined，DRC 不能替代独立引脚与电气规则。",
+    "未生成 PCB 或固件，未执行编译、射频/时序/实板验证。",
+    "输出增加 10k 下拉以偏置复位期间的高阻引脚；完整上下电波形和外部负载仍须实板验证。"
+  ],
+  "pulldowns": [
+    {
+      "component": "pulldown_1",
+      "designator": "R3",
+      "net": "OUT_1",
+      "resistance_ohm": 10000
+    },
+    {
+      "component": "pulldown_2",
+      "designator": "R4",
+      "net": "OUT_2",
+      "resistance_ohm": 10000
+    },
+    {
+      "component": "pulldown_3",
+      "designator": "R5",
+      "net": "OUT_3",
+      "resistance_ohm": 10000
+    },
+    {
+      "component": "pulldown_4",
+      "designator": "R6",
+      "net": "OUT_4",
+      "resistance_ohm": 10000
+    }
+  ],
+  "pulldown_ground_spec_net": "output_ground",
+  "module_match": {
+    "model": "ESP32-S3-WROOM-1-N16R8",
+    "source": "live_search",
+    "lcsc_id": "C2913202",
+    "device_uuid": "701a1177d7184d1bbf7f86d69d9385c2",
+    "profile_sha256": "2712f79dbb302e6341925f03ebe6ef78c9ab71929efc5a6059aeca5496f4b36e"
+  }
+}

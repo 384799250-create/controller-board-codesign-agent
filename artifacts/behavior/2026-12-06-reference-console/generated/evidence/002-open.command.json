@@ -1,0 +1,9 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "open",
+    "--headless",
+    "true"
+  ],
+  "started_at": "2026-12-06T07:44:47.772205+00:00"
+}

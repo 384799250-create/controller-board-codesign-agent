@@ -41,3 +41,9 @@
 原理图连接、严格 DRC、文件格式、PCB、编译和实板测试分别记录。当前 GPIO 原型不等于完整产品板，Skill 的结构/工具测试也不等于完整 Agent 验收。
 
 当前先做 ESP32，STM32 后续开发。机器猫仅是未来验证案例，不参与架构、数据格式与器件范围决策。
+
+## 只读参考源码的实际路径（2026-12-06）
+
+[Basic Console案例](verification/2026-12-06-reference-console.md)由宿主固定真实上游提交与28份文件，沿配置分支、宏/API、SDK/SoC和实际网表追溯默认UART。共享契约保留来源和forbidden修改约定，同时firmware=null、generate_firmware=false；已有生成器无需新固件功能即可完成硬件任务。
+
+本例复核器只检查宿主记录的特定配置和真实产物，不是通用C/Kconfig分析器。未提供实际sdkconfig/BIN时仅给条件性静态结论；模组物理16MiB和上游配置4MiB分别记录。未编译或执行参考程序，不继承其他案例的构建/实板状态。

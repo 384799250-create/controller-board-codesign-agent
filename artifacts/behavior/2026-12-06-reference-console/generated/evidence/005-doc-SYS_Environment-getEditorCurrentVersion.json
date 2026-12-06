@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"title":"获取编辑器当前版本","visibility":"public","params":[{"name":"onlySemantic","type":"boolean","description":"是否仅返回语义化版本号\n\nADD since EDA v3.2.176\n\nADD since EDA v4.1.13","required":false}],"returns":{"type":"string","description":"编辑器当前版本"},"example":"```javascript\n// 1. 读取编辑器版本号（同步返回字符串）\nconst version = eda.sys_Environment.getEditorCurrentVersion();\n\n// 2. 输出版本号（如 2.2.36，具体以当前环境为准）\nconsole.log('编辑器当前版本：', version);\n```","isAsync":false},"logs":[],"durationMs":200}

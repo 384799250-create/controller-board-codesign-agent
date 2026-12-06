@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "SCH_SourcePrimitiveComponent",
+    "--method-name",
+    "get"
+  ],
+  "started_at": "2026-12-06T07:45:05.600215+00:00"
+}

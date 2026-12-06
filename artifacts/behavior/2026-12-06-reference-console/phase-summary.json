@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-06T08:03:03.972668+00:00",
+  "source_base_commit": "209518fc46a939a93013757c446b33334baddd92",
+  "reference_commit": "67c1de1eebe095d554d281952fde63c16ee2dca0",
+  "reference_files_unchanged": 28,
+  "conclusion": "conditional static source/interface compatibility for documented default UART profile; no deployment or runtime verification",
+  "checks": {
+    "python_tests": 88,
+    "case_tests": 6,
+    "parts": 13,
+    "nets": 10,
+    "schematic_drc": "passed",
+    "format": {
+      "error": 0,
+      "warning": 1,
+      "info": 1
+    },
+    "reopen": "passed",
+    "delivery_reopen": "passed",
+    "owned_sessions_closed": 4,
+    "firmware_generation": "not_requested",
+    "reference_modification": "forbidden",
+    "firmware_build": "not_run",
+    "pcb": "not_run",
+    "hardware_test": "not_run",
+    "js_tests": "not_rerun_this_phase"
+  },
+  "selected_output": "generated-retry",
+  "failed_attempt_preserved": [
+    "generated",
+    "failed-created-project"
+  ],
+  "skill_package_version": "0.4",
+  "skill_manifest_files": 100,
+  "skill_archive_sha256": "946d0e3588f92334795c515719d375b81742a0f8ccc4300aed3d3f58c44cc9fb"
+}

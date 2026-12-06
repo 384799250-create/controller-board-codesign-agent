@@ -1,0 +1,497 @@
+[
+  {
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/advanced/components/cmd_system?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:32:46.460287+00:00",
+    "status": "failed",
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+  },
+  {
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/advanced/components/cmd_system?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "attempt": 2,
+    "started_at": "2026-12-06T07:32:51.510258+00:00",
+    "status": "ok",
+    "bytes": 6403
+  },
+  {
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/advanced/components/cmd_system/include?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:32:51.948943+00:00",
+    "status": "failed",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/advanced/components/cmd_system/include?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "attempt": 2,
+    "started_at": "2026-12-06T07:32:52.399547+00:00",
+    "status": "failed",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/advanced/components/cmd_system/include?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "attempt": 3,
+    "started_at": "2026-12-06T07:32:52.620274+00:00",
+    "status": "failed",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/advanced/components/cmd_system?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:02.349220+00:00",
+    "status": "ok",
+    "bytes": 6403
+  },
+  {
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/advanced/components/cmd_wifi?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:05.153666+00:00",
+    "status": "ok",
+    "bytes": 3729
+  },
+  {
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/advanced/components/cmd_nvs?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:07.895533+00:00",
+    "status": "ok",
+    "bytes": 3698
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/console/esp_console.h",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:09.983215+00:00",
+    "status": "ok",
+    "bytes": 17365
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/esp_driver_uart/src/uart.c",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:10.679978+00:00",
+    "status": "ok",
+    "bytes": 93863
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/LICENSE",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:09.983215+00:00",
+    "status": "ok",
+    "bytes": 11358
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/bootloader_support/src/bootloader_console.c",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:09.983215+00:00",
+    "status": "failed",
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/esp_wifi/Kconfig",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:11.922907+00:00",
+    "status": "failed",
+    "error": "IncompleteRead(5512 bytes read, 29655 more expected)"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/esp_wifi/Kconfig",
+    "attempt": 2,
+    "started_at": "2026-12-06T07:34:27.341172+00:00",
+    "status": "ok",
+    "bytes": 35167
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/esp_system/Kconfig",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:11.731946+00:00",
+    "status": "failed",
+    "error": "IncompleteRead(21896 bytes read, 7745 more expected)"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/soc/esp32s3/include/soc/uart_pins.h",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:27.459544+00:00",
+    "status": "ok",
+    "bytes": 1790
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/console/esp_console_repl_chip.c",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:09.984452+00:00",
+    "status": "failed",
+    "error": "IncompleteRead(6890 bytes read, 5788 more expected)"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/esp_system/Kconfig",
+    "attempt": 2,
+    "started_at": "2026-12-06T07:34:28.555448+00:00",
+    "status": "ok",
+    "bytes": 29641
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_nvs/CMakeLists.txt",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:28.567495+00:00",
+    "status": "ok",
+    "bytes": 123
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_nvs/cmd_nvs.h",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:29.001234+00:00",
+    "status": "ok",
+    "bytes": 481
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_system/CMakeLists.txt",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:29.357888+00:00",
+    "status": "ok",
+    "bytes": 316
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/bootloader_support/src/bootloader_console.c",
+    "attempt": 2,
+    "started_at": "2026-12-06T07:34:14.990862+00:00",
+    "status": "failed",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/console/esp_console_repl_chip.c",
+    "attempt": 2,
+    "started_at": "2026-12-06T07:34:28.789263+00:00",
+    "status": "failed",
+    "error": "IncompleteRead(2756 bytes read, 9922 more expected)"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_nvs/cmd_nvs.c",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:28.950048+00:00",
+    "status": "failed",
+    "error": "IncompleteRead(0 bytes read, 17109 more expected)"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/bootloader_support/src/bootloader_console.c",
+    "attempt": 3,
+    "started_at": "2026-12-06T07:34:30.497496+00:00",
+    "status": "failed",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_nvs/cmd_nvs.c",
+    "attempt": 2,
+    "started_at": "2026-12-06T07:34:44.365128+00:00",
+    "status": "ok",
+    "bytes": 17109
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_system/cmd_system.h",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:45.623572+00:00",
+    "status": "ok",
+    "bytes": 709
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_system/cmd_system.c",
+    "attempt": 1,
+    "started_at": "2026-12-06T07:34:29.743428+00:00",
+    "status": "failed",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_system/cmd_system.c",
+    "attempt": 2,
+    "started_at": "2026-12-06T07:34:46.775908+00:00",
+    "status": "ok",
+    "bytes": 578
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/console/esp_console_repl_chip.c",
+    "attempt": 3,
+    "started_at": "2026-12-06T07:34:43.879550+00:00",
+    "status": "failed",
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+  },
+  {
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/advanced/components/cmd_system?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:34.594817+00:00",
+    "status": "ok",
+    "bytes": 6403
+  },
+  {
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/advanced/components/cmd_wifi?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:49.306422+00:00",
+    "status": "ok",
+    "bytes": 3729
+  },
+  {
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/advanced/components/cmd_nvs?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:49.889369+00:00",
+    "status": "ok",
+    "bytes": 3698
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/console/esp_console.h",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:50.411511+00:00",
+    "status": "ok",
+    "bytes": 17365
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/bootloader_support/src/bootloader_console.c",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:50.411511+00:00",
+    "status": "ok",
+    "bytes": 5066
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/LICENSE",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:50.410515+00:00",
+    "status": "ok",
+    "bytes": 11358
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/esp_wifi/Kconfig",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:50.831456+00:00",
+    "status": "ok",
+    "bytes": 35167
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/esp_system/Kconfig",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:50.758315+00:00",
+    "status": "ok",
+    "bytes": 29641
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_nvs/CMakeLists.txt",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:51.415335+00:00",
+    "status": "ok",
+    "bytes": 123
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/soc/esp32s3/include/soc/uart_pins.h",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:50.980498+00:00",
+    "status": "ok",
+    "bytes": 1790
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/esp_driver_uart/src/uart.c",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:50.697476+00:00",
+    "status": "ok",
+    "bytes": 93863
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_system/CMakeLists.txt",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:52.778711+00:00",
+    "status": "ok",
+    "bytes": 316
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/components/console/esp_console_repl_chip.c",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:50.411511+00:00",
+    "status": "ok",
+    "bytes": 12678
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_system/cmd_system.c",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:52.874385+00:00",
+    "status": "ok",
+    "bytes": 578
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_system/cmd_system.h",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:53.130240+00:00",
+    "status": "ok",
+    "bytes": 709
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_system/cmd_system_common.c",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:53.260139+00:00",
+    "status": "ok",
+    "bytes": 7767
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_system/cmd_system_sleep.c",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:53.518201+00:00",
+    "status": "ok",
+    "bytes": 7394
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_wifi/CMakeLists.txt",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:53.974070+00:00",
+    "status": "ok",
+    "bytes": 237
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_wifi/cmd_wifi.c",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:54.193767+00:00",
+    "status": "ok",
+    "bytes": 4429
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_wifi/cmd_wifi.h",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:54.578739+00:00",
+    "status": "ok",
+    "bytes": 610
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/CMakeLists.txt",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:54.634629+00:00",
+    "status": "ok",
+    "bytes": 232
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/main/CMakeLists.txt",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:55.030997+00:00",
+    "status": "ok",
+    "bytes": 91
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/main/Kconfig.projbuild",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:55.427934+00:00",
+    "status": "ok",
+    "bytes": 640
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_nvs/cmd_nvs.c",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:51.516365+00:00",
+    "status": "failed",
+    "error": "curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed\r\n",
+    "exit_code": 35
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_nvs/cmd_nvs.h",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:52.011206+00:00",
+    "status": "failed",
+    "error": "curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed\r\n",
+    "exit_code": 35
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_nvs/cmd_nvs.h",
+    "attempt": 2,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:57.024112+00:00",
+    "status": "ok",
+    "bytes": 481
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/main/idf_component.yml",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:57.145948+00:00",
+    "status": "ok",
+    "bytes": 277
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/advanced/components/cmd_nvs/cmd_nvs.c",
+    "attempt": 2,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:56.544924+00:00",
+    "status": "ok",
+    "bytes": 17109
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/README.md",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:54.982844+00:00",
+    "status": "failed",
+    "error": "curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed\r\n",
+    "exit_code": 35
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/partitions_example.csv",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:59.339705+00:00",
+    "status": "ok",
+    "bytes": 306
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/README.md",
+    "attempt": 2,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:38:00.008218+00:00",
+    "status": "ok",
+    "bytes": 7207
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/sdkconfig.defaults",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:59.913051+00:00",
+    "status": "ok",
+    "bytes": 683
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/main/console_example_main.c",
+    "attempt": 1,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:37:55.800895+00:00",
+    "status": "failed",
+    "error": "curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed\r\n",
+    "exit_code": 35
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/main/console_example_main.c",
+    "attempt": 2,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:38:11.151306+00:00",
+    "status": "failed",
+    "error": "curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed\r\n",
+    "exit_code": 35
+  },
+  {
+    "url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/main/console_example_main.c",
+    "attempt": 3,
+    "transport": "curl",
+    "started_at": "2026-12-06T07:38:16.180650+00:00",
+    "status": "ok",
+    "bytes": 3967
+  }
+]

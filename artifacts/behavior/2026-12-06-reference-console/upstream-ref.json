@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "ls-remote",
+    "--tags",
+    "https://github.com/espressif/esp-idf.git",
+    "refs/tags/v5.4",
+    "refs/tags/v5.4^{}"
+  ],
+  "stdout": "8e27ea72c6688b79348b123ff40d556cfe16c8c3\trefs/tags/v5.4\n67c1de1eebe095d554d281952fde63c16ee2dca0\trefs/tags/v5.4^{}\n",
+  "stderr": "",
+  "exit_code": 0
+}

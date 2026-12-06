@@ -1,0 +1,41 @@
+[
+  {
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+      "locate"
+    ],
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\reference-installed-smoke",
+    "exit_code": 0,
+    "stdout_sha256": "644ca69e7c983c6be7d096dd6c74400a167d88fd20893aa0078e0707ea157945",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+      "validate",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\behavior\\reference-console\\hardware.json",
+      "--output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\reference-installed-smoke\\validation"
+    ],
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\reference-installed-smoke",
+    "exit_code": 0,
+    "stdout_sha256": "31bf30c00cafb3bcaf5cd3bcc4cf02ad33d825fd1006c00260b2ef208c4614f9",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\scripts\\run_tool.py",
+      "plan",
+      "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign\\runtime\\examples\\behavior\\reference-console\\hardware.json",
+      "--output",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\reference-installed-smoke\\planning"
+    ],
+    "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\reference-installed-smoke",
+    "exit_code": 0,
+    "stdout_sha256": "c70d07aeca63480e8ad29a152decf64139c613d8aa8535979599add69f66689b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

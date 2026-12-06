@@ -1,0 +1,1 @@
+EDA 生成失败：CLI generate: {"code": "EXECUTION_ERROR", "message": "{\"code\":\"TIMEOUT\",\"message\":\"库请求超时（30s）：getProLibSource\"}", "cause": {"name": "Error"}}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "work/reference-delivery-prepare.py"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T07:59:48.768084+00:00",
+  "stdout_sha256": "99f0452a10158bd6a60e7a1120fce7914adc4bc519fc5fafff7acb6d5eb55264",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T07:59:49.147784+00:00"
+}

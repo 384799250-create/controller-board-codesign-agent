@@ -1,0 +1,7 @@
+{
+  "output": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\dist\\controller-board-codesign-reference-v0.4",
+  "archive": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\dist\\controller-board-codesign-reference-v0.4.zip",
+  "file_count": 101,
+  "core_base_commit": "209518fc46a939a93013757c446b33334baddd92",
+  "source_worktree_modified": true
+}

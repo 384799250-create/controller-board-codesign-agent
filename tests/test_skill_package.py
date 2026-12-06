@@ -119,6 +119,19 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(len(plan["parts"]), 13)
         self.assertEqual(len(plan["pulldowns"]), 4)
 
+    def test_reference_source_does_not_force_firmware_output_in_portable_case(self):
+        case = self.bundle / "runtime/examples/behavior/reference-console"
+        self.assertTrue((case / "verify.py").is_file())
+        result = self.run_tool("plan", case / "hardware.json", "--output", "reference-hardware-plan")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads((self.caller / "reference-hardware-plan/plan.json").read_text(encoding="utf-8"))
+        contract = plan["contract"]
+        self.assertIsNone(contract["firmware"])
+        self.assertFalse(contract["workflow"]["generate_firmware"])
+        self.assertEqual(contract["workflow"]["reference_source"], "reference_console")
+        self.assertEqual(contract["workflow"]["reference_modification"], "forbidden")
+        self.assertEqual(len(contract["workflow"]["locked_components"]), 6)
+
 
 if __name__ == "__main__":
     unittest.main()

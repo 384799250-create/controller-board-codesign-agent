@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "outside_checkout": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-06\\controller-board-codesign-handoff\\work\\reference-installed-smoke",
+  "calls": 3,
+  "parts": 13,
+  "firmware": null,
+  "workflow": {
+    "entry": "existing_hardware",
+    "locked_components": [
+      "controller",
+      "output_header",
+      "pulldown_1",
+      "pulldown_2",
+      "pulldown_3",
+      "pulldown_4"
+    ],
+    "generate_firmware": false,
+    "reference_source": "reference_console",
+    "reference_modification": "forbidden"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "failed",
+  "recipe": "esp32s3-external-io-family-v0.2+10k-pulldowns-v0.1",
+  "input_sha256": "cedafb23ca1d75d8df401d94b46748cb07d38b688d39a3bd543159c8dfb08133",
+  "checks": {
+    "spec_consistency": "passed",
+    "part_support": "passed_for_recipe",
+    "library_identity": "not_verified",
+    "runtime_match": "passed",
+    "eda": "not_verified",
+    "schematic_drc": "not_verified",
+    "format": "not_run",
+    "reopen": "not_run",
+    "pcb": "not_run",
+    "firmware_build": "not_run",
+    "hardware_test": "not_run"
+  },
+  "limits": [
+    "原理图接口原型，不是可直接生产的主控板。",
+    "外接稳压电源；没有稳压器、USB口、ESD器件或自动下载电路。",
+    "EN 的 10k/1uF 与 10uF/100nF 供电去耦为参考值，仍需实板时序和供电测试。",
+    "无外部负载、电流驱动或上电默认状态验证；GPIO 不可用于直接驱动大电流负载。",
+    "器件库的引脚电气类型有 Undefined，DRC 不能替代独立引脚与电气规则。",
+    "未生成 PCB 或固件，未执行编译、射频/时序/实板验证。",
+    "输出增加 10k 下拉以偏置复位期间的高阻引脚；完整上下电波形和外部负载仍须实板验证。"
+  ],
+  "cache": {
+    "read": "miss",
+    "write": "not_run",
+    "path": "work\\reference-console-cache\\module-727ed3b63c91db27480cbbdbc6d9172a.json",
+    "live_validation": "miss"
+  },
+  "module_match": {
+    "model": "ESP32-S3-WROOM-1-N16R8",
+    "source": "live_search",
+    "lcsc_id": "C2913202",
+    "device_uuid": "701a1177d7184d1bbf7f86d69d9385c2",
+    "profile_sha256": "2712f79dbb302e6341925f03ebe6ef78c9ab71929efc5a6059aeca5496f4b36e"
+  },
+  "error": "CLI generate: {\"code\": \"EXECUTION_ERROR\", \"message\": \"{\\\"code\\\":\\\"TIMEOUT\\\",\\\"message\\\":\\\"库请求超时（30s）：getProLibSource\\\"}\", \"cause\": {\"name\": \"Error\"}}",
+  "session_cleanup": "passed"
+}

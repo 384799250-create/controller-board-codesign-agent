@@ -1,0 +1,16 @@
+{
+  "source_base_commit": "209518fc46a939a93013757c446b33334baddd92",
+  "input": "Agent-authored bounded case after user approved reference-source/hardware-only validation",
+  "host": "Codex desktop current chat",
+  "model_family": "GPT-6 (session identity)",
+  "exact_model": "not_exposed_in_session",
+  "delegation": "none",
+  "request_sha256": "09dc8947adb25f967112993e65521299247013f796609f167d41dca62dda56d8",
+  "parent_design": "examples\\behavior\\logic-output-4-codesign\\hardware.json",
+  "parent_design_sha256": "500ec9d6cb3a9ee074db9b2d9b52080d47255118ff744ceb213b10de2fe8b479",
+  "upstream_commit": "67c1de1eebe095d554d281952fde63c16ee2dca0",
+  "generate_firmware": false,
+  "reference_modification": "forbidden",
+  "static_profile_only": true,
+  "physical_board_present": false
+}

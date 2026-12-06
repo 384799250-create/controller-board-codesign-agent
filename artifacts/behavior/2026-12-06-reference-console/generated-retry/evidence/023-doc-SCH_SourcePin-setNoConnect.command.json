@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\Embedded\\software\\LCEDA-Pro\\lceda-pro.exe",
+    "doc",
+    "api",
+    "--class-name",
+    "SCH_SourcePin",
+    "--method-name",
+    "setNoConnect"
+  ],
+  "started_at": "2026-12-06T07:48:32.886872+00:00"
+}

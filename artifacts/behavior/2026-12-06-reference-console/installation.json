@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-06T07:58:50.923108+00:00",
+  "previous_version": "0.3",
+  "previous_files": 93,
+  "old_hashes": "passed",
+  "custom_extras": [],
+  "backup": "C:\\Users\\Administrator\\.codex\\backups\\skills\\controller-board-codesign-2026-12-06-before-reference-v04",
+  "new_version": "0.4",
+  "new_files": 100,
+  "installed": "C:\\Users\\Administrator\\.codex\\skills\\controller-board-codesign",
+  "package_archive_sha256": "946d0e3588f92334795c515719d375b81742a0f8ccc4300aed3d3f58c44cc9fb",
+  "new_hashes": "passed",
+  "manifest_copied_last": true,
+  "initial_dispatch_error": "First PowerShell update dispatch rejected before process start due to invalid working directory; no files changed by that dispatch.",
+  "source_structure": "passed",
+  "installed_structure": "passed",
+  "outside_checkout_smoke": "passed",
+  "outside_checkout_calls": 3,
+  "independent_choices_preserved": true,
+  "final_hashes": "passed"
+}

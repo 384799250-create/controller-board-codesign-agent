@@ -58,3 +58,9 @@ Skill 已明确已有硬件、只有产品目标和混合入口，并独立处�
 本机旧0.2清单66项未发现自定义改动，备份至 `C:/Users/Administrator/.codex/backups/skills/controller-board-codesign-2026-12-06-before-firmware-v03` 后更新。新清单93项哈希一致，源/安装结构校验、安装后扩展规划通过。包ZIP SHA256为 `43bad32f0a06682b330de4756fd10ee66876ef5c3afafa1ed8d774bc504c5103`，在本节/开发记录追加前构建，字节身份以清单为准。
 
 案例报告见[真实固件构建验证](verification/2026-12-06-firmware-codesign.md)。源规格仍为v0.2；包版本0.3不等于新数据格式，也不扩大实板/PCB通过状态。
+
+## 包0.4与只读参考案例（2026-12-06）
+
+包0.4增加Basic Console只读参考/仅硬件案例输入、宿主分析、限定复核器与工作流说明。便携包不含28份上游快照或完整EDA证据，离线复核需本仓库证据或完整案例交付；不能以缺少证据的便携包单独声称复验通过。
+
+更新前检查本机0.3清单93项及额外文件，完整备份至 `.codex/backups/skills/controller-board-codesign-2026-12-06-before-reference-v04`。包的实际文件和源码基点由package-manifest.json记录；打包后阶段收尾证据另存，不改写历史包。安装、结构校验、仓库外validate/plan及哈希核对见 `artifacts/behavior/2026-12-06-reference-console/installation.json`。具体案例范围见[只读参考验证报告](verification/2026-12-06-reference-console.md)。

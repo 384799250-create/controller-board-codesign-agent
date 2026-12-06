@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "examples/behavior/reference-console/verify.py",
+    "--evidence",
+    "artifacts/behavior/2026-12-06-reference-console"
+  ],
+  "cwd": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent",
+  "started_at": "2026-12-06T08:02:15.123820+00:00",
+  "stdout_sha256": "b0f9dada3ab5ec42c1e55bf2d5fed4af602c2f8da2632ef79d0d8b014be4e995",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "ended_at": "2026-12-06T08:02:15.282685+00:00"
+}

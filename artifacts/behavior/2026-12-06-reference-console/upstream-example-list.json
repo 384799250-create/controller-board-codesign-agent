@@ -1,0 +1,130 @@
+[
+  {
+    "name": "CMakeLists.txt",
+    "path": "examples/system/console/basic/CMakeLists.txt",
+    "sha": "5247b367e92e4468719ff8e30d84dd9e6ffc253b",
+    "size": 232,
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/CMakeLists.txt?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "html_url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/CMakeLists.txt",
+    "git_url": "https://api.github.com/repos/espressif/esp-idf/git/blobs/5247b367e92e4468719ff8e30d84dd9e6ffc253b",
+    "download_url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/CMakeLists.txt",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/CMakeLists.txt?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+      "git": "https://api.github.com/repos/espressif/esp-idf/git/blobs/5247b367e92e4468719ff8e30d84dd9e6ffc253b",
+      "html": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/CMakeLists.txt"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "examples/system/console/basic/README.md",
+    "sha": "42387e5c625e88715c882c0649d0684fd525991a",
+    "size": 7207,
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/README.md?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "html_url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/README.md",
+    "git_url": "https://api.github.com/repos/espressif/esp-idf/git/blobs/42387e5c625e88715c882c0649d0684fd525991a",
+    "download_url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/README.md?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+      "git": "https://api.github.com/repos/espressif/esp-idf/git/blobs/42387e5c625e88715c882c0649d0684fd525991a",
+      "html": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/README.md"
+    }
+  },
+  {
+    "name": "main",
+    "path": "examples/system/console/basic/main",
+    "sha": "0f54d3991f8389f4b093323e7df3d778bfbd1bca",
+    "size": 0,
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/main?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "html_url": "https://github.com/espressif/esp-idf/tree/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/main",
+    "git_url": "https://api.github.com/repos/espressif/esp-idf/git/trees/0f54d3991f8389f4b093323e7df3d778bfbd1bca",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/main?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+      "git": "https://api.github.com/repos/espressif/esp-idf/git/trees/0f54d3991f8389f4b093323e7df3d778bfbd1bca",
+      "html": "https://github.com/espressif/esp-idf/tree/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/main"
+    }
+  },
+  {
+    "name": "partitions_example.csv",
+    "path": "examples/system/console/basic/partitions_example.csv",
+    "sha": "1c79321a107c1e9bd23227c5db1878d0ad0d62ae",
+    "size": 306,
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/partitions_example.csv?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "html_url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/partitions_example.csv",
+    "git_url": "https://api.github.com/repos/espressif/esp-idf/git/blobs/1c79321a107c1e9bd23227c5db1878d0ad0d62ae",
+    "download_url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/partitions_example.csv",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/partitions_example.csv?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+      "git": "https://api.github.com/repos/espressif/esp-idf/git/blobs/1c79321a107c1e9bd23227c5db1878d0ad0d62ae",
+      "html": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/partitions_example.csv"
+    }
+  },
+  {
+    "name": "pytest_console_basic.py",
+    "path": "examples/system/console/basic/pytest_console_basic.py",
+    "sha": "5e1c575a28ec800bd65319e1a057ed1f3d080cd7",
+    "size": 512,
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/pytest_console_basic.py?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "html_url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/pytest_console_basic.py",
+    "git_url": "https://api.github.com/repos/espressif/esp-idf/git/blobs/5e1c575a28ec800bd65319e1a057ed1f3d080cd7",
+    "download_url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/pytest_console_basic.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/pytest_console_basic.py?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+      "git": "https://api.github.com/repos/espressif/esp-idf/git/blobs/5e1c575a28ec800bd65319e1a057ed1f3d080cd7",
+      "html": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/pytest_console_basic.py"
+    }
+  },
+  {
+    "name": "sdkconfig.ci.history",
+    "path": "examples/system/console/basic/sdkconfig.ci.history",
+    "sha": "c91aa2c2b5bd71e8a2cc13363ac62a52907c6e8a",
+    "size": 31,
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/sdkconfig.ci.history?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "html_url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/sdkconfig.ci.history",
+    "git_url": "https://api.github.com/repos/espressif/esp-idf/git/blobs/c91aa2c2b5bd71e8a2cc13363ac62a52907c6e8a",
+    "download_url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/sdkconfig.ci.history",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/sdkconfig.ci.history?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+      "git": "https://api.github.com/repos/espressif/esp-idf/git/blobs/c91aa2c2b5bd71e8a2cc13363ac62a52907c6e8a",
+      "html": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/sdkconfig.ci.history"
+    }
+  },
+  {
+    "name": "sdkconfig.ci.nohistory",
+    "path": "examples/system/console/basic/sdkconfig.ci.nohistory",
+    "sha": "c529016fb171f9741e6753764616b8b72aeed6d3",
+    "size": 31,
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/sdkconfig.ci.nohistory?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "html_url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/sdkconfig.ci.nohistory",
+    "git_url": "https://api.github.com/repos/espressif/esp-idf/git/blobs/c529016fb171f9741e6753764616b8b72aeed6d3",
+    "download_url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/sdkconfig.ci.nohistory",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/sdkconfig.ci.nohistory?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+      "git": "https://api.github.com/repos/espressif/esp-idf/git/blobs/c529016fb171f9741e6753764616b8b72aeed6d3",
+      "html": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/sdkconfig.ci.nohistory"
+    }
+  },
+  {
+    "name": "sdkconfig.defaults",
+    "path": "examples/system/console/basic/sdkconfig.defaults",
+    "sha": "e4dfabc50b2dd843a95857755d950bb7476e2da4",
+    "size": 683,
+    "url": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/sdkconfig.defaults?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+    "html_url": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/sdkconfig.defaults",
+    "git_url": "https://api.github.com/repos/espressif/esp-idf/git/blobs/e4dfabc50b2dd843a95857755d950bb7476e2da4",
+    "download_url": "https://raw.githubusercontent.com/espressif/esp-idf/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/sdkconfig.defaults",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/espressif/esp-idf/contents/examples/system/console/basic/sdkconfig.defaults?ref=67c1de1eebe095d554d281952fde63c16ee2dca0",
+      "git": "https://api.github.com/repos/espressif/esp-idf/git/blobs/e4dfabc50b2dd843a95857755d950bb7476e2da4",
+      "html": "https://github.com/espressif/esp-idf/blob/67c1de1eebe095d554d281952fde63c16ee2dca0/examples/system/console/basic/sdkconfig.defaults"
+    }
+  }
+]
