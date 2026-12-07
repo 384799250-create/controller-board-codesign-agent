@@ -43,16 +43,17 @@ def package(output, archive=None):
     output.mkdir(parents=True)
     copy_tree(ROOT / "skills/controller-board-codesign", output, {".md", ".yaml", ".py"})
     runtime = output / "runtime"
-    copy_tree(ROOT / "codesign_agent", runtime / "codesign_agent", {".py", ".json", ".js"})
+    copy_tree(ROOT / "codesign_agent", runtime / "codesign_agent", {".py", ".json", ".js", ".html", ".css"})
     (runtime / "docs").mkdir(parents=True)
-    for name in ("specification.md", "module-selection.md", "runtime-matching.md", "schematic-generation.md", "changes.md", "pcb-delivery.md", "production-review.md", "simulation.md", "pcb-testing.md"):
+    for name in ("specification.md", "module-selection.md", "runtime-matching.md", "schematic-generation.md", "changes.md", "pcb-delivery.md", "production-review.md", "simulation.md", "pcb-testing.md", "workflow-web.md", "hardware-delivery.md"):
         shutil.copyfile(ROOT / "docs" / name, runtime / "docs" / name)
     copy_tree(ROOT / "docs/verification", runtime / "docs/verification", {".md"})
     copy_tree(ROOT / "examples", runtime / "examples", {".md", ".json", ".py", ".c", ".h", ".ini", ".defaults", ".csv", ".txt", ".projbuild", ".patch", ".gitignore", ".js", ".cjs", ".wasm", ".toml"})
     # Only this deliberately bounded runnable acceptance example carries target
     # binaries and the complete native JLCEDA project; not arbitrary build caches.
     for case in (Path("examples/behavior/mixed-controller/simulation/ready"),
-                 Path("examples/behavior/mixed-controller/pcb-test/ready")):
+                 Path("examples/behavior/mixed-controller/pcb-test/ready"),
+                 Path("examples/workflow-project/ready")):
         copy_tree(ROOT / case, runtime / case, {".bin", ".elf", ".eprj3", ".esch2", ".ecfg", ".epcb2", ".epan2", ".enet", ".tsv", ".zip", ".svg", ".png"})
     repair = runtime / "tools/cli-probe/normalize-pcb-config.py"
     repair.parent.mkdir(parents=True, exist_ok=True)
@@ -62,7 +63,7 @@ def package(output, archive=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / case["report"], target)
     files = {p.relative_to(output).as_posix(): sha256(p) for p in sorted(output.rglob("*")) if p.is_file()}
-    manifest = {"skill": "controller-board-codesign", "package_version": "0.10",
+    manifest = {"skill": "controller-board-codesign", "package_version": "0.11",
                 "core_base_commit": base_commit, "source_worktree_modified": dirty,
                 "identity_note": "Base commit identifies source history; file hashes identify actual packaged bytes, including uncommitted changes. Manifest excludes itself.",
                 "historical_evidence": "Only referenced generation reports bundled; full historical projects and logs remain in repository.",

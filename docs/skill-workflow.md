@@ -97,3 +97,8 @@ Skill 已明确已有硬件、只有产品目标和混合入口，并独立处�
 新增pcb-test、simulation 0.2、pcb-testing文档及`mixed-controller/pcb-test/ready`。便携包受限纳入本例原生工程、CAM ZIP、真实焊盘/铜层SVG/PNG、对应BIN/ELF和新Agent证据，排除SDK/CLI/token。`simulation check`预期1（用户pending/C1～C3未覆盖）；`pcb-test .../project/board-test/pcb-test-manifest.json --output <新目录>`需shapely，可在仓库外实际重算，预期0只表示有限PCB连接检查通过。完整整板电气/物理仿真没有实现，工厂/实板仍待办。
 
 本轮测试对象已改为嘉立创生成的PCB，保留原生BOM/准确C编号、PCB/制造审核主链和跨主控/固件独立选项。源包0.10与本机安装0.7/227项分别报告；没有隐式升级安装。旧0.9工程/观察保留历史范围，新证据另存。见[报告](verification/2026-12-07-target-pcb.md)。
+
+
+## 包0.11与硬件组合/网页流程
+
+纳入workflow项目记录/HTTP服务、HTML/CSS/JS与真实记录种子、硬件组合和网页文档。包外可重建真实案例流程和检查证据，无模型服务/SDK安装依赖。网页选择与修改是宿主工作入口，现有ESP32模组EDA路径不因三种组合字段而变成通用裸芯片生成器。安装Skill仍0.7/227项，未隐式升级，旧0.10及更早包保持原样。

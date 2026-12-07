@@ -1,0 +1,8 @@
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/acceptance.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/architecture.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/devlog.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/scope.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/skill-workflow.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'skills/controller-board-codesign/references/tooling.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'skills/controller-board-codesign/references/workflow.md', LF will be replaced by CRLF the next time Git touches it

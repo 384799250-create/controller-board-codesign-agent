@@ -1,0 +1,74 @@
+{
+  "base_commit": "bc87771ae00915a7f197b69ffb5e5df7ba590599",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "codesign_agent/web/workflow.js"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:/Users/Administrator/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+        "skills/controller-board-codesign"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "python_tests": {
+    "count": 245,
+    "exit_code": 0,
+    "log": "python-regression.txt"
+  },
+  "javascript_tests": {
+    "count": 13,
+    "exit_code": 0,
+    "log": "js-regression.txt"
+  },
+  "ui_detector": {
+    "findings": [],
+    "exit_code": 0
+  },
+  "browser": {
+    "actual_interface_actions": [
+      "stage inspection",
+      "pin change preview",
+      "save v2",
+      "history v1 readonly",
+      "mobile stage jump"
+    ],
+    "desktop": [
+      1440,
+      1080
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "mobile_document_scroll_width": 390,
+    "mobile_viewport_width": 390,
+    "errors_and_warnings": [],
+    "not_user_feedback": true,
+    "source_project_unchanged": true
+  },
+  "installed_skill": {
+    "version": "0.7",
+    "manifest_files": 227,
+    "hashes_valid": true,
+    "upgraded": false
+  },
+  "physical": "not_run",
+  "user": "pending",
+  "factory": "open"
+}

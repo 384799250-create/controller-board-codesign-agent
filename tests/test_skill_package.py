@@ -203,7 +203,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.10')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.11')
 
     def test_wokwi_ready_project_keeps_native_jlc_files_and_pending_user(self):
         ready=self.bundle/'runtime/examples/behavior/mixed-controller/simulation/ready'
@@ -240,6 +240,23 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(report['native_consistency']['physical_pads'],79)
         self.assertEqual(report['cam_connectivity']['nets'],10)
         self.assertEqual(report['whole_board_simulation'],'not_available_in_wokwi')
+
+    def test_workflow_assets_and_records_are_portable_without_model_service(self):
+        ready=self.bundle/'runtime/examples/workflow-project/ready'
+        for name in ('workflow.html','workflow.css','workflow.js'):
+            self.assertTrue((self.bundle/'runtime/codesign_agent/web'/name).is_file(),name)
+        self.assertTrue((self.bundle/'runtime/docs/hardware-delivery.md').is_file())
+        result=self.run_tool('workflow','check',ready)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        report=json.loads(result.stdout)
+        self.assertEqual(report['stages']['user_test'],'awaiting_user')
+        self.assertEqual(report['stages']['manufacturing'],'blocked')
+        self.assertEqual(report['stages']['physical'],'pending')
+        # The source recipe also rebuilds the real-record workflow outside the
+        # checkout, using packaged sources rather than old absolute repo paths.
+        result=subprocess.run([sys.executable,str(ready.parent/'prepare_mixed.py'),'--output',str(self.caller/'new-workflow')],
+                              cwd=self.caller,env=self.env,capture_output=True,encoding='utf-8')
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 
 
 if __name__ == "__main__":

@@ -71,3 +71,8 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 本例真实PCB 13器件/10网、58过孔/12排针孔、两层DRC完整通过、格式0错误/0警告/1跨文档info，保存重开与制造导出/独立几何检查已执行。参考源码12文件保持不变；新固件8MiB/QIO运行配置、80MHz Octal PSRAM已构建，ROM头DIO与运行QIO须分别记录。
 
 样例含import/layout/route-start/route-status/silkscreen/designators/readback/export.js；参数按当前工程和官方API核实，不能对已有板重复create。没有通用PCB generate子命令。4.1.126已知稀疏配置修复工具随包在runtime/tools/cli-probe/normalize-pcb-config.py，只处理关闭副本，使用显式版本与preference来源，保留前后字节与审计。制造原始包的via-only钻孔是合并PTH文件子集，交付fabrication.zip仅保留合并文件，BOM/坐标原UTF-16另提供UTF-8。physical-test.md是待执行表，所有实板项not_run。
+
+
+## 项目工作流与网页
+
+读取`runtime/docs/hardware-delivery.md`和`runtime/docs/workflow-web.md`。`workflow prepare <宿主清单> --output <新目录>`；`workflow check <项目目录>`核对；`workflow record <项目目录> --observation <实际结果>`导入证据；`workflow serve <项目目录> --port 8765`运行可选本地界面。种子`runtime/examples/workflow-project/ready`先复制到用户项目，保留历史。页面没有EDA/命令执行器，保存的是待宿主实施的修改请求。接口只在回环地址，项目修改不发布到云端；不覆盖本机旧Skill安装。

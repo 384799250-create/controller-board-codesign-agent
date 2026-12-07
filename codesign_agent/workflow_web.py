@@ -1,0 +1,81 @@
+"""Optional loopback-only workflow UI; no model service or tool execution."""
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import mimetypes
+from pathlib import Path
+import secrets
+from urllib.parse import urlsplit, parse_qs
+
+from .workflow import Store, preview
+
+
+def server(project,port=8765):
+    store=Store(project); store.load()
+    assets=Path(__file__).parent/'web'; token=secrets.token_urlsafe(32)
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self,*args): pass
+
+        def respond(self,body,kind='application/json; charset=utf-8',status=200):
+            if isinstance(body,(dict,list)): body=json.dumps(body,ensure_ascii=False).encode('utf-8')
+            if isinstance(body,str):body=body.encode('utf-8')
+            self.send_response(status)
+            self.send_header('Content-Type',kind); self.send_header('Content-Length',str(len(body)))
+            self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff')
+            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'")
+            self.end_headers(); self.wfile.write(body)
+
+        def host_ok(self):
+            return self.headers.get('Host')==f'127.0.0.1:{self.server.server_port}'
+
+        def do_GET(self):
+            if not self.host_ok(): return self.respond({'error':'Use the local 127.0.0.1 address'},status=403)
+            route=urlsplit(self.path)
+            try:
+                if route.path=='/api/state':
+                    revision=parse_qs(route.query).get('revision',[None])[0]
+                    return self.respond(store.view(int(revision) if revision else None))
+                if route.path=='/':
+                    return self.respond((assets/'workflow.html').read_text(encoding='utf-8').replace('__CSRF__',token),'text/html; charset=utf-8')
+                if route.path in ('/workflow.css','/workflow.js'):
+                    path=assets/route.path[1:]
+                    return self.respond(path.read_bytes(),'text/css; charset=utf-8' if path.suffix=='.css' else 'text/javascript; charset=utf-8')
+                if route.path.startswith('/artifact/'):
+                    _,_,revision,stage,index=route.path.split('/')
+                    state=store.load(int(revision)); row=next(r for r in state['stages'] if r['id']==stage)
+                    proof=row['evidence'][int(index)];path=store.root/proof['path']
+                    # Never execute imported HTML/SVG/JS under this app's origin.
+                    kind='image/png' if path.suffix=='.png' else 'text/plain; charset=utf-8' if path.suffix in ('.json','.md','.txt','.enet') else 'application/octet-stream'
+                    return self.respond(path.read_bytes(),kind)
+                self.respond({'error':'Not found'},status=404)
+            except (ValueError,KeyError,TypeError,OSError,IndexError,StopIteration) as error:
+                self.respond({'error':str(error)},status=400)
+
+        def do_POST(self):
+            origin=f'http://127.0.0.1:{self.server.server_port}'
+            if not self.host_ok() or self.headers.get('Origin')!=origin or self.headers.get('X-Workflow-Token')!=token:
+                return self.respond({'error':'Invalid local request origin/token'},status=403)
+            try:
+                length=int(self.headers.get('Content-Length','0'))
+                if not 0<length<=32000: return self.respond({'error':'Request must be 1..32000 bytes'},status=413)
+                from .__main__ import _object
+                data=json.loads(self.rfile.read(length).decode('utf-8'),object_pairs_hook=_object)
+                if self.path=='/api/preview':
+                    _,affected=preview(store.load(),data)
+                    return self.respond({'affected':affected})
+                if self.path=='/api/change':
+                    result=store.change(data)
+                    return self.respond({'revision':result['revision'],'event':result['event']})
+                self.respond({'error':'Not found'},status=404)
+            except (ValueError,KeyError,TypeError,OSError,IndexError) as error:
+                self.respond({'error':str(error)},status=409 if 'Revision conflict' in str(error) else 400)
+
+    return ThreadingHTTPServer(('127.0.0.1',port),Handler)
+
+
+def serve(project,port=8765):
+    httpd=server(project,port)
+    print(json.dumps({'status':'workflow_serving','url':f'http://127.0.0.1:{httpd.server_port}','project':str(Path(project).resolve())}),flush=True)
+    try: httpd.serve_forever()
+    except KeyboardInterrupt: pass
+    finally: httpd.server_close()

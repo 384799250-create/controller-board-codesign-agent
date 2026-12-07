@@ -120,8 +120,36 @@ def main(argv=None):
     pcb_tester.add_argument("--output", type=Path, required=True)
     for command in (checker, planner, generator):
         command.add_argument("--baseline", type=Path, help="先比较实际基线并阻断锁定冲突，再执行本命令")
+    flow = commands.add_parser('workflow', help='硬件组合、工程阶段/产物/版本及可选本地网页流程图')
+    actions = flow.add_subparsers(dest='workflow_action', required=True)
+    for action in ('prepare', 'check', 'record', 'serve'):
+        command = actions.add_parser(action)
+        command.add_argument('spec', type=Path, help='prepare用宿主清单，其余用工作流目录')
+        if action == 'prepare': command.add_argument('--output', type=Path, required=True)
+        if action == 'record': command.add_argument('--observation', type=Path, required=True)
+        if action == 'serve': command.add_argument('--port', type=int, default=8765)
     args = parser.parse_args(argv)
     try:
+        if args.command == 'workflow':
+            from .workflow import Store, prepare
+            if args.workflow_action == 'serve':
+                from .workflow_web import serve
+                serve(args.spec, args.port)
+                return 0
+            if args.workflow_action == 'prepare':
+                data, _ = read_spec(args.spec)
+                result = prepare(data, args.spec.resolve().parent, args.output)
+            elif args.workflow_action == 'record':
+                observation, _ = read_spec(args.observation)
+                state = Store(args.spec).record(observation, args.observation.resolve().parent)
+                result = {'status':'host_record_saved', 'revision':state['revision']}
+            else:
+                state=Store(args.spec).load()
+                result={'status':'workflow_records_valid', 'revision':state['revision'],
+                        'stages':{s['id']:s['status'] for s in state['stages']},
+                        'note':'记录一致性不等于工程/用户/工厂/实板通过'}
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
         data, digest = read_spec(args.spec)
         if args.command == "pcb-test":
             from .pcb_test import run

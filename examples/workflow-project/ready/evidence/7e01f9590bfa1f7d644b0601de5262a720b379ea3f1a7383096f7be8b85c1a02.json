@@ -1,0 +1,12 @@
+{
+  "method": "byte-preserving merge, gaps 0xff",
+  "offsets": {
+    "bootloader.bin": 0,
+    "partitions.bin": 32768,
+    "firmware.bin": 65536
+  },
+  "flash_bytes": 8388608,
+  "rom_header": "DIO 80MHz (unaltered)",
+  "runtime": "QIO 80MHz; octal 8MiB PSRAM",
+  "source_app_sha256": "b62cef47e0484ab28136852316df3a42278f5dc0413e168391083406335d13df"
+}
