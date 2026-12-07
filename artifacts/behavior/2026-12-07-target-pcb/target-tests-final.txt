@@ -1,0 +1,32 @@
+test_actual_native_board_not_development_board (test_target_pcb.NativeTargetPCBTests.test_actual_native_board_not_development_board) ... ok
+test_failed_drc_not_hidden_by_passed_label (test_target_pcb.NativeTargetPCBTests.test_failed_drc_not_hidden_by_passed_label) ... ok
+test_native_changed_route_network_rejected (test_target_pcb.NativeTargetPCBTests.test_native_changed_route_network_rejected) ... ok
+test_native_changed_route_width_rejected (test_target_pcb.NativeTargetPCBTests.test_native_changed_route_width_rejected) ... ok
+test_native_changed_via_rejected (test_target_pcb.NativeTargetPCBTests.test_native_changed_via_rejected) ... ok
+test_native_component_device_replaced_rejected (test_target_pcb.NativeTargetPCBTests.test_native_component_device_replaced_rejected) ... ok
+test_native_component_moved_with_stale_exports_rejected (test_target_pcb.NativeTargetPCBTests.test_native_component_moved_with_stale_exports_rejected) ... ok
+test_native_copper_pour_changed_rejected (test_target_pcb.NativeTargetPCBTests.test_native_copper_pour_changed_rejected) ... ok
+test_native_deleted_route_rejected (test_target_pcb.NativeTargetPCBTests.test_native_deleted_route_rejected) ... ok
+test_native_footprint_hole_changed_rejected (test_target_pcb.NativeTargetPCBTests.test_native_footprint_hole_changed_rejected) ... ok
+test_native_outline_changed_rejected (test_target_pcb.NativeTargetPCBTests.test_native_outline_changed_rejected) ... ok
+test_old_reopened_readback_cannot_be_used_for_newer_native_routes (test_target_pcb.NativeTargetPCBTests.test_old_reopened_readback_cannot_be_used_for_newer_native_routes) ... ok
+test_passive_calculation_uses_actual_pcb_values_and_topology (test_target_pcb.NativeTargetPCBTests.test_passive_calculation_uses_actual_pcb_values_and_topology) ... ok
+test_physical_footprint_pad_moved_rejected (test_target_pcb.NativeTargetPCBTests.test_physical_footprint_pad_moved_rejected) ... ok
+test_wrong_en_capacitor_network_rejected (test_target_pcb.NativeTargetPCBTests.test_wrong_en_capacitor_network_rejected) ... ok
+test_wrong_pcb_pad_net_rejected (test_target_pcb.NativeTargetPCBTests.test_wrong_pcb_pad_net_rejected) ... ok
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+  result = func(*args, **kwargs)
+test_actual_copper_bridge_detects_short_even_with_refreshed_archive_hash (test_target_pcb.TargetBundleTests.test_actual_copper_bridge_detects_short_even_with_refreshed_archive_hash) ... ok
+test_actual_pcb_resistor_cannot_be_dropped_from_simulator (test_target_pcb.TargetBundleTests.test_actual_pcb_resistor_cannot_be_dropped_from_simulator) ... ok
+test_blank_pcb_pin_name_needs_actual_schematic_alias_reference (test_target_pcb.TargetBundleTests.test_blank_pcb_pin_name_needs_actual_schematic_alias_reference) ... ok
+test_declared_gpio_cannot_disagree_with_physical_pad_alias (test_target_pcb.TargetBundleTests.test_declared_gpio_cannot_disagree_with_physical_pad_alias) ... ok
+test_pcb_connector_map_cannot_short_outputs (test_target_pcb.TargetBundleTests.test_pcb_connector_map_cannot_short_outputs) ... ok
+test_pcb_resistor_wrong_value_rejected_after_hash_refresh (test_target_pcb.TargetBundleTests.test_pcb_resistor_wrong_value_rejected_after_hash_refresh) ... ok
+test_removed_actual_copper_fails_cam_even_if_file_hash_is_updated (test_target_pcb.TargetBundleTests.test_removed_actual_copper_fails_cam_even_if_file_hash_is_updated) ... ok
+test_report_from_different_board_cannot_be_rebound (test_target_pcb.TargetBundleTests.test_report_from_different_board_cannot_be_rebound) ... ok
+test_target_pcb_bindings_do_not_inherit_legacy_runtime_or_user_pass (test_target_pcb.TargetBundleTests.test_target_pcb_bindings_do_not_inherit_legacy_runtime_or_user_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 24.223s
+
+OK

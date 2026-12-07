@@ -57,3 +57,12 @@ ERC/DRC、编译和实板测试相互不能替代。没有执行的检查标记�
 本环节服务于嘉立创 EDA 原生工程和比赛交付，不替代其原理图/PCB/制造主链。`mixed-controller` 已增加 UART 测试仪器的 C→WASM 实际编译、独立正负向测试、工程连接配置和三组操作场景；Wokwi CLI 版本 0.29.1 的离线图检查通过（保留一条开发板类型 info）。CLI 云端实际运行缺用户自己的 `WOKWI_CLI_TOKEN`，保持not_run；另已通过未保存网页工程真实运行8/8 UART/GPIO向量、逐路手动操作/查询/清零及单独5000ms超时。网页工程未公开保存/分享。网页重新编译同源C模型，服务端WASM字节未捕获，不宣称与本地WASM逐字节相同。自定义模型明确为测试仪器，不冒充传感器/负载。
 
 仿真候选绑定完整 JLCEDA eprj3及sch/pcb/panel子文件、原生网表/准确 C 编号、对应 N8R8 固件 BIN/ELF、设计和构建哈希、`diagram.json`、`wokwi.toml`、WASM 与模型契约。完整13位号覆盖表把四个10k下拉及电源/EN/BOOT/去耦/辅助接插件明确标为 `uncovered`；Agent 自测和用户验收独立，用户未反馈保持 `pending`。见 `examples/behavior/mixed-controller/simulation`、[工作流](../skills/controller-board-codesign/references/simulation.md)及[实际报告](verification/2026-12-06-wokwi.md)。
+
+
+## 目标PCB测试验收（2026-12-07）
+
+用户明确被测对象为嘉立创EDA生成的PCB。验收先绑定实际原生PCB/物料/物理焊盘/铜连接及固件版本，再分项记账。换板图、只跑开发板代码或补哈希不能证明板级电气行为。旧simulation 0.1即使Agent/用户记录齐全，也只作为固件接口记录，不允许据其宣布PCB定稿。
+
+本轮[实际报告](verification/2026-12-07-target-pcb.md)：本例原生PCB/回读/网表一致性、独立实际CAM连接重算、理想无源计算、PCB派生测试台8/8与手动四路/独立超时已执行。schema0.2验证物理端点与MCU脚别名、同网/异网关系及10k电阻；真实铜桥/断线等负向检查覆盖。旧8/8记录没有继承。
+
+整板物理仿真未完成；C1～C3瞬态、电源/EN/BOOT/负载/RF/热/实板及D01～D04工厂审核继续待办。Agent passed、用户pending分别保留，定稿标志false。既有8组DRC是原文件对应历史证据重核，不宣称本轮新跑EDA DRC或制造批准。测试软件通过不代表用户验收或可生产。

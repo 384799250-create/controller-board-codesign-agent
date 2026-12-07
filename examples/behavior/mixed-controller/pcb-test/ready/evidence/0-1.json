@@ -1,0 +1,68 @@
+{
+  "recorded_at": "2026-12-07T23:02:30.702429+08:00",
+  "actor": "agent",
+  "source_kind": "actual_browser_execution_and_postrun_byte_comparison",
+  "browser": "Edge",
+  "url": "https://wokwi.com/projects/new/esp32-s3",
+  "saved_or_published": false,
+  "source_snapshot": "work/pcb-target-session-03/project",
+  "final_snapshot": "work/pcb-target-final-session-01/project",
+  "files": [
+    {
+      "name": "diagram.json",
+      "final_snapshot_sha256": "b50b9a296dd564c85fe97bbe00a59b9e7f4782a000dcb680894db33c653711cb",
+      "equal": true,
+      "source_snapshot_sha256": "b50b9a296dd564c85fe97bbe00a59b9e7f4782a000dcb680894db33c653711cb",
+      "browser_use": "uploaded and executed"
+    },
+    {
+      "name": "firmware-merged.bin",
+      "final_snapshot_sha256": "9e91f7e89011c69a7b83dfca6913411b7b34728560d1a3e5caf35e8f39155ea9",
+      "equal": true,
+      "source_snapshot_sha256": "9e91f7e89011c69a7b83dfca6913411b7b34728560d1a3e5caf35e8f39155ea9",
+      "browser_use": "uploaded and executed"
+    },
+    {
+      "name": "firmware.elf",
+      "final_snapshot_sha256": "eaedfb56c7ca2557e1af1984be3ad527d1e87f1b6525c162780612629f3e461a",
+      "equal": true,
+      "source_snapshot_sha256": "eaedfb56c7ca2557e1af1984be3ad527d1e87f1b6525c162780612629f3e461a",
+      "browser_use": "local comparison only, not uploaded"
+    },
+    {
+      "name": "uart-fixture.chip.c",
+      "final_snapshot_sha256": "03ea8e44772c537462192a2223dc0defc3f96f5d3e8b45b5fd70b46e5fdfe02f",
+      "equal": true,
+      "source_snapshot_sha256": "03ea8e44772c537462192a2223dc0defc3f96f5d3e8b45b5fd70b46e5fdfe02f",
+      "browser_use": "uploaded and executed"
+    },
+    {
+      "name": "uart-fixture.chip.json",
+      "final_snapshot_sha256": "f32d28b425af712ef884ed5110897597a482d0fcdca98341433a35623c6e5b88",
+      "equal": true,
+      "source_snapshot_sha256": "f32d28b425af712ef884ed5110897597a482d0fcdca98341433a35623c6e5b88",
+      "browser_use": "uploaded and executed"
+    },
+    {
+      "name": "uart-fixture.chip.wasm",
+      "final_snapshot_sha256": "2e0f10ff096f7a851f7e7c958d478a3fa6218f0bc0f5ba960867a0453a2ab05d",
+      "equal": true,
+      "source_snapshot_sha256": "2e0f10ff096f7a851f7e7c958d478a3fa6218f0bc0f5ba960867a0453a2ab05d",
+      "browser_use": "local comparison only, not uploaded"
+    }
+  ],
+  "note": "New target-PCB-derived diagram, chip C/definition and merged BIN actually uploaded/executed. Final runtime inputs are byte-identical before associating this execution with final metadata and PCB report. Local WASM is independently tested, not uploaded; webpage recompiles C and server WASM bytes were not captured. No old 0.9 observation inherited.",
+  "results": {
+    "vectors": "8/8",
+    "manual": "0000 -> 1000 -> 1100 -> 1110 -> 1111 / STATE 1111",
+    "timeout": "TIMEOUT 0000 then GET / STATE 0000",
+    "target_pcb": "actual native/CAM checks and static view inspected",
+    "user": "pending",
+    "whole_board_physical_simulation": "not_performed"
+  },
+  "limits": [
+    "MCU carrier USB/regulator are not target-PCB components.",
+    "C1-C3 transients, physical rail, EN/BOOT, load, RF, thermal and manufacturing not accepted.",
+    "CLI cloud not run: WOKWI_CLI_TOKEN unavailable. No purchase."
+  ]
+}

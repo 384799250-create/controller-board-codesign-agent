@@ -1,0 +1,14 @@
+{
+  ".gitignore": "865fbba6d52f07266076e3e38e9a7dccb661863e776debdfd5006a44017ca7d0",
+  "CMakeLists.txt": "b4b9c8d9598e0f0ffb0aafd5cc294b8c4b07a0d128ee74216f69c35d871e059b",
+  "partitions.csv": "71a3cb900540499c102c022634fd4458ae7fdc8a873f9f1ad87c8b53818fa224",
+  "platformio.ini": "0fe19b8d773ebe8773c3f705028bc90568936423e0b6a3d1b816fc92729180f1",
+  "sdkconfig.defaults": "ac8ee4510d5df3b622e1dda5bcc5213c7f8d7527e40d7a36f9b35bf1eab4cdff",
+  "boards/codesign_n8r8.json": "096471643c4dab6d9afffdbf493fe7fbc570f181462c80c5399527e98783826e",
+  "src/board_config.h": "c0f7bcc24660f6f73acc816a559cf90c28b859d7b43ffc810af7ca7481961f3c",
+  "src/CMakeLists.txt": "8694473ecdc6a33458558387c3dfe9fe7fb5889c6be744d8fd301ef1b20859f8",
+  "src/logic_control.c": "e684b77e5a8d2a5ccb42e761c255b858876e1d1e6156e4878ef41bdd53fc87b1",
+  "src/logic_control.h": "bd9273c8dfa80cbcb1e3eb634eb37a862882dc671c1a801e0d63b9b5fb8ec02f",
+  "src/main.c": "c0df9373651b6a0fd190f010e18a3ac9c0375f55af1f233a3408ea39d29581a8",
+  "tests/test_logic.c": "b27366d5251e1988fedeeb1f707298fd1ee1f735b4c59fa0705d14bd96bb399e"
+}

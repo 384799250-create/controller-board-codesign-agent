@@ -1,0 +1,31 @@
+{
+  "pcb_test_version": "0.1",
+  "profile": "mixed-controller-4.1.126",
+  "files": [
+    {
+      "role": "pcb_native",
+      "path": "../hardware/jlc-project/pcb/PCB2.epcb2",
+      "sha256": "2f4adc7a674a94bd20fefbdf79c7f7b05f3ab72ed4c71451a4c1a0ea95cad7f2"
+    },
+    {
+      "role": "pcb_readback",
+      "path": "../board-test/final-readback.json",
+      "sha256": "e16e41115344023b03a5c5e994abb472c6e1656dccd7ba4ba48121c28e0206d8"
+    },
+    {
+      "role": "pcb_netlist",
+      "path": "../netlist.enet",
+      "sha256": "677626a5b585211b45dd495c91fc8df2a57b8b9acfd3ed082e37f9a986cb27eb"
+    },
+    {
+      "role": "fabrication",
+      "path": "../board-test/fabrication.zip",
+      "sha256": "d03260ce6c8e5278da7c937b33f55f6f663fc2f841a8fb31da8aef517ae48be0"
+    },
+    {
+      "role": "gerber",
+      "path": "../board-test/gerber.zip",
+      "sha256": "2e6af47a1107744ef1eee8830a660ed7e27f86719464414cd5d00cfc714d3651"
+    }
+  ]
+}

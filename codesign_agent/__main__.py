@@ -115,11 +115,22 @@ def main(argv=None):
         command.add_argument("--output", type=Path, required=True)
         if action == "observe":
             command.add_argument("--observation", type=Path, required=True, help="宿主根据真实运行/用户原反馈整理的版本绑定记录")
+    pcb_tester = commands.add_parser("pcb-test", help="从嘉立创原生PCB、焊盘回读与CAM实际检查目标板（受限适配器）")
+    pcb_tester.add_argument("spec", type=Path)
+    pcb_tester.add_argument("--output", type=Path, required=True)
     for command in (checker, planner, generator):
         command.add_argument("--baseline", type=Path, help="先比较实际基线并阻断锁定冲突，再执行本命令")
     args = parser.parse_args(argv)
     try:
         data, digest = read_spec(args.spec)
+        if args.command == "pcb-test":
+            from .pcb_test import run
+            try:
+                report = run(data, args.spec.resolve().parent, args.output)
+            except (KeyError, TypeError, IndexError) as error:
+                raise ValueError("Invalid target PCB test structure: " + str(error)) from error
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 0
         if args.command == "simulation":
             from .simulation import check, markdown, observe, prepare
             try:

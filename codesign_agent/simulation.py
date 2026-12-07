@@ -70,9 +70,11 @@ def _config(text):
 
 
 def inspect(candidate, base, external=False):
+    version = candidate.get('simulation_version')
     fields(candidate, ['simulation_version', 'project_id', 'revision', 'applicability', 'reason',
-                       'files', 'target', 'mappings', 'auxiliary_mappings', 'coverage', 'models', 'scenarios'], 'simulation candidate')
-    need(candidate['simulation_version'] == '0.1', 'Unsupported simulation version')
+                       'files', 'target', 'mappings', 'auxiliary_mappings', 'coverage', 'models', 'scenarios']
+           + (['pcb_test'] if version == '0.2' else []), 'simulation candidate')
+    need(version in ('0.1','0.2'), 'Unsupported simulation version')
     identifier(candidate['project_id'], 'project_id'); string(candidate['revision'], 'revision')
     need(candidate['applicability'] in ('interactive', 'not_applicable'), 'Invalid applicability')
     string(candidate['reason'], 'applicability reason')
@@ -104,6 +106,26 @@ def inspect(candidate, base, external=False):
         return paths
     role('firmware'); role('firmware_build'); role('diagram'); role('wokwi_config'); role('jlc_project')
     netlist = read_json(role('schematic_netlist'))
+    if version == '0.2':
+        binding = candidate['pcb_test']
+        fields(binding, ['report_file','source_files','terminal_map','modeled_resistors','pin_reference'], 'target PCB binding')
+        need(binding['report_file'] in files, 'Missing target PCB validation report')
+        report = read_json(paths[binding['report_file']])
+        need(report['status'] == 'pcb_connectivity_checks_passed', 'Target PCB checks did not pass')
+        need(set(binding['source_files']) == {'pcb_native','pcb_readback','pcb_netlist','fabrication','gerber'},
+             'Target PCB acceptance requires actual native board and CAM inputs')
+        for key, id_ in binding['source_files'].items():
+            need(id_ in files and report['source_files_sha256'][key] == files[id_]['sha256'], 'Stale PCB verification source: ' + key)
+        need(paths[binding['source_files']['pcb_netlist']] == role('schematic_netlist'), 'Simulation is using a different PCB netlist')
+        need(binding['pin_reference'] in files, 'Actual PCB pin aliases need the source schematic netlist')
+        pin_reference = read_json(paths[binding['pin_reference']])
+        from .pcb_test import decode_native, native_consistency
+        current = native_consistency(decode_native(paths[binding['source_files']['pcb_native']]),
+                     read_json(paths[binding['source_files']['pcb_readback']]), netlist)
+        need(current == report['native_consistency'], 'Target PCB changed since verification')
+        need(report['cam_connectivity']['status'] == 'passed'
+             and report['cam_connectivity']['connected_contacts'] == current['connected_contacts']
+             and report['cam_connectivity']['nets'] == len(current['networks']), 'PCB copper evidence is incomplete')
     target = candidate['target']
     fields(target, ['part', 'type', 'hardware_model', 'designator', 'pin_map', 'eda_pin_names', 'limitations'], 'target')
     for key in ('part', 'type', 'hardware_model', 'limitations'): string(target[key], key)
@@ -113,6 +135,15 @@ def inspect(candidate, base, external=False):
     eda_controller = [c for c in netlist['components'].values() if c['props']['Designator'] == target['designator']]
     need(len(eda_controller) == 1 and eda_controller[0]['props']['Manufacturer Part'] == target['hardware_model'],
          'JLCEDA netlist controller identity differs')
+    def pad_matches(pad,hardware_pin):
+        expected_name=target['eda_pin_names'].get(hardware_pin)
+        if pad['name'] == expected_name: return True
+        if version != '0.2' or pad['name'] != '': return False
+        sources=[c for c in pin_reference['components'].values() if c['props']['Designator']==target['designator']]
+        need(len(sources)==1 and sources[0]['props']['Device']==eda_controller[0]['props']['Device'],
+             'PCB/source schematic controller identity differs')
+        matches=[p for p in sources[0]['pinInfoMap'].values() if p['number']==pad['number']]
+        return len(matches)==1 and matches[0]['name']==expected_name and matches[0]['net']==pad['net']
     diagram = read_json(role('diagram'))
     parts = _rows(diagram['parts'], 'diagram part')
     need(target['part'] in parts and parts[target['part']]['type'] == target['type'], 'Wrong simulated MCU part')
@@ -132,6 +163,26 @@ def inspect(candidate, base, external=False):
         a, b = connection[:2]
         need(isinstance(a, str) and isinstance(b, str), 'Invalid diagram connection')
         links[root(a)] = root(b)
+    if version == '0.2':
+        terminal_map = candidate['pcb_test']['terminal_map']
+        native_nets = report['native_consistency']['networks']
+        need(set(terminal_map) == {p for pins_ in native_nets.values() for p in pins_}, 'Every actual PCB terminal needs a simulation mapping or explicit null')
+        roots = {}
+        for name, terminals in native_nets.items():
+            endpoints = [terminal_map[p] for p in terminals if terminal_map[p] is not None]
+            need(endpoints and all(p.split(':')[0] in parts for p in endpoints), 'Unknown PCB simulation endpoint')
+            values_ = {root(p) for p in endpoints}
+            need(len(values_) == 1, 'PCB-derived simulation has an open net: ' + name)
+            roots[name] = next(iter(values_))
+        need(len(set(roots.values())) == len(roots), 'PCB-derived simulation shorts different PCB networks')
+        components = {c['props']['Designator']:c for c in netlist['components'].values()}
+        need(set(candidate['pcb_test']['modeled_resistors']) == {r for r in components if r.startswith('R')}, 'Actual PCB resistors cannot be omitted')
+        for ref, part in candidate['pcb_test']['modeled_resistors'].items():
+            need(part in parts and parts[part]['type'] == 'wokwi-resistor'
+                 and parts[part]['attrs']['value'] == '10000' and components[ref]['props']['Value'] == '10kΩ',
+                 'Actual resistor/model value differs: ' + ref)
+            for pin in ('1','2'):
+                need(terminal_map[ref+'.'+pin] == part+':'+pin, 'PCB resistor pin mapping changed')
     pins = {r['id']: r for r in design['pins']}
     expected = {r['symbol']: r for r in interface_bindings(design)}
     mappings = candidate['mappings']
@@ -146,10 +197,13 @@ def inspect(candidate, base, external=False):
         hardware_pin = pins[binding['controller_pin']]['name']
         pad = [p for p in eda_controller[0]['pinInfoMap'].values() if p['number'] == row['eda_pin']]
         need(len(pad) == 1 and pad[0]['net'] == row['eda_net']
-             and pad[0]['name'] == target['eda_pin_names'].get(hardware_pin), 'JLCEDA netlist pin/net differs from contract')
+             and pad_matches(pad[0],hardware_pin), 'JLCEDA netlist pin/net differs from contract')
         need(hardware_pin in target['pin_map'], 'Hardware pin missing from target map')
         endpoint = target['part'] + ':' + target['pin_map'][hardware_pin]
         need(row['endpoint'] == endpoint, 'Mapped simulator pin differs from hardware map')
+        if version == '0.2':
+            need(terminal_map[target['designator']+'.'+row['eda_pin']]==endpoint,
+                 'PCB physical pad is not mapped to the declared MCU endpoint')
         need(isinstance(row['peers'], list) and row['peers'], 'Mapping peers required')
         for peer in row['peers']:
             need(peer.split(':')[0] in parts and root(endpoint) == root(peer), 'Diagram is disconnected: ' + symbol)
@@ -162,7 +216,10 @@ def inspect(candidate, base, external=False):
         endpoint = target['part'] + ':' + target['pin_map'][hardware_pin]
         pad = [p for p in eda_controller[0]['pinInfoMap'].values() if p['number'] == row['eda_pin']]
         need(row['endpoint'] == endpoint and len(pad) == 1 and pad[0]['net'] == row['eda_net']
-             and pad[0]['name'] == target['eda_pin_names'].get(hardware_pin), 'Auxiliary JLCEDA/firmware GPIO mapping differs')
+             and pad_matches(pad[0],hardware_pin), 'Auxiliary JLCEDA/firmware GPIO mapping differs')
+        if version == '0.2':
+            need(terminal_map[target['designator']+'.'+row['eda_pin']]==endpoint,
+                 'PCB auxiliary pad is not mapped to the declared MCU endpoint')
         need(row['peers'] and all(peer.split(':')[0] in parts and root(endpoint) == root(peer) for peer in row['peers']),
              'Auxiliary diagram is disconnected')
     coverage = _rows(candidate['coverage'], 'coverage')
@@ -275,10 +332,14 @@ def check(record, base):
     need(not proof_hashes['agent'].intersection(proof_hashes['user']), 'Agent log reused as user feedback')
     gaps = [r['id'] for r in candidate['coverage'] if r['kind'] == 'uncovered']
     applicable = candidate['applicability'] == 'interactive'
-    ready = applicable and states == {'agent': 'passed', 'user': 'accepted'} and not gaps
-    return {'status': 'simulation_records_complete' if ready else 'not_applicable' if not applicable else 'pending_or_blocked',
+    records_complete = applicable and states == {'agent': 'passed', 'user': 'accepted'} and not gaps
+    pcb_bound = candidate['simulation_version'] == '0.2' and applicable
+    ready = records_complete and pcb_bound
+    return {'status': 'simulation_records_complete' if records_complete else 'not_applicable' if not applicable else 'pending_or_blocked',
             'candidate_sha256': digest, 'applicability': candidate['applicability'],
             'agent': states['agent'], 'user': states['user'], 'uncovered_components': gaps,
+            'acceptance_target': 'jlc_generated_pcb_with_separate_checks' if pcb_bound else 'firmware_interface_only',
+            'target_pcb_checks_bound': pcb_bound, 'whole_board_physical_simulation': 'not_performed',
             'ready_for_pcb_finalization_from_simulation_records': ready,
             'factory_approval': 'not_evaluated', 'physical_board': 'not_evaluated', 'limits': LIMITS}
 
@@ -319,6 +380,8 @@ def markdown(report, candidate):
              '主交付：嘉立创 EDA 原生可编辑工程，用于嘉立创比赛；仿真不替代硬件工程、制造审核或实板。', '',
              f"版本：{candidate['revision']}；指纹：`{report['candidate_sha256']}`", '',
              f"Agent：{report['agent']}；用户：{report['user']}。无真实用户反馈保持 pending。", '']
+    lines += ['测试对象：' + report['acceptance_target'] + '。', '',
+              '开发板模型只承担MCU执行；只有PCB原生/焊盘/CAM绑定检查才属于目标板验证。Wokwi不提供整板物理仿真。', '']
     for scenario in candidate['scenarios']:
         lines += [f"## {scenario['id']} · {scenario['title']}", '', scenario['steps'], '',
                   '预期：' + scenario['expected'], '']

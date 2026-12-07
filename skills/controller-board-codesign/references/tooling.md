@@ -26,6 +26,8 @@ python <skill>/scripts/run_tool.py generate <spec.json> --selection <request.jso
 
 ## Wokwi配套验收
 
+测试实际生成PCB优先读 `docs/pcb-testing.md`，用 `pcb-test <manifest> --output <new-dir>`实际解析原生板、焊盘/走线/过孔并重新做CAM连通/隔离检查（本例适配，需shapely）；`pcb-test/ready`包含对应可复核包。视图为真实CAM静态图，不冒充PCB物理仿真。simulation 0.2绑定该板和PCB派生接线；0.1保持固件接口演示语义，不能升格为PCB验收。完整整板电气模型仍未实现。
+
 读取 `docs/simulation.md` 与本Skill的 `references/simulation.md`。`simulation prepare/check/observe` 管理绑定嘉立创EDA原生工程、网表/引脚、固件、模型、场景及实际观察的快照；不运行Wokwi或代签用户。现成 `examples/behavior/mixed-controller/simulation/ready/project` 可用Wokwi打开，完整快照的 `session.json` 可在仓库外检查；其用户pending/未覆盖项导致exit1是预期状态。包0.9有意加入本例的BIN/ELF、项目内WASM与完整嘉立创原生子文件，未带SDK/CLI/token；其他历史大工程仍不随包。自定义UART测试仪器网页8/8向量已实际执行，不扩大成I2C/SPI/实物传感器验证。
 
 ## 当前确定性能力（2026-12-06）

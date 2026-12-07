@@ -1,0 +1,43 @@
+# 测试嘉立创 EDA 生成的目标 PCB
+
+用户要测试生成的PCB及对应电路/固件。测试以目标板的原生工程、物料、焊盘网络和铜连接为准，不能拿通用开发板运行同一份代码代替目标PCB验收，也不能仅把外观换成自定义PCB图片。本项目仍面向嘉立创比赛和原生工程交付，跨主控/固件独立选项保持。
+
+## 当前实际能力
+
+`pcb-test` 是混合四路逻辑板和嘉立创EDA Pro 4.1.126文件方言的受限适配器。直接解析PCB2.epcb2中嵌入封装、器件、焊盘网络、铜线段、过孔、板框和铺铜定义；与实际回读和PCB导出网表核对，再重新执行独立Gerber铜区/镀铜孔连通检查。不是任意PCB仿真器，也不自动认证外部导出/报告来源。
+
+```text
+python <skill>/scripts/run_tool.py pcb-test <pcb-test-manifest.json> --output <new-report-dir>
+```
+
+清单由宿主准备，用户不写JSON。`pcb_test_version=0.1`，`profile=mixed-controller-4.1.126`，files逐项为role/path/sha256：pcb_native、pcb_readback、pcb_netlist、fabrication和gerber。后两项为同目录的fabrication.zip/gerber.zip（本例CAM适配约定）。源文件哈希变动先拒绝；即使更新哈希，也会实际核对PCB/回读/网络和制造铜连接，不只读旧passed标志。检查通过exit0只表示这些有限文件/连接检查完成；不等于用户验收、制造放行或可生产。错误返回2。重跑用新输出目录。
+
+CAM实际运算需要可用shapely；缺依赖明确报错，不假通过。SVG视图从实际铜区、孔和焊盘坐标生成，Pillow可选输出PNG；视图是静态核对资料，不是物理仿真。原生适配目前只处理本例顶面器件、圆孔及矩形/椭圆焊盘和板框；坐标回读0.1mil量化的比较容差不能作为CAM连接或制造公差。未支持的文件/板型应由宿主扩展适配并验证，不能删除器件/强换主控来迎合案例。
+
+## 四类证据
+
+| 测试 | 输入和输出 | 能证明的范围 |
+| --- | --- | --- |
+| 目标PCB/CAM | 原生epcb2、准确位号/物料、物理焊盘、铜区/走线/镀铜孔 | 文件对应关系、网络导通/隔离、孔注册与本例板框 |
+| 无源电路分析 | 实际PCB网表的R/C值与连接 | 理想电源/无漏电/无容差/无寄生条件下的RC及静态负载计算；不是瞬态仿真或电气合格判定 |
+| 固件数字行为 | 对应BIN与由PCB网络生成的Wokwi测试台 | 在MCU执行模型上的UART/GPIO等所测行为；开发板USB/稳压器不计入目标PCB |
+| 实际电气/实板 | 模型/测量的电源、EN/BOOT、带载输出、RF/热/加工焊接 | 只有相应分析或实际执行之后才更新；其他项不能代替 |
+
+本例R1=10kΩ/C3=1µF，理想RC时间常数10ms，90%充电约23.026ms。R3～R6高电平3.3V时理想每路0.33mA。这些从实际网表限定值计算，不是电源爬升、MCU EN门限、ESR/漏电、GPIO驱动、PCB寄生或实测结果。本例没有可用且经验证的完整N8R8混合信号/布局寄生模型，整板物理仿真仍未实现。后续电路仿真需真实器件模型及供电/负载条件，实板测试表在mixed-controller/physical-test.md；不能以检查清单替代执行。
+
+## PCB派生的Wokwi测试台
+
+`examples/behavior/mixed-controller/pcb-test/prepare.py` 先执行目标PCB检查，再从其真实网络生成diagram，绑定原生PCB、回读、PCB网表、原理图脚别名来源、CAM和报告。R1～R6的实际10k连接都在数字模型中，J3作为串口测试入口，J2.1～4为观察端；C1～C3瞬态未覆盖。MCU仍需Wokwi原生执行模型承载，这不等于目标板的完整硬件。
+
+```text
+python <runtime>/examples/behavior/mixed-controller/pcb-test/prepare.py --artifacts <archived-case> --output <new-staging>
+python <skill>/scripts/run_tool.py simulation prepare <new-staging>/candidate.json --output <new-session>
+```
+
+simulation格式0.2增加pcb_test：report_file、source_files、terminal_map、modeled_resistors和pin_reference。全部有网物理端点必须映射到模拟端点或显式null；不同PCB网络不能在数字测试台短接，同网映射不能断开，真实电阻不能漏掉/改值，MCU物理脚与GPIO/原理图别名必须对应。PCB导出网表空脚名时用来源原理图核实，不猜脚别名。报告仍是宿主执行记录，工具不认证报告真伪；重做CAM用pcb-test本命令。
+
+0.1旧包保持可读，报告明确`firmware_interface_only`，即使填满Agent/用户记录也不会再设置允许PCB定稿标志。0.2目标板记录从空观察开始，不继承旧8/8。用户未反馈仍pending，模型不完整、工厂/实板待办分别保留。随包`pcb-test/ready`可整体移动复核，`project/board-test/pcb-test-manifest.json`支持在仓库外重新运行实际CAM检查。
+
+## 当前交付限制
+
+Wokwi不能直接导入嘉立创eprj3/epcb2进行整板物理仿真。当前交付是“实际PCB/CAM测试 + 对应数字行为测试 + 明确的电路分析/未测项”，尚未实现用户要求中的完整整板电气/物理模拟。测试结果不表示已下单、烧录、生产放行或实板通过，也不表示赛事报名/审核完成。

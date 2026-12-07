@@ -1,0 +1,1 @@
+ℹ [unsupported-part] Part "esp" uses undocumented type "board-esp32-s3-devkitc-1". This part may change or be removed in future versions. (esp)

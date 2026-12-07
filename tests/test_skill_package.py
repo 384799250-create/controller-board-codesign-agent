@@ -203,7 +203,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.9')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.10')
 
     def test_wokwi_ready_project_keeps_native_jlc_files_and_pending_user(self):
         ready=self.bundle/'runtime/examples/behavior/mixed-controller/simulation/ready'
@@ -219,6 +219,27 @@ class SkillPackageTests(unittest.TestCase):
                               capture_output=True,encoding='utf-8')
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertIn('NOT Wokwi simulation',result.stdout)
+
+    def test_target_pcb_package_rechecks_actual_board_outside_repository(self):
+        ready=self.bundle/'runtime/examples/behavior/mixed-controller/pcb-test/ready'
+        result=self.run_tool('simulation','check',ready/'session.json','--output',self.caller/'target-check')
+        self.assertEqual(result.returncode,1,result.stdout+result.stderr)
+        report=json.loads(result.stdout)
+        self.assertEqual(report['acceptance_target'],'jlc_generated_pcb_with_separate_checks')
+        self.assertTrue(report['target_pcb_checks_bound'])
+        self.assertEqual(report['user'],'pending')
+        self.assertFalse(report['ready_for_pcb_finalization_from_simulation_records'])
+        self.assertTrue((ready/'project/board-test/target-pcb.svg').is_file())
+        self.assertTrue((ready/'project/board-test/fabrication.zip').is_file())
+        try: import shapely
+        except ImportError:self.skipTest('Target CAM recheck needs optional shapely')
+        result=self.run_tool('pcb-test',ready/'project/board-test/pcb-test-manifest.json',
+                             '--output',self.caller/'target-cam')
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        report=json.loads(result.stdout)
+        self.assertEqual(report['native_consistency']['physical_pads'],79)
+        self.assertEqual(report['cam_connectivity']['nets'],10)
+        self.assertEqual(report['whole_board_simulation'],'not_available_in_wokwi')
 
 
 if __name__ == "__main__":

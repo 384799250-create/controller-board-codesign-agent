@@ -1,0 +1,114 @@
+{
+  "checked_at": "2026-12-07T23:07:19.479951+08:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "shapely": "2.1.2",
+  "commands": [
+    {
+      "name": "target-session-check",
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "codesign_agent",
+        "simulation",
+        "check",
+        "examples/behavior/mixed-controller/pcb-test/ready/session.json",
+        "--output",
+        "work/target-final-check-01"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1
+    },
+    {
+      "name": "target-cam-recheck",
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "codesign_agent",
+        "pcb-test",
+        "examples/behavior/mixed-controller/pcb-test/ready/project/board-test/pcb-test-manifest.json",
+        "--output",
+        "work/target-final-cam-01"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "target-offline-lint",
+      "command": [
+        "work/wokwi-tooling/wokwi-cli.exe",
+        "lint",
+        "--offline",
+        "examples/behavior/mixed-controller/pcb-test/ready/project"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "skill-structure",
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "C:/Users/Administrator/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+        "skills/controller-board-codesign"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "diff-whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0
+    }
+  ],
+  "full_regression": {
+    "python": {
+      "count": 226,
+      "exit_code": 0,
+      "log": "python-regression.txt"
+    },
+    "javascript": {
+      "count": 13,
+      "exit_code": 0,
+      "log": "js-regression.txt"
+    },
+    "local_wasm": {
+      "exit_code": 0,
+      "log": "local-wasm-test.txt",
+      "note": "Node mocked API, not Wokwi simulation"
+    }
+  },
+  "source_package_version": "0.10",
+  "installed": {
+    "version": "0.7",
+    "manifest_files": 227,
+    "hashes_valid": true,
+    "upgraded": false
+  },
+  "historical_09_and_pcb_unchanged": true,
+  "user": "pending",
+  "whole_board_physical_simulation": "not_performed",
+  "physical_board": "not_run",
+  "factory_d01_d04": "open",
+  "target_final_regression": {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_target_pcb.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "count": 25,
+    "log": "target-tests-final.txt",
+    "reason": "Remove cross-test class fixture dependency; production runtime unchanged."
+  }
+}

@@ -1,0 +1,10 @@
+warning: in the working copy of 'codesign_agent/simulation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/acceptance.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/architecture.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/devlog.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/pcb-delivery.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/scope.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/simulation.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/skill-workflow.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'skills/controller-board-codesign/references/simulation.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_simulation.py', LF will be replaced by CRLF the next time Git touches it

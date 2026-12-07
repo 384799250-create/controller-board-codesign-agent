@@ -90,3 +90,10 @@ Skill 已明确已有硬件、只有产品目标和混合入口，并独立处�
 本例有意在`runtime/examples/behavior/mixed-controller/simulation/ready`纳入完整JLCEDA工程子文件、BIN/ELF、模型及真实Agent网页运行证据；用受限白名单排除SDK/CLI/token/构建缓存和无关历史大工程。`simulation check .../ready/session.json`预期返回1：Agent已实际通过，用户仍pending，有11项物理行为未覆盖，不能视为整板/制造通过。文件哈希及仓库外运行见包清单和[实际报告](verification/2026-12-06-wokwi.md)。
 
 本机安装仍为0.7/227项清单，本阶段未自动升级。新0.9便携包可以从任意项目目录调用，不要求覆盖安装版；正式替换安装时先核对用户改动并备份，不能把新包交付冒充安装完成。
+
+
+## 包0.10与目标PCB测试（2026-12-07）
+
+新增pcb-test、simulation 0.2、pcb-testing文档及`mixed-controller/pcb-test/ready`。便携包受限纳入本例原生工程、CAM ZIP、真实焊盘/铜层SVG/PNG、对应BIN/ELF和新Agent证据，排除SDK/CLI/token。`simulation check`预期1（用户pending/C1～C3未覆盖）；`pcb-test .../project/board-test/pcb-test-manifest.json --output <新目录>`需shapely，可在仓库外实际重算，预期0只表示有限PCB连接检查通过。完整整板电气/物理仿真没有实现，工厂/实板仍待办。
+
+本轮测试对象已改为嘉立创生成的PCB，保留原生BOM/准确C编号、PCB/制造审核主链和跨主控/固件独立选项。源包0.10与本机安装0.7/227项分别报告；没有隐式升级安装。旧0.9工程/观察保留历史范围，新证据另存。见[报告](verification/2026-12-07-target-pcb.md)。

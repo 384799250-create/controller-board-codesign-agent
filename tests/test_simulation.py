@@ -155,7 +155,9 @@ class SimulationTests(unittest.TestCase):
         observe(record,self.out,self.observation(record),Path(self.local.name),run)
         updated=json.loads((run/'session.json').read_text(encoding='utf-8'))
         result=observe(updated,run,self.observation(updated,'user'),Path(self.local.name),Path(self.local.name)/'feedback')
-        self.assertTrue(result['ready_for_pcb_finalization_from_simulation_records'])
+        self.assertFalse(result['ready_for_pcb_finalization_from_simulation_records'])
+        self.assertEqual(result['acceptance_target'],'firmware_interface_only')
+        self.assertFalse(result['target_pcb_checks_bound'])
         self.assertEqual(result['factory_approval'],'not_evaluated')
         self.assertEqual(result['physical_board'],'not_evaluated')
 

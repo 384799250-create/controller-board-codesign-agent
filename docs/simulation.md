@@ -18,7 +18,7 @@ prepare返回0代表可追溯快照准备成功，观察为空，用户仍pendin
 
 ## 候选与版本绑定
 
-格式 `simulation_version=0.1`；宿主可参照示例构造：project_id、revision、applicability/reason、files、target、mappings、auxiliary_mappings、coverage、models、scenarios。所有文件都带id/role/name/path/sha256，prepare复制为project下的相对路径。指纹包括设计修订、全部文件哈希、引脚、模型、场景和覆盖，排除源文件物理路径。
+兼容格式 `simulation_version=0.1`（固件接口证据）与 `0.2`（增加目标PCB绑定）；宿主可参照示例构造：project_id、revision、applicability/reason、files、target、mappings、auxiliary_mappings、coverage、models、scenarios。所有文件都带id/role/name/path/sha256，prepare复制为project下的相对路径。指纹包括设计修订、全部文件哈希、引脚、模型、场景和覆盖，排除源文件物理路径。
 
 - 必须有合法设计规格和相同项目身份。交互仿真额外要求嘉立创原生eprj3及完整工程子文件、实际网表、可运行固件、构建记录、diagram和wokwi配置。
 - target保留准确硬件型号、原生U1位号、模拟器部件类型及明确的硬件脚/EDA脚名/模拟器脚名映射。工具比较共享绑定、嘉立创网表物理脚/网络与Wokwi实际连通；auxiliary_mappings可绑定共享规格facts中的UART等辅助脚。它核对声明，不能凭空认证手册脚别名。
@@ -39,3 +39,8 @@ Agent实际运行记录actor=agent/source_kind=agent_execution；用户真实操
 改版必须重新prepare并重新验证，不修改旧session指纹或把旧观察改绑新指纹。check阻断旧设计/旧固件/旧模型/旧反馈。Agent、用户、实板、工厂分别记账，记录完整也不宣称已投产。
 
 CLI需用户自己的WOKWI_CLI_TOKEN，VS Code授权按当前官方规则处理；不收集或公开凭据，不购买订阅。网页可在未保存的临时工程中上传模型源码/固件运行，但公开保存、分享或社区提交另需明确授权。当前实际验证通过网页临时工程完成，本机CLI没有令牌；网页会重新编译同源模型，未捕获其服务端WASM字节，不能声称与本地WASM逐字节相同。
+
+
+## 目标PCB数字测试台（0.10）
+
+用户要测嘉立创生成的PCB时，优先使用`runtime/examples/behavior/mixed-controller/pcb-test/ready/session.json`。0.2须有pcb_test报告/源文件、真实端点映射、电阻值和原理图脚别名来源；运行前按[目标PCB测试](pcb-testing.md)重核实际板/CAM。新目标接线已实际8/8及手动/超时通过，用户pending，C1～C3瞬态未覆盖。旧`simulation/ready`保留0.9历史，只算固件接口；它的观察不能继承为目标PCB接受。静态CAM图不是仿真，Wokwi未实现整板物理模拟。
