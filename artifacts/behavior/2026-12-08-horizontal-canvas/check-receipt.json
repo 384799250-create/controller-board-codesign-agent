@@ -1,0 +1,54 @@
+{
+  "base_commit": "cede880ca0044f60b9b63bb5235cfe889b88e065",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "codesign_agent/web/workflow.js"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "workflow_tests": 18,
+  "package_tests": 14,
+  "both_exit_code": 0,
+  "full_regression_not_repeated": "Layout-only change; data engine unchanged",
+  "source_project_revision": 1,
+  "installed": "0.7 unchanged",
+  "ui_detector": [],
+  "browser": {
+    "mobile": {
+      "client": 375,
+      "detail": {
+        "bottom": 836,
+        "height": 828,
+        "left": 8,
+        "right": 367,
+        "top": 8,
+        "width": 359,
+        "x": 8,
+        "y": 8
+      },
+      "scroll": 375,
+      "viewport": 390
+    },
+    "pan": {
+      "max": 889,
+      "scrollLeft": 400
+    },
+    "keyboardRightScroll": 200,
+    "mobileEndScroll": 1909,
+    "desktopFitPercent": 60,
+    "uiErrors": [],
+    "revision": "1; no edits saved"
+  }
+}

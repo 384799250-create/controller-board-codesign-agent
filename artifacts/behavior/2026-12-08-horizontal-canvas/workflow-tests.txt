@@ -1,0 +1,23 @@
+test_cross_origin_host_and_missing_token_rejected (test_workflow_project.WorkflowHTTPTests.test_cross_origin_host_and_missing_token_rejected) ... ok
+test_local_page_assets_and_snapshot (test_workflow_project.WorkflowHTTPTests.test_local_page_assets_and_snapshot) ... ok
+test_save_preview_and_version_conflict (test_workflow_project.WorkflowHTTPTests.test_save_preview_and_version_conflict) ... ok
+test_traversal_and_imported_active_content_not_executable (test_workflow_project.WorkflowHTTPTests.test_traversal_and_imported_active_content_not_executable) ... ok
+test_agent_result_cannot_accept_user_or_factory_or_physical (test_workflow_project.WorkflowTests.test_agent_result_cannot_accept_user_or_factory_or_physical) ... ok
+test_chip_cannot_skip_custom_pcb (test_workflow_project.WorkflowTests.test_chip_cannot_skip_custom_pcb) ... ok
+test_concurrent_stale_revision_cannot_overwrite (test_workflow_project.WorkflowTests.test_concurrent_stale_revision_cannot_overwrite) ... ok
+test_description_edit_does_not_invalidate_technical_results (test_workflow_project.WorkflowTests.test_description_edit_does_not_invalidate_technical_results) ... ok
+test_direct_board_skips_pcb_but_keeps_real_test_and_existing_firmware (test_workflow_project.WorkflowTests.test_direct_board_skips_pcb_but_keeps_real_test_and_existing_firmware) ... ok
+test_host_new_firmware_invalidates_downstream_and_preserves_prior (test_workflow_project.WorkflowTests.test_host_new_firmware_invalidates_downstream_and_preserves_prior) ... ok
+test_imported_user_feedback_requires_upstream_validity (test_workflow_project.WorkflowTests.test_imported_user_feedback_requires_upstream_validity) ... ok
+test_locked_purchased_board_identity_cannot_silently_change (test_workflow_project.WorkflowTests.test_locked_purchased_board_identity_cannot_silently_change) ... ok
+test_mechanical_change_preserves_firmware_and_user_results (test_workflow_project.WorkflowTests.test_mechanical_change_preserves_firmware_and_user_results) ... ok
+test_no_runnable_firmware_is_explicit_not_applicable (test_workflow_project.WorkflowTests.test_no_runnable_firmware_is_explicit_not_applicable) ... ok
+test_parent_completed_cannot_hide_open_delivery_gates (test_workflow_project.WorkflowTests.test_parent_completed_cannot_hide_open_delivery_gates) ... ok
+test_pin_change_invalidates_electrical_and_firmware_evidence (test_workflow_project.WorkflowTests.test_pin_change_invalidates_electrical_and_firmware_evidence) ... ok
+test_tampered_evidence_or_head_rejected (test_workflow_project.WorkflowTests.test_tampered_evidence_or_head_rejected) ... ok
+test_three_forms_and_independent_firmware_options (test_workflow_project.WorkflowTests.test_three_forms_and_independent_firmware_options) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 4.016s
+
+OK

@@ -158,6 +158,8 @@ python -m codesign_agent generate examples/hardware/s3_gpio_breakout.json --cli 
 
 ## 硬件组合与可视开发流程（0.11）
 
+0.12按用户要求将开发流程改为水平展开的横向画布，支持拖动、滚动、缩放、适应画布、定位所选；详情面板按需展开/收起。阶段依赖、历史记录和独立验收状态保持，详见[布局验证](docs/verification/2026-12-08-horizontal-canvas.md)。当前源便携包0.12，本机安装仍0.7。
+
 真实产品不默认全部定制。新增[三种硬件组合规则](docs/hardware-delivery.md)：成品开发板+扩展板、模组+底板、裸芯片+主板；自设计部分交付嘉立创EDA原生可编辑工程，购买板型号/版本、连接和装配单独记录。现有EDA生成器仍是受限ESP32模组路径，不把组合选择称为已实现通用裸芯片/开发板生成器。
 
 新增可选[本地网页流程图](docs/workflow-web.md)，读取真实阶段/产物/阻塞/历史；修改任一阶段保留版本、预览影响并标待复核，宿主继续实际工程操作后导入结果。电路/固件并行，Agent、用户、工厂、实板独立。`python -m codesign_agent workflow serve <项目流程目录> --port 8765`打开本地工作台，无独立模型服务。真实mixed-controller种子在`examples/workflow-project/ready`，先复制再用。源包0.11，本机安装仍0.7。

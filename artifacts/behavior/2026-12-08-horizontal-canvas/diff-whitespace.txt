@@ -1,0 +1,7 @@
+warning: in the working copy of 'DESIGN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'codesign_agent/web/workflow.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'codesign_agent/web/workflow.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/devlog.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/skill-workflow.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/workflow-web.md', LF will be replaced by CRLF the next time Git touches it

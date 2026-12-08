@@ -203,7 +203,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.11')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.12')
 
     def test_wokwi_ready_project_keeps_native_jlc_files_and_pending_user(self):
         ready=self.bundle/'runtime/examples/behavior/mixed-controller/simulation/ready'

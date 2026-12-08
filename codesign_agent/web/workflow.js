@@ -1,8 +1,8 @@
 'use strict';
-let data, selected='user_test', edited=false, busy=false;
+let data, selected='user_test', edited=false, busy=false, zoom=100, drag=null;
 const $=id=>document.getElementById(id);
 const labels={pending:'待执行',in_progress:'进行中',awaiting_user:'待用户验收',blocked:'待解决',completed:'已有完成记录',not_applicable:'本方案不适用',stale:'变更后待复核'};
-const positions={inventory:[76,28],requirements:[337,28],solution:[598,28],circuit:[207,166],firmware:[468,166],agent_test:[337,304],user_test:[598,304],pcb:[76,442],manufacturing:[337,442],physical:[337,580],delivery:[598,580]};
+const positions={inventory:[40,120],requirements:[280,120],solution:[520,120],circuit:[760,120],firmware:[760,300],agent_test:[1000,120],user_test:[1240,120],pcb:[1240,300],manufacturing:[1480,210],physical:[1720,210],delivery:[1960,210]};
 const esc=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function notice(text,error=false){$('notice').hidden=!text;$('notice').className='notice'+(error?' error':'');$('notice').textContent=text;}
 async function request(path,body){
@@ -21,8 +21,11 @@ function renderGraph(){
   let edges='<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="currentColor"/></marker></defs>';
   for(const stage of data.stages){for(const dep of stage.dependencies){
     const a=positions[dep],b=positions[stage.id];let path;
-    if(a[1]===b[1])path=`M${a[0]+176} ${a[1]+40} H${b[0]-8}`;
-    else{const ax=a[0]+88,by=b[1]-8,ay=a[1]+80,bx=b[0]+88;path=`M${ax} ${ay} V${ay+(by-ay)/2} H${bx} V${by}`;}
+    const ax=a[0]+176,ay=a[1]+40,bx=b[0]-8,by=b[1]+40,mx=(ax+bx)/2;
+    if(dep==='circuit'&&stage.id==='pcb')path=`M${ax} ${ay+16} H964 V420 H1216 V${by} H${bx}`;
+    else if(dep==='user_test'&&stage.id==='delivery')path=`M${a[0]+88} ${a[1]} V58 H${b[0]+88} V${b[1]-8}`;
+    else if(a[1]===b[1])path=`M${ax} ${ay} H${bx}`;
+    else path=`M${ax} ${ay} H${mx} V${by} H${bx}`;
     edges+=`<path d="${path}" marker-end="url(#arrow)"/>`;
   }}
   $('edges').innerHTML=edges;
@@ -34,8 +37,26 @@ function renderGraph(){
 }
 function selectStage(id){
   if(edited){$('stage-jump').value=selected;notice('当前修改尚未保存，请先保存，或使用“刷新记录”放弃草稿。');return;}
-  selected=id;renderGraph();renderDetail();
-  if(window.innerWidth<=760)$('detail').scrollIntoView({block:'start',behavior:'auto'});
+  selected=id;renderGraph();renderDetail();showDetail();locateStage();
+}
+function showDetail(){
+  $('detail').hidden=false;$('open-detail').setAttribute('aria-expanded','true');
+  $('detail').focus({preventScroll:true});
+}
+function closeDetail(){
+  $('detail').hidden=true;$('open-detail').setAttribute('aria-expanded','false');
+  document.querySelector(`[data-stage="${selected}"]`)?.focus({preventScroll:true});
+}
+function setZoom(value){
+  const canvas=$('canvas'),old=zoom;zoom=Number(value);
+  const center=(canvas.scrollLeft+canvas.clientWidth/2)/old;
+  $('graph-size').className='graph-size zoom-'+zoom;$('zoom').value=String(zoom);
+  canvas.scrollLeft=center*zoom-canvas.clientWidth/2;
+}
+function locateStage(){
+  const [x,y]=positions[selected],canvas=$('canvas'),scale=zoom/100;
+  canvas.scrollLeft=(x+88)*scale-canvas.clientWidth/2;
+  canvas.scrollTop=(y+40)*scale-canvas.clientHeight/2;
 }
 function renderDetail(){
   const s=data.stages.find(r=>r.id===selected);const state=data.state;
@@ -96,6 +117,35 @@ $('refresh').addEventListener('click',()=>{edited=false;notice('');load();});
 $('revision').addEventListener('change',()=>load(Number($('revision').value)));
 $('configure').addEventListener('click',()=>selectStage('solution'));
 $('stage-jump').addEventListener('change',()=>selectStage($('stage-jump').value));
+$('open-detail').addEventListener('click',showDetail);
+$('close-detail').addEventListener('click',closeDetail);
+$('zoom').addEventListener('change',()=>setZoom($('zoom').value));
+$('fit-flow').addEventListener('click',()=>{
+  const available=$('canvas').clientWidth-4;
+  setZoom([125,100,80,65,60,50,40,25,15].find(value=>2240*value/100<=available)||15);
+  $('canvas').scrollLeft=0;$('canvas').scrollTop=0;
+});
+$('locate-stage').addEventListener('click',locateStage);
+$('skip-detail').addEventListener('click',event=>{event.preventDefault();showDetail();});
+$('detail').addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeDetail();}});
+$('canvas').addEventListener('pointerdown',event=>{
+  if(event.button!==0||event.target.closest('button'))return;
+  const canvas=$('canvas');drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:canvas.scrollLeft,top:canvas.scrollTop};
+  canvas.setPointerCapture(event.pointerId);canvas.classList.add('panning');
+});
+$('canvas').addEventListener('pointermove',event=>{
+  if(!drag||event.pointerId!==drag.id)return;
+  $('canvas').scrollLeft=drag.left+drag.x-event.clientX;$('canvas').scrollTop=drag.top+drag.y-event.clientY;
+});
+function stopPan(){drag=null;$('canvas').classList.remove('panning');}
+$('canvas').addEventListener('pointerup',stopPan);$('canvas').addEventListener('pointercancel',stopPan);
+$('canvas').addEventListener('keydown',event=>{
+  if(event.target!==$('canvas'))return;
+  const delta={ArrowRight:200,ArrowLeft:-200};
+  if(event.key in delta){event.preventDefault();$('canvas').scrollLeft+=delta[event.key];}
+  if(event.key==='Home'){event.preventDefault();$('canvas').scrollLeft=0;}
+  if(event.key==='End'){event.preventDefault();$('canvas').scrollLeft=$('canvas').scrollWidth;}
+});
 setInterval(async()=>{
   if(edited||busy||!data||data.state.revision!==data.current_revision)return;
   try{const latest=await request('/api/state');if(latest.current_revision!==data.current_revision){data=latest;render();notice('工程记录已更新。');}$('connection').textContent='本地工程 · 已连接';}

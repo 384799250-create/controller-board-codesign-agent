@@ -10,10 +10,10 @@
 <!-- THESIS: A navigable engineering dependency flow with real evidence and separate approvals.
 OWN-WORLD: Warm paper canvas, dark ink, restrained forest green; clear stage nodes and document rows.
 STORY: Identify the hardware combination, inspect a stage, request a scoped change, retain history.
-FIRST VIEWPORT: Project header, hardware summary, flow left and selected-stage evidence/editor right.
+FIRST VIEWPORT: Compact project summary above a full-width horizontal canvas; optional stage inspector at right.
 FORM: User-confirmed workflow graph with parallel circuit/firmware and independent acceptance gates.
 FINISH: Desktop/mobile interaction and screenshot review, then record the implemented system in DESIGN.md. -->
-  <a class="skip" href="#detail">跳到阶段详情</a>
+  <a class="skip" id="skip-detail" href="#detail">跳到阶段详情</a>
   <header class="app-header">
     <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="3"/><path d="M12 1v6m8-6v6m-8 18v6m8-6v6M1 12h6m-6 8h6m18-8h6m-6 8h6"/></svg><span>主控板协同设计</span></div>
     <div class="header-tools"><span class="connection" id="connection">正在读取工程</span><button id="refresh" type="button">刷新记录</button></div>
@@ -31,16 +31,20 @@ FINISH: Desktop/mobile interaction and screenshot review, then record the implem
     </section>
     <div class="workspace">
       <section class="flow-section" aria-labelledby="flow-title">
-        <div class="section-heading"><h2 id="flow-title">开发流程</h2><span>选择阶段，查看产物或提出修改</span></div>
-        <label class="stage-jump" for="stage-jump">跳转阶段<select id="stage-jump"></select></label>
-        <div class="graph-scroll" tabindex="0" aria-label="开发流程图，可横向滚动">
-          <div class="graph" id="graph"><svg id="edges" viewBox="0 0 850 708" aria-hidden="true"></svg><div id="nodes"></div></div>
+        <div class="section-heading"><div><h2 id="flow-title">开发流程</h2><span class="muted">从左向右推进 · 电路与程序并行</span></div><div class="canvas-tools">
+          <label for="zoom">画布缩放<select id="zoom"><option value="15">15%</option><option value="25">25%</option><option value="40">40%</option><option value="50">50%</option><option value="60">60%</option><option value="65">65%</option><option value="80">80%</option><option value="100" selected>100%</option><option value="125">125%</option></select></label>
+          <button id="fit-flow" type="button">适应画布</button><button id="locate-stage" type="button">定位所选</button><button id="open-detail" type="button" aria-controls="detail" aria-expanded="false">阶段详情</button>
+        </div></div>
+        <div class="canvas-navigation"><label class="stage-jump" for="stage-jump">跳转阶段<select id="stage-jump"></select></label><span>拖动画布空白处或横向滚动，点击节点查看详情</span></div>
+        <div class="graph-scroll" id="canvas" tabindex="0" aria-label="开发流程横向画布，可拖动或使用方向键滚动">
+          <div id="graph-size" class="graph-size zoom-100"><div class="graph" id="graph"><svg id="edges" viewBox="0 0 2240 480" aria-hidden="true"></svg><div id="nodes"></div></div></div>
         </div>
         <div class="legend"><span><i class="dot completed"></i>已有完成记录</span><span><i class="dot awaiting_user"></i>待用户/审核</span><span><i class="dot stale"></i>变更后待复核</span><span><i class="dot pending"></i>待执行</span></div>
         <p class="flow-note">电路与程序可并行；PCB设计可先推进，定稿仍需验收与制造审核。各项通过状态分别保留。</p>
         <section class="history" aria-labelledby="history-title"><h2 id="history-title">版本记录</h2><div id="history-list"></div></section>
       </section>
-      <aside id="detail" class="detail" aria-label="阶段详情" tabindex="-1">
+      <aside id="detail" class="detail" aria-label="阶段详情" tabindex="-1" hidden>
+        <header class="inspector-heading"><strong>阶段详情</strong><button id="close-detail" type="button" aria-label="收起阶段详情">收起详情</button></header>
         <div id="stage-content"></div>
         <form id="edit-form">
           <h3>提出本阶段修改</h3>

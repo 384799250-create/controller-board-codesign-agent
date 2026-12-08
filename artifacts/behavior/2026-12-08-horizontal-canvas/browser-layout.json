@@ -1,0 +1,26 @@
+{
+  "mobile": {
+    "client": 375,
+    "detail": {
+      "bottom": 836,
+      "height": 828,
+      "left": 8,
+      "right": 367,
+      "top": 8,
+      "width": 359,
+      "x": 8,
+      "y": 8
+    },
+    "scroll": 375,
+    "viewport": 390
+  },
+  "pan": {
+    "max": 889,
+    "scrollLeft": 400
+  },
+  "keyboardRightScroll": 200,
+  "mobileEndScroll": 1909,
+  "desktopFitPercent": 60,
+  "uiErrors": [],
+  "revision": "1; no edits saved"
+}

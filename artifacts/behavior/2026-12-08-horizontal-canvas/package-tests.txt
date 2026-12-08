@@ -1,0 +1,19 @@
+test_adapted_console_preserves_upstream_config_license_and_local_components (test_skill_package.SkillPackageTests.test_adapted_console_preserves_upstream_config_license_and_local_components) ... ok
+test_bundled_runtime_and_relative_outputs_work_outside_checkout (test_skill_package.SkillPackageTests.test_bundled_runtime_and_relative_outputs_work_outside_checkout) ... ok
+test_codesign_sources_and_pulldown_plan_are_portable_without_build_cache (test_skill_package.SkillPackageTests.test_codesign_sources_and_pulldown_plan_are_portable_without_build_cache) ... ok
+test_failure_codes_and_no_overwrite_are_preserved (test_skill_package.SkillPackageTests.test_failure_codes_and_no_overwrite_are_preserved) ... ok
+test_manifest_and_zip_preserve_source_and_historical_bytes (test_skill_package.SkillPackageTests.test_manifest_and_zip_preserve_source_and_historical_bytes) ... ok
+test_mixed_pcb_recipe_and_config_repair_are_portable (test_skill_package.SkillPackageTests.test_mixed_pcb_recipe_and_config_repair_are_portable) ... ok
+test_production_review_and_fixture_snapshot_work_outside_checkout (test_skill_package.SkillPackageTests.test_production_review_and_fixture_snapshot_work_outside_checkout) ... ok
+test_reference_source_does_not_force_firmware_output_in_portable_case (test_skill_package.SkillPackageTests.test_reference_source_does_not_force_firmware_output_in_portable_case) ... ok
+test_revision_gate_and_shared_header_work_outside_checkout (test_skill_package.SkillPackageTests.test_revision_gate_and_shared_header_work_outside_checkout) ... ok
+test_source_bridge_locates_checkout (test_skill_package.SkillPackageTests.test_source_bridge_locates_checkout) ... ok
+test_target_pcb_package_rechecks_actual_board_outside_repository (test_skill_package.SkillPackageTests.test_target_pcb_package_rechecks_actual_board_outside_repository) ... ok
+test_v02_reference_only_hardware_survives_portable_validation (test_skill_package.SkillPackageTests.test_v02_reference_only_hardware_survives_portable_validation) ... ok
+test_wokwi_ready_project_keeps_native_jlc_files_and_pending_user (test_skill_package.SkillPackageTests.test_wokwi_ready_project_keeps_native_jlc_files_and_pending_user) ... ok
+test_workflow_assets_and_records_are_portable_without_model_service (test_skill_package.SkillPackageTests.test_workflow_assets_and_records_are_portable_without_model_service) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 16.931s
+
+OK
