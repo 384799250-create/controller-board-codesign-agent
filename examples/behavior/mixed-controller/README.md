@@ -12,7 +12,7 @@
 
 ```powershell
 python examples/behavior/mixed-controller/verify.py --evidence artifacts/behavior/2026-12-06-mixed-controller
-python examples/behavior/mixed-controller/pcb/verify_gerber.py --folder artifacts/behavior/2026-12-06-mixed-controller/pcb/release --readback artifacts/behavior/2026-12-06-mixed-controller/pcb/reopened-readback.json
+python examples/behavior/mixed-controller/pcb/verify_gerber.py --folder artifacts/behavior/2026-12-06-mixed-controller/pcb/release --readback artifacts/behavior/2026-12-06-mixed-controller/pcb/final-readback.json
 python examples/behavior/mixed-controller/firmware/sync_contract.py --hardware-output artifacts/behavior/2026-12-06-mixed-controller/generated --sdkconfig artifacts/behavior/2026-12-06-mixed-controller/compiled/sdkconfig.resolved.txt
 ```
 
@@ -21,6 +21,16 @@ python examples/behavior/mixed-controller/firmware/sync_contract.py --hardware-o
 固件用 PlatformIO 6.1.18、espressif32 6.10.0、ESP-IDF 5.4.0 构建，环境 n8r8。8MiB Flash、80MHz，QIO 由二级 bootloader 配置；ROM 镜像头及 flasher_args 为 DIO/80MHz，这是该 IDF 的实际结果，不应只改镜像头冒充运行 QIO。Octal PSRAM 80MHz 开机初始化/内存测试已编译启用，真实检测值仍待实板。UART0 GPIO43/44，115200 8N1；应用控制台关闭，USB Serial/JTAG 辅助配置仍存在但本板不引出 USB，未验证该接口。
 
 构建命令为 `python -m platformio run --project-dir <firmware> -e n8r8`。Windows 深目录可按实际需要使用经核实空闲的临时映射盘，退出后清理；本轮 V:/W: 创建/移除及输入/输出哈希均有证据。不要复用记录中的盘符而不检查占用，不把构建目录带入 Skill 包。
+
+## 最终板与历史重开回读
+
+复核最终板请用 [目标 PCB 检查](../../../docs/pcb-testing.md)，在仓库根执行（需要 Shapely，输出目录须为新目录）：
+
+```powershell
+python -X utf8 -m codesign_agent pcb-test examples/behavior/mixed-controller/pcb-test/ready/project/board-test/pcb-test-manifest.json --output work/mixed-final-01
+```
+
+实际板为 `pcb/final-project/pcb/PCB2.epcb2`，配套 `pcb/final-readback.json` 共 189 段，PCB1 是空模板。前面的 `verify.py` 仍读取 185 段的 `reopened-readback.json`，用于当时的重开 DRC、规则、焊盘与布线下限等复核。两份回读的器件、过孔和铺铜一致，但线段记录不同；旧回读不能代替最终原生板逐段核对。以上文件检查均不等于实板通电验证。
 
 ## PCB 重做顺序
 

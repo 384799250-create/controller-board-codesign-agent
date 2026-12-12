@@ -1,0 +1,90 @@
+{
+  "python": "3.12.10",
+  "scope": "offline checks; no EDA, cloud, factory or physical actions",
+  "cases": [
+    {
+      "command": "python -X utf8 tools/recheck-20261212.py",
+      "exit": 0,
+      "observed": {
+        "offline_evidence": "consistent",
+        "files": 20,
+        "model": "ESP32-S3-WROOM-1-N8R2",
+        "parts": 11,
+        "nets": 8,
+        "format": {
+          "error": 0,
+          "warning": 1,
+          "info": 1,
+          "byCode": {
+            "COMPANION_MISSING": 1,
+            "REF_UNVERIFIABLE": 1
+          }
+        },
+        "misleading_four_output_caption": true,
+        "new_eda_run": false,
+        "pcb_or_firmware_generated": false
+      }
+    },
+    {
+      "command": "python -X utf8 -m codesign_agent pcb-test examples/behavior/mixed-controller/pcb-test/ready/project/board-test/pcb-test-manifest.json --output work/demo-pcb-01",
+      "exit": 0,
+      "observed": {
+        "status": "pcb_connectivity_checks_passed",
+        "tracks": 189,
+        "cam": {
+          "status": "passed",
+          "method": "independent Gerber copper union + plated-hole graph + native pad registration",
+          "parts": 13,
+          "connected_contacts": 50,
+          "nets": 10,
+          "plated_holes": 70,
+          "vias": 58,
+          "header_holes": 12,
+          "outline_mm": [
+            50.8,
+            45.72
+          ],
+          "copper_outside_outline": false,
+          "duplicate_drilling": false,
+          "physical_test": "not_run"
+        }
+      }
+    },
+    {
+      "command": "python -X utf8 tools/run-spec-examples.py",
+      "exit": 0,
+      "observed": {
+        "normal.json": [
+          "spec_checks_passed",
+          0,
+          true
+        ],
+        "hardware_only.json": [
+          "spec_checks_passed",
+          0,
+          true
+        ],
+        "pin_conflict.json": [
+          "invalid",
+          2,
+          false
+        ],
+        "voltage_conflict.json": [
+          "invalid",
+          2,
+          false
+        ],
+        "power_overload.json": [
+          "invalid",
+          2,
+          false
+        ],
+        "missing_parameter.json": [
+          "blocked",
+          1,
+          false
+        ]
+      }
+    }
+  ]
+}

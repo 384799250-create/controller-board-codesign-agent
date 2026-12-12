@@ -1,0 +1,39 @@
+{
+  "uart_fact_changed_only": {
+    "status": "spec_checks_passed",
+    "changed": "change_ready",
+    "actions": [
+      "review_requirement_sources_and_scope",
+      "validate_candidate_and_export_interfaces",
+      "plan_and_regenerate_hardware",
+      "live_library_and_netlist_check",
+      "schematic_drc_format_and_reopen"
+    ],
+    "binding_changes": [],
+    "planned_uart_tx": [
+      "U1.37",
+      "J3.3"
+    ],
+    "old_uart_tx": [
+      "U1.37",
+      "J3.3"
+    ]
+  },
+  "firmware_change_after_completion_fixture_only": {
+    "error": "Completed stage has unresolved upstream dependencies",
+    "revision_after": 1
+  },
+  "pcb_invalidated_after_completion_fixture_only": {
+    "inventory": "completed",
+    "requirements": "completed",
+    "solution": "completed",
+    "circuit": "completed",
+    "firmware": "completed",
+    "agent_test": "completed",
+    "user_test": "completed",
+    "pcb": "blocked",
+    "manufacturing": "stale",
+    "physical": "stale",
+    "delivery": "stale"
+  }
+}

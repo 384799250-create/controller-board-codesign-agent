@@ -1,0 +1,35 @@
+{
+  "purpose": "synthetic review counterexample only, no EDA write or target firmware build",
+  "base_tx_gpio": 43,
+  "spec_tx_gpio": 17,
+  "header_new": "#define BOARD_UART_TX_GPIO 17",
+  "actual_eda_endpoints": [
+    {
+      "number": "10",
+      "name": "IO17",
+      "net": ""
+    },
+    {
+      "number": "37",
+      "name": "TXD0",
+      "net": "UART_TX"
+    }
+  ],
+  "planned_uart": [
+    "U1.37",
+    "J3.3"
+  ],
+  "sync_exit": 0,
+  "sync_report": {
+    "status": "passed",
+    "outputs": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "timeout_ms": 5000,
+    "hardware_export_checked": true,
+    "actual_sdkconfig_checked": true
+  }
+}

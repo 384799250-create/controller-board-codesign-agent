@@ -1,0 +1,219 @@
+{
+  "target_pcb_blocked_by_host": {
+    "inventory": "completed",
+    "requirements": "completed",
+    "solution": "completed",
+    "circuit": "completed",
+    "firmware": "completed",
+    "agent_test": "completed",
+    "user_test": "awaiting_user",
+    "pcb": "blocked",
+    "manufacturing": "stale",
+    "physical": "pending",
+    "delivery": "stale"
+  },
+  "mechanical_change_preview": [
+    "pcb",
+    "manufacturing",
+    "physical",
+    "delivery"
+  ],
+  "firmware_change_preview": [
+    "firmware",
+    "agent_test",
+    "user_test",
+    "physical",
+    "delivery"
+  ],
+  "direct_purchased_board_no_identity_config": "accepted",
+  "reference_permission_unspecified": {
+    "raised": "ValueError",
+    "reason": "Invalid reference modification permission"
+  },
+  "reference_permission_not_applicable": "accepted",
+  "direct_board_dependencies": {
+    "inventory": [],
+    "requirements": [
+      "inventory"
+    ],
+    "solution": [
+      "requirements"
+    ],
+    "circuit": [
+      "solution"
+    ],
+    "agent_test": [
+      "circuit"
+    ],
+    "user_test": [
+      "agent_test"
+    ],
+    "physical": [],
+    "delivery": [
+      "physical",
+      "user_test"
+    ]
+  },
+  "swap_locked_header_1_2": {
+    "status": "change_ready",
+    "changes": [
+      {
+        "collection": "pins",
+        "id": "contact_1",
+        "before": {
+          "id": "contact_1",
+          "component": "output_header",
+          "name": "1",
+          "kind": "signal",
+          "direction": "passive",
+          "voltage_fact": "contact_envelope"
+        },
+        "after": {
+          "id": "contact_1",
+          "component": "output_header",
+          "name": "2",
+          "kind": "signal",
+          "direction": "passive",
+          "voltage_fact": "contact_envelope"
+        }
+      },
+      {
+        "collection": "pins",
+        "id": "contact_2",
+        "before": {
+          "id": "contact_2",
+          "component": "output_header",
+          "name": "2",
+          "kind": "signal",
+          "direction": "passive",
+          "voltage_fact": "contact_envelope"
+        },
+        "after": {
+          "id": "contact_2",
+          "component": "output_header",
+          "name": "1",
+          "kind": "signal",
+          "direction": "passive",
+          "voltage_fact": "contact_envelope"
+        }
+      }
+    ],
+    "locked_components": [
+      {
+        "id": "output_header",
+        "before": {
+          "role": "connector",
+          "model": "PZ254V-11-04P_C492403"
+        },
+        "after": {
+          "role": "connector",
+          "model": "PZ254V-11-04P_C492403"
+        },
+        "retained": true
+      }
+    ],
+    "binding_changes": [],
+    "planned_nets": {
+      "OUT_1": [
+        "U1.4",
+        "J2.2",
+        "R3.1"
+      ],
+      "OUT_2": [
+        "U1.5",
+        "J2.1",
+        "R4.1"
+      ]
+    },
+    "actions": [
+      "review_requirement_sources_and_scope",
+      "validate_candidate_and_export_interfaces",
+      "plan_and_regenerate_hardware",
+      "live_library_and_netlist_check",
+      "schematic_drc_format_and_reopen"
+    ]
+  },
+  "size_40mm_spec": "spec_checks_passed",
+  "size_40mm_plan": {
+    "raised": "PlanningError",
+    "reason": "UNSUPPORTED_CONSTRAINT: this recipe cannot satisfy mechanical/cost/resource requests"
+  },
+  "185_readback_vs_native": {
+    "raised": "ValueError",
+    "reason": "Native PCB track count differs from exported readback"
+  },
+  "185_vs_189": {
+    "hausdorff_mil": {
+      "('EN', 1, 10)": 0.0,
+      "('BOOT', 2, 10)": 0.0,
+      "('OUT_1', 1, 10)": 0.070711,
+      "('OUT_2', 1, 10)": 0.070711,
+      "('OUT_3', 1, 10)": 0.070711,
+      "('OUT_4', 1, 10)": 0.070711,
+      "('VDD33', 1, 24)": 0.0
+    },
+    "final": 189,
+    "reopen": 185,
+    "fields_identical": {
+      "components": true,
+      "vias": true,
+      "pours": true
+    },
+    "route_group_count": [
+      21,
+      21
+    ],
+    "diff_len_mil": {
+      "('EN', 1, 10)": 84.8528137423857,
+      "('BOOT', 2, 10)": 1414.213562373095,
+      "('OUT_1', 1, 10)": 0.09999999999990905,
+      "('OUT_2', 1, 10)": 0.09999999999990905,
+      "('OUT_3', 1, 10)": 0.09999999999990905,
+      "('OUT_4', 1, 10)": 0.09999999999990905,
+      "('VDD33', 1, 24)": 268.70057685088807
+    },
+    "different_groups": []
+  },
+  "only_vectors_no_timeout_no_manual_inspect": [
+    "vectors"
+  ],
+  "189_readback_vs_native": 13,
+  "board_as_module": "no_match",
+  "bidirectional_inout": {
+    "code": "STRUCTURE",
+    "path": "/pins/0/direction",
+    "message": "允许值：input, output, passive",
+    "severity": "error",
+    "action": "修正规格格式后重新校验。"
+  },
+  "configuration_with_original_design_evidence": {
+    "stages": {
+      "inventory": "completed",
+      "requirements": "completed",
+      "solution": "completed",
+      "circuit": "completed",
+      "firmware": "not_applicable",
+      "agent_test": "completed",
+      "user_test": "not_applicable",
+      "pcb": "completed",
+      "manufacturing": "blocked",
+      "physical": "pending",
+      "delivery": "blocked"
+    },
+    "configuration": {
+      "generate": false,
+      "reference": false,
+      "modification": "not_applicable",
+      "runnable": false
+    },
+    "spec": {
+      "entry": "mixed",
+      "locked_components": [
+        "output_header"
+      ],
+      "generate_firmware": true,
+      "reference_source": "logic4_reference",
+      "reference_modification": "allowed"
+    }
+  }
+}

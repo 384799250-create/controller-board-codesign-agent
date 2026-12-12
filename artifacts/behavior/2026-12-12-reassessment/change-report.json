@@ -1,0 +1,95 @@
+{
+  "change_report_version": "0.1",
+  "status": "change_ready",
+  "findings": [],
+  "changes": [
+    {
+      "collection": "pins",
+      "id": "contact_1",
+      "before": {
+        "id": "contact_1",
+        "component": "output_header",
+        "name": "1",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      },
+      "after": {
+        "id": "contact_1",
+        "component": "output_header",
+        "name": "2",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      }
+    },
+    {
+      "collection": "pins",
+      "id": "contact_2",
+      "before": {
+        "id": "contact_2",
+        "component": "output_header",
+        "name": "2",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      },
+      "after": {
+        "id": "contact_2",
+        "component": "output_header",
+        "name": "1",
+        "kind": "signal",
+        "direction": "passive",
+        "voltage_fact": "contact_envelope"
+      }
+    }
+  ],
+  "binding_changes": [],
+  "locked_components": [
+    {
+      "id": "output_header",
+      "before": {
+        "role": "connector",
+        "model": "PZ254V-11-04P_C492403"
+      },
+      "after": {
+        "role": "connector",
+        "model": "PZ254V-11-04P_C492403"
+      },
+      "retained": true
+    }
+  ],
+  "affected_functions": [
+    "logic_outputs"
+  ],
+  "required_actions": [
+    "review_requirement_sources_and_scope",
+    "validate_candidate_and_export_interfaces",
+    "plan_and_regenerate_hardware",
+    "live_library_and_netlist_check",
+    "schematic_drc_format_and_reopen"
+  ],
+  "checks": {
+    "baseline_spec": "spec_checks_passed",
+    "candidate_spec": "spec_checks_passed",
+    "baseline_locks": "passed"
+  },
+  "limits": [
+    "Only the supplied baseline is protected; omitting/replacing it is not history enforcement.",
+    "Part locks cover component ID, role and resolved model; they do not freeze every net or prove external facts.",
+    "Required actions describe invalidated evidence, not completed implementation or granted source permissions.",
+    "EDA regeneration creates a new project; arbitrary in-place schematic/PCB/firmware editing is not implemented."
+  ],
+  "baseline_document_sha256": "278a27bd854e7af1db754eadbed69ef60e2e2e30971d708b75ce7e7e6e5e3e39",
+  "candidate_document_sha256": "8adf675a7a7a4de9b4bd7153030367cc26a4f892ece6ba4dd0c281d5e4d5a0ea",
+  "checks_not_run": {
+    "eda": "not_run",
+    "schematic_drc": "not_run",
+    "format": "not_run",
+    "firmware_build": "not_run",
+    "pcb": "not_run",
+    "hardware_test": "not_run"
+  },
+  "baseline_input_sha256": "d8c24bccff49261b5f9fd57052472bbc867b24c1f8b45c51465d5552e4c8e5bb",
+  "candidate_input_sha256": "b65862d21cba91474823881d57a401da5dfca73076a974c468969577e902c82d"
+}

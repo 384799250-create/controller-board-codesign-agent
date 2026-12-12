@@ -10,6 +10,43 @@
 
 ## 当前状态
 
+**2026-12-12 复评基线：源便携包 0.12，本机安装 0.7。** [整体验证报告与待修问题](docs/verification/2026-12-12-reassessment.md) · [目标验收表](docs/acceptance.md) · [横向工作流](docs/workflow-web.md)。以下使用仓库源码。用户只需描述目标、已有硬件或两者，示例中的结构化输入由宿主整理。
+
+- **可重复验证**：34 个 ESP32 模组可参与目录选型；S3-WROOM-1 的 N8R8、N16R8、N8R2 有真实原理图生成记录。现有配方集中在外供电、GPIO4～7、1～4 路逻辑输出。下方两路案例另发现图面沿用四路说明。
+- **已有一块完整走到制造文件的主控板样例**：[mixed-controller](examples/behavior/mixed-controller/README.md) 包含嘉立创 EDA 原生可编辑原理图与 PCB、原生 BOM、立创 C 编号、贴片坐标、制造文件及配套固件。目标 PCB 文件和铜连接可重算。Wokwi 只验证配套数字行为，用户反馈仍待收集，制造审核未通过，实板未测。
+- **边界**：三种硬件组合均可规划，成品板和裸芯片尚无相同深度的工程实证。改版时有 UART 引脚错配、外接排针换序及旧证据沿用风险。横向画布记录与预览变更，后续工程操作由宿主执行。
+
+## 三个可运行案例
+
+在完整仓库根目录执行，Python 3.10+，本轮用 3.12.10。案例 2 需要 Shapely（本轮 2.1.2，可用 `python -m pip install shapely==2.1.2` 安装）。命令均离线运行；带 `--output` 的路径每次换用新目录。它们演示三种不同能力，不能据此认定已验收三个整机产品。
+
+**1．双路测量接口：从未指定模组的需求选型，并复核已生成的[原生原理图](artifacts/behavior/2026-12-12-reassessment/n8r2/project)及 BOM。**
+
+```powershell
+python -X utf8 tools/recheck-20261212.py
+```
+
+预期退出 0：`offline_evidence=consistent`，N8R2（C2913204）、11 器件、8 网络。会重新选型、规划并核对 20 份归档文件。原始图面四路说明有误，`misleading_four_output_caption=true`；实际 A 接 J2.2、B 接 J2.4，J2.1/3 未连接。[重新调用嘉立创 EDA 的条件及命令](docs/verification/2026-12-12-reassessment.md#regenerate)。
+
+**2．四路控制板：从原生 PCB 和制造文件重算导通、隔离与孔注册。**
+
+```powershell
+python -X utf8 -m codesign_agent pcb-test examples/behavior/mixed-controller/pcb-test/ready/project/board-test/pcb-test-manifest.json --output work/demo-pcb-01
+```
+
+预期退出 0：`pcb_connectivity_checks_passed`，13 器件、79 焊盘、189 线段、58 过孔；CAM 检查 10 网、50 个有网接触点、70 个镀通孔。只适用于该板和已验证的文件格式。
+
+**3．异常规格：缺参、引脚冲突、供电超限和电压冲突时停止导出。**
+
+```powershell
+python -X utf8 tools/run-spec-examples.py
+```
+
+预期检查器退出 0，`all_expected_behaviors_observed=true`。六份输入中两份正常导出，四份按预期阻断；[逐项期望及退出码](examples/specs/expected.json)。
+
+<details>
+<summary>早期开发记录（各条的版本与限制按当时的工作阶段保留）</summary>
+
 2026-12-07补充：用户要求测试嘉立创EDA生成的**目标PCB**。新增[目标PCB测试](docs/pcb-testing.md)和`pcb-test`受限适配器，直接核对原生PCB/焊盘/走线/过孔/板框与导出，并重新计算CAM导通/隔离；数字测试台从实际PCB网络生成。本例13器件、79焊盘、189线段、58via；10网/50有网接触点/70孔检查通过，PCB派生Wokwi测试台实际8/8通过。交付快照位于`examples/behavior/mixed-controller/pcb-test/ready`，源包0.10，安装版仍0.7。[本轮证据](docs/verification/2026-12-07-target-pcb.md)。
 
 Wokwi不能直接导入eprj3/epcb2进行整板物理仿真。当前提供实际PCB/CAM检查、理想无源网络计算及对应数字行为测试，完整整板电气/物理仿真仍未实现，用户反馈pending，工厂/实板未放行。旧0.9开发板演示保留为固件接口证据，不能作为目标PCB验收。
@@ -38,6 +75,8 @@ Wokwi不能直接导入eprj3/epcb2进行整板物理仿真。当前提供实际P
 - 当前阶段只做 ESP32；STM32 留待后续开发。
 - 机器猫仅在后续验证阶段使用，不参与当前架构、数据格式和器件范围设计。
 - CLI 探针和规格模块案例不等于完整产品 Agent，也不代表已完成三个正式端到端产品验收案例。
+
+</details>
 
 ## 解决的问题
 
@@ -153,7 +192,7 @@ python -m codesign_agent generate examples/hardware/s3_gpio_breakout.json --cli 
 - [赛事宣传文章](https://mp.weixin.qq.com/s/_Agu0EXuGkuXh7V4aiF5vQ)
 - [嘉立创 EDA CLI Skill](https://github.com/easyeda/easyeda-cli-skill)
 
-2026-12-05 查阅的报名立项与作品提交时间为 2026-12-03 至 2027-02-12。具体规则以官方最新页面为准。
+2026-12-12 复核的报名立项与作品提交时间为 2026-12-03 至 2027-02-12。具体规则以官方最新页面为准。
 
 
 ## 硬件组合与可视开发流程（0.11）

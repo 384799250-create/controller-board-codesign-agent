@@ -1,0 +1,680 @@
+{
+  "base_commit": "08254f4dddc53c4f86c24e92f7321a821b174085",
+  "host": "Codex desktop",
+  "model_family": "OpenAI GPT-6",
+  "model_snapshot": "not_exposed_in_session",
+  "portable_skill_version": "0.12",
+  "source": "Host-authored review variant of the mixed-controller specification. Not an independent blind test or a commissioned board.",
+  "summary_method": "Selected values from original CLI responses. Machine-local paths omitted. The original source JSON and the normalized EDA driver input have equal parsed values; hashes are byte-specific.",
+  "raw_spec_sha256": "c77a95a256af0908a4064258647c36cf5edfadec1c2d029926a992aac8dfbfb4",
+  "normalized_spec_sha256": "bccf3c1f86d4bc27ec3aff49d9603d2674073dcf59136b983aa9339d1f88036b",
+  "raw_report_sha256": "e07eb50b3273153a35449836a021a5525d8f532763a38f67fc33a45291a83fa4",
+  "generation": {
+    "status": "schematic_verified",
+    "checks": {
+      "spec_consistency": "passed",
+      "part_support": "passed_for_recipe",
+      "library_identity": "passed",
+      "runtime_match": "passed",
+      "eda": "passed",
+      "schematic_drc": "passed",
+      "format": "passed_with_warnings",
+      "reopen": "passed",
+      "pcb": "not_run",
+      "firmware_build": "not_run",
+      "hardware_test": "not_run"
+    },
+    "manifest": "Codesign-review_two-1400b85ca9.eprj3",
+    "cli_version": "4.1.126.e878aa07",
+    "mode": "HALF_OFFLINE",
+    "module_match": {
+      "model": "ESP32-S3-WROOM-1-N8R2",
+      "source": "live_search",
+      "lcsc_id": "C2913204",
+      "device_uuid": "bca8fc61ae1f40bbadf4aede41d356c2",
+      "profile_sha256": "2712f79dbb302e6341925f03ebe6ef78c9ab71929efc5a6059aeca5496f4b36e"
+    },
+    "unused_pins": [
+      {
+        "endpoint": "U1.39",
+        "pinName": "IO1",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.38",
+        "pinName": "IO2",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.35",
+        "pinName": "IO42",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.34",
+        "pinName": "IO41",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.33",
+        "pinName": "IO40",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.32",
+        "pinName": "IO39",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.31",
+        "pinName": "IO38",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.30",
+        "pinName": "IO37",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.29",
+        "pinName": "IO36",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.28",
+        "pinName": "IO35",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.26",
+        "pinName": "IO45",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.25",
+        "pinName": "IO48",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.24",
+        "pinName": "IO47",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.23",
+        "pinName": "IO21",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.22",
+        "pinName": "IO14",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.21",
+        "pinName": "IO13",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.20",
+        "pinName": "IO12",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.19",
+        "pinName": "IO11",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.18",
+        "pinName": "IO10",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.17",
+        "pinName": "IO9",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.16",
+        "pinName": "IO46",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.15",
+        "pinName": "IO3",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.14",
+        "pinName": "IO20",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.13",
+        "pinName": "IO19",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.12",
+        "pinName": "IO8",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.11",
+        "pinName": "IO18",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.10",
+        "pinName": "IO17",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.9",
+        "pinName": "IO16",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.8",
+        "pinName": "IO15",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.6",
+        "pinName": "IO6",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "U1.4",
+        "pinName": "IO4",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "J2.1",
+        "pinName": "1",
+        "reason": "not used by this limited interface recipe"
+      },
+      {
+        "endpoint": "J2.3",
+        "pinName": "3",
+        "reason": "not used by this limited interface recipe"
+      }
+    ],
+    "part_count": 11,
+    "actual_nets": {
+      "GND": [
+        "U1.1",
+        "U1.40",
+        "U1.41",
+        "J1.2",
+        "J3.2",
+        "C1.2",
+        "C2.2",
+        "C3.2",
+        "R3.2",
+        "R4.2"
+      ],
+      "VDD33": [
+        "U1.2",
+        "J1.1",
+        "J3.1",
+        "R1.1",
+        "R2.1",
+        "C1.1",
+        "C2.1"
+      ],
+      "EN": [
+        "U1.3",
+        "J1.3",
+        "R1.2",
+        "C3.1"
+      ],
+      "TEST_B": [
+        "U1.5",
+        "J2.4",
+        "R4.1"
+      ],
+      "TEST_A": [
+        "U1.7",
+        "J2.2",
+        "R3.1"
+      ],
+      "BOOT": [
+        "U1.27",
+        "J1.4",
+        "R2.2"
+      ],
+      "UART_RX": [
+        "U1.36",
+        "J3.4"
+      ],
+      "UART_TX": [
+        "U1.37",
+        "J3.3"
+      ]
+    },
+    "page_id": "5c3f218b1ae4c85c",
+    "schematic_name": "Schematic1",
+    "session_cleanup": "passed"
+  },
+  "first_drc": {
+    "strictGate": true,
+    "drc": []
+  },
+  "format": {
+    "summary": {
+      "error": 0,
+      "warning": 1,
+      "info": 1,
+      "byCode": {
+        "COMPANION_MISSING": 1,
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "warning",
+        "code": "COMPANION_MISSING",
+        "message": "SCH_PAGE 文档段缺少 CANVAS",
+        "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+        "docIndex": 20,
+        "docUuid": "5c3f218b1ae4c85c",
+        "docType": "SCH_PAGE"
+      },
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.schematic=\"98972624f8ebdd56\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "schematic",
+        "value": "98972624f8ebdd56",
+        "docIndex": 20,
+        "docUuid": "5c3f218b1ae4c85c",
+        "docType": "SCH_PAGE",
+        "recordIndex": 816,
+        "fileLine": 817,
+        "offset": 296108,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "cli_calls": [
+    {
+      "step": "001-doctor-before",
+      "at_utc": "2026-12-12T15:44:16.838017+00:00",
+      "verb": "doctor",
+      "ok": true,
+      "raw_command_sha256": "9d46f283c0a77f1a79318a5c69320826f309803abb1a714a945a2c779d9eab2e",
+      "raw_response_sha256": "cccfd0ff4095c92a162f6f2861ca126d8cc59408fa3bcad1accb193dcd6ab333"
+    },
+    {
+      "step": "002-open",
+      "at_utc": "2026-12-12T15:44:17.611936+00:00",
+      "verb": "open",
+      "ok": true,
+      "raw_command_sha256": "e1ca198389836acaac5292163a1502533c3192bdd80650290df4947d8d421111",
+      "raw_response_sha256": "37326b581e669c4cb583d9dc60b2275e06dd9526dad4c964dc8c3fb3fb569c6c"
+    },
+    {
+      "step": "003-doctor",
+      "at_utc": "2026-12-12T15:44:25.684217+00:00",
+      "verb": "doctor",
+      "ok": true,
+      "raw_command_sha256": "61aa69521902809fc9750bbedc9a46feabe2d717b6294e515588a722d3574b02",
+      "raw_response_sha256": "c7272f68d60bc5f382e9e50f85eff17466cab8ce92b76474d4c7992b3ff39511"
+    },
+    {
+      "step": "004-mode",
+      "at_utc": "2026-12-12T15:44:26.471848+00:00",
+      "verb": "mode",
+      "ok": true,
+      "raw_command_sha256": "3b4d3f350fcc590f7f06236b118fe41f00aff337ba5c9afa7a48322e5207ae79",
+      "raw_response_sha256": "56ff34b17e8177beace535512d2ec9805f69a1753b92181574feea51167c2068"
+    },
+    {
+      "step": "005-doc-SYS_Environment-getEditorCurrentVersion",
+      "at_utc": "2026-12-12T15:44:27.321869+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "40f626ec06fe8666ef4838bbedcf709978b5be821085f47ea92971c43d5842fb",
+      "raw_response_sha256": "0b1826e0b59fe5b5849013b0c4098cd7e7dca3e170f9d602bb839ae9b4a0784a"
+    },
+    {
+      "step": "006-doc-SYS_FileSystem-getProjectsPaths",
+      "at_utc": "2026-12-12T15:44:28.447861+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "034c01bc99d3a369a9ab5d6a070fce4bc0276ebc935f78c9b35949ae4019de19",
+      "raw_response_sha256": "904dc4378ba432fac64c6599a8bf2ce03886571a62b61702dd049ba09366f7fc"
+    },
+    {
+      "step": "007-doc-LIB_Device-get",
+      "at_utc": "2026-12-12T15:44:29.408649+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "edb92a2130d93770fcf6e428c00175584eef28e4cd25401a5cf70955df35dd7d",
+      "raw_response_sha256": "8d292bf9de48f41d7e50b0de050d6285bbc4ae405dc6b0e9d6fef66dc6d1d04f"
+    },
+    {
+      "step": "008-doc-LIB_Device-searchByProperties",
+      "at_utc": "2026-12-12T15:44:30.264487+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "735dfc775c51a67185da572220469ae6fbf6cfd32a6887957e1e4fbcd70de084",
+      "raw_response_sha256": "ea9f7bc74e7ca1e169e132a016ef808e7286f030ae1a98903171fe41a6917c2e"
+    },
+    {
+      "step": "009-doc-LIB_Device-search",
+      "at_utc": "2026-12-12T15:44:31.111101+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "4f69519fb540c508a6d92f5aa7992007260deb5dd10a01b591891d7c7259f427",
+      "raw_response_sha256": "7158a177b5c91458e382edd2a2b1b5b67e4880df0e2c07058a8bcaf5662ec649"
+    },
+    {
+      "step": "010-doc-LIB_Symbol-getGeometry",
+      "at_utc": "2026-12-12T15:44:31.945152+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "5c2ea7ba3284eaadf959c82ed184ce6f1f21dc76146a7e379af13d98d69b434c",
+      "raw_response_sha256": "3837a536e2891baec009ec6df908310bdb2f6892907dc05a98b74050262f4fae"
+    },
+    {
+      "step": "011-doc-LIB_Footprint-getGeometry",
+      "at_utc": "2026-12-12T15:44:32.796643+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "4471b9482e31a7f63d847d63dcb9a3d81d852edca71354b0a154d4cb7d3687f8",
+      "raw_response_sha256": "2622b387765b291531544eaf6ee13555fd8fd2e09e0031f67c19b1629c50fd12"
+    },
+    {
+      "step": "012-doc-DMT_Project-createProject",
+      "at_utc": "2026-12-12T15:44:33.678323+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "d5680bc8159615c6b48f494c13695942b76966df912811c4b5bcdd0a7db76041",
+      "raw_response_sha256": "8aeef882ab54a2a38e7e95fef3d3bdca3ab227b54aaaf203e704b7d6af37b4cb"
+    },
+    {
+      "step": "013-doc-DMT_Project-openProject",
+      "at_utc": "2026-12-12T15:44:34.546681+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "1e63e5eecaccbebb39597ace77ff2c37055c1c3735c3e6be486d96c22c9c4f65",
+      "raw_response_sha256": "8c9712baa77a2615cdfec6cbae6c0c5f8d5b6bf0e693afa7879b01fc2cbb1156"
+    },
+    {
+      "step": "014-doc-DMT_Project-waitForReady",
+      "at_utc": "2026-12-12T15:44:35.378780+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "367e0ce22c27391e679500aedc71108c9b5d677e841935ffb3495a11e4f6a7f2",
+      "raw_response_sha256": "3d4529e24dc3c5e45073c7a4f472e7581fcb2df2340cccf3e03ff6aa41b4ccfd"
+    },
+    {
+      "step": "015-doc-DMT_Schematic-createSchematic",
+      "at_utc": "2026-12-12T15:44:36.225222+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "3085e31ff3c13861060ce5fba335d66ba856267b84b83578acc62db5e40217d4",
+      "raw_response_sha256": "ab99376bc8423e9613e3de5dd21a6c7bfe19dc2bad2b2676b492f374d0187bf0"
+    },
+    {
+      "step": "016-doc-DMT_Schematic-getSchematicInfo",
+      "at_utc": "2026-12-12T15:44:37.069001+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "6387bf02f5c370abdf64115716f13be07f140396ba72ffd279db5857eb54ae31",
+      "raw_response_sha256": "08dfb85a6f4e7fc61a794904373a01ed119e0cc0ca95c2dc437f3a238567c07a"
+    },
+    {
+      "step": "017-doc-DMT_EditorControl-openDocument",
+      "at_utc": "2026-12-12T15:44:37.905341+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "73b7ba5c520903f9389c17e3eb5018c59163f8f6bd742c6cdf928dd4b8e7a3bf",
+      "raw_response_sha256": "d871a35dde6fdfc598d4729d74d77b156a11bd91ced69f2b10e51d43058e3a94"
+    },
+    {
+      "step": "018-doc-DMT_EditorControl-waitForDocumentReady",
+      "at_utc": "2026-12-12T15:44:38.766847+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "757d00914e5f35cc7b7ea568e6c20e4df5995613beaf463b0d466f00f3abf734",
+      "raw_response_sha256": "8fa555d580d98b249d60cec769bc7e76ce8d6d6bc4a2a58b7dcd5f91d5bf563b"
+    },
+    {
+      "step": "019-doc-SCH_SourcePrimitiveComponent-add",
+      "at_utc": "2026-12-12T15:44:39.616162+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "a38588ed043369b7a95e8645d7121eb33002c52c41d57eee45eb0db44f1ef77b",
+      "raw_response_sha256": "d212c49cfabbbf0690f8fa9920f41edb9e0966874339ef731b52ac227c5f0ca9"
+    },
+    {
+      "step": "020-doc-SCH_SourcePrimitiveComponent-get",
+      "at_utc": "2026-12-12T15:44:40.454524+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "5b0db5c3d767e3f27d883a88b20649f628943c718f134d2c608eaca97f19d8ba",
+      "raw_response_sha256": "90ae8efeee77f96f8ac81f102d344d3e8b5c3253f1978260501c34b4d7f3daf7"
+    },
+    {
+      "step": "021-doc-SCH_SourcePrimitiveComponent-updateAttribute",
+      "at_utc": "2026-12-12T15:44:41.321153+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "5d735e6b2eace95b4929cde9e176874b91e36c9a43e02f528f8f0b7fa26c8cc1",
+      "raw_response_sha256": "f988aec6a0b2922575388c8e3ef9bf00337c6f57d32dab72d3c5a84365fe47b0"
+    },
+    {
+      "step": "022-doc-SCH_SourcePin-getGeometry",
+      "at_utc": "2026-12-12T15:44:42.156221+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "2a8874f127e622b0657a0def4cfb49fde1a3982ce8609ae79aa57232ce99e189",
+      "raw_response_sha256": "6f3dc70261178518eb5a40417390639a5c1509f97149f25f5a66a4d2a655a742"
+    },
+    {
+      "step": "023-doc-SCH_SourcePin-setNoConnect",
+      "at_utc": "2026-12-12T15:44:42.993567+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "d02c19378337d5ab43ad2ac1056f12a17ddcaf77de081d7e864092da151308f2",
+      "raw_response_sha256": "2336cc0655fd118d61b75adafbc678793560796bc43311625b7e57d4127368a3"
+    },
+    {
+      "step": "024-doc-SCH_SourcePrimitiveWire-add",
+      "at_utc": "2026-12-12T15:44:43.860243+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "05dc07e2d88b040d3c93c82f3cbcc0f126a056ae1b6efb13bbf323f978478aa3",
+      "raw_response_sha256": "16e01e088d858d59141af5c986f74835f6d92c44eab0f39b58a6be9778a2dad9"
+    },
+    {
+      "step": "025-doc-SCH_SourceDocument-waitForPersistReady",
+      "at_utc": "2026-12-12T15:44:44.688154+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "2a17fa9372476623c6c5fed1ce5da78472dee20785577e65326735e072b77baf",
+      "raw_response_sha256": "b8691e6b3de6458c64a1901430b7b1a4a095fc42b2d8ccf634cc3d7643fa6566"
+    },
+    {
+      "step": "026-doc-SCH_SourcePrimitiveText-add",
+      "at_utc": "2026-12-12T15:44:45.527072+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "7c2fe0d3721c32ee90272ea935b7f56338c615143ed6c48f810cfeb680854a81",
+      "raw_response_sha256": "ca167587ea2a146a756478307222f031650df9cd9c914fa93f7d1110334ed0b0"
+    },
+    {
+      "step": "027-doc-SCH_Document-waitForAllDocsConsistent",
+      "at_utc": "2026-12-12T15:44:46.365891+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "f7d1a720145818f5af87ed11f9d39aa43dcb8172bfcfa5b71283ab01d9d5970c",
+      "raw_response_sha256": "9af20387b2bc8f7d87d281e1c7890d2a4c1a8fd08000c1177028f8e0216060a9"
+    },
+    {
+      "step": "028-doc-SCH_Netlist-getNetlist",
+      "at_utc": "2026-12-12T15:44:47.199708+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "c7199c8a8cb394dbc49378a1d123893aba55d486720df4ba910c2844decf1edd",
+      "raw_response_sha256": "da7927a8e1d9cc16c54cd7555cc7e4352e84ed5f27354ed17d4edf4e72f7bff9"
+    },
+    {
+      "step": "029-doc-SCH_Drc-check",
+      "at_utc": "2026-12-12T15:44:48.033975+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "daf7e2e0be190b05a788d7538dacc99d2c7c42eaaed9b092b0869a904499a9b8",
+      "raw_response_sha256": "f3029a899d256e6538535fffe788c9ab5d2fca54727e4fca6a04a5768421b4ea"
+    },
+    {
+      "step": "030-doc-SCH_ManufactureData-getNetlistFile",
+      "at_utc": "2026-12-12T15:44:48.877741+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "6848e587dbcdb2470032cf0ca5646cf161d98210a84813200454731b431c4b4c",
+      "raw_response_sha256": "98102c29b58fb97527b41fa263ab6abc5a998868096d52d3d88e0264ab8cc39c"
+    },
+    {
+      "step": "031-doc-SCH_ManufactureData-getBomFile",
+      "at_utc": "2026-12-12T15:44:49.740584+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "22b2187244374fc1b68b438f4224236e743e2efbd61ad397526da1bb9842290c",
+      "raw_response_sha256": "e63e214243997391df2a552e8b53f9361e114730385d5c50afd3845d12cb8934"
+    },
+    {
+      "step": "032-doc-SCH_ManufactureData-getPngFile",
+      "at_utc": "2026-12-12T15:44:50.566324+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "d50a00915166b2bc0ee10c23d6b58369fce7130f5cb6cffd113684f9941dcc3c",
+      "raw_response_sha256": "d6e5d8a81223ad582317158da342538eef299e7aadf9a8c7c16fe1de2d2c9460"
+    },
+    {
+      "step": "033-doc-ILIB_DevicePropertiesForSearch",
+      "at_utc": "2026-12-12T15:44:51.398739+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "a328982c98a3a6faaab3d440948de223d4ec88232c077691c2e37f5347bcd7e7",
+      "raw_response_sha256": "7f586018f45c33a8e78de92ea35cf77fa526425f73a4d5b46bd4139adcf9fd18"
+    },
+    {
+      "step": "034-doc-ISCH_SourcePrimitiveComponentAddOptions",
+      "at_utc": "2026-12-12T15:44:52.239755+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "631fc89a49a6a61a80e99d5ab2ce2af084841744f10309c1482ea2ca1d007fa6",
+      "raw_response_sha256": "6be8d7ba81e80f17063a78db79679b5c81ee46cb1acbaf587a8e7dda4e5a58da"
+    },
+    {
+      "step": "035-doc-ISCH_SourcePrimitiveComponentUpdateAttributeOptions",
+      "at_utc": "2026-12-12T15:44:53.104520+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "cc3e5847653853b1ea8792fac2080ec497b0f9e2f0b621100b580be1c9b8547d",
+      "raw_response_sha256": "5693633e6c7acabd2f82b010be7762d6ab5231a4ee4d979565ab9248fed7cf9d"
+    },
+    {
+      "step": "036-doc-ISCH_SourcePrimitiveWireAddOptions",
+      "at_utc": "2026-12-12T15:44:53.949766+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "4270ec43c6537eeefb6b9f00983d24389a891b3d53de5a039ae35020a16d2180",
+      "raw_response_sha256": "beb40ec662dd2194c6621212260bf2a5e88925f15b68707607e58380047c6618"
+    },
+    {
+      "step": "037-doc-ISCH_SourcePinNoConnectOptions",
+      "at_utc": "2026-12-12T15:44:54.793896+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "2503322292644b8d06e638d163af884869b42eefcb43725c9e4c55e1ada96fc0",
+      "raw_response_sha256": "69ca550ab393d9ee8c8c0914388ad4d8b5bb7827b689d96683418c10c44e7b19"
+    },
+    {
+      "step": "038-doc-ISCH_SourcePrimitiveTextAddOptions",
+      "at_utc": "2026-12-12T15:44:55.664014+00:00",
+      "verb": "doc",
+      "ok": true,
+      "raw_command_sha256": "4ce8ef4dd079e50f412d063984fd211cf92457b200cdfe7cc0e40c1face1d73b",
+      "raw_response_sha256": "23a3d8862e834a1fbbbec6fc1ae6320e339a14074df6176ef096246c2389cfd8"
+    },
+    {
+      "step": "039-resolve-module",
+      "at_utc": "2026-12-12T15:44:56.518592+00:00",
+      "verb": "invoke",
+      "ok": true,
+      "raw_command_sha256": "237a55a3eeb94620b71cdb50cd093e2a26bc6dbdfedcffd61c46d6c6eb264ff9",
+      "raw_response_sha256": "de3ed5489210786b7860dd710b32e92e1f12353d61ce100821b99876ec2b5d92"
+    },
+    {
+      "step": "040-generate",
+      "at_utc": "2026-12-12T15:44:57.829553+00:00",
+      "verb": "invoke",
+      "ok": true,
+      "raw_command_sha256": "41890b0eddb296d30cae9035bdcb55b6913ac6303588c1f925d34b6fdc3cf208",
+      "raw_response_sha256": "53a6ad0ac567d17dfeb395ca2ee4f671ebf877d4e16be1dcabd794f19155a876"
+    },
+    {
+      "step": "041-format",
+      "at_utc": "2026-12-12T15:45:07.877620+00:00",
+      "verb": "format",
+      "ok": true,
+      "raw_command_sha256": "df7617b65d971bbc28f4bb87063f35db9415e9982928998a01a3ba4d294d4e8e",
+      "raw_response_sha256": "0f0d5230df504baf5cc6a98c920bc84a39eb1266ce90a7a79902c31c7c3d7846"
+    },
+    {
+      "step": "042-close-generated",
+      "at_utc": "2026-12-12T15:45:08.717057+00:00",
+      "verb": "session",
+      "ok": true,
+      "raw_command_sha256": "fdd3610fb0a0d8930fedf44fd94f70d67c23f1e7da84a9b75fcf9c30308da5d1",
+      "raw_response_sha256": "9ef53f125104bc6030990d2efe80290330a04c5ab95b4084241996339d824844"
+    },
+    {
+      "step": "043-reopen",
+      "at_utc": "2026-12-12T15:45:09.493929+00:00",
+      "verb": "open",
+      "ok": true,
+      "raw_command_sha256": "3437b690900c70aeb5a446e7cf8cfdd2d0dd47137910740a6edb7f089466b347",
+      "raw_response_sha256": "be2a32dfba3b4a73517e911bb0567fffc4dbb97057b57537718f184b3f1f6012"
+    },
+    {
+      "step": "044-wait-project",
+      "at_utc": "2026-12-12T15:45:10.679784+00:00",
+      "verb": "invoke",
+      "ok": true,
+      "raw_command_sha256": "6805cee9011ddd8d6ca3f531e152d34a2cc4080957957da5ec873690c7d207d6",
+      "raw_response_sha256": "5572d6679137abac4e54abf12000c035f7d2c4d7b9d2bd51e73b14d541ffd7f2"
+    },
+    {
+      "step": "045-wait-project",
+      "at_utc": "2026-12-12T15:45:13.270685+00:00",
+      "verb": "invoke",
+      "ok": true,
+      "raw_command_sha256": "cf25f4297e06d7f27fc5479563eca4f54b33f2c26cf6115a5b48fc443f868d23",
+      "raw_response_sha256": "10d1e2547015095c084fc87cd67bf7bd1fec444e56efa757a2f7bfc3966305ea"
+    },
+    {
+      "step": "046-verify-reopened",
+      "at_utc": "2026-12-12T15:45:14.421181+00:00",
+      "verb": "invoke",
+      "ok": true,
+      "raw_command_sha256": "c8f4a03dc1cb761ce556f406d175f53affa6f3662c206d1a5ac2bdbe968c5088",
+      "raw_response_sha256": "15e930dba1bf0c321132f347270c3fcc59693857efdbaff92c6f096f81c34d7b"
+    },
+    {
+      "step": "047-close-reopened",
+      "at_utc": "2026-12-12T15:45:16.074065+00:00",
+      "verb": "session",
+      "ok": true,
+      "raw_command_sha256": "124181942346aa2656d439e1d8d831e04319e23ff06127a3c1a3ebdda0fe3240",
+      "raw_response_sha256": "3623b1f2d558aac1458c7674f982154ae8dbde9a67d5c43c71b4c59e01e54f63"
+    }
+  ]
+}

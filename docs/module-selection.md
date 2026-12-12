@@ -79,7 +79,7 @@ python -m codesign_agent select examples/selection/s3_memory.json --choose-model
 
 输出目录必须不存在。`select` 推荐或明确选择成功退出 0；缺证据、并列、无匹配或工程交接阻断退出 1；无效输入/文件等错误退出 2。`plan/generate --selection` 门禁失败退出 2，启动 EDA 前阻断。不加 `--selection` 的原有命令仍表示使用明确指定型号的旧入口，不会暗中进行自动选型。
 
-**选型支持与生成支持分别记录。** 34 个型号都有资料比较支持；已核实的 9 个 PCB 天线 S3-WROOM-1 型号可尝试共用系列规则，运行时核对库身份和几何；实测通过 N8R8、N16R8。推荐 C3/经典 ESP32/1U 后，报告 `generation_support=not_adapted`，不创建虚假工程，也不改回 N8R8。模块和 GPIO 的 EDA 适配应逐项验证。
+**选型支持与生成支持分别记录。** 34 个型号都有资料比较支持；已核实的 9 个 PCB 天线 S3-WROOM-1 型号可尝试共用系列规则，运行时核对库身份和几何；N8R8、N16R8、[N8R2](verification/2026-12-12-reassessment.md) 已有实际原理图记录。运行时目录的历史标记与新增复评证据分开。推荐 C3/经典 ESP32/1U 后，报告 `generation_support=not_adapted`，不创建虚假工程，也不改回 N8R8。模块和 GPIO 的 EDA 适配应逐项验证。
 
 工程交接保留现有规格，不自动改写已确认型号；核对选型中的指定 GPIO/方向、电源区间，再通过原有共享规格与配方门禁。选型报告随规划写入 plan.json，构成可追溯依据。
 
