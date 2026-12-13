@@ -1,0 +1,23 @@
+{
+  "app_sha256": "fdb2b7a5e6056a7aa9192a6f7195fff813cc347fa25da55fdd484c0b12832b1f",
+  "elf_sha256": "23801b357b776b7959fc8f03515fa58799e6e1922db6c5ef459637dc66190a99",
+  "gpio_table_address": "0x3c026178",
+  "outputs": [
+    6,
+    5,
+    4,
+    7
+  ],
+  "app_bytes": 217472,
+  "version": "0.3.1",
+  "project": "mixed_controller",
+  "offsets": {
+    "bootloader.bin": 0,
+    "partitions.bin": 32768,
+    "firmware.bin": 65536
+  },
+  "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57",
+  "flash_bytes": 8388608,
+  "rom_header": "DIO 80MHz",
+  "runtime": "QIO 80MHz / 8MiB octal PSRAM"
+}

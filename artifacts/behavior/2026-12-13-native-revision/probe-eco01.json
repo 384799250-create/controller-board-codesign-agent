@@ -1,0 +1,212 @@
+{
+  "response_sha256": "bd432e87e63bbe42af63e1695b5c7d6e7939d42c56eeb59c890be95f2d9b18ec",
+  "extract": {
+    "before": {
+      "drc": {
+        "state": "failed",
+        "totalCount": 1,
+        "failedItems": 0,
+        "violations": [
+          {
+            "ruleName": "Import Changes",
+            "errorType": "Netlist Error",
+            "layerIds": [],
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "obj1": "",
+            "obj1Type": "Schematic Netlist",
+            "obj2Type": "PCB Netlist",
+            "explanation": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference.",
+            "globalIndex": "err0"
+          }
+        ],
+        "checkedAt": 1797131885720,
+        "groups": [
+          {
+            "name": "Clearance Error",
+            "count": 0
+          },
+          {
+            "name": "Clearance Error in the same footprint",
+            "count": 0
+          },
+          {
+            "name": "Physical Error",
+            "count": 0
+          },
+          {
+            "name": "Differential Pair Error",
+            "count": 0
+          },
+          {
+            "name": "Connection Error",
+            "count": 0
+          },
+          {
+            "name": "Netlist Error",
+            "count": 1
+          },
+          {
+            "name": "Panel Interference",
+            "count": 0
+          },
+          {
+            "name": "Creepage Error",
+            "count": 0
+          }
+        ]
+      },
+      "lines": 185,
+      "vias": 58,
+      "components": 13
+    },
+    "after": {
+      "drc": {
+        "state": "failed",
+        "totalCount": 6,
+        "failedItems": 0,
+        "violations": [
+          {
+            "ruleName": "copperThickness1oz",
+            "errorType": "Safe Spacing",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 655.5,
+              "y": 500.19999999999993
+            },
+            "obj1": "1e149097b4d1c08b",
+            "obj1Type": "Track",
+            "obj2": "1347bd1a939cdda0e57",
+            "obj2Type": "SMD Pad",
+            "explanation": "copperThickness1oz",
+            "minDistance": 0,
+            "clearance": 0.59843,
+            "globalIndex": "err3"
+          },
+          {
+            "ruleName": "copperThickness1oz",
+            "errorType": "Safe Spacing",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 655.5,
+              "y": 400.19999999999993
+            },
+            "obj1": "0066554597ba004b",
+            "obj1Type": "Track",
+            "obj2": "1347bd1a939cdda0e59",
+            "obj2Type": "SMD Pad",
+            "explanation": "copperThickness1oz",
+            "minDistance": 0,
+            "clearance": 0.59843,
+            "globalIndex": "err4"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 677.75,
+              "y": 500.19999999999993
+            },
+            "obj1": "1e149097b4d1c08b",
+            "obj1Type": "Track",
+            "explanation": "Common",
+            "globalIndex": "err5"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 655.51,
+              "y": 400.195
+            },
+            "obj1": "1347bd1a939cdda0e59",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err6"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 677.75,
+              "y": 400.19999999999993
+            },
+            "obj1": "0066554597ba004b",
+            "obj1Type": "Track",
+            "explanation": "Common",
+            "globalIndex": "err7"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 655.51,
+              "y": 500.195
+            },
+            "obj1": "1347bd1a939cdda0e57",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err8"
+          }
+        ],
+        "checkedAt": 1797131888692,
+        "groups": [
+          {
+            "name": "Clearance Error",
+            "count": 1
+          },
+          {
+            "name": "Clearance Error in the same footprint",
+            "count": 0
+          },
+          {
+            "name": "Physical Error",
+            "count": 0
+          },
+          {
+            "name": "Differential Pair Error",
+            "count": 0
+          },
+          {
+            "name": "Connection Error",
+            "count": 2
+          },
+          {
+            "name": "Netlist Error",
+            "count": 0
+          },
+          {
+            "name": "Panel Interference",
+            "count": 0
+          },
+          {
+            "name": "Creepage Error",
+            "count": 0
+          }
+        ]
+      },
+      "lines": 185,
+      "vias": 58,
+      "components": 13
+    },
+    "saved": true
+  }
+}

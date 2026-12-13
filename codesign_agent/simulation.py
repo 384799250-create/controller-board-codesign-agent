@@ -112,6 +112,7 @@ def inspect(candidate, base, external=False):
         fields(binding, ['report_file','source_files','terminal_map','modeled_resistors','pin_reference'], 'target PCB binding')
         need(binding['report_file'] in files, 'Missing target PCB validation report')
         report = read_json(paths[binding['report_file']])
+        need(report.get('profile') == 'mixed-controller-4.1.126', 'Unsupported target PCB profile')
         need(report['status'] == 'pcb_connectivity_checks_passed', 'Target PCB checks did not pass')
         need(set(binding['source_files']) == {'pcb_native','pcb_readback','pcb_netlist','fabrication','gerber'},
              'Target PCB acceptance requires actual native board and CAM inputs')
@@ -236,6 +237,71 @@ def inspect(candidate, base, external=False):
                  'PCB auxiliary pad is not mapped to the declared MCU endpoint')
         need(row['peers'] and all(peer.split(':')[0] in parts and root(endpoint) == root(peer) for peer in row['peers']),
              'Auxiliary diagram is disconnected')
+    if version == '0.2':
+        from .logic_image import verify_merged
+        from .interfaces import resolved_bindings
+        need(four_outputs and has_uart and target['hardware_model'] == 'ESP32-S3-WROOM-1-N8R8',
+             'Expected four outputs and UART on the mixed-controller PCB')
+        signals = resolved_bindings(design)
+        outputs = []
+        for i in range(1, 5):
+            symbol = f'OUTPUT_{i}'
+            row = signals[symbol]
+            need(row['net'] == f'out_{i}' and row['physical_pin'] in ('GPIO4','GPIO5','GPIO6','GPIO7'),
+                 'Unexpected mixed-controller pin')
+            outputs.append(int(row['physical_pin'][4:]))
+            channel = f'fixture:CH{i}'
+            need(terminal_map[f'J2.{i}'] == channel and root(channel) == root(f'r{i}:1')
+                 and root(f'r{i}:2') == root(f'led{i}:A') and root(f'led{i}:C') == root('esp:GND.1'),
+                 'Indicator or instrument channel is not on its physical J2 contact')
+            mapping = next(m for m in mappings if m['symbol'] == symbol)
+            need(mapping['eda_net'] == f'OUT_{i}' and mapping['peers'] == [channel],
+                 'Output binding does not refer to the correct channel')
+        need('elf' in config['wokwi'], 'Target needs the linked ELF to verify the compiled GPIO table')
+        firmware = role('firmware').read_bytes()
+        details = verify_merged(by_name[config['wokwi']['elf']].read_bytes(), firmware, outputs)
+        attrs = parts['esp']['attrs']
+        need(target['type'] == 'board-esp32-s3-devkitc-1' and
+             [attrs.get(k) for k in ('flashSize','psramSize','psramType')] == ['8','8','octal'],
+             'Incorrect S3 execution carrier or memory configuration')
+        buttons = ('SET1','SET2','SET3','SET4','CLEAR','QUERY','RUN')
+        button_roots = set()
+        for i, label in enumerate(buttons):
+            button = f'btn{i}'
+            wire = root('fixture:' + label)
+            need(button in parts and parts[button]['type']=='wokwi-pushbutton'
+                 and parts[button]['attrs']['label']==label and root(button+':1.l')==wire
+                 and root(button+':2.l')==root('esp:GND.1') and wire not in roots.values()
+                 and wire not in button_roots, 'Miswired or mislabeled fixture control: '+label)
+            button_roots.add(wire)
+        need(terminal_map['J3.3']=='fixture:RX' and terminal_map['J3.4']=='fixture:TX'
+             and root('esp:TX')==root('fixture:RX') and root('esp:RX')==root('fixture:TX'),
+             'UART instrumentation does not match the fixed J3 connector')
+        if outputs != [4,5,6,7] or 'hardware/revision-report.json' in by_name:
+            from .native_revision import MODEL, revision_plans, verify_export
+            from .logic_firmware import logic_header
+            required_files = {'hardware/revision-report.json', 'hardware/baseline.json',
+                              'build-source-hashes.json', 'merge-map.json', 'firmware-source/src/board_config.h'}
+            need(required_files <= by_name.keys(), 'Missing native revision build evidence')
+            baseline = read_json(by_name['hardware/baseline.json'])
+            revision = read_json(by_name['hardware/revision-report.json'])
+            _, revised, _ = revision_plans(baseline, design, pcb=True)
+            actual = {name.removeprefix('hardware/jlc-project/'):sha(path) for name,path in by_name.items()
+                      if name.startswith('hardware/jlc-project/')}
+            need(revision['status']=='board_revised' and revision['checks']['original_unchanged'] is True
+                 and revision['project_sha256']==actual and revision['checks']['reopened_pcb']==current
+                 and revision['parts']==verify_export(pin_reference,revised)==verify_export(netlist,revised,pcb=True),
+                 'Native project or exports differ from completed revision')
+            header, _, _ = logic_header(design, model=MODEL, reference='logic4_reference',
+                                         baseline=baseline, exported=pin_reference)
+            hashes = read_json(by_name['build-source-hashes.json'])
+            need(len(hashes)==12 and all('firmware-source/'+k in by_name and
+                 sha(by_name['firmware-source/'+k])==v for k,v in hashes.items())
+                 and by_name['firmware-source/src/board_config.h'].read_text(encoding='utf-8')==header,
+                 'Firmware sources differ from the actual revision build')
+            image = read_json(by_name['merge-map.json'])
+            need(all(image[k]==v for k,v in details.items()) and image['merged_sha256']==sha(role('firmware')),
+                 'Stale merge metadata')
     coverage = _rows(candidate['coverage'], 'coverage')
     need({r['id'] for r in design['components']} <= set(coverage), 'Every design component needs explicit model coverage')
     native_refs = {c['props']['Designator'] for c in netlist['components'].values()}

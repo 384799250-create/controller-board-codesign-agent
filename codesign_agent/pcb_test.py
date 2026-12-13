@@ -74,12 +74,44 @@ def decode_native(path):
             'pours': [v for h, v in rows if h['type'] == 'POUR']}
 
 
+def checked_pad_stubs(native, readback):
+    """4.1.126 omits four sub-pad stubs on reopen. Never synthesize API records.
+
+    Opt-in only for this board. Match the exact previously audited native paths,
+    the real same-net pads, and the endpoints of both adjoining API tracks.
+    """
+    lines = {row["id"]: row for row in readback["lines"]}
+    need(len(lines) == len(readback["lines"]), "Duplicate API track ID")
+    omitted = {key: v for key, v in native["lines"] if key not in lines}
+    if not omitted:
+        return []
+    ids = ("976e4a2d78f5a09f", "252ee66d93264302", "6931f03020659f9b", "0c7a6f248f0387a9")
+    need(set(omitted) == set(ids), "Unknown or missing native-only tracks")
+    result = []
+    for i, key in enumerate(ids, 1):
+        v = omitted[key]
+        x, net, ref = 750 + 100*i, f"OUT_{i}", f"R{i+2}"
+        need((v["netName"], v["layerId"], v["width"], v["startX"], v["endX"],
+              v["startY"], v["endY"]) == (net, 1, 10, x, x, -709.8, -709.7),
+             "Unreviewed native-only stub geometry")
+        pads = [p for c in native["components"] if c["designator"] == ref
+                for p in c["pads"] if p["number"] == "1" and p["net"] == net and p["layer"] == 1]
+        need(len(pads) == 1 and abs(pads[0]["x"] - x) < .001 and abs(pads[0]["y"] + 709.66) < .001
+             and min(pads[0]["width"], pads[0]["height"]) > 30, "Stub not inside its reviewed pad")
+        ends = [l["id"] for l in lines.values() if l["net"] == net and l["layer"] == 1 and
+                (x, -709.8) in [(l["x"], l["y"]), (l["ex"], l["ey"])]]
+        need(len(ends) == 2, "Native stub lost its live adjoining tracks")
+        result.append({"id": key, "net": net, "pad": ref + ".1", "length_mil": 0.1, "adjacent": sorted(ends)})
+    return result
+
+
 def native_consistency(native, readback, netlist):
     """Reject old/wrong PCB export evidence even if someone refreshes file hashes."""
     physical = {c['designator']: c for c in native['components']}
     exported = {c['designator']: c for c in readback['components']}
     logical = {c['props']['Designator']: c for c in netlist['components'].values()}
-    need(len(physical) == len(native['components']) and set(physical) == set(exported) == set(logical),
+    need(len(physical) == len(native['components']) == len(readback['components']) == len(netlist['components'])
+         and set(physical) == set(exported) == set(logical),
          'Native PCB/readback/netlist designators differ')
     # The official API quantizes footprint coordinates/dimensions to 0.1 mil.
     # This comparison allowance is not used to join CAM copper or relax PCB DRC.
@@ -91,7 +123,7 @@ def native_consistency(native, readback, netlist):
              and component['footprint'] == props['Footprint'], 'PCB component identity differs: ' + ref)
         need(all(close(component[k], e[k]) for k in ('x', 'y', 'rotation')), 'Stale PCB component pose: ' + ref)
         pads = {p['id']: p for p in e['pads']}
-        need(set(pads) == {p['id'] for p in component['pads']}, 'Stale/missing PCB pads: ' + ref)
+        need(len(pads) == len(e['pads']) == len(component['pads']) and set(pads) == {p['id'] for p in component['pads']}, 'Stale/missing PCB pads: ' + ref)
         logical_pins = {p['number']: p['net'] for p in logical[ref]['pinInfoMap'].values()}
         for p in component['pads']:
             q = pads[p['id']]
@@ -107,9 +139,16 @@ def native_consistency(native, readback, netlist):
                      and close(p['hole']['width'], q['hole'][1]) and close(p['hole']['height'],q['hole'][1]), 'Native hole/readback differs')
             if p['net']:
                 networks.setdefault(p['net'], set()).add(ref + '.' + p['number']); contacts += 1
-    need(len(native['lines']) == len(readback['lines']), 'Native PCB track count differs from exported readback')
+    stubs = []
+    if "reopen_profile" in readback:
+        need(readback["reopen_profile"] == "mixed-4.1.126-pad-stubs", "Unsupported reopen profile")
+        stubs = checked_pad_stubs(native, readback)
+    native_only = {row["id"] for row in stubs}
+    need(len(native['lines']) == len(readback['lines']) + len(stubs), 'Native PCB track count differs from exported readback')
     lines = {r['id']: r for r in readback['lines']}
     for id_, line in native['lines']:
+        if id_ in native_only:
+            continue
         need(id_ in lines, 'Stale PCB route ID'); q = lines[id_]
         need(line['netName'] == q['net'] and line['layerId'] == q['layer'], 'Native PCB route net/layer changed')
         for k, dest in [('startX','x'),('startY','y'),('endX','ex'),('endY','ey'),('width','width')]:
@@ -126,10 +165,12 @@ def native_consistency(native, readback, netlist):
     need(pours == readback['pours'] and len(pours) == 2, 'Native PCB copper pour differs from exported readback')
     drc = readback['drc']
     need(drc['state'] == 'passed' and drc['totalCount'] == 0 and drc['failedItems'] == 0
-         and len(drc['groups']) >= 8 and all(g['count'] == 0 for g in drc['groups']), 'PCB DRC evidence is incomplete/failed')
+         and drc.get('violations') == [] and len({g['name'] for g in drc['groups']}) >= 8
+         and all(g['count'] == 0 for g in drc['groups']), 'PCB DRC evidence is incomplete/failed')
     return {'parts': len(physical), 'physical_pads': sum(len(c['pads']) for c in physical.values()),
             'connected_contacts': contacts, 'networks': {k: sorted(v) for k,v in sorted(networks.items())},
-            'copper_tracks': len(lines), 'vias': len(vias),
+            'copper_tracks': len(native['lines']), 'vias': len(vias),
+            **({'editor_tracks': len(lines), 'native_only_pad_stubs': stubs} if stubs else {}),
             'outline_mm': [50.8,45.72], 'copper_pour_definitions': len(pours),
             'drc': 'existing export evidence rechecked against unchanged native PCB; not a fresh EDA DRC run'}
 

@@ -22,3 +22,5 @@ Agent 提供已连接工程、对应固件、模型覆盖、可操作步骤、�
 `codesign_agent simulation prepare` 检查所有文件字节和映射并建立独立快照；`simulation check` 检查记录；`simulation observe` 导入宿主从实际 Wokwi 运行或用户原反馈整理的版本绑定观察。Agent 记录只可成为 `agent=passed`，用户反馈必须来自实际用户并成为 `user=accepted`；缺少用户反馈始终是 `pending`。设计、固件、模型或场景修订后，旧指纹观察不能复用。
 
 Wokwi CLI 需要用户自己的 `WOKWI_CLI_TOKEN`，不在仓库或日志中保存。网页工程上传/公开分享/社区提交不是默认授权；不为验证绕过登录、付费或公开发布。CLI、VS Code 或网页实际运行均单独记账，未运行就写 `not_run`。仿真通过不等于嘉立创 EDA DRC/格式、PCB、BOM/CPL、工厂工程审核、热/RF/供电、下单、烧录或实板通过。
+
+0.14 N8R8 案例在 runtime/examples/behavior/native-revision/ready。网页普通重启可能运行模板，须每次用 F1 → Upload Firmware and Start Simulation 重载当前合并 BIN，看到 READY 0000、PSRAM 8388608 再测。Hello, ESP32-S3! 是误载反例。用户只需用文字描述操作和实际现象，宿主按对应版本记录。

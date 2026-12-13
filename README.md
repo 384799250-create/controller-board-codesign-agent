@@ -10,10 +10,11 @@
 
 ## 当前状态
 
-**2026-12-13：源便携包 0.13，本机安装 0.7。** [改版一致性与真实验证](docs/verification/2026-12-13-consistency.md) · [0.12 复评基线](docs/verification/2026-12-12-reassessment.md) · [目标验收表](docs/acceptance.md) · [横向工作流](docs/workflow-web.md)。以下使用仓库源码。用户只需描述目标、已有硬件或两者，示例中的结构化输入由宿主整理。
+**2026-12-13：源便携包 0.14，本机安装 0.7。** [原生工程改版实测](docs/verification/2026-12-13-native-revision.md) · [改版一致性与真实验证](docs/verification/2026-12-13-consistency.md) · [0.12 复评基线](docs/verification/2026-12-12-reassessment.md) · [目标验收表](docs/acceptance.md) · [横向工作流](docs/workflow-web.md)。以下使用仓库源码。用户只需描述目标、已有硬件或两者，示例中的结构化输入由宿主整理。
 
 - **可重复验证**：34 个 ESP32 模组可参与目录选型；S3-WROOM-1 的 N8R8、N16R8、N8R2 有真实原理图生成记录。现有配方集中在外供电、GPIO4～7、1～4 路逻辑输出。两路案例已在嘉立创 EDA 重新生成并核对图面说明。
 - **已有一块完整走到制造文件的主控板样例**：[mixed-controller](examples/behavior/mixed-controller/README.md) 包含嘉立创 EDA 原生可编辑原理图与 PCB、原生 BOM、立创 C 编号、贴片坐标、制造文件及配套固件。目标 PCB 文件和铜连接可重算。Wokwi 只验证配套数字行为，用户反馈仍待收集，制造审核未通过，实板未测。
+- **在原工程上改版**：[N8R8 新版案例](examples/behavior/native-revision/README.md) 在原生工程副本内保留批注与 J2 锁定，修改 U1.4/6、完成 PCB ECO 和局部布线，重建 0.3.1 固件并重新实测 8/8、四路灯位和失联清零。`python -X utf8 examples/behavior/native-revision/verify.py --full` 可重算目标板和载框，用户验收仍 pending，工厂与实板未通过。
 - **边界**：三种硬件组合均可规划，成品板和裸芯片尚无相同深度的工程实证。现有配方可拦截 UART 引脚错配、锁定排针换序和旧验收沿用；改版须提供真实基线。横向画布按依赖预览变更，工程操作由宿主执行。
 
 ## 三个可运行案例
@@ -197,7 +198,7 @@ python -m codesign_agent generate examples/hardware/s3_gpio_breakout.json --cli 
 
 ## 硬件组合与可视开发流程（0.11）
 
-0.12按用户要求将开发流程改为水平展开的横向画布，支持拖动、滚动、缩放、适应画布、定位所选；详情面板按需展开/收起。阶段依赖、历史记录和独立验收状态保持，详见[布局验证](docs/verification/2026-12-08-horizontal-canvas.md)。当前源便携包0.12，本机安装仍0.7。
+0.12按用户要求将开发流程改为水平展开的横向画布，支持拖动、滚动、缩放、适应画布、定位所选；详情面板按需展开/收起。阶段依赖、历史记录和独立验收状态保持，详见[布局验证](docs/verification/2026-12-08-horizontal-canvas.md)。该阶段源便携包0.12，本机安装仍0.7。
 
 真实产品不默认全部定制。新增[三种硬件组合规则](docs/hardware-delivery.md)：成品开发板+扩展板、模组+底板、裸芯片+主板；自设计部分交付嘉立创EDA原生可编辑工程，购买板型号/版本、连接和装配单独记录。现有EDA生成器仍是受限ESP32模组路径，不把组合选择称为已实现通用裸芯片/开发板生成器。
 

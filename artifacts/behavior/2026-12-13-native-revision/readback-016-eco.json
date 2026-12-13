@@ -1,0 +1,340 @@
+{
+  "drc": {
+    "state": "failed",
+    "totalCount": 6,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 655.5,
+          "y": 500.19999999999993
+        },
+        "obj1": "1e149097b4d1c08b",
+        "obj1Type": "Track",
+        "obj2": "1347bd1a939cdda0e57",
+        "obj2Type": "SMD Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.59843,
+        "globalIndex": "err2"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 655.5,
+          "y": 400.19999999999993
+        },
+        "obj1": "0066554597ba004b",
+        "obj1Type": "Track",
+        "obj2": "1347bd1a939cdda0e59",
+        "obj2Type": "SMD Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.59843,
+        "globalIndex": "err3"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 677.75,
+          "y": 500.19999999999993
+        },
+        "obj1": "1e149097b4d1c08b",
+        "obj1Type": "Track",
+        "explanation": "Common",
+        "globalIndex": "err4"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 655.51,
+          "y": 400.195
+        },
+        "obj1": "1347bd1a939cdda0e59",
+        "obj1Type": "SMD Pad",
+        "explanation": "Common",
+        "globalIndex": "err5"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 677.75,
+          "y": 400.19999999999993
+        },
+        "obj1": "0066554597ba004b",
+        "obj1Type": "Track",
+        "explanation": "Common",
+        "globalIndex": "err6"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 655.51,
+          "y": 500.195
+        },
+        "obj1": "1347bd1a939cdda0e57",
+        "obj1Type": "SMD Pad",
+        "explanation": "Common",
+        "globalIndex": "err7"
+      }
+    ],
+    "checkedAt": 1797132672814,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 1
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 2
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ]
+  },
+  "pads": [
+    [
+      "1",
+      "GND"
+    ],
+    [
+      "2",
+      "VDD33"
+    ],
+    [
+      "3",
+      "EN"
+    ],
+    [
+      "4",
+      "OUT_3"
+    ],
+    [
+      "5",
+      "OUT_2"
+    ],
+    [
+      "6",
+      "OUT_1"
+    ],
+    [
+      "7",
+      "OUT_4"
+    ],
+    [
+      "8",
+      ""
+    ],
+    [
+      "9",
+      ""
+    ],
+    [
+      "10",
+      ""
+    ],
+    [
+      "11",
+      ""
+    ],
+    [
+      "12",
+      ""
+    ],
+    [
+      "13",
+      ""
+    ],
+    [
+      "14",
+      ""
+    ],
+    [
+      "15",
+      ""
+    ],
+    [
+      "16",
+      ""
+    ],
+    [
+      "17",
+      ""
+    ],
+    [
+      "18",
+      ""
+    ],
+    [
+      "19",
+      ""
+    ],
+    [
+      "20",
+      ""
+    ],
+    [
+      "21",
+      ""
+    ],
+    [
+      "22",
+      ""
+    ],
+    [
+      "23",
+      ""
+    ],
+    [
+      "24",
+      ""
+    ],
+    [
+      "25",
+      ""
+    ],
+    [
+      "26",
+      ""
+    ],
+    [
+      "27",
+      "BOOT"
+    ],
+    [
+      "28",
+      ""
+    ],
+    [
+      "29",
+      ""
+    ],
+    [
+      "30",
+      ""
+    ],
+    [
+      "31",
+      ""
+    ],
+    [
+      "32",
+      ""
+    ],
+    [
+      "33",
+      ""
+    ],
+    [
+      "34",
+      ""
+    ],
+    [
+      "35",
+      ""
+    ],
+    [
+      "36",
+      "UART_RX"
+    ],
+    [
+      "37",
+      "UART_TX"
+    ],
+    [
+      "38",
+      ""
+    ],
+    [
+      "39",
+      ""
+    ],
+    [
+      "40",
+      "GND"
+    ],
+    [
+      "41",
+      "GND"
+    ],
+    [
+      "41",
+      "GND"
+    ],
+    [
+      "41",
+      "GND"
+    ],
+    [
+      "41",
+      "GND"
+    ],
+    [
+      "41",
+      "GND"
+    ],
+    [
+      "41",
+      "GND"
+    ],
+    [
+      "41",
+      "GND"
+    ],
+    [
+      "41",
+      "GND"
+    ],
+    [
+      "41",
+      "GND"
+    ]
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "baseline": "88d4494f08e9bf17a8eed24a02b6163fa4153de0b4d87d88019e589ad1a34faf",
+  "candidate": "a9752f9761e1bfc7069e1d36918a2c3342ba3d8f36c34668558b1c9f3f1d22f2",
+  "files": [
+    {
+      "name": "Drill_NPTH_Carrier.DRL",
+      "before": "4daccea4eb1c31a7a6cb68b7c8000cd69ceb32b258726ad5cdd5693beb892e76",
+      "after": "4daccea4eb1c31a7a6cb68b7c8000cd69ceb32b258726ad5cdd5693beb892e76",
+      "identical_holes": 4
+    },
+    {
+      "name": "Drill_PTH_Through.DRL",
+      "before": "fa2c27c795c243e4edf36eb9b8a9326ddde95213ac73b0084bfcc13d9cd116d6",
+      "after": "6adcd2ee6ac14f6ee697dcdb3e8aa502e6cda0c957f18c11ad9b604cca7a5e5a",
+      "identical_holes": 70
+    },
+    {
+      "name": "Gerber_BoardOutlineLayer.GKO",
+      "before": "7b4dc2c9445b1e9ea2c301846c0f2faf4d95769ad8eb1581e7b81acf66ccbff5",
+      "after": "7b4dc2c9445b1e9ea2c301846c0f2faf4d95769ad8eb1581e7b81acf66ccbff5",
+      "identical_outline": true
+    },
+    {
+      "name": "Gerber_BottomLayer.GBL",
+      "before": "340046ce8707d4d00ad4b89dd32616dd5caa73e61fa9828a255cea550e2f2e9f",
+      "after": "6ad78221e42717df79e5a4a0b699bc21880ade1a8af4cc1a4c0471c4b3731a82",
+      "delta_mm2": 0.0
+    },
+    {
+      "name": "Gerber_BottomSilkscreenLayer.GBO",
+      "before": "d555a4a3d45056a6306c8f03e8f0d202703efc4686ea9a09361cd52898ac7969",
+      "after": "e420bfc1645b328c57a2cab47898a0e7b10da74e9f7cc3fc334d5cd5dd9f3962",
+      "delta_mm2": 0.0
+    },
+    {
+      "name": "Gerber_BottomSolderMaskLayer.GBS",
+      "before": "65877770bdcdafa61d5aeb75257450ea7888d388cc6c59a61f4ea63b76a2b116",
+      "after": "44f72cb12e5714c562cbc17c95f82ae0daee4705841b6afdf02abae1742a72b2",
+      "delta_mm2": 0.0
+    },
+    {
+      "name": "Gerber_TopLayer.GTL",
+      "before": "0fd5ccbbf3ed12cc0f108761c45143ea4ea3bd62d639eadef866d1aa43d6aa57",
+      "after": "4f84ec41ad767e138cc93cf6e139ecc6d59dc37158fd793eda583b11d40f56d3",
+      "delta_mm2": 9.353826892686007,
+      "bounds_mm": [
+        25.956999999999997,
+        46.62347487757862,
+        36.649829999999994,
+        56.35797959372229
+      ]
+    },
+    {
+      "name": "Gerber_TopPasteMaskLayer.GTP",
+      "before": "ce6987ebe5171b41ac41d4e79afa91abfbdbcabd1cc0d44910ff2f35194080e9",
+      "after": "5fdabbd6cb4fc82fd5d5b934dcf663980772b2e919233c987e0bdccb063559d2",
+      "delta_mm2": 0.0
+    },
+    {
+      "name": "Gerber_TopSilkscreenLayer.GTO",
+      "before": "3bd7e7dfd5a005c4468b25a3dc888b995c5535dad935334231459c9219a6417e",
+      "after": "fe9b3125b90e915adbe44b8096c7dd77658fa49817f6a4da7f4d45d06c56be26",
+      "delta_mm2": 1.7215869804133562e-15
+    },
+    {
+      "name": "Gerber_TopSolderMaskLayer.GTS",
+      "before": "a1d0242328a233f12d3706fef32fd7b545ed762f6b88e5a0f6d12cf2f5bd9966",
+      "after": "bd34e3ed3af61a982ba5934d90917183ae76948d2edb009063de162d1a154d14",
+      "delta_mm2": 0.0
+    }
+  ],
+  "limits": "Nominal 1-up proposals, top view / mm. No factory drawings or approval."
+}

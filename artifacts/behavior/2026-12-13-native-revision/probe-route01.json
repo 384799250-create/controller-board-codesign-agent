@@ -1,0 +1,198 @@
+{
+  "response_sha256": "c9a266ebde33ddd3c088ef99329113a7f4bb64721367823b3400233d54120f96",
+  "extract": {
+    "before": {
+      "drc": {
+        "state": "failed",
+        "totalCount": 6,
+        "failedItems": 0,
+        "violations": [
+          {
+            "ruleName": "copperThickness1oz",
+            "errorType": "Safe Spacing",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 655.5,
+              "y": 500.19999999999993
+            },
+            "obj1": "1e149097b4d1c08b",
+            "obj1Type": "Track",
+            "obj2": "1347bd1a939cdda0e57",
+            "obj2Type": "SMD Pad",
+            "explanation": "copperThickness1oz",
+            "minDistance": 0,
+            "clearance": 0.59843,
+            "globalIndex": "err0"
+          },
+          {
+            "ruleName": "copperThickness1oz",
+            "errorType": "Safe Spacing",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 655.5,
+              "y": 400.19999999999993
+            },
+            "obj1": "0066554597ba004b",
+            "obj1Type": "Track",
+            "obj2": "1347bd1a939cdda0e59",
+            "obj2Type": "SMD Pad",
+            "explanation": "copperThickness1oz",
+            "minDistance": 0,
+            "clearance": 0.59843,
+            "globalIndex": "err1"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 677.75,
+              "y": 500.19999999999993
+            },
+            "obj1": "1e149097b4d1c08b",
+            "obj1Type": "Track",
+            "explanation": "Common",
+            "globalIndex": "err2"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 655.51,
+              "y": 400.195
+            },
+            "obj1": "1347bd1a939cdda0e59",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err3"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 677.75,
+              "y": 400.19999999999993
+            },
+            "obj1": "0066554597ba004b",
+            "obj1Type": "Track",
+            "explanation": "Common",
+            "globalIndex": "err4"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 655.51,
+              "y": 500.195
+            },
+            "obj1": "1347bd1a939cdda0e57",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err5"
+          }
+        ],
+        "checkedAt": 1797131966864,
+        "groups": [
+          {
+            "name": "Clearance Error",
+            "count": 1
+          },
+          {
+            "name": "Clearance Error in the same footprint",
+            "count": 0
+          },
+          {
+            "name": "Physical Error",
+            "count": 0
+          },
+          {
+            "name": "Differential Pair Error",
+            "count": 0
+          },
+          {
+            "name": "Connection Error",
+            "count": 2
+          },
+          {
+            "name": "Netlist Error",
+            "count": 0
+          },
+          {
+            "name": "Panel Interference",
+            "count": 0
+          },
+          {
+            "name": "Creepage Error",
+            "count": 0
+          }
+        ]
+      },
+      "lines": 185,
+      "vias": 58,
+      "components": 13
+    },
+    "after": {
+      "drc": {
+        "state": "passed",
+        "totalCount": 0,
+        "failedItems": 0,
+        "violations": [],
+        "checkedAt": 1797131969179,
+        "groups": [
+          {
+            "name": "Clearance Error",
+            "count": 0
+          },
+          {
+            "name": "Clearance Error in the same footprint",
+            "count": 0
+          },
+          {
+            "name": "Physical Error",
+            "count": 0
+          },
+          {
+            "name": "Differential Pair Error",
+            "count": 0
+          },
+          {
+            "name": "Connection Error",
+            "count": 0
+          },
+          {
+            "name": "Netlist Error",
+            "count": 0
+          },
+          {
+            "name": "Panel Interference",
+            "count": 0
+          },
+          {
+            "name": "Creepage Error",
+            "count": 0
+          }
+        ]
+      },
+      "lines": 184,
+      "vias": 58,
+      "components": 13
+    },
+    "saved": true,
+    "poured": 2
+  }
+}

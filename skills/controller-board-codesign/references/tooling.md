@@ -78,3 +78,5 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 读取`runtime/docs/hardware-delivery.md`和`runtime/docs/workflow-web.md`。`workflow prepare <宿主清单> --output <新目录>`；`workflow check <项目目录>`核对；`workflow record <项目目录> --observation <实际结果>`导入证据；`workflow serve <项目目录> --port 8765`运行可选本地界面。种子`runtime/examples/workflow-project/ready`先复制到用户项目，保留历史。页面没有EDA/命令执行器，保存的是待宿主实施的修改请求。接口只在回环地址，项目修改不发布到云端；不覆盖本机旧Skill安装。
 
 0.13：changes v0.2 保护锁定连接器的外部针序；特定引脚约束写入有来源的 endpoint_locks。实际重测后，按 runtime/docs/workflow-web.md 使用 workflow import-simulation <工作流> --session <记录> --actor agent 或 user --base-revision <当前版本号>。源图、网表、PCB、固件、场景和反馈按各自范围核对，不以样例 8/8 代替任何新版本的通过。
+
+0.14：查看 runtime/docs/changes.md 与 runtime/docs/verification/2026-12-13-native-revision.md。运行 `revise <候选> --baseline <前版> --project <前版.eprj3> --cli <嘉立创程序> --output <新目录> [--pcb]`，仅 N8R8 指定布局。便携包中可运行 `python -X utf8 runtime/examples/behavior/native-revision/verify.py` 离线核对原生文件、改版与配套镜像；--full 仅完整仓库。

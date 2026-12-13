@@ -1,0 +1,226 @@
+[
+  {
+    "name": "001-open-baseline",
+    "started_at": "2026-12-13T03:30:42.912706+00:00",
+    "command_sha256": "82bfae656f8dfa59eab89f0fb162daa081aca6a795cabd44bdb41c40bd6ebc2b",
+    "response_sha256": "9933ba0acd9542dea464a9b8f6e46e7fa4fbfbd3f42261941b6909d26ec09d53",
+    "ok": true,
+    "duration_ms": 489
+  },
+  {
+    "name": "002-wait-project",
+    "started_at": "2026-12-13T03:30:44.228899+00:00",
+    "command_sha256": "65d316670d1bab1c966979f75fa292b8b5e19918c96331494441ce415927bf5e",
+    "response_sha256": "4383e862331404b2cb72fcc79afd223ce49eff3a780933e2c25fc7fc5da79f34",
+    "ok": true,
+    "duration_ms": 1382
+  },
+  {
+    "name": "003-wait-project",
+    "started_at": "2026-12-13T03:30:46.758181+00:00",
+    "command_sha256": "7d71ac338fd09e889ec1fe149897fdb95f87d15bf113be003292db67e36bf57d",
+    "response_sha256": "9a89c530dc63e68b840921d1d1c6dc27c90469443d7a7a8d05335c835b51edb1",
+    "ok": true,
+    "duration_ms": 295
+  },
+  {
+    "name": "004-doctor",
+    "started_at": "2026-12-13T03:30:47.900321+00:00",
+    "command_sha256": "fa96bb598ee839c3ae2bff2533e6e245c5b65a4649ee8f3876c3c5b226fb0044",
+    "response_sha256": "e9ea209d84af282a7510796db896be09030c58607a8b25f385e724824d868b5a",
+    "ok": true,
+    "duration_ms": 3
+  },
+  {
+    "name": "005-mode",
+    "started_at": "2026-12-13T03:30:48.622217+00:00",
+    "command_sha256": "706cbc513ced9eff83ce525270825548e7eb788818646ef096373b196f7f92e0",
+    "response_sha256": "56ff34b17e8177beace535512d2ec9805f69a1753b92181574feea51167c2068",
+    "ok": true,
+    "duration_ms": 0
+  },
+  {
+    "name": "006-before-sch",
+    "started_at": "2026-12-13T03:30:49.396111+00:00",
+    "command_sha256": "7924fa7d04396768cc5c1675aca668008c216435f8482ba8cce47c0990b7a35d",
+    "response_sha256": "c35d0ad07bf454a4e37e296f48a2902ce32d161f9d55713a7af45e29cc9f2042",
+    "ok": true,
+    "duration_ms": 856
+  },
+  {
+    "name": "007-before-pcb",
+    "started_at": "2026-12-13T03:30:51.064533+00:00",
+    "command_sha256": "a97d24ec12d2d1e51c701a0887c74e74627c92e6b322c2a77a4efc432860f041",
+    "response_sha256": "b4c687eb5690e87217a2af48a7e3e405648812ab99694764130fd5a5dca5fa22",
+    "ok": true,
+    "duration_ms": 4031
+  },
+  {
+    "name": "008-edit-sch",
+    "started_at": "2026-12-13T03:30:55.984769+00:00",
+    "command_sha256": "ac3fc93c9dadafe6cac7587c06ad1b7539e8313d76df60e31333062255d59d21",
+    "response_sha256": "20861dc9c993b4833a8de78eecd19e85bfc2f5577ac036d9e652fc97edff0fc8",
+    "ok": true,
+    "duration_ms": 1104
+  },
+  {
+    "name": "009-close-baseline",
+    "started_at": "2026-12-13T03:30:57.898392+00:00",
+    "command_sha256": "69e631b2e0c03fb235e16da9b7fd38ddc079a5f69579914f3effd0f7fefd2a7c",
+    "response_sha256": "fe6ebaa380585eb267fa8a59d5b5e569b4503b44d1feb190a9ddab68b6d70568",
+    "ok": true,
+    "duration_ms": 3
+  },
+  {
+    "name": "010-open-pcb",
+    "started_at": "2026-12-13T03:30:58.693760+00:00",
+    "command_sha256": "b5c1e25e5c663ed04c075345ec9d29ab0e4c8a74b8d9817a812ea58e62997892",
+    "response_sha256": "af00319d0010cc12a0d2304fefe63af074fbee30317e33c62ba60fd815b3fe62",
+    "ok": true,
+    "duration_ms": 407
+  },
+  {
+    "name": "011-wait-project",
+    "started_at": "2026-12-13T03:30:59.892174+00:00",
+    "command_sha256": "17e5cef934f563db063a493b0f148a3610fe5bdf3074393c3d55e2f2f1e5d088",
+    "response_sha256": "aca7c84f3497b9209ab74053b32ea01507c030a3b1fb2b6a6855b0208c98fa6c",
+    "ok": true,
+    "duration_ms": 1355
+  },
+  {
+    "name": "012-wait-project",
+    "started_at": "2026-12-13T03:31:02.434038+00:00",
+    "command_sha256": "be4db09d745ba242320b5757f43df0c0ddf630727272b715e00b1a9456a10c10",
+    "response_sha256": "f0544bb556377be1a0b7d9216b5165c004933b7e88b9ecf197a0d452cd267a17",
+    "ok": true,
+    "duration_ms": 283
+  },
+  {
+    "name": "013-doctor",
+    "started_at": "2026-12-13T03:31:03.575548+00:00",
+    "command_sha256": "14e7656235271a4c05825401fbafa76bdf876cacdbed248b5d8e98f7aff7ca24",
+    "response_sha256": "e9ea209d84af282a7510796db896be09030c58607a8b25f385e724824d868b5a",
+    "ok": true,
+    "duration_ms": 3
+  },
+  {
+    "name": "014-mode",
+    "started_at": "2026-12-13T03:31:04.285662+00:00",
+    "command_sha256": "6e119f187e7440b4c9d29130d47cb55d5d01faa5f5f3408097780314c9b04ce0",
+    "response_sha256": "56ff34b17e8177beace535512d2ec9805f69a1753b92181574feea51167c2068",
+    "ok": true,
+    "duration_ms": 0
+  },
+  {
+    "name": "015-confirm-sch",
+    "started_at": "2026-12-13T03:31:05.078536+00:00",
+    "command_sha256": "17f53865e41f96f9fcf0a45288314b8f045fc2c05e9605c4876ff3fae7fd2fc7",
+    "response_sha256": "f9f8f7a55c9197d831c42a5506c81347d633a4eb4cb6b4958d826dc4872158ba",
+    "ok": true,
+    "duration_ms": 834
+  },
+  {
+    "name": "016-eco",
+    "started_at": "2026-12-13T03:31:06.749066+00:00",
+    "command_sha256": "03cf74d237c19ae5e6047041a228f10ec607e41092cdf5a36b07d836aec33403",
+    "response_sha256": "05445c481a567e53d4db49277e485de88c66229f6d2ba0d8984e00da5c29310b",
+    "ok": true,
+    "duration_ms": 5399
+  },
+  {
+    "name": "017-route",
+    "started_at": "2026-12-13T03:31:12.960605+00:00",
+    "command_sha256": "c277c507af9ed9ffcbcca5d3a8efc97a291c9fc94e185a925882307881763e8c",
+    "response_sha256": "60623b242a84f39d7e743f78f5c1383cdfed61c1984cf8088cd74b00bd2572f8",
+    "ok": true,
+    "duration_ms": 2376
+  },
+  {
+    "name": "018-close-pcb",
+    "started_at": "2026-12-13T03:31:16.187871+00:00",
+    "command_sha256": "3a59a03f2edb673ae2480e5b2f4a5a1adf3f3bf2c826ce464ddd4ecfde15bb08",
+    "response_sha256": "169edc927f9aae48898b230cb656672727935275f2605646bef55ab93d0ca00b",
+    "ok": true,
+    "duration_ms": 3
+  },
+  {
+    "name": "019-format-schematic",
+    "started_at": "2026-12-13T03:31:17.002096+00:00",
+    "command_sha256": "d3212e91b0aa8c6abab807b8a31cbf7659c6045621d81f7c81360a78495f0c95",
+    "response_sha256": "2245b1c1e2ecb56ec9b86cb09134558d403c3939e9c70a4eb2d85df04530a185",
+    "ok": true,
+    "duration_ms": 129
+  },
+  {
+    "name": "020-format-pcb",
+    "started_at": "2026-12-13T03:31:17.855636+00:00",
+    "command_sha256": "c5fc7bbc808e6a0e4ae02185d51a417bb90b3ea4af03830fd8e06de0356cda43",
+    "response_sha256": "74e452eaab3dbf4c9fcd28f27835c564a7e9e1f11081f6477433a49e0db8107b",
+    "ok": true,
+    "duration_ms": 128
+  },
+  {
+    "name": "021-open-verify",
+    "started_at": "2026-12-13T03:31:18.694432+00:00",
+    "command_sha256": "81fcfb67f0d1b5dc917c9ef206e131aeb3a61f7418277163375da6cbe1652a06",
+    "response_sha256": "cf524fbb4b76772287d24a580c7cd1624a1ebb7a8375d51463d66d6b3f59c875",
+    "ok": true,
+    "duration_ms": 406
+  },
+  {
+    "name": "022-wait-project",
+    "started_at": "2026-12-13T03:31:19.883116+00:00",
+    "command_sha256": "64d8302b97275f3554fe03683c5cda310068b058a0ff6f34146bf86dd377a0d4",
+    "response_sha256": "3dce64a40c3f4cb03f4500e538f4f9dd7555378d7c4b63ee9ac74103d28d73dd",
+    "ok": true,
+    "duration_ms": 1449
+  },
+  {
+    "name": "023-wait-project",
+    "started_at": "2026-12-13T03:31:22.506498+00:00",
+    "command_sha256": "ddbde8a075a3f62e9caa0405973f4c399c64313fccd920f6034ef353ca06816a",
+    "response_sha256": "9a89c530dc63e68b840921d1d1c6dc27c90469443d7a7a8d05335c835b51edb1",
+    "ok": true,
+    "duration_ms": 295
+  },
+  {
+    "name": "024-doctor",
+    "started_at": "2026-12-13T03:31:23.642495+00:00",
+    "command_sha256": "5e2b10ed98e1ec5f3072e9a80be1b6e96a54d9c2644565cf9660c7573a75f2ad",
+    "response_sha256": "e9ea209d84af282a7510796db896be09030c58607a8b25f385e724824d868b5a",
+    "ok": true,
+    "duration_ms": 3
+  },
+  {
+    "name": "025-mode",
+    "started_at": "2026-12-13T03:31:24.365236+00:00",
+    "command_sha256": "0d30c91cafce71e7fad2e681b47c157769bceac6f5c8c5fb10c84dbd11d73d01",
+    "response_sha256": "56ff34b17e8177beace535512d2ec9805f69a1753b92181574feea51167c2068",
+    "ok": true,
+    "duration_ms": 0
+  },
+  {
+    "name": "026-reopened-sch",
+    "started_at": "2026-12-13T03:31:25.166411+00:00",
+    "command_sha256": "52593a15969ec45dedd10e45428efa7fe79c77096e21272a0fcfd45b3bccd39f",
+    "response_sha256": "b2c1fd4021841e9ab3d4390346b7884393f9173234da0bbf03c2f138984b5bf4",
+    "ok": true,
+    "duration_ms": 2090
+  },
+  {
+    "name": "027-reopened-pcb",
+    "started_at": "2026-12-13T03:31:28.131083+00:00",
+    "command_sha256": "488fe15f349bc209919c7069b6d11c35d5a5495d543f8fc2733d78c1d18fe9dc",
+    "response_sha256": "7d2fb1871c88ecaa6f54536f10a5c80db96be059746df5ef1887e07d3b6b8513",
+    "ok": true,
+    "duration_ms": 5327
+  },
+  {
+    "name": "028-close-verify",
+    "started_at": "2026-12-13T03:31:34.334832+00:00",
+    "command_sha256": "dd1ac35f338f1865aca4dda48914186aa963cdba742c2901773e5279baae12f6",
+    "response_sha256": "8f4c333b205b5adab5bf9158ddd7ac6396132c21568944423a97b3519181ff9e",
+    "ok": true,
+    "duration_ms": 3
+  }
+]

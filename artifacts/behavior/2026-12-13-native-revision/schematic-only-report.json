@@ -1,0 +1,360 @@
+{
+  "revision_version": "0.1",
+  "status": "schematic_revised_pcb_stale",
+  "sessions": [
+    {
+      "stage": "baseline",
+      "closed": true
+    },
+    {
+      "stage": "verify",
+      "closed": true
+    }
+  ],
+  "documents": {
+    "schematicId": "f9ec7a220b404800",
+    "pageId": "e2552233d0db5c81",
+    "pcbId": "fc726fcad029e211"
+  },
+  "cli_version": "4.1.126.e878aa07",
+  "source_sha256": {
+    "Codesign-mixed_hw-c574713f34.eprj3": "b6d891cac0f328268855ffe64d30d57fe0b9a47ba4e39d2cfaa468952d60757d",
+    "eprj3-intro.md": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f",
+    "panel/Panel1.epan2": "32ee78f5f79e1f13dfd4770e8e6366152be0d16e2f1b37134c61ec82f1122c70",
+    "pcb/PCB1.epcb2": "ffceada7a63428805617be7fc0ab4090addad3b40cf9d0ed18ed0349e18eb958",
+    "pcb/PCB2.epcb2": "cf3ef98b49aa9fa5d271d8972b49e4bcf665251052eeb42f47f3169a40af1f28",
+    "sch/Schematic1/P1.esch2": "f1b095f1360e441b327f6aeafeaa239cb641910eb5f8451f4f685a1f7ae80599",
+    "sch/Schematic1/Schematic1.ecfg": "d9ff4c4a2031ece245d6e5cf0ff9968ddada186b75bb8a4c9c1845d011f09a7f",
+    "sch/Schematic1_1/P1.esch2": "73544e4e10a4925e5c1ad1b505bfdf51add34aa7f3ee1381c22bf68f2bece6b6",
+    "sch/Schematic1_1/Schematic1_1.ecfg": "c60fa8752cdf449360a8fc62ed469474397a712aabdfad3fccb089ddd3694f8d"
+  },
+  "checks": {
+    "baseline_pcb": {
+      "parts": 13,
+      "physical_pads": 79,
+      "connected_contacts": 50,
+      "networks": {
+        "BOOT": [
+          "J1.4",
+          "R2.2",
+          "U1.27"
+        ],
+        "EN": [
+          "C3.1",
+          "J1.3",
+          "R1.2",
+          "U1.3"
+        ],
+        "GND": [
+          "C1.2",
+          "C2.2",
+          "C3.2",
+          "J1.2",
+          "J3.2",
+          "R3.2",
+          "R4.2",
+          "R5.2",
+          "R6.2",
+          "U1.1",
+          "U1.40",
+          "U1.41"
+        ],
+        "OUT_1": [
+          "J2.1",
+          "R3.1",
+          "U1.4"
+        ],
+        "OUT_2": [
+          "J2.2",
+          "R4.1",
+          "U1.5"
+        ],
+        "OUT_3": [
+          "J2.3",
+          "R5.1",
+          "U1.6"
+        ],
+        "OUT_4": [
+          "J2.4",
+          "R6.1",
+          "U1.7"
+        ],
+        "UART_RX": [
+          "J3.4",
+          "U1.36"
+        ],
+        "UART_TX": [
+          "J3.3",
+          "U1.37"
+        ],
+        "VDD33": [
+          "C1.1",
+          "C2.1",
+          "J1.1",
+          "J3.1",
+          "R1.1",
+          "R2.1",
+          "U1.2"
+        ]
+      },
+      "copper_tracks": 189,
+      "vias": 58,
+      "editor_tracks": 185,
+      "native_only_pad_stubs": [
+        {
+          "id": "976e4a2d78f5a09f",
+          "net": "OUT_1",
+          "pad": "R3.1",
+          "length_mil": 0.1,
+          "adjacent": [
+            "bffe6b44199e201f",
+            "f11903e452a4fcc3"
+          ]
+        },
+        {
+          "id": "252ee66d93264302",
+          "net": "OUT_2",
+          "pad": "R4.1",
+          "length_mil": 0.1,
+          "adjacent": [
+            "039c1fe79d839bb9",
+            "e1d5cfb15e06ce49"
+          ]
+        },
+        {
+          "id": "6931f03020659f9b",
+          "net": "OUT_3",
+          "pad": "R5.1",
+          "length_mil": 0.1,
+          "adjacent": [
+            "194ed7c4591da4ce",
+            "6a15b2e6dffa7d3a"
+          ]
+        },
+        {
+          "id": "0c7a6f248f0387a9",
+          "net": "OUT_4",
+          "pad": "R6.1",
+          "length_mil": 0.1,
+          "adjacent": [
+            "e28be3cfad1bf611",
+            "e7554339f8ea0648"
+          ]
+        }
+      ],
+      "outline_mm": [
+        50.8,
+        45.72
+      ],
+      "copper_pour_definitions": 2,
+      "drc": "existing export evidence rechecked against unchanged native PCB; not a fresh EDA DRC run"
+    },
+    "baseline": "passed",
+    "saved_schematic": "passed",
+    "schematic_format": {
+      "error": 0,
+      "warning": 1,
+      "info": 1,
+      "byCode": {
+        "COMPANION_MISSING": 1,
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "pcb_format": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "reopened_schematic": "passed",
+    "original_unchanged": true
+  },
+  "pcb": "stale",
+  "firmware": "rebuild_required",
+  "simulation": "not_run",
+  "user": "pending",
+  "production": "blocked",
+  "physical": "not_run",
+  "mode": "HALF_OFFLINE",
+  "edits": {
+    "wires": [
+      {
+        "pin": "4",
+        "wire": "73343466802bbd9d",
+        "attribute": "a09ca0fd3d64e33a",
+        "from": "OUT_1",
+        "to": "OUT_3",
+        "line": [
+          270,
+          450,
+          225,
+          450
+        ]
+      },
+      {
+        "pin": "6",
+        "wire": "156fd3d8ad449714",
+        "attribute": "51717244f00072d6",
+        "from": "OUT_3",
+        "to": "OUT_1",
+        "line": [
+          270,
+          430,
+          225,
+          430
+        ]
+      }
+    ],
+    "caption": {
+      "id": "108014295f0018f7",
+      "from": "J2: digital outputs (1..4)",
+      "to": "J2: 1=IO6 / 2=IO5 / 3=IO4 / 4=IO7"
+    }
+  },
+  "retained_texts": [
+    {
+      "id": "eb8f2ae25b04baac",
+      "content": "SCHEMATIC PROTOTYPE - EXTERNAL 3.2..3.4V >=600mA",
+      "x": 140,
+      "y": 750
+    },
+    {
+      "id": "8a1337b1e8405b46",
+      "content": "U1: ESP32-S3-WROOM-1-N8R8",
+      "x": 260,
+      "y": 580
+    },
+    {
+      "id": "0c2f775cda7f944b",
+      "content": "J1: 3V3 / GND / EN / BOOT (1..4)",
+      "x": 700,
+      "y": 380
+    },
+    {
+      "id": "4ca0ac9ec56c1471",
+      "content": "J3: 3V3 / GND / UART TX / RX (1..4)",
+      "x": 700,
+      "y": 680
+    },
+    {
+      "id": "a2186a26368932e9",
+      "content": "R3..R6: 10k pulldowns",
+      "x": 970,
+      "y": 750
+    },
+    {
+      "id": "82bf0f3143721d27",
+      "content": "TEST NOTE / HOLD J2 ORDER / REV A",
+      "x": 140,
+      "y": 695
+    }
+  ],
+  "manifest": "Codesign-mixed_hw-c574713f34.eprj3",
+  "project_sha256": {
+    "Codesign-mixed_hw-c574713f34.eprj3": "99aa590d58cf85a9279c7ef0f5defddcc18bb5ede35c3e14ab91b8d06f8167ab",
+    "eprj3-intro.md": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f",
+    "panel/Panel1.epan2": "32ee78f5f79e1f13dfd4770e8e6366152be0d16e2f1b37134c61ec82f1122c70",
+    "pcb/PCB1.epcb2": "ffceada7a63428805617be7fc0ab4090addad3b40cf9d0ed18ed0349e18eb958",
+    "pcb/PCB2.epcb2": "cf3ef98b49aa9fa5d271d8972b49e4bcf665251052eeb42f47f3169a40af1f28",
+    "sch/Schematic1/P1.esch2": "b3371992b97adfd7690d4fd3ffc8dec25dafb83236f472874893a4145f691aec",
+    "sch/Schematic1/Schematic1.ecfg": "d9ff4c4a2031ece245d6e5cf0ff9968ddada186b75bb8a4c9c1845d011f09a7f",
+    "sch/Schematic1_1/P1.esch2": "73544e4e10a4925e5c1ad1b505bfdf51add34aa7f3ee1381c22bf68f2bece6b6",
+    "sch/Schematic1_1/Schematic1_1.ecfg": "c60fa8752cdf449360a8fc62ed469474397a712aabdfad3fccb089ddd3694f8d"
+  },
+  "calls": 18,
+  "parts": {
+    "U1": {
+      "Unique ID": "gge1",
+      "Footprint": "a3c35290e5696e2e",
+      "Device": "c4108c300b678ae5",
+      "Manufacturer Part": "ESP32-S3-WROOM-1-N8R8",
+      "Supplier Part": "C2913201"
+    },
+    "J1": {
+      "Unique ID": "gge2",
+      "Footprint": "21429a7b99fb8fe4",
+      "Device": "95f4cddbef74477b",
+      "Manufacturer Part": "PZ254V-11-04P",
+      "Supplier Part": "C492403"
+    },
+    "J2": {
+      "Unique ID": "gge3",
+      "Footprint": "21429a7b99fb8fe4",
+      "Device": "95f4cddbef74477b",
+      "Manufacturer Part": "PZ254V-11-04P",
+      "Supplier Part": "C492403"
+    },
+    "J3": {
+      "Unique ID": "gge4",
+      "Footprint": "21429a7b99fb8fe4",
+      "Device": "95f4cddbef74477b",
+      "Manufacturer Part": "PZ254V-11-04P",
+      "Supplier Part": "C492403"
+    },
+    "R1": {
+      "Unique ID": "gge5",
+      "Footprint": "9fbc58ff27deef03",
+      "Device": "f7d0279f0f93d4ca",
+      "Manufacturer Part": "0603WAF1002T5E",
+      "Supplier Part": "C25804"
+    },
+    "R2": {
+      "Unique ID": "gge6",
+      "Footprint": "9fbc58ff27deef03",
+      "Device": "f7d0279f0f93d4ca",
+      "Manufacturer Part": "0603WAF1002T5E",
+      "Supplier Part": "C25804"
+    },
+    "C1": {
+      "Unique ID": "gge7",
+      "Footprint": "5a0cf3137084b339",
+      "Device": "2abf18ba3f666d53",
+      "Manufacturer Part": "CL21A106KAYNNNE",
+      "Supplier Part": "C15850"
+    },
+    "C2": {
+      "Unique ID": "gge8",
+      "Footprint": "c6d569b2076af09d",
+      "Device": "6dada06a9df02786",
+      "Manufacturer Part": "CC0603KRX7R9BB104",
+      "Supplier Part": "C14663"
+    },
+    "C3": {
+      "Unique ID": "gge9",
+      "Footprint": "c6d569b2076af09d",
+      "Device": "b154a335db759dfc",
+      "Manufacturer Part": "CL10A105KB8NNNC",
+      "Supplier Part": "C15849"
+    },
+    "R3": {
+      "Unique ID": "gge10",
+      "Footprint": "9fbc58ff27deef03",
+      "Device": "f7d0279f0f93d4ca",
+      "Manufacturer Part": "0603WAF1002T5E",
+      "Supplier Part": "C25804"
+    },
+    "R4": {
+      "Unique ID": "gge11",
+      "Footprint": "9fbc58ff27deef03",
+      "Device": "f7d0279f0f93d4ca",
+      "Manufacturer Part": "0603WAF1002T5E",
+      "Supplier Part": "C25804"
+    },
+    "R5": {
+      "Unique ID": "gge12",
+      "Footprint": "9fbc58ff27deef03",
+      "Device": "f7d0279f0f93d4ca",
+      "Manufacturer Part": "0603WAF1002T5E",
+      "Supplier Part": "C25804"
+    },
+    "R6": {
+      "Unique ID": "gge13",
+      "Footprint": "9fbc58ff27deef03",
+      "Device": "f7d0279f0f93d4ca",
+      "Manufacturer Part": "0603WAF1002T5E",
+      "Supplier Part": "C25804"
+    }
+  }
+}

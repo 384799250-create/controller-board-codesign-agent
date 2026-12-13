@@ -1,0 +1,706 @@
+{
+  "pins": [
+    {
+      "pinId": "223ef89e65d0f228-e5",
+      "pinNumber": "1",
+      "pinName": "GND",
+      "x": 270,
+      "y": 480,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e9",
+      "pinNumber": "2",
+      "pinName": "3V3",
+      "x": 270,
+      "y": 470,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e13",
+      "pinNumber": "3",
+      "pinName": "EN",
+      "x": 270,
+      "y": 460,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e17",
+      "pinNumber": "4",
+      "pinName": "IO4",
+      "x": 270,
+      "y": 450,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e21",
+      "pinNumber": "5",
+      "pinName": "IO5",
+      "x": 270,
+      "y": 440,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e25",
+      "pinNumber": "6",
+      "pinName": "IO6",
+      "x": 270,
+      "y": 430,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e29",
+      "pinNumber": "7",
+      "pinName": "IO7",
+      "x": 270,
+      "y": 420,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e33",
+      "pinNumber": "8",
+      "pinName": "IO15",
+      "x": 270,
+      "y": 410,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e37",
+      "pinNumber": "9",
+      "pinName": "IO16",
+      "x": 270,
+      "y": 400,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e41",
+      "pinNumber": "10",
+      "pinName": "IO17",
+      "x": 270,
+      "y": 390,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e45",
+      "pinNumber": "11",
+      "pinName": "IO18",
+      "x": 270,
+      "y": 380,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e49",
+      "pinNumber": "12",
+      "pinName": "IO8",
+      "x": 270,
+      "y": 370,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e53",
+      "pinNumber": "13",
+      "pinName": "IO19",
+      "x": 270,
+      "y": 360,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e57",
+      "pinNumber": "14",
+      "pinName": "IO20",
+      "x": 270,
+      "y": 350,
+      "side": "left",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e61",
+      "pinNumber": "15",
+      "pinName": "IO3",
+      "x": 295,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e65",
+      "pinNumber": "16",
+      "pinName": "IO46",
+      "x": 305,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e69",
+      "pinNumber": "17",
+      "pinName": "IO9",
+      "x": 315,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e73",
+      "pinNumber": "18",
+      "pinName": "IO10",
+      "x": 325,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e77",
+      "pinNumber": "19",
+      "pinName": "IO11",
+      "x": 335,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e81",
+      "pinNumber": "20",
+      "pinName": "IO12",
+      "x": 345,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e85",
+      "pinNumber": "21",
+      "pinName": "IO13",
+      "x": 355,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e89",
+      "pinNumber": "22",
+      "pinName": "IO14",
+      "x": 365,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e93",
+      "pinNumber": "23",
+      "pinName": "IO21",
+      "x": 375,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e97",
+      "pinNumber": "24",
+      "pinName": "IO47",
+      "x": 385,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e101",
+      "pinNumber": "25",
+      "pinName": "IO48",
+      "x": 395,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e105",
+      "pinNumber": "26",
+      "pinName": "IO45",
+      "x": 405,
+      "y": 300,
+      "side": "bottom",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e109",
+      "pinNumber": "27",
+      "pinName": "IO0",
+      "x": 430,
+      "y": 350,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e113",
+      "pinNumber": "28",
+      "pinName": "IO35",
+      "x": 430,
+      "y": 360,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e117",
+      "pinNumber": "29",
+      "pinName": "IO36",
+      "x": 430,
+      "y": 370,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e121",
+      "pinNumber": "30",
+      "pinName": "IO37",
+      "x": 430,
+      "y": 380,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e125",
+      "pinNumber": "31",
+      "pinName": "IO38",
+      "x": 430,
+      "y": 390,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e129",
+      "pinNumber": "32",
+      "pinName": "IO39",
+      "x": 430,
+      "y": 400,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e133",
+      "pinNumber": "33",
+      "pinName": "IO40",
+      "x": 430,
+      "y": 410,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e137",
+      "pinNumber": "34",
+      "pinName": "IO41",
+      "x": 430,
+      "y": 420,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e141",
+      "pinNumber": "35",
+      "pinName": "IO42",
+      "x": 430,
+      "y": 430,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e145",
+      "pinNumber": "36",
+      "pinName": "RXD0",
+      "x": 430,
+      "y": 440,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e149",
+      "pinNumber": "37",
+      "pinName": "TXD0",
+      "x": 430,
+      "y": 450,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e153",
+      "pinNumber": "38",
+      "pinName": "IO2",
+      "x": 430,
+      "y": 460,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e157",
+      "pinNumber": "39",
+      "pinName": "IO1",
+      "x": 430,
+      "y": 470,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e161",
+      "pinNumber": "40",
+      "pinName": "GND",
+      "x": 430,
+      "y": 480,
+      "side": "right",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    },
+    {
+      "pinId": "223ef89e65d0f228-e165",
+      "pinNumber": "41",
+      "pinName": "GND",
+      "x": 350,
+      "y": 500,
+      "side": "top",
+      "length": 10,
+      "direction": "Undefined",
+      "bodyBBox": {
+        "minX": 280,
+        "minY": 310,
+        "maxX": 420,
+        "maxY": 490
+      }
+    }
+  ],
+  "texts": [
+    {
+      "id": "eb8f2ae25b04baac",
+      "content": "SCHEMATIC PROTOTYPE - EXTERNAL 3.2..3.4V >=600mA",
+      "x": 140,
+      "y": 750
+    },
+    {
+      "id": "8a1337b1e8405b46",
+      "content": "U1: ESP32-S3-WROOM-1-N8R8",
+      "x": 260,
+      "y": 580
+    },
+    {
+      "id": "0c2f775cda7f944b",
+      "content": "J1: 3V3 / GND / EN / BOOT (1..4)",
+      "x": 700,
+      "y": 380
+    },
+    {
+      "id": "108014295f0018f7",
+      "content": "J2: 1=IO6 / 2=IO5 / 3=IO4 / 4=IO7",
+      "x": 700,
+      "y": 530
+    },
+    {
+      "id": "4ca0ac9ec56c1471",
+      "content": "J3: 3V3 / GND / UART TX / RX (1..4)",
+      "x": 700,
+      "y": 680
+    },
+    {
+      "id": "a2186a26368932e9",
+      "content": "R3..R6: 10k pulldowns",
+      "x": 970,
+      "y": 750
+    },
+    {
+      "id": "82bf0f3143721d27",
+      "content": "TEST NOTE / HOLD J2 ORDER / REV A",
+      "x": 140,
+      "y": 695
+    }
+  ],
+  "drc": [],
+  "passed": true
+}

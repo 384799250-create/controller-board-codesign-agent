@@ -9,7 +9,7 @@ python <skill>/scripts/run_tool.py workflow check <工作流目录>
 python <skill>/scripts/run_tool.py workflow serve <工作流目录> --port 8765
 ```
 
-打开输出的`http://127.0.0.1:8765`。服务只绑定本机回环，不对局域网开放，不是云端发布。关闭终端或Ctrl+C停止。网页需此本地服务，不能双击HTML代替；保留原CLI无界面使用方式。本机安装版仍0.7，使用0.13便携包时传其明确路径。
+打开输出的`http://127.0.0.1:8765`。服务只绑定本机回环，不对局域网开放，不是云端发布。关闭终端或Ctrl+C停止。网页需此本地服务，不能双击HTML代替；保留原CLI无界面使用方式。本机安装版仍0.7，使用0.14便携包时传其明确路径。
 
 真实案例只读种子位于`runtime/examples/workflow-project/ready`；先整体复制到自己的项目目录再运行，避免更改样例。其状态来自实际mixed-controller记录，未重新执行EDA/构建：用户pending、工厂D01～D04 open、实板未做、完整整板物理仿真未实现。历史日期为本地初始化时间，原工程日期/范围见证据。
 
@@ -61,3 +61,7 @@ python -m codesign_agent workflow import-simulation <工作流目录> --session 
 ```
 
 导入新自测用 agent，用户反馈用 user。没有对应记录会拒绝；负向反馈保留为 blocked。变更后重测不能只重贴旧日志。定制板默认 target_pcb；interface_only 可以在候选板完成前测试固件，但不能据此放行定制板。直接采购时不适用的 PCB 和制造节点单列，实板仍须经过适用的自测和用户阶段。
+
+## 0.14 的 12 个改版记录
+
+完整仓库运行 `python -X utf8 examples/behavior/native-revision/workflow.py --artifacts artifacts/behavior/2026-12-13-native-revision --output work/revision-flow`，再用 workflow serve 打开该目录。脚本将已有真实工程结果按依赖导入新工作流，记录时间为导入时间。v1 为原板，v2 请求换内部引脚，v3～8 逐项核对新规格、方案、原理图、固件、PCB 和实际 Agent 观察，v9～12 为用户待验收、制造阻断、实板待测和未完成交付。

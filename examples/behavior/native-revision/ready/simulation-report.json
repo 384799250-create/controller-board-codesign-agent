@@ -1,0 +1,51 @@
+{
+  "status": "pending_or_blocked",
+  "report_version": "0.2",
+  "project_id": "mixed_ctrl",
+  "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+  "firmware_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57",
+  "observation_sha256": {
+    "agent": [
+      "24f883bc976fc8ecebe516b1ba7de11f0a3f6c89d2f857849aaa193cbec9f9c6",
+      "3d20bf4baf64ee2715f86555ffb3cc2c5114f2c7a35b1507b5f4dc1a5da1ea5e",
+      "7d96e7d8869e2ce105e223b85b4fa177ea0b913a170e50e0dbaec8649768715c",
+      "83ce5b4ceeea6f7f65059fe6f111521699b02324c10730b2cbef78d558ab74d7"
+    ],
+    "user": []
+  },
+  "candidate_sha256": "5850d0507c1239c0ff881f7a522648874475436638e829b04c1bb9a61b061643",
+  "applicability": "interactive",
+  "agent": "passed",
+  "user": "pending",
+  "uncovered_components": [
+    "support_C1",
+    "support_C2",
+    "support_C3"
+  ],
+  "acceptance_target": "jlc_generated_pcb_with_separate_checks",
+  "pcb_source_sha256": {
+    "pcb_native": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+    "pcb_readback": "400b8ede6bd3b0da9be587ad5f56aa097f3e94a6fae75c2d3d104ad1bc49aaf3",
+    "pcb_netlist": "8bb35092f90db8f772d950e618f01ff1330d00bb94b62ef7625b5b5e92b511ba",
+    "fabrication": "25c6e3d93d3083e987dc5d37e4708171b508a7d0df7722fab54f08642f6bce58",
+    "gerber": "9ca306008978adcf4355515913c51baca7f4e9f70e0d1719aed19d4a71e0d6ca"
+  },
+  "digital_scenarios_complete": false,
+  "unverified_physical_scope": [
+    "support_C1",
+    "support_C2",
+    "support_C3"
+  ],
+  "unassigned_coverage_gaps": [],
+  "target_pcb_checks_bound": true,
+  "whole_board_physical_simulation": "not_performed",
+  "ready_for_pcb_finalization_from_simulation_records": false,
+  "factory_approval": "not_evaluated",
+  "physical_board": "not_evaluated",
+  "limits": [
+    "Hardware delivery remains a native editable JLCEDA project for the JLC competition; Wokwi is supplementary acceptance.",
+    "Checks declared mappings, hashes and observations, not source authenticity or arbitrary device compatibility.",
+    "Simulation does not approve electrical, thermal, RF, PCB, factory or physical-board results.",
+    "Only the supplied revision is checked; changed design, firmware, model or scenarios require a new package and observations."
+  ]
+}

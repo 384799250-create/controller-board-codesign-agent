@@ -1,0 +1,1 @@
+Interface sync blocked: Actual networks differ from planned pin assignments

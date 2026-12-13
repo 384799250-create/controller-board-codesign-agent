@@ -1,0 +1,61 @@
+{
+  "status": "nominal_carrier_geometry_checked_factory_review_required",
+  "panel_mm": [
+    80,
+    88
+  ],
+  "boards_per_carrier": 1,
+  "product_mm": [
+    50.8,
+    45.72
+  ],
+  "translation_mm": [
+    14.6,
+    39.94
+  ],
+  "rotation_degrees": 0,
+  "mirror": false,
+  "material_connected": true,
+  "tabs": 6,
+  "carrier_fiducials": 3,
+  "npth_tooling_holes": 4,
+  "preserved_pth_holes": 70,
+  "preserved_components": 13,
+  "smd": 10,
+  "tht": 3,
+  "product_layer_symmetric_difference_mm2": {
+    "Gerber_TopLayer.GTL": 0.0,
+    "Gerber_BottomLayer.GBL": 0.0,
+    "Gerber_TopSilkscreenLayer.GTO": 0.0,
+    "Gerber_BottomSilkscreenLayer.GBO": 0.0,
+    "Gerber_TopSolderMaskLayer.GTS": 7.16117976705577e-13,
+    "Gerber_BottomSolderMaskLayer.GBS": 6.888451104431035e-14,
+    "Gerber_TopPasteMaskLayer.GTP": 5.85268509212808e-13
+  },
+  "added_material_to_antenna_nominal_mm": 15.918036599999994,
+  "antenna_conservative_clear_rectangle_no_added_material": true,
+  "fiducial_min_edge_distance_mm": 4.0,
+  "original_fabrication_sha256": "25c6e3d93d3083e987dc5d37e4708171b508a7d0df7722fab54f08642f6bce58",
+  "review_files_sha256": {
+    "carrier-placement-smd.csv": "af9c9096873fe35b6a6827daac945e7b00f53e22d084b3488e3434da5bd7ba39",
+    "carrier-placement-tht.csv": "83c901364e3f391ef31c23a87a4d0db004fea3931d629ae8d2aa564b120faa71",
+    "panel-plan.json": "dfa2729b85c324157ad422785bd6bcc2d340c6d11f715edeadd6f1b7928795f5",
+    "review-cam/Drill_NPTH_Carrier.DRL": "4daccea4eb1c31a7a6cb68b7c8000cd69ceb32b258726ad5cdd5693beb892e76",
+    "review-cam/Drill_PTH_Through.DRL": "6adcd2ee6ac14f6ee697dcdb3e8aa502e6cda0c957f18c11ad9b604cca7a5e5a",
+    "review-cam/Gerber_BoardOutlineLayer.GKO": "7b4dc2c9445b1e9ea2c301846c0f2faf4d95769ad8eb1581e7b81acf66ccbff5",
+    "review-cam/Gerber_BottomLayer.GBL": "6ad78221e42717df79e5a4a0b699bc21880ade1a8af4cc1a4c0471c4b3731a82",
+    "review-cam/Gerber_BottomSilkscreenLayer.GBO": "e420bfc1645b328c57a2cab47898a0e7b10da74e9f7cc3fc334d5cd5dd9f3962",
+    "review-cam/Gerber_BottomSolderMaskLayer.GBS": "44f72cb12e5714c562cbc17c95f82ae0daee4705841b6afdf02abae1742a72b2",
+    "review-cam/Gerber_TopLayer.GTL": "4f84ec41ad767e138cc93cf6e139ecc6d59dc37158fd793eda583b11d40f56d3",
+    "review-cam/Gerber_TopPasteMaskLayer.GTP": "5fdabbd6cb4fc82fd5d5b934dcf663980772b2e919233c987e0bdccb063559d2",
+    "review-cam/Gerber_TopSilkscreenLayer.GTO": "fe9b3125b90e915adbe44b8096c7dd77658fa49817f6a4da7f4d45d06c56be26",
+    "review-cam/Gerber_TopSolderMaskLayer.GTS": "bd34e3ed3af61a982ba5934d90917183ae76948d2edb009063de162d1a154d14"
+  },
+  "eda_panel_project": "not_created; independent CAM proposal only",
+  "eda_drc_for_carrier": "not_run",
+  "factory_cutter_compensation_internal_radii": "not_approved; nominal outline only",
+  "factory_fixture_and_final_depanel": "not_approved",
+  "factory_dfm": "not_run",
+  "physical_test": "not_run",
+  "manufacturing_release": false
+}

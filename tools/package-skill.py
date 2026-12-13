@@ -49,12 +49,22 @@ def package(output, archive=None):
         shutil.copyfile(ROOT / "docs" / name, runtime / "docs" / name)
     copy_tree(ROOT / "docs/verification", runtime / "docs/verification", {".md"})
     copy_tree(ROOT / "examples", runtime / "examples", {".md", ".json", ".py", ".c", ".h", ".ini", ".defaults", ".csv", ".txt", ".projbuild", ".patch", ".gitignore", ".js", ".cjs", ".wasm", ".toml"})
-    # Only this deliberately bounded runnable acceptance example carries target
-    # binaries and the complete native JLCEDA project; not arbitrary build caches.
+    # Only these explicit acceptance snapshots carry target binaries and the
+    # complete native JLCEDA project. The revision replay also needs the old
+    # native files and three small editor readbacks, never the build cache.
     for case in (Path("examples/behavior/mixed-controller/simulation/ready"),
                  Path("examples/behavior/mixed-controller/pcb-test/ready"),
+                 Path("examples/behavior/native-revision/ready"),
                  Path("examples/workflow-project/ready")):
         copy_tree(ROOT / case, runtime / case, {".bin", ".elf", ".eprj3", ".esch2", ".ecfg", ".epcb2", ".epan2", ".enet", ".tsv", ".zip", ".svg", ".png"})
+    revision = Path("artifacts/behavior/2026-12-13-native-revision")
+    for item in ("readback-006-before-sch.json", "readback-026-reopened-sch.json",
+                 "readback-027-reopened-pcb.json"):
+        target = runtime / revision / item
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / revision / item, target)
+    source = revision / "source-project"
+    copy_tree(ROOT / source, runtime / source, {".eprj3", ".esch2", ".ecfg", ".epcb2", ".epan2", ".md"})
     repair = runtime / "tools/cli-probe/normalize-pcb-config.py"
     repair.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "tools/cli-probe/normalize-pcb-config.py", repair)
@@ -63,10 +73,10 @@ def package(output, archive=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / case["report"], target)
     files = {p.relative_to(output).as_posix(): sha256(p) for p in sorted(output.rglob("*")) if p.is_file()}
-    manifest = {"skill": "controller-board-codesign", "package_version": "0.13",
+    manifest = {"skill": "controller-board-codesign", "package_version": "0.14",
                 "core_base_commit": base_commit, "source_worktree_modified": dirty,
                 "identity_note": "Base commit identifies source history; file hashes identify actual packaged bytes, including uncommitted changes. Manifest excludes itself.",
-                "historical_evidence": "Only referenced generation reports bundled; full historical projects and logs remain in repository.",
+                "historical_evidence": "Referenced generation reports and bounded replay inputs included; full logs and manufacturing history remain in repository.",
                 "files_sha256": files}
     (output / "package-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if archive:

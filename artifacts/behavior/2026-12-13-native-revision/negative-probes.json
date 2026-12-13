@@ -1,0 +1,61 @@
+{
+  "original_unchanged": true,
+  "source_sha256": {
+    "Codesign-mixed_hw-c574713f34.eprj3": "b6d891cac0f328268855ffe64d30d57fe0b9a47ba4e39d2cfaa468952d60757d",
+    "eprj3-intro.md": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f",
+    "panel/Panel1.epan2": "32ee78f5f79e1f13dfd4770e8e6366152be0d16e2f1b37134c61ec82f1122c70",
+    "pcb/PCB1.epcb2": "ffceada7a63428805617be7fc0ab4090addad3b40cf9d0ed18ed0349e18eb958",
+    "pcb/PCB2.epcb2": "cf3ef98b49aa9fa5d271d8972b49e4bcf665251052eeb42f47f3169a40af1f28",
+    "sch/Schematic1/P1.esch2": "f1b095f1360e441b327f6aeafeaa239cb641910eb5f8451f4f685a1f7ae80599",
+    "sch/Schematic1/Schematic1.ecfg": "d9ff4c4a2031ece245d6e5cf0ff9968ddada186b75bb8a4c9c1845d011f09a7f",
+    "sch/Schematic1_1/P1.esch2": "73544e4e10a4925e5c1ad1b505bfdf51add34aa7f3ee1381c22bf68f2bece6b6",
+    "sch/Schematic1_1/Schematic1_1.ecfg": "c60fa8752cdf449360a8fc62ed469474397a712aabdfad3fccb089ddd3694f8d"
+  },
+  "probes": [
+    {
+      "case": "uart",
+      "exit_code": 1,
+      "error": "",
+      "status": "blocked",
+      "findings": [
+        "UART_CONTRACT"
+      ],
+      "output_created": true,
+      "editor_started": false,
+      "candidate_sha256": "935a629731c41849edae60e28ec22bd1d9b57396f6a8e0d2a1d196f2d01f5336"
+    },
+    {
+      "case": "contact",
+      "exit_code": 1,
+      "error": "",
+      "status": "blocked",
+      "findings": [
+        "LOCKED_CONTACT_CHANGED",
+        "LOCKED_CONTACT_CHANGED"
+      ],
+      "output_created": true,
+      "editor_started": false,
+      "candidate_sha256": "491de1c256f05fe5d6c9c430ac5995922fd0f84a43b803b242bee930594e84bc"
+    },
+    {
+      "case": "routing",
+      "exit_code": 2,
+      "error": "规格检查失败：No reviewed local copper path for this permutation",
+      "status": null,
+      "findings": [],
+      "output_created": false,
+      "editor_started": false,
+      "candidate_sha256": "8a9141d46cca410ad6733b0cd37c9662b8419f378e5676e568e212b21e923034"
+    },
+    {
+      "case": "inside",
+      "exit_code": 2,
+      "error": "规格检查失败：Output cannot be inside the source project",
+      "status": null,
+      "findings": [],
+      "output_created": false,
+      "editor_started": false,
+      "candidate_sha256": "935a629731c41849edae60e28ec22bd1d9b57396f6a8e0d2a1d196f2d01f5336"
+    }
+  ]
+}

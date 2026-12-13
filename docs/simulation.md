@@ -48,3 +48,7 @@ CLI需用户自己的WOKWI_CLI_TOKEN，VS Code授权按当前官方规则处理�
 ## 0.13 的目标与反馈
 
 现有四路 UART 测试台必须保留 manual、timeout 和 vectors，目标板还要有 target_pcb；串口辅助映射要和原生别名、网络和封装脚一致。重新检查旧 session 可生成 v0.2 报告，包含设计、固件、PCB/CAM 五项来源和观察证据哈希，candidate_sha256 同时绑定模型和场景。仅 mixed_ctrl 实际板的 C1/C2 去耦与 C3 复位电容另列为待电路分析及实测。其他未覆盖项继续单列并阻止数字完成。用户数字操作接受也不能关闭瞬态、制造和实板缺口。记录导入见[网页和本地工作流](workflow-web.md)。
+
+## 网页重复启动（0.14 实测）
+
+网页临时工程用 F1 → Upload Firmware and Start Simulation，每次重新开始都重新选中本版合并 BIN。绿色重启按钮曾返回示例 sketch 的 Hello, ESP32-S3!，不能计为目标固件。N8R8 例必须先看到 READY 0000 / PSRAM 8388608，并核对实际加载文件。网页按 C 源编译，本地 WASM 另测，不推断二者字节相同。见[新案例](../examples/behavior/native-revision/README.md)。

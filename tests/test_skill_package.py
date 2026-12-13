@@ -203,7 +203,18 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.13')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.14')
+
+    def test_native_revision_replays_from_portable_files(self):
+        case = self.bundle / 'runtime/examples/behavior/native-revision'
+        result = subprocess.run([sys.executable, str(case/'verify.py')], cwd=self.caller,
+                                env=self.env, capture_output=True, encoding='utf-8')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        summary = json.loads(result.stdout)
+        self.assertEqual(summary['gpio'], [6,5,4,7])
+        self.assertEqual((summary['j2_lock'],summary['native_tracks'],summary['editor_tracks']), (True,188,184))
+        self.assertEqual((summary['agent_record'],summary['user'],summary['production']), ('passed','pending','blocked'))
+        self.assertTrue((self.bundle/'runtime/codesign_agent/eda/revise.js').is_file())
 
     def test_wokwi_ready_project_keeps_native_jlc_files_and_pending_user(self):
         ready=self.bundle/'runtime/examples/behavior/mixed-controller/simulation/ready'

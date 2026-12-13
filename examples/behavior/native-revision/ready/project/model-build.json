@@ -1,0 +1,26 @@
+{
+  "command": [
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-tooling\\wasi-sdk-25.0-x86_64-windows\\bin\\clang.exe",
+    "--target=wasm32-wasi",
+    "--sysroot=C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-tooling\\wasi-sdk-25.0-x86_64-windows\\share\\wasi-sysroot",
+    "-nostartfiles",
+    "-Wl,--no-entry",
+    "-Wl,--import-memory",
+    "-Wl,--export-table",
+    "-IC:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\mixed-controller\\simulation",
+    "-O2",
+    "-o",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-model-rebuild\\uart-fixture.chip.wasm",
+    "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\examples\\behavior\\mixed-controller\\simulation\\uart-fixture.chip.c"
+  ],
+  "exit_code": 0,
+  "compiler": "clang version 19.1.5 (https://github.com/llvm/llvm-project ab4b5a2db582958af1ee308a790cfdb42bd24720)\nTarget: wasm32-unknown-wasi\nThread model: posix\nInstalledDir: C:\\Users\\Administrator\\Documents\\Codex\\2026-12-05\\k-l-k\\outputs\\esp32s3-codesign-agent\\work\\wokwi-tooling\\wasi-sdk-25.0-x86_64-windows\\bin\n",
+  "sdk_version": "25.0\nwasi-libc: 574b88da4815\nllvm: ab4b5a2db582\nllvm-version: 19.1.5\nconfig: f992bcc08219\n",
+  "source_sha256": {
+    "uart-fixture.chip.c": "03ea8e44772c537462192a2223dc0defc3f96f5d3e8b45b5fd70b46e5fdfe02f",
+    "uart-fixture.chip.json": "f32d28b425af712ef884ed5110897597a482d0fcdca98341433a35623c6e5b88",
+    "wokwi-api.h": "a4031b0f9c6b8b9b57c0a43a6fc661be88794fc40b4ed8f4e6835f1a29564a29"
+  },
+  "output_sha256": "2e0f10ff096f7a851f7e7c958d478a3fa6218f0bc0f5ba960867a0453a2ab05d",
+  "runtime": "build only; not a Wokwi run or user acceptance"
+}

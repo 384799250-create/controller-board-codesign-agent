@@ -1,0 +1,85 @@
+{
+  "response_sha256": "22b2f853854691e9c47e5a87ebb195644c4349241a1d47f2f1b13ad4732f6ee6",
+  "extract": {
+    "note": {
+      "primitiveId": "82bf0f3143721d27"
+    },
+    "wait": {
+      "waitedMs": 372,
+      "pendingDocs": []
+    },
+    "consistency": {
+      "ok": true,
+      "timeout": false,
+      "startTime": 1797131802516,
+      "endTime": 1797131802529
+    },
+    "pins": [
+      {
+        "pinId": "223ef89e65d0f228-e17",
+        "pinNumber": "4",
+        "pinName": "IO4",
+        "x": 270,
+        "y": 450,
+        "side": "left",
+        "length": 10,
+        "direction": "Undefined",
+        "bodyBBox": {
+          "minX": 280,
+          "minY": 310,
+          "maxX": 420,
+          "maxY": 490
+        }
+      },
+      {
+        "pinId": "223ef89e65d0f228-e21",
+        "pinNumber": "5",
+        "pinName": "IO5",
+        "x": 270,
+        "y": 440,
+        "side": "left",
+        "length": 10,
+        "direction": "Undefined",
+        "bodyBBox": {
+          "minX": 280,
+          "minY": 310,
+          "maxX": 420,
+          "maxY": 490
+        }
+      },
+      {
+        "pinId": "223ef89e65d0f228-e25",
+        "pinNumber": "6",
+        "pinName": "IO6",
+        "x": 270,
+        "y": 430,
+        "side": "left",
+        "length": 10,
+        "direction": "Undefined",
+        "bodyBBox": {
+          "minX": 280,
+          "minY": 310,
+          "maxX": 420,
+          "maxY": 490
+        }
+      },
+      {
+        "pinId": "223ef89e65d0f228-e29",
+        "pinNumber": "7",
+        "pinName": "IO7",
+        "x": 270,
+        "y": 420,
+        "side": "left",
+        "length": 10,
+        "direction": "Undefined",
+        "bodyBBox": {
+          "minX": 280,
+          "minY": 310,
+          "maxX": 420,
+          "maxY": 490
+        }
+      }
+    ],
+    "id": "223ef89e65d0f228"
+  }
+}

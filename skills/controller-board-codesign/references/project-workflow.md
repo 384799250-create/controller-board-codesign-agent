@@ -9,3 +9,5 @@
 用户/工厂/实板分别导入真实反馈/回复/测量，不能由Agent自测代签。生成新固件与已有可运行固件分别表达；仅硬件不强制新代码，有现成可运行固件也可测试。无自设计PCB可跳过PCB/制造但保留实物集成验证。网页只绑定本机回环，不发布云站，不另配模型服务或隐式安装新Skill。
 
 0.13：新工作流用 v0.2，mixed-controller 演示优先用 runtime/examples/workflow-project/prepare_mixed.py --output 新目录 从已有 session 重算。宿主通过 workflow import-simulation 读已核对的快照；没有对应真实观察不导入。提交改版时使用实际基线，明确目标板与接口测试的区别，按影响重做证据。
+
+0.14：在完整仓库根执行 `python -X utf8 examples/behavior/native-revision/workflow.py --artifacts artifacts/behavior/2026-12-13-native-revision --output work/native-flow-01` 将真实改版证据重放成 12 个历史版本。另有独立的流程快照可配套便携包查看。新版本 J2 保持锁定，内部 GPIO 改为 6/5/4/7；Agent 数字自测通过、用户待反馈，制造和交付仍阻断，实板未测。

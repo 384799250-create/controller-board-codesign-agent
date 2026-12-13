@@ -1,0 +1,116 @@
+{
+  "remove": {
+    "1e149097b4d1c08b": {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "OUT_1",
+      "layerId": 1,
+      "startX": 655.5,
+      "startY": 500.2,
+      "endX": 700,
+      "endY": 500.2,
+      "width": 10,
+      "locked": false,
+      "zIndex": -1
+    },
+    "ddc97e0718403fa9": {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "OUT_1",
+      "layerId": 1,
+      "startX": 700,
+      "startY": 500.2,
+      "endX": 800,
+      "endY": 400.2,
+      "width": 10,
+      "locked": false,
+      "zIndex": -1
+    },
+    "188a5f8559f33e6b": {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "OUT_1",
+      "layerId": 1,
+      "startX": 800,
+      "startY": 400.2,
+      "endX": 800,
+      "endY": 375.2,
+      "width": 10,
+      "locked": false,
+      "zIndex": -1
+    },
+    "0066554597ba004b": {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "OUT_3",
+      "layerId": 1,
+      "startX": 655.5,
+      "startY": 400.2,
+      "endX": 700,
+      "endY": 400.2,
+      "width": 10,
+      "locked": false,
+      "zIndex": -1
+    },
+    "59cde1e705128a66": {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "OUT_3",
+      "layerId": 1,
+      "startX": 700,
+      "startY": 400.2,
+      "endX": 835,
+      "endY": 265.2,
+      "width": 10,
+      "locked": false,
+      "zIndex": -1
+    },
+    "556c13a78df7193b": {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "OUT_3",
+      "layerId": 1,
+      "startX": 835,
+      "startY": 265.2,
+      "endX": 835,
+      "endY": 0.2,
+      "width": 10,
+      "locked": false,
+      "zIndex": -1
+    }
+  },
+  "routes": {
+    "OUT_1": [
+      [
+        655.5,
+        400.2
+      ],
+      [
+        775,
+        400.2
+      ],
+      [
+        800,
+        375.2
+      ]
+    ],
+    "OUT_3": [
+      [
+        655.5,
+        500.2
+      ],
+      [
+        730,
+        500.2
+      ],
+      [
+        835,
+        395.2
+      ],
+      [
+        835,
+        0.2
+      ]
+    ]
+  }
+}

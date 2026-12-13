@@ -8,6 +8,7 @@ import sys
 from .family import family_profile
 from .interfaces import module_pin, resolved_bindings, s3_uart, verify_uart_export
 from .spec import validate
+from .production import read_json
 
 
 def check(condition, message):
@@ -15,7 +16,7 @@ def check(condition, message):
         raise ValueError(message)
 
 
-def logic_header(spec, *, model, reference):
+def logic_header(spec, *, model, reference, baseline=None, exported=None):
     check(validate(spec)["status"] == "spec_checks_passed", "Invalid shared contract")
     workflow = spec["workflow"]
     check(workflow["generate_firmware"] and spec["project"]["mode"] == "codesign", "Not a co-design contract")
@@ -40,7 +41,16 @@ def logic_header(spec, *, model, reference):
         match = re.fullmatch(r"GPIO(\d+)", row["physical_pin"])
         check(match is not None, "Wrong bound GPIO")
         outputs.append(int(match[1]))
-    check(outputs == [4, 5, 6, 7], "Case hardware GPIO allocation changed; review all artifacts")
+    if baseline is None:
+        check(outputs == [4, 5, 6, 7], "Case hardware GPIO allocation changed; review all artifacts")
+    else:
+        from .native_revision import revision_plans, verify_export
+        check(exported is not None, "A revision requires the actual JLCEDA schematic export")
+        _, revised, _ = revision_plans(baseline, spec)
+        verify_export(exported, revised)
+        check(sorted(outputs) == [4, 5, 6, 7], "Unexpected revised GPIO set")
+    if exported is not None:
+        verify_logic_export(exported, outputs, uart)
     header = "/* Generated from ../design.json by sync_contract.py; checked before release. */\n#ifndef BOARD_CONFIG_H\n#define BOARD_CONFIG_H\n"
     for i, gpio in enumerate(outputs, 1):
         header += f"#define BOARD_OUTPUT_{i}_GPIO {gpio}\n"
@@ -84,17 +94,19 @@ def sync_logic(firmware, *, model, reference, flash_mb):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--hardware-output", type=Path)
+    parser.add_argument("--baseline", type=Path, help="Compare original co-design with the actual revised JLCEDA export")
     parser.add_argument("--sdkconfig", type=Path)
     args = parser.parse_args()
     try:
-        spec = json.loads((firmware.parent / "design.json").read_text(encoding="utf-8"))
-        text, outputs, uart = logic_header(spec, model=model, reference=reference)
+        spec = read_json(firmware.parent / "design.json")
+        exported = read_json(args.hardware_output / "exports/netlist.enet") if args.hardware_output else None
+        baseline = read_json(args.baseline) if args.baseline else None
+        check(not args.baseline or isinstance(baseline, dict), "Invalid revision baseline")
+        text, outputs, uart = logic_header(spec, model=model, reference=reference,
+                                          baseline=baseline, exported=exported)
         path = firmware / "src/board_config.h"
         check("#define LOGIC_TIMEOUT_MS UINT64_C(5000)" in (firmware / "src/logic_control.h").read_text(encoding="utf-8"),
               "Core timeout differs from contract")
-        if args.hardware_output:
-            exported = json.loads((args.hardware_output / "exports/netlist.enet").read_text(encoding="utf-8-sig"))
-            verify_logic_export(exported, outputs, uart)
         if args.sdkconfig:
             config = dict(line.split("=", 1) for line in args.sdkconfig.read_text(encoding="utf-8").splitlines()
                           if line and not line.startswith("#") and "=" in line)

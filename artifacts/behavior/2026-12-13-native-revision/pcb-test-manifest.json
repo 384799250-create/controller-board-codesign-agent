@@ -1,0 +1,31 @@
+{
+  "pcb_test_version": "0.1",
+  "profile": "mixed-controller-4.1.126",
+  "files": [
+    {
+      "role": "pcb_native",
+      "path": "project/pcb/PCB2.epcb2",
+      "sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067"
+    },
+    {
+      "role": "pcb_readback",
+      "path": "pcb/final-readback.json",
+      "sha256": "400b8ede6bd3b0da9be587ad5f56aa097f3e94a6fae75c2d3d104ad1bc49aaf3"
+    },
+    {
+      "role": "pcb_netlist",
+      "path": "pcb/release/netlist.enet",
+      "sha256": "8bb35092f90db8f772d950e618f01ff1330d00bb94b62ef7625b5b5e92b511ba"
+    },
+    {
+      "role": "fabrication",
+      "path": "pcb/release/fabrication.zip",
+      "sha256": "25c6e3d93d3083e987dc5d37e4708171b508a7d0df7722fab54f08642f6bce58"
+    },
+    {
+      "role": "gerber",
+      "path": "pcb/release/gerber.zip",
+      "sha256": "9ca306008978adcf4355515913c51baca7f4e9f70e0d1719aed19d4a71e0d6ca"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "pcb_test_version": "0.1",
+  "status": "pcb_connectivity_checks_passed",
+  "profile": "mixed-controller-4.1.126",
+  "source_files_sha256": {
+    "pcb_native": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+    "pcb_readback": "400b8ede6bd3b0da9be587ad5f56aa097f3e94a6fae75c2d3d104ad1bc49aaf3",
+    "pcb_netlist": "8bb35092f90db8f772d950e618f01ff1330d00bb94b62ef7625b5b5e92b511ba",
+    "fabrication": "25c6e3d93d3083e987dc5d37e4708171b508a7d0df7722fab54f08642f6bce58",
+    "gerber": "9ca306008978adcf4355515913c51baca7f4e9f70e0d1719aed19d4a71e0d6ca"
+  },
+  "pcb_uuid": "fc726fcad029e211",
+  "native_consistency": {
+    "parts": 13,
+    "physical_pads": 79,
+    "connected_contacts": 50,
+    "networks": {
+      "BOOT": [
+        "J1.4",
+        "R2.2",
+        "U1.27"
+      ],
+      "EN": [
+        "C3.1",
+        "J1.3",
+        "R1.2",
+        "U1.3"
+      ],
+      "GND": [
+        "C1.2",
+        "C2.2",
+        "C3.2",
+        "J1.2",
+        "J3.2",
+        "R3.2",
+        "R4.2",
+        "R5.2",
+        "R6.2",
+        "U1.1",
+        "U1.40",
+        "U1.41"
+      ],
+      "OUT_1": [
+        "J2.1",
+        "R3.1",
+        "U1.6"
+      ],
+      "OUT_2": [
+        "J2.2",
+        "R4.1",
+        "U1.5"
+      ],
+      "OUT_3": [
+        "J2.3",
+        "R5.1",
+        "U1.4"
+      ],
+      "OUT_4": [
+        "J2.4",
+        "R6.1",
+        "U1.7"
+      ],
+      "UART_RX": [
+        "J3.4",
+        "U1.36"
+      ],
+      "UART_TX": [
+        "J3.3",
+        "U1.37"
+      ],
+      "VDD33": [
+        "C1.1",
+        "C2.1",
+        "J1.1",
+        "J3.1",
+        "R1.1",
+        "R2.1",
+        "U1.2"
+      ]
+    },
+    "copper_tracks": 188,
+    "vias": 58,
+    "editor_tracks": 184,
+    "native_only_pad_stubs": [
+      {
+        "id": "976e4a2d78f5a09f",
+        "net": "OUT_1",
+        "pad": "R3.1",
+        "length_mil": 0.1,
+        "adjacent": [
+          "bffe6b44199e201f",
+          "f11903e452a4fcc3"
+        ]
+      },
+      {
+        "id": "252ee66d93264302",
+        "net": "OUT_2",
+        "pad": "R4.1",
+        "length_mil": 0.1,
+        "adjacent": [
+          "039c1fe79d839bb9",
+          "e1d5cfb15e06ce49"
+        ]
+      },
+      {
+        "id": "6931f03020659f9b",
+        "net": "OUT_3",
+        "pad": "R5.1",
+        "length_mil": 0.1,
+        "adjacent": [
+          "194ed7c4591da4ce",
+          "6a15b2e6dffa7d3a"
+        ]
+      },
+      {
+        "id": "0c7a6f248f0387a9",
+        "net": "OUT_4",
+        "pad": "R6.1",
+        "length_mil": 0.1,
+        "adjacent": [
+          "e28be3cfad1bf611",
+          "e7554339f8ea0648"
+        ]
+      }
+    ],
+    "outline_mm": [
+      50.8,
+      45.72
+    ],
+    "copper_pour_definitions": 2,
+    "drc": "existing export evidence rechecked against unchanged native PCB; not a fresh EDA DRC run"
+  },
+  "cam_connectivity": {
+    "status": "passed",
+    "method": "independent Gerber copper union + plated-hole graph + native pad registration",
+    "parts": 13,
+    "connected_contacts": 50,
+    "nets": 10,
+    "plated_holes": 70,
+    "vias": 58,
+    "header_holes": 12,
+    "outline_mm": [
+      50.8,
+      45.72
+    ],
+    "copper_outside_outline": false,
+    "duplicate_drilling": false,
+    "physical_test": "not_run"
+  },
+  "passive_network": {
+    "method": "nominal ideal passive-network calculation from PCB export; NOT MCU mixed-signal simulation",
+    "assumptions": [
+      "ideal 3.3V step and ideal GPIO sources",
+      "initially discharged C3",
+      "no leakage/ESR/driver impedance or parasitics",
+      "component tolerances and real EN thresholds are not modeled"
+    ],
+    "en_rc": {
+      "r_ohm": 10000,
+      "c_farad": 1e-06,
+      "tau_ms": 10.0,
+      "t90_ms": 23.025850929940454,
+      "samples": [
+        {
+          "time_ms": 0,
+          "voltage_v": 0.0
+        },
+        {
+          "time_ms": 1,
+          "voltage_v": 0.31403652048133357
+        },
+        {
+          "time_ms": 5,
+          "voltage_v": 1.2984488229483095
+        },
+        {
+          "time_ms": 10,
+          "voltage_v": 2.08599784413424
+        },
+        {
+          "time_ms": 20,
+          "voltage_v": 2.8533935653191778
+        },
+        {
+          "time_ms": 50,
+          "voltage_v": 3.2777647749030177
+        }
+      ]
+    },
+    "output_pulldown": {
+      "r_ohm_each": 10000,
+      "ideal_high_v": 3.3,
+      "current_ma_each": 0.33,
+      "four_high_total_ma": 1.32
+    },
+    "decoupling_nominal_uf": 10.1,
+    "electrical_acceptance": "pending; no supply, EN timing or GPIO drive capability qualification"
+  },
+  "firmware_on_target_pcb": "not_run",
+  "user_pcb_acceptance": "pending",
+  "physical_board": "not_run",
+  "whole_board_simulation": "not_available_in_wokwi",
+  "limits": [
+    "Checks this actual native PCB and CAM copper, not a generic development board.",
+    "Wokwi executes MCU digital behavior through an explicit simulation carrier; it cannot import epcb2 or simulate PCB parasitics.",
+    "Nominal passive calculations do not validate power integrity, RF, thermal, transient load or real hardware."
+  ]
+}

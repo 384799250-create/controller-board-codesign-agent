@@ -26,3 +26,9 @@ python -m codesign_agent generate hardware-new.json --baseline hardware-previous
 改版报告 v0.2 将符号、主控物理脚、方向，以及同网的全部触点并列记录。锁定的 connector 除型号外还保护每个对外针脚的网络和信号：同型号 J2 调换第 1、2 脚仍会触发 LOCKED_CONTACT_CHANGED。只在主控内部交换 GPIO4/GPIO6 且外部输出顺序不变，可继续生成与复核。若还须固定具体 GPIO，宿主在 v0.2 规格的 endpoint_locks 中记录明确端点和来源，不能在候选中删除约束。
 
 本阶段 S3-WROOM-1 固定 J3 电路从同一引脚表解析 TXD0/GPIO43/U1.37/J3.3 与 RXD0/GPIO44/U1.36/J3.4。声明任一 UART 事实即需完整 TX、RX、正整数波特率；两种四路控制应用还按原始要求固定 115200，检查器核对真实别名、网表两端和 SDK 后才写头文件。此规则不表示其他 S3 电路不能使用 GPIO 矩阵。旧版 v0.1 改版报告按原字段比较，仍检查新约束及前后真实网表。
+
+## 0.14：在已有原生工程的副本上修改
+
+`revise <候选> --baseline <前版> --project <前版.eprj3> --cli <嘉立创程序> --output <新目录> [--pcb]`。宿主提供前后真实规格，用户不用编写 JSON。适用范围、脚本和可离线重放的 N8R8 例子见[报告](verification/2026-12-13-native-revision.md)。原工程须关闭，输出在原工程之外。保留未知批注；歧义、锁定待改线、自定义 J2 标注和额外文件需先由宿主复核，不能自行删除用户文件。
+
+不加 --pcb 时状态为 schematic_revised_pcb_stale，旧板、旧固件、仿真和制造记录不能作为新结果。加 --pcb 时仅接受指纹匹配的原版布局和 GPIO4/6 互换；拒绝未验证局部路径。board_revised 仅表示工程和局部 CAM 检查完成，固件、仿真与制造须后续独立执行。

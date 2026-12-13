@@ -1,0 +1,36 @@
+{
+  "actor": "agent",
+  "source_kind": "agent_execution",
+  "candidate_sha256": "5850d0507c1239c0ff881f7a522648874475436638e829b04c1bb9a61b061643",
+  "participant": "Codex / OpenAI GPT-6",
+  "observed_at": "2026-12-13T11:57:52+08:00",
+  "note": "按目标 PCB 文件核对接插件与铜连接；网页两次加载目标 BIN，检查向量、灯位和失联。普通重启误载模板的反例单列；无用户反馈。",
+  "results": {
+    "target_pcb": "passed",
+    "manual": "passed",
+    "timeout": "passed",
+    "vectors": "passed"
+  },
+  "evidence": [
+    {
+      "path": "run-and-timeout.txt",
+      "sha256": "83ce5b4ceeea6f7f65059fe6f111521699b02324c10730b2cbef78d558ab74d7",
+      "description": "网页 Chips Console：8 条向量、操作、失联及查询"
+    },
+    {
+      "path": "manual-after-upload.txt",
+      "sha256": "7d96e7d8869e2ce105e223b85b4fa177ea0b913a170e50e0dbaec8649768715c",
+      "description": "重新加载目标 BIN 后四路、查询及清零"
+    },
+    {
+      "path": "restart-template.txt",
+      "sha256": "24f883bc976fc8ecebe516b1ba7de11f0a3f6c89d2f857849aaa193cbec9f9c6",
+      "description": "未计入通过的反例：普通重启加载网页模板"
+    },
+    {
+      "path": "run-context.json",
+      "sha256": "3d20bf4baf64ee2715f86555ffb3cc2c5114f2c7a35b1507b5f4dc1a5da1ea5e",
+      "description": "操作、灯位观察、上传文件和范围"
+    }
+  ]
+}

@@ -32,13 +32,25 @@ def mask_geometry(text):
 
 def review(source):
  source=source.resolve();case=Path(__file__).resolve().parents[1];spec=importlib.util.spec_from_file_location('case_gerber',case/'pcb/verify_gerber.py');g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
- read=json.loads((source/'pcb/reopened-readback.json').read_text(encoding='utf-8'));release=source/'pcb/release'
+ revised=(source/'revision-report.json').is_file()
+ release=source/'pcb/release'
+ pcb=source/('project' if revised else 'pcb/final-project')/'pcb/PCB2.epcb2'
+ if revised:
+  report=json.loads((source/'revision-report.json').read_text(encoding='utf-8'))
+  need(report['status']=='board_revised' and report['project_sha256']['pcb/PCB2.epcb2']==hashlib.sha256(pcb.read_bytes()).hexdigest(),'Revised PCB evidence changed')
+  manifest=json.loads((source/'pcb-test-manifest.json').read_text(encoding='utf-8'))
+  for item in manifest['files']:
+   need(hashlib.sha256((source/item['path']).read_bytes()).hexdigest()==item['sha256'],'Changed PCB evidence: '+item['role'])
+ read=json.loads((source/('pcb/final-readback.json' if revised else 'pcb/reopened-readback.json')).read_text(encoding='utf-8'))
  with zipfile.ZipFile(release/'fabrication.zip')as z:
+  def artwork(name):
+   return z.read(name).decode() if revised else (release/'gerber-raw'/name).read_text()
+  copper=g.copper(artwork('Gerber_TopLayer.GTL'))
+  copper_bottom=g.copper(artwork('Gerber_BottomLayer.GBL'))
+  silk=g.copper(artwork('Gerber_TopSilkscreenLayer.GTO'))
   top,top_items=mask_geometry(z.read('Gerber_TopSolderMaskLayer.GTS').decode());bottom,bottom_items=mask_geometry(z.read('Gerber_BottomSolderMaskLayer.GBS').decode());paste=g.copper(z.read('Gerber_TopPasteMaskLayer.GTP').decode());holes=g.drills(z.read('Drill_PTH_Through.DRL').decode())
  board=box(0,-27.94,50.8,17.78)
  need(len(top_items)==79 and len(bottom_items)==12,'Unexpected mask aperture count')
- copper=g.copper((release/'gerber-raw/Gerber_TopLayer.GTL').read_text())
- copper_bottom=g.copper((release/'gerber-raw/Gerber_BottomLayer.GBL').read_text())
  components={c['designator']:c for c in read['components']};via_results=[]
  for v in read['vias']:
   x,y=v['x']*.0254,v['y']*.0254;hole=Point(x,y).buffer(v['hole']*.0254/2,resolution=32)
@@ -50,10 +62,9 @@ def review(source):
  via_annuli=[(v['diameter']-v['hole'])*.0254/2 for v in read['vias']]
  tht=[p for c in read['components']for p in c['pads']if p['hole']];annuli=[(min(p['pad'][1:3])-p['hole'][1])*.0254/2 for p in tht]
  mask_web=min(a.distance(b)for a,b in combinations(top_items,2))
- silk=g.copper((release/'gerber-raw/Gerber_TopSilkscreenLayer.GTO').read_text())
  overlap=silk.intersection(top)
  smd=[];thtrows=[]
- with(release/'placement-utf8.tsv').open(encoding='utf-8',newline='')as f:
+ with(release/'placement-utf8.tsv').open(encoding='utf-8-sig',newline='')as f:
   for row in csv.DictReader(f,delimiter='\t'):
    (smd if row['SMD']=='Yes'else thtrows).append(row)
  need(len(smd)==10 and len(thtrows)==3,'Wrong assembly split')
@@ -61,7 +72,7 @@ def review(source):
  header_envelope=[]
  for name in ['J1','J2','J3']:
   c=components[name];header_envelope.append(dict(designator=name,rotation=c['rotation'],pin1_x_mm=min(p['x']for p in c['pads'])*.0254,y_mm=c['y']*.0254,nearest_row_center_to_board_edge_mm=abs(c['y']+1100)*.0254,manufacturers_mechanical_drawing_verified=False))
- result=dict(status='engineering_review_complete_supplier_decisions_required',source_project_sha256=hashlib.sha256((source/'pcb/final-project/pcb/PCB2.epcb2').read_bytes()).hexdigest(),method='Actual Gerber/Excellon/pad dimensions and strict mask macro parsing; nominal geometry only',dimensions=dict(board_mm=[50.8,45.72],pcb_plus_module_xy_envelope_approx_mm=[50.8,(300+650.471+1100)*.0254],module_overhang_mm=(300+650.471-700)*.0254),manufacturing=dict(min_track_mm=min(l['width']for l in read['lines'])*.0254,min_via_drill_mm=min(v['hole']for v in read['vias'])*.0254,min_via_pad_mm=min(v['diameter']for v in read['vias'])*.0254,min_nominal_via_annulus_mm=min(via_annuli),min_nominal_tht_annulus_mm=min(annuli),min_drill_edge_spacing_mm=min_holes[0],closest_hole_pair=min_holes[1:],min_hole_edge_to_board_edge_mm=min_edge,min_copper_to_board_edge_mm=min(copper.distance(board.boundary),copper_bottom.distance(board.boundary)),min_top_mask_opening_separation_mm=mask_web,silkscreen_overlap_with_top_mask_opening_mm2=overlap.area,mask_flash_counts=dict(top=len(top_items),bottom=len(bottom_items))),thermal_pad=dict(solder_land_count=9,land_mm=[epad[0]['pad'][1]*.0254,epad[0]['pad'][2]*.0254],pitch_mm=sorted(set(p['x'] for p in epad))[1]*.0254-sorted(set(p['x'] for p in epad))[0]*.0254,land_cluster_bounds_mm=epad_bounds,land_cluster_nominal_size_mm=[epad_bounds[2]-epad_bounds[0],epad_bounds[3]-epad_bounds[1]],paste_intersecting_land_mm2=epad_paste.area,paste_fraction_of_segmented_lands=epad_paste.area/epad_copper.area,paste_fraction_of_cluster_envelope=epad_paste.area/epad_box.area,thermal_vias=len(thermal),vias_with_exposed_top_drill=sum(v['top_hole_open_area_mm2']>1e-9 for v in thermal),vias_with_exposed_bottom_drill=sum(v['bottom_hole_open_area_mm2']>1e-9 for v in thermal),via_holes_with_paste=sum(v['paste_on_hole_mm2']>1e-9 for v in thermal),stencil_thickness_mm=None,via_fill_or_plug_specified=False),all_vias=dict(count=len(via_results),top_drills_with_mask_opening=sum(v['top_hole_open_area_mm2']>1e-9 for v in via_results),bottom_drills_with_mask_opening=sum(v['bottom_hole_open_area_mm2']>1e-9 for v in via_results),drills_intersecting_paste=sum(v['paste_on_hole_mm2']>1e-9 for v in via_results),note='No Gerber opening over a drill is tenting intent only, not proof of a filled/plugged/capped via or actual mask coverage'),assembly=dict(smd_count=len(smd),tht_count=len(thtrows),module_single_reflow_required=True,module_msl=3,header_envelopes=header_envelope),supplier_dfm='not_run',physical_test='not_run',via_details=via_results)
+ result=dict(status='engineering_review_complete_supplier_decisions_required',source_project_sha256=hashlib.sha256(pcb.read_bytes()).hexdigest(),method='Actual Gerber/Excellon/pad dimensions and strict mask macro parsing; nominal geometry only',dimensions=dict(board_mm=[50.8,45.72],pcb_plus_module_xy_envelope_approx_mm=[50.8,(300+650.471+1100)*.0254],module_overhang_mm=(300+650.471-700)*.0254),manufacturing=dict(min_track_mm=min(l['width']for l in read['lines'])*.0254,min_via_drill_mm=min(v['hole']for v in read['vias'])*.0254,min_via_pad_mm=min(v['diameter']for v in read['vias'])*.0254,min_nominal_via_annulus_mm=min(via_annuli),min_nominal_tht_annulus_mm=min(annuli),min_drill_edge_spacing_mm=min_holes[0],closest_hole_pair=min_holes[1:],min_hole_edge_to_board_edge_mm=min_edge,min_copper_to_board_edge_mm=min(copper.distance(board.boundary),copper_bottom.distance(board.boundary)),min_top_mask_opening_separation_mm=mask_web,silkscreen_overlap_with_top_mask_opening_mm2=overlap.area,mask_flash_counts=dict(top=len(top_items),bottom=len(bottom_items))),thermal_pad=dict(solder_land_count=9,land_mm=[epad[0]['pad'][1]*.0254,epad[0]['pad'][2]*.0254],pitch_mm=sorted(set(p['x'] for p in epad))[1]*.0254-sorted(set(p['x'] for p in epad))[0]*.0254,land_cluster_bounds_mm=epad_bounds,land_cluster_nominal_size_mm=[epad_bounds[2]-epad_bounds[0],epad_bounds[3]-epad_bounds[1]],paste_intersecting_land_mm2=epad_paste.area,paste_fraction_of_segmented_lands=epad_paste.area/epad_copper.area,paste_fraction_of_cluster_envelope=epad_paste.area/epad_box.area,thermal_vias=len(thermal),vias_with_exposed_top_drill=sum(v['top_hole_open_area_mm2']>1e-9 for v in thermal),vias_with_exposed_bottom_drill=sum(v['bottom_hole_open_area_mm2']>1e-9 for v in thermal),via_holes_with_paste=sum(v['paste_on_hole_mm2']>1e-9 for v in thermal),stencil_thickness_mm=None,via_fill_or_plug_specified=False),all_vias=dict(count=len(via_results),top_drills_with_mask_opening=sum(v['top_hole_open_area_mm2']>1e-9 for v in via_results),bottom_drills_with_mask_opening=sum(v['bottom_hole_open_area_mm2']>1e-9 for v in via_results),drills_intersecting_paste=sum(v['paste_on_hole_mm2']>1e-9 for v in via_results),note='No Gerber opening over a drill is tenting intent only, not proof of a filled/plugged/capped via or actual mask coverage'),assembly=dict(smd_count=len(smd),tht_count=len(thtrows),module_single_reflow_required=True,module_msl=3,header_envelopes=header_envelope),supplier_dfm='not_run',physical_test='not_run',via_details=via_results)
  return result,dict(top_mask=top,bottom_mask=bottom,paste=paste,epad_copper=epad_copper,thermal=thermal)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--source',required=True,type=Path);p.add_argument('--output',required=True,type=Path);a=p.parse_args();need(not a.output.exists(),'Refusing overwrite');v,_=review(a.source);a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps({k:x for k,x in v.items()if k!='via_details'},ensure_ascii=True,indent=2))

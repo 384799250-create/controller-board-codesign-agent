@@ -99,6 +99,13 @@ def main(argv=None):
     reviser.add_argument("spec", type=Path, help="候选新规格")
     reviser.add_argument("--baseline", type=Path, required=True, help="实际前一版本规格，不能用候选替代")
     reviser.add_argument("--output", type=Path, required=True)
+    editor = commands.add_parser("revise", help="在嘉立创原生工程新副本中改内部输出引脚（受限 N8R8 案例）")
+    editor.add_argument("spec", type=Path)
+    editor.add_argument("--baseline", type=Path, required=True)
+    editor.add_argument("--project", type=Path, required=True, help="实际前版 .eprj3 文件")
+    editor.add_argument("--cli", type=Path, required=True)
+    editor.add_argument("--output", type=Path, required=True)
+    editor.add_argument("--pcb", action="store_true", help="同时执行已核实布局的 PCB ECO、局部布线及 CAM 检查")
     producer = commands.add_parser("production", help="准备制造审核快照、核对BOM/CPL与审核记录、封存定版文件（不下单）")
     production_actions = producer.add_subparsers(dest="production_action", required=True)
     for action in ("prepare", "check", "freeze"):
@@ -224,6 +231,8 @@ def main(argv=None):
                 "alternatives":report["alternatives"],"questions":report["questions"],"findings":report["findings"],
                 "handoff":report.get("handoff")},ensure_ascii=False,indent=2))
             return 2 if report["status"]=="invalid" else 0 if report["status"] in ("recommended","selected") and report.get("handoff",{}).get("status")!="blocked" else 1
+        if args.command == "revise" and args.output.resolve().is_relative_to(args.project.resolve(strict=True).parent):
+            raise ValueError("Output cannot be inside the source project")
         change_report = None
         if args.command == "changes" or getattr(args, "baseline", None) is not None:
             from .changes import change_markdown, compare_specs
@@ -237,6 +246,16 @@ def main(argv=None):
                     (args.output / "change-report.md").write_text(change_markdown(change_report), encoding="utf-8")
                 print(json.dumps(change_report, ensure_ascii=False, indent=2))
                 return 1 if change_report["status"] == "blocked" else 0
+        if args.command == "revise":
+            from .eda_runner import EdaError
+            from .revise import revise
+            try:
+                result = revise(baseline, data, args.project, args.cli, args.output, pcb=args.pcb)
+            except (EdaError, KeyError, TypeError, IndexError) as error:
+                print("嘉立创改版失败：" + str(error), file=sys.stderr)
+                return 2
+            print(json.dumps({key:result[key] for key in ("status", "pcb", "firmware", "user", "production", "physical")}))
+            return 0
         selection = None
         if args.command in ("plan","generate") and args.choose_model is not None and args.selection is None:
             raise ValueError("CHOICE_REQUIRES_SELECTION: --choose-model requires --selection")

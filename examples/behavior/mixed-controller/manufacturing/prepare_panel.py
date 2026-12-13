@@ -197,7 +197,7 @@ def build(source, plan, output):
     npth=';TYPE=NON_PLATED\n;ENGINEERING REVIEW ONLY; four carrier tooling holes\nM48\nMETRIC,LZ,0000.00000\nT01C2.00000\n%\nG05\nG90\nT01\n'
     npth+=''.join(f'X{p.x:.5f}Y{p.y:.5f}\n' for p in shapes['holes'])+'M30\n'
     (cam/'Drill_NPTH_Carrier.DRL').write_text(npth,encoding='utf-8')
-    with(source/'pcb/release/placement-utf8.tsv').open(encoding='utf-8',newline='')as f:placements=list(csv.DictReader(f,delimiter='\t'))
+    with(source/'pcb/release/placement-utf8.tsv').open(encoding='utf-8-sig',newline='')as f:placements=list(csv.DictReader(f,delimiter='\t'))
     fields=['Designator','Mid X','Mid Y','Layer','Rotation']
     for kind in ['smd','tht']:
         with(output/('carrier-placement-'+kind+'.csv')).open('w',encoding='utf-8',newline='')as f:
@@ -253,7 +253,7 @@ def verify(source, plan, output):
     need(len(npth)==4 and len(set(npth))==4 and set(npth)=={(p.x,p.y,2)for p in shape['holes']},'Tooling holes changed')
     need(';TYPE=NON_PLATED' in (cam/'Drill_NPTH_Carrier.DRL').read_text(),'Tooling holes must be NPTH')
     need(len(list(cam.glob('*.DRL')))==2,'Unexpected additional drill file')
-    with(source/'pcb/release/placement-utf8.tsv').open(encoding='utf-8',newline='')as f:old={row['Designator']:row for row in csv.DictReader(f,delimiter='\t')}
+    with(source/'pcb/release/placement-utf8.tsv').open(encoding='utf-8-sig',newline='')as f:old={row['Designator']:row for row in csv.DictReader(f,delimiter='\t')}
     seen=set()
     for kind,number in [('smd',10),('tht',3)]:
         with(output/('carrier-placement-'+kind+'.csv')).open(encoding='utf-8',newline='')as f:rows=list(csv.DictReader(f))

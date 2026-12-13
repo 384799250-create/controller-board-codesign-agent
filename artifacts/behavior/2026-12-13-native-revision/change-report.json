@@ -1,0 +1,491 @@
+{
+  "change_report_version": "0.2",
+  "status": "change_ready",
+  "findings": [],
+  "changes": [
+    {
+      "collection": "nets",
+      "id": "out_1",
+      "before": {
+        "id": "out_1",
+        "kind": "signal",
+        "pins": [
+          "contact_1",
+          "gpio_4",
+          "pulldown_1_sig"
+        ]
+      },
+      "after": {
+        "id": "out_1",
+        "kind": "signal",
+        "pins": [
+          "contact_1",
+          "gpio_6",
+          "pulldown_1_sig"
+        ]
+      }
+    },
+    {
+      "collection": "nets",
+      "id": "out_3",
+      "before": {
+        "id": "out_3",
+        "kind": "signal",
+        "pins": [
+          "contact_3",
+          "gpio_6",
+          "pulldown_3_sig"
+        ]
+      },
+      "after": {
+        "id": "out_3",
+        "kind": "signal",
+        "pins": [
+          "contact_3",
+          "gpio_4",
+          "pulldown_3_sig"
+        ]
+      }
+    },
+    {
+      "collection": "interface_bindings",
+      "id": null,
+      "before": {
+        "OUTPUT_1": {
+          "net": "out_1",
+          "controller_pin": "gpio_4",
+          "component": "controller",
+          "physical_pin": "GPIO4",
+          "direction": "output",
+          "contacts": [
+            {
+              "component": "controller",
+              "pin": "GPIO4",
+              "direction": "output",
+              "kind": "gpio"
+            },
+            {
+              "component": "output_header",
+              "pin": "1",
+              "direction": "passive",
+              "kind": "signal"
+            },
+            {
+              "component": "pulldown_1",
+              "pin": "1",
+              "direction": "passive",
+              "kind": "signal"
+            }
+          ]
+        },
+        "OUTPUT_2": {
+          "net": "out_2",
+          "controller_pin": "gpio_5",
+          "component": "controller",
+          "physical_pin": "GPIO5",
+          "direction": "output",
+          "contacts": [
+            {
+              "component": "controller",
+              "pin": "GPIO5",
+              "direction": "output",
+              "kind": "gpio"
+            },
+            {
+              "component": "output_header",
+              "pin": "2",
+              "direction": "passive",
+              "kind": "signal"
+            },
+            {
+              "component": "pulldown_2",
+              "pin": "1",
+              "direction": "passive",
+              "kind": "signal"
+            }
+          ]
+        },
+        "OUTPUT_3": {
+          "net": "out_3",
+          "controller_pin": "gpio_6",
+          "component": "controller",
+          "physical_pin": "GPIO6",
+          "direction": "output",
+          "contacts": [
+            {
+              "component": "controller",
+              "pin": "GPIO6",
+              "direction": "output",
+              "kind": "gpio"
+            },
+            {
+              "component": "output_header",
+              "pin": "3",
+              "direction": "passive",
+              "kind": "signal"
+            },
+            {
+              "component": "pulldown_3",
+              "pin": "1",
+              "direction": "passive",
+              "kind": "signal"
+            }
+          ]
+        },
+        "OUTPUT_4": {
+          "net": "out_4",
+          "controller_pin": "gpio_7",
+          "component": "controller",
+          "physical_pin": "GPIO7",
+          "direction": "output",
+          "contacts": [
+            {
+              "component": "controller",
+              "pin": "GPIO7",
+              "direction": "output",
+              "kind": "gpio"
+            },
+            {
+              "component": "output_header",
+              "pin": "4",
+              "direction": "passive",
+              "kind": "signal"
+            },
+            {
+              "component": "pulldown_4",
+              "pin": "1",
+              "direction": "passive",
+              "kind": "signal"
+            }
+          ]
+        }
+      },
+      "after": {
+        "OUTPUT_1": {
+          "net": "out_1",
+          "controller_pin": "gpio_6",
+          "component": "controller",
+          "physical_pin": "GPIO6",
+          "direction": "output",
+          "contacts": [
+            {
+              "component": "controller",
+              "pin": "GPIO6",
+              "direction": "output",
+              "kind": "gpio"
+            },
+            {
+              "component": "output_header",
+              "pin": "1",
+              "direction": "passive",
+              "kind": "signal"
+            },
+            {
+              "component": "pulldown_1",
+              "pin": "1",
+              "direction": "passive",
+              "kind": "signal"
+            }
+          ]
+        },
+        "OUTPUT_2": {
+          "net": "out_2",
+          "controller_pin": "gpio_5",
+          "component": "controller",
+          "physical_pin": "GPIO5",
+          "direction": "output",
+          "contacts": [
+            {
+              "component": "controller",
+              "pin": "GPIO5",
+              "direction": "output",
+              "kind": "gpio"
+            },
+            {
+              "component": "output_header",
+              "pin": "2",
+              "direction": "passive",
+              "kind": "signal"
+            },
+            {
+              "component": "pulldown_2",
+              "pin": "1",
+              "direction": "passive",
+              "kind": "signal"
+            }
+          ]
+        },
+        "OUTPUT_3": {
+          "net": "out_3",
+          "controller_pin": "gpio_4",
+          "component": "controller",
+          "physical_pin": "GPIO4",
+          "direction": "output",
+          "contacts": [
+            {
+              "component": "controller",
+              "pin": "GPIO4",
+              "direction": "output",
+              "kind": "gpio"
+            },
+            {
+              "component": "output_header",
+              "pin": "3",
+              "direction": "passive",
+              "kind": "signal"
+            },
+            {
+              "component": "pulldown_3",
+              "pin": "1",
+              "direction": "passive",
+              "kind": "signal"
+            }
+          ]
+        },
+        "OUTPUT_4": {
+          "net": "out_4",
+          "controller_pin": "gpio_7",
+          "component": "controller",
+          "physical_pin": "GPIO7",
+          "direction": "output",
+          "contacts": [
+            {
+              "component": "controller",
+              "pin": "GPIO7",
+              "direction": "output",
+              "kind": "gpio"
+            },
+            {
+              "component": "output_header",
+              "pin": "4",
+              "direction": "passive",
+              "kind": "signal"
+            },
+            {
+              "component": "pulldown_4",
+              "pin": "1",
+              "direction": "passive",
+              "kind": "signal"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "binding_changes": [
+    {
+      "symbol": "OUTPUT_1",
+      "before": {
+        "net": "out_1",
+        "controller_pin": "gpio_4",
+        "component": "controller",
+        "physical_pin": "GPIO4",
+        "direction": "output",
+        "contacts": [
+          {
+            "component": "controller",
+            "pin": "GPIO4",
+            "direction": "output",
+            "kind": "gpio"
+          },
+          {
+            "component": "output_header",
+            "pin": "1",
+            "direction": "passive",
+            "kind": "signal"
+          },
+          {
+            "component": "pulldown_1",
+            "pin": "1",
+            "direction": "passive",
+            "kind": "signal"
+          }
+        ]
+      },
+      "after": {
+        "net": "out_1",
+        "controller_pin": "gpio_6",
+        "component": "controller",
+        "physical_pin": "GPIO6",
+        "direction": "output",
+        "contacts": [
+          {
+            "component": "controller",
+            "pin": "GPIO6",
+            "direction": "output",
+            "kind": "gpio"
+          },
+          {
+            "component": "output_header",
+            "pin": "1",
+            "direction": "passive",
+            "kind": "signal"
+          },
+          {
+            "component": "pulldown_1",
+            "pin": "1",
+            "direction": "passive",
+            "kind": "signal"
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "OUTPUT_3",
+      "before": {
+        "net": "out_3",
+        "controller_pin": "gpio_6",
+        "component": "controller",
+        "physical_pin": "GPIO6",
+        "direction": "output",
+        "contacts": [
+          {
+            "component": "controller",
+            "pin": "GPIO6",
+            "direction": "output",
+            "kind": "gpio"
+          },
+          {
+            "component": "output_header",
+            "pin": "3",
+            "direction": "passive",
+            "kind": "signal"
+          },
+          {
+            "component": "pulldown_3",
+            "pin": "1",
+            "direction": "passive",
+            "kind": "signal"
+          }
+        ]
+      },
+      "after": {
+        "net": "out_3",
+        "controller_pin": "gpio_4",
+        "component": "controller",
+        "physical_pin": "GPIO4",
+        "direction": "output",
+        "contacts": [
+          {
+            "component": "controller",
+            "pin": "GPIO4",
+            "direction": "output",
+            "kind": "gpio"
+          },
+          {
+            "component": "output_header",
+            "pin": "3",
+            "direction": "passive",
+            "kind": "signal"
+          },
+          {
+            "component": "pulldown_3",
+            "pin": "1",
+            "direction": "passive",
+            "kind": "signal"
+          }
+        ]
+      }
+    }
+  ],
+  "locked_components": [
+    {
+      "id": "output_header",
+      "before": {
+        "role": "connector",
+        "model": "PZ254V-11-04P_C492403"
+      },
+      "after": {
+        "role": "connector",
+        "model": "PZ254V-11-04P_C492403"
+      },
+      "retained": true
+    }
+  ],
+  "affected_functions": [
+    "logic_outputs"
+  ],
+  "required_actions": [
+    "review_requirement_sources_and_scope",
+    "validate_candidate_and_export_interfaces",
+    "plan_and_regenerate_hardware",
+    "live_library_and_netlist_check",
+    "schematic_drc_format_and_reopen",
+    "sync_firmware_interfaces",
+    "test_affected_firmware_behavior",
+    "build_target_firmware",
+    "cross_check_actual_eda_sdk_and_image"
+  ],
+  "checks": {
+    "baseline_spec": "spec_checks_passed",
+    "candidate_spec": "spec_checks_passed",
+    "baseline_locks": "passed"
+  },
+  "limits": [
+    "Only the supplied baseline is protected; omitting/replacing it is not history enforcement.",
+    "Locked connectors include external contact assignments. Other parts require explicit endpoint locks to freeze routing.",
+    "Required actions describe invalidated evidence, not completed implementation or granted source permissions.",
+    "EDA regeneration creates a new project; arbitrary in-place schematic/PCB/firmware editing is not implemented."
+  ],
+  "baseline_document_sha256": "0ff5ab9d0951fed155e39a32ea87866e514b85fdcce13d6d9e23b45ea32eafd3",
+  "candidate_document_sha256": "10cee21d84c37109ebcb399fd8ae3beedc214227b294b90b44733bbc6bcb1f1c",
+  "contact_changes": [],
+  "uart": {
+    "baseline": {
+      "model": "ESP32-S3-WROOM-1-N8R8",
+      "baud": 115200,
+      "signals": [
+        {
+          "gpio_fact": "uart_tx_gpio",
+          "net": "UART_TX",
+          "gpio": 43,
+          "alias": "TXD0",
+          "direction": "output",
+          "module_pin": "37",
+          "peer": "J3.3"
+        },
+        {
+          "gpio_fact": "uart_rx_gpio",
+          "net": "UART_RX",
+          "gpio": 44,
+          "alias": "RXD0",
+          "direction": "input",
+          "module_pin": "36",
+          "peer": "J3.4"
+        }
+      ]
+    },
+    "candidate": {
+      "model": "ESP32-S3-WROOM-1-N8R8",
+      "baud": 115200,
+      "signals": [
+        {
+          "gpio_fact": "uart_tx_gpio",
+          "net": "UART_TX",
+          "gpio": 43,
+          "alias": "TXD0",
+          "direction": "output",
+          "module_pin": "37",
+          "peer": "J3.3"
+        },
+        {
+          "gpio_fact": "uart_rx_gpio",
+          "net": "UART_RX",
+          "gpio": 44,
+          "alias": "RXD0",
+          "direction": "input",
+          "module_pin": "36",
+          "peer": "J3.4"
+        }
+      ]
+    }
+  },
+  "checks_not_run": {
+    "eda": "not_run",
+    "schematic_drc": "not_run",
+    "format": "not_run",
+    "firmware_build": "not_run",
+    "pcb": "not_run",
+    "hardware_test": "not_run"
+  }
+}

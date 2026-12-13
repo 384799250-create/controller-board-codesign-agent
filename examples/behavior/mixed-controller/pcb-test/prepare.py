@@ -17,7 +17,58 @@ from codesign_agent.pcb_test import run
 from codesign_agent.production import read_json, write_json
 
 
-def make(artifacts, output):
+def bind_revision(artifacts, build, source, output, candidate, add):
+    from codesign_agent.logic_image import merge
+    from codesign_agent.logic_firmware import logic_header
+    from codesign_agent.native_revision import tree_hashes, MODEL
+    from codesign_agent.production import need, sha
+    report = read_json(artifacts/'revision-report.json')
+    design = read_json(artifacts/'input.json')
+    need(report['status'] == 'board_revised' and report['checks']['original_unchanged'] is True
+         and report['project_sha256'] == tree_hashes(artifacts/'project'),
+         'Need a complete, unchanged native PCB revision')
+    netlist = read_json(artifacts/'exports/netlist.enet')
+    header, outputs, _ = logic_header(design, model=MODEL, reference='logic4_reference',
+        baseline=read_json(artifacts/'baseline.json'), exported=netlist)
+    need((source/'src/board_config.h').read_text(encoding='utf-8') == header, 'Stale firmware source header')
+    environment = read_json(build/'build-environment.json')
+    need(environment['build_exit_code'] == 0 and environment['build_source_bytes_unchanged'] is True,
+         'Target firmware build did not complete')
+    for key in ('bootloader.bin','partitions.bin','firmware.bin','firmware.elf','sdkconfig.resolved.txt'):
+        need(sha(build/'compiled'/key) == environment['output_files_sha256'][key], 'Build output changed: '+key)
+    image, details = merge(build/'compiled', outputs)
+    (output/'firmware-merged.bin').write_bytes(image)
+    write_json(output/'merge-map.json', details)
+    hashes = read_json(build/'build-source-hashes.json')
+    add('design', artifacts/'input.json', 'design.json', 'design')
+    add('firmware', output/'firmware-merged.bin', 'firmware-merged.bin', 'firmware')
+    add('elf', build/'compiled/firmware.elf', 'firmware.elf')
+    add('merge_map', output/'merge-map.json', 'merge-map.json')
+    add('build_log', build/'target-build.txt', 'target-build.txt', 'firmware_build')
+    add('source_hashes', build/'build-source-hashes.json', 'build-source-hashes.json')
+    add('sdkconfig', build/'compiled/sdkconfig.resolved.txt', 'sdkconfig.resolved.txt')
+    add('native_bom', artifacts/'pcb/release/bom.tsv', 'hardware/bom-native.tsv')
+    add('revision', artifacts/'revision-report.json', 'hardware/revision-report.json')
+    add('baseline', artifacts/'baseline.json', 'hardware/baseline.json')
+    add('schematic', artifacts/'exports/schematic.png', 'hardware/schematic.png')
+    add('placement', artifacts/'pcb/release/placement.tsv', 'hardware/placement.tsv')
+    included = set()
+    for row in list(candidate['files']):
+        name = row['name']
+        if name.startswith('hardware/jlc-project/'):
+            add(row['id'], artifacts/'project'/name.removeprefix('hardware/jlc-project/'), name, row['role'])
+        if name.startswith('firmware-source/'):
+            relative = name.removeprefix('firmware-source/')
+            if relative != 'sync_contract.py':
+                need(sha(source/relative) == hashes[relative], 'Built source differs: '+relative)
+                included.add(relative)
+            add(row['id'], source/relative, name, row['role'])
+    need(included == set(hashes), 'Source list differs from the built files')
+    candidate['revision'] = 'mixed-controller-pcb-' + details['version']
+    return HERE.parents[1]/'native-revision/acceptance.md'
+
+
+def make(artifacts, output, *, build=None, source=None):
     artifacts=artifacts.resolve();output=output.resolve();output.mkdir(parents=True,exist_ok=False)
     previous=HERE.parent/'simulation/ready'
     candidate=deepcopy(read_json(previous/'session.json')['candidate'])
@@ -27,10 +78,14 @@ def make(artifacts, output):
         row={'id':id_,'role':role,'name':name,'path':str(path.resolve()),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
         if id_ in files: candidate['files'].remove(files[id_])
         candidate['files'].append(row); files[id_]=row
+    if (source is None) != (build is None):
+        raise ValueError('Revised board requires both its build and sources')
+    revised = build is not None
+    instructions = bind_revision(artifacts, build, source, output, candidate, add) if revised else HERE/'README.md'
     native_id=next(r['id'] for r in candidate['files'] if r['name'].endswith('/pcb/PCB2.epcb2'))
-    add(native_id,artifacts/'pcb/final-project/pcb/PCB2.epcb2',files[native_id]['name'])
+    add(native_id,artifacts/('project' if revised else 'pcb/final-project')/'pcb/PCB2.epcb2',files[native_id]['name'])
     add('netlist',artifacts/'pcb/release/netlist.enet','netlist.enet','schematic_netlist')
-    add('pin_reference',artifacts/'generated/exports/netlist.enet','board-test/source-schematic.enet')
+    add('pin_reference',artifacts/('exports' if revised else 'generated/exports')/'netlist.enet','board-test/source-schematic.enet')
     add('pcb_readback',artifacts/'pcb/final-readback.json','board-test/final-readback.json')
     add('pcb_fabrication',artifacts/'pcb/release/fabrication.zip','board-test/fabrication.zip')
     add('pcb_gerber',artifacts/'pcb/release/gerber.zip','board-test/gerber.zip')
@@ -45,7 +100,7 @@ def make(artifacts, output):
     add('pcb_view',output/'pcb-check/target-pcb.svg','board-test/target-pcb.svg')
     if (output/'pcb-check/target-pcb.png').is_file():
         add('pcb_view_png',output/'pcb-check/target-pcb.png','board-test/target-pcb.png')
-    add('instructions',HERE/'README.md','README.md')
+    add('instructions',instructions,'README.md')
     diagram=read_json(Path(files['diagram']['path']))
     diagram['author']='JLCEDA target PCB test bench; MCU devkit is an execution carrier'
     for part in diagram['parts']:
@@ -71,6 +126,23 @@ def make(artifacts, output):
         for pin in ('1','2'): terminal_map[ref+'.'+pin]=pid+':'+pin
     for ref in ('C1','C2','C3'):
         for pin in ('1','2'): terminal_map[ref+'.'+pin]=None
+    # Resolve each external channel through its actual PCB net. The fixture
+    # LED must follow J2, not the GPIO number in a previous demonstration.
+    design = read_json(Path(files['design']['path']))
+    signals = {b['symbol']: b for b in design['interface_bindings']}
+    nets = report['native_consistency']['networks']
+    for i in range(1,5):
+        symbol = f'OUTPUT_{i}'
+        net = signals[symbol]['net'].upper()
+        if f'J2.{i}' not in nets[net]:
+            raise ValueError('Wrong physical output contact')
+        pin, = [p for p in nets[net] if p.startswith('U1.')]
+        endpoint = terminal_map[pin]
+        row = next(r for r in candidate['mappings'] if r['symbol'] == symbol)
+        row.update(controller_pin=signals[symbol]['controller_pin'], eda_pin=pin.split('.')[1],
+                   eda_net=net, endpoint=endpoint, peers=[f'fixture:CH{i}'])
+        led, = [wire for wire in fixture_connections if wire[1] == f'r{i}:1']
+        led[0] = endpoint
     connections=list(fixture_connections)
     for name,terminals in report['native_consistency']['networks'].items():
         endpoints=list(dict.fromkeys(terminal_map[p] for p in terminals if terminal_map[p] is not None))
@@ -96,13 +168,13 @@ def make(artifacts, output):
             row.update(kind='behavioral_substitute',parts=['esp','fixture'],limitations='Ideal aliases of actual PCB connector pins; no mechanical/contact model')
         elif ref=='U1':
             row.update(kind='behavioral_substitute',limitations='Actual N8R8 firmware executed by Wokwi S3 carrier; carrier USB/regulator are not target PCB components')
-    candidate.update(simulation_version='0.2',revision='mixed-controller-target-pcb-0.2',
+    candidate.update(simulation_version='0.2',revision=candidate['revision'] if revised else 'mixed-controller-target-pcb-0.2',
         reason='Test the JLCEDA-generated PCB: native pads/copper checks plus PCB-derived digital bench; full board physical simulation unavailable',
         pcb_test={'report_file':'pcb_test_report','source_files':bindings,'terminal_map':terminal_map,
                   'modeled_resistors':modeled,'pin_reference':'pin_reference'})
     candidate['scenarios'].insert(0,{'id':'target_pcb','title':'核对实际目标PCB及接插件',
         'steps':'先打开board-test/target-pcb.svg与pcb-test-report.md，核对目标板、J1供电/复位、J2四路、J3串口；确认这是要测试的嘉立创PCB版本。',
-        'expected':'13器件、79焊盘、189铜线段、58过孔；10网/50有网接触点/70孔检查通过。此结果是文件/铜连接检查，不代表整板物理仿真或实板通过。',
+        'expected':f"13器件、79焊盘、{report['native_consistency']['copper_tracks']}铜线段、58过孔；10网/50有网接触点/70孔检查通过。此结果是文件/铜连接检查，不代表整板物理仿真或实板通过。",
         'coverage_ids':['controller','output_header']})
     for scenario in candidate['scenarios'][1:]:
         scenario['steps']='本目标PCB的数字测试台：J3发送UART命令、J2.1～4观察输出。'+scenario['steps']
@@ -114,4 +186,7 @@ def make(artifacts, output):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--artifacts',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    args=p.parse_args();print(json.dumps(make(args.artifacts,args.output),ensure_ascii=False))
+    p.add_argument('--build',type=Path,help='Revised N8R8 build evidence, paired with --source')
+    p.add_argument('--source',type=Path,help='Revised firmware source directory')
+    args=p.parse_args()
+    print(json.dumps(make(args.artifacts,args.output,build=args.build,source=args.source),ensure_ascii=False))

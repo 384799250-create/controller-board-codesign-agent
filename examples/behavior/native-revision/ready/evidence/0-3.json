@@ -1,0 +1,21 @@
+{
+  "candidate_sha256": "5850d0507c1239c0ff881f7a522648874475436638e829b04c1bb9a61b061643",
+  "uploaded_sha256": {
+    "diagram.json": "8eec53d093a0337e322e1ef87667a569b570dad30ab14f1c72172d147cdecdaa",
+    "uart-fixture.chip.c": "03ea8e44772c537462192a2223dc0defc3f96f5d3e8b45b5fd70b46e5fdfe02f",
+    "uart-fixture.chip.json": "f32d28b425af712ef884ed5110897597a482d0fcdca98341433a35623c6e5b88",
+    "firmware-merged.bin": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+  },
+  "source": "https://wokwi.com/projects/new/esp32-s3",
+  "host": "Codex / OpenAI GPT-6, Edge, temporary unsaved web project",
+  "collection": "Visible Chips Console transcribed from accessibility text, stripping chip-uart-fixture prefix. Times are sampled simulator readings, not precise trigger timestamps. No remote binary readback.",
+  "observations": [
+    "Agent checked target-pcb.png, terminal nets and pcb-test-report.md: J1 power/reset, J2.1-4 via U1.6/5/4/7 to R3-6, J3 serial. CAM: 10 nets, 50 connected contacts, 70 holes. Not physical simulation.",
+    "First merged BIN upload: 8/8 complete by 00:13.091. Manual sequence and clear followed by SET2 about 00:15.730. J2.2 alone lit at 00:18.142. TIMEOUT 0000 visible by 00:20.907. All four lamps dark at query, STATE 0000.",
+    "Ordinary web restart loaded the template: Hello, ESP32-S3! No results from that boot were accepted.",
+    "Stopped, F1 → Upload Firmware and Start Simulation, selected same merged BIN. READY and PSRAM by 00:01.475. Observed the four lamps after SET1/2/3/4: 1000/1100/1110/1111; QUERY 1111; CLEAR 0000 about 00:03.448. Verified replies in second console transcript.",
+    "Web compiles the C source. Locally rebuilt and tested WASM is a separate artifact; equality to the web WASM was not verified. No CLI cloud execution, public project, user feedback, factory approval or real board run."
+  ],
+  "pcb_report_sha256": "7a1a0c77de73180879b90ea03450ef0df49192e22281af4414e020153d2b83be",
+  "local_wasm_sha256": "2e0f10ff096f7a851f7e7c958d478a3fa6218f0bc0f5ba960867a0453a2ab05d"
+}

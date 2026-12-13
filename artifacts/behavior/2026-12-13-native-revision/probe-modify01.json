@@ -1,0 +1,41 @@
+{
+  "response_sha256": "728e9eae39b0eb2d39dfde6e031c9dee2aa2cb11b846111a0d24645e818087ad",
+  "extract": {
+    "note": "82bf0f3143721d27",
+    "edits": [
+      {
+        "id": "73343466802bbd9d",
+        "ok": true,
+        "actual": "OUT_3"
+      },
+      {
+        "id": "156fd3d8ad449714",
+        "ok": true,
+        "actual": "OUT_1"
+      }
+    ],
+    "caption": true,
+    "saved": true,
+    "wait": {
+      "waitedMs": 0,
+      "pendingDocs": []
+    },
+    "consistent": {
+      "ok": true,
+      "timeout": false,
+      "startTime": 1797131842450,
+      "endTime": 1797131842463
+    },
+    "pins": {
+      "name": "IO4",
+      "number": "4",
+      "net": "OUT_3",
+      "pinClass": "",
+      "pinDifferentialPairClass": "",
+      "props": {
+        "Pin Number": "4"
+      }
+    },
+    "drc": []
+  }
+}

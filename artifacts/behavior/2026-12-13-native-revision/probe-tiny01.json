@@ -1,0 +1,51 @@
+{
+  "response_sha256": "48cd29c113f04360fc0f6a6b9217c1837346fa7263e59f3e9cbba7f739153607",
+  "extract": {
+    "id": "83b50f7d672cb8f211abd9bf84a4d1d9f068e5aa881326f36dbdf75a416b63f9",
+    "n": 184,
+    "known": 184,
+    "one": null,
+    "j2": false,
+    "drc": {
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0,
+      "violations": [],
+      "checkedAt": 1797132352730,
+      "groups": [
+        {
+          "name": "Clearance Error",
+          "count": 0
+        },
+        {
+          "name": "Clearance Error in the same footprint",
+          "count": 0
+        },
+        {
+          "name": "Physical Error",
+          "count": 0
+        },
+        {
+          "name": "Differential Pair Error",
+          "count": 0
+        },
+        {
+          "name": "Connection Error",
+          "count": 0
+        },
+        {
+          "name": "Netlist Error",
+          "count": 0
+        },
+        {
+          "name": "Panel Interference",
+          "count": 0
+        },
+        {
+          "name": "Creepage Error",
+          "count": 0
+        }
+      ]
+    }
+  }
+}
