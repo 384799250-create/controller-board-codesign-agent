@@ -10,12 +10,13 @@
 
 ## 当前状态
 
-**2026-12-13：源便携包 0.15，本机安装 0.7。** [成品板与嘉立创温度扩展板实测](docs/verification/2026-12-13-devkit-temperature.md) · [原生工程改版实测](docs/verification/2026-12-13-native-revision.md) · [改版一致性与真实验证](docs/verification/2026-12-13-consistency.md) · [0.12 复评基线](docs/verification/2026-12-12-reassessment.md) · [目标验收表](docs/acceptance.md) · [横向工作流](docs/workflow-web.md)。以下使用仓库源码。用户只需描述目标、已有硬件或两者，示例中的结构化输入由宿主整理。
+**2026-12-13：源便携包 0.16，本机安装 0.7。** [两块嘉立创 PCB 的局部电路实测](docs/verification/2026-12-13-pcb-electrical.md) · [成品板与嘉立创温度扩展板实测](docs/verification/2026-12-13-devkit-temperature.md) · [原生工程改版实测](docs/verification/2026-12-13-native-revision.md) · [改版一致性与真实验证](docs/verification/2026-12-13-consistency.md) · [0.12 复评基线](docs/verification/2026-12-12-reassessment.md) · [目标验收表](docs/acceptance.md) · [横向工作流](docs/workflow-web.md)。以下使用仓库源码。用户只需描述目标、已有硬件或两者，示例中的结构化输入由宿主整理。
 
 - **可重复验证**：34 个 ESP32 模组可参与目录选型；S3-WROOM-1 的 N8R8、N16R8、N8R2 有真实原理图生成记录。模组底板配方采用外供电、GPIO4～7、1～4 路逻辑输出。两路案例已在嘉立创 EDA 重新生成并核对图面说明。
 - **模组 + 自设计主控底板**：[mixed-controller](examples/behavior/mixed-controller/README.md) 包含嘉立创 EDA 原生可编辑原理图与 PCB、原生 BOM、立创 C 编号、贴片坐标、制造文件及配套固件。目标 PCB 文件和铜连接可重算。Wokwi 只验证配套数字行为，用户反馈仍待收集，制造审核未通过，实板未测。
 - **在原工程上改版**：[N8R8 新版案例](examples/behavior/native-revision/README.md) 在原生工程副本内保留批注与 J2 锁定，修改 U1.4/6、完成 PCB ECO 和局部布线，重建 0.3.1 固件并重新实测 8/8、四路灯位和失联清零。`python -X utf8 examples/behavior/native-revision/verify.py --full` 可重算目标板和载框，用户验收仍 pending，工厂与实板未通过。
 - **成品开发板 + 自设计扩展板**：[温度探头](examples/behavior/devkit-temperature/README.md) 复用 ESP32-S3-DevKitC-1-N16R8 v1.1，嘉立创原生工程是外接的 LM75B 探头。两次真实执行 0x48 → 0x49 局部改版，各保留 27 段铜线与 J1 位置锁。两版 ESP-IDF 固件均已编译，驱动和自定义 I²C 模型本地联调通过。Wokwi 未确认运行，用户未反馈，制造与实板未放行。
+- **从目标 PCB 分析局部电路**：[案例与用法](examples/behavior/pcb-electrical/README.md) 从实际位号、C 编号、网表和 CAM 出发，使用 ngspice 分析 EN、掉电重启、去耦和开漏总线。两块板 22 个工况，9 个压力工况需复核。运行 `python -X utf8 examples/behavior/pcb-electrical/verify.py` 可离线复核 90,659 个采样点与同版固件。不是整板物理仿真或实测放行。
 - **边界**：三种硬件组合均可规划，裸芯片主板尚无同等工程实证。现有配方可拦截 UART 引脚错配、锁定排针换序和旧验收沿用；改版须提供真实基线。横向画布按依赖预览变更，工程操作由宿主执行。
 
 ## 打开温度探头工程

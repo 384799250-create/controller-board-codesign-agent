@@ -203,7 +203,17 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.15')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.16')
+
+    def test_transient_replay_includes_both_boards_without_a_solver(self):
+        arc=self.bundle/"runtime/artifacts/behavior/2026-12-13-pcb-electrical"
+        files={p.relative_to(arc).as_posix() for p in arc.rglob("*") if p.is_file()}
+        self.assertEqual(files,set(json.loads((arc/"SHA256.json").read_text())["files_sha256"])|{"SHA256.json"})
+        self.assertFalse(any(f.lower().endswith((".exe",".dll",".7z",".pdf")) for f in files))
+        for board in ("en","kit"):
+            self.assertTrue((arc / board / "index.html").is_file())
+            self.assertTrue((arc / board / "rail-weak/curve.dat.gz").is_file())
+        self.assertTrue((self.bundle/"runtime/codesign_agent/web/circuit.html").is_file())
 
     def test_native_revision_replays_from_portable_files(self):
         case = self.bundle / 'runtime/examples/behavior/native-revision'

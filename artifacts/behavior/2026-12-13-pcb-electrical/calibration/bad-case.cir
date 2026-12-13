@@ -1,0 +1,14 @@
+RC initial step
+V1 in 0 3.3
+R1 in out 10000
+C1 out 0 1u IC=0
+.options reltol=1e-7
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=13
+tran 10u 20m 0 10u uic
+wrdata curve.dat v(in) v(missing)
+quit
+.endc
+.end

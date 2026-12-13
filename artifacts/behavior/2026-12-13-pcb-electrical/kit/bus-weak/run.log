@@ -1,0 +1,27 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: jlceda local circuit: bus-weak
+
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd33                                      3.4
+sda                                   0.828864
+scl                                   0.828864
+ctlsda                                       1
+ctlscl                                       1
+vctlscl#branch                               0
+vctlsda#branch                               0
+vrail#branch                       -0.00110515
+
+
+No. of Data Rows : 4115
+ngspice-47 done

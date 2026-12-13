@@ -90,3 +90,7 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 3. `expansion-simulation SPEC --hardware DIR --source DIR --build DIR --output NEW` 绑定当版硬件、生成源码、build-proof 和六个场景。只在得到实际证据后调用 observe。独立复核可运行 `python -X utf8 runtime/examples/behavior/devkit-temperature/verify.py --full`，需要 Shapely 和 Node，无需安装 EDA 或运行 Wokwi。
 
 完整工程、采购件、固件、用户反馈、工艺与实板分别交付和记账。见 runtime/docs/verification/2026-12-13-devkit-temperature.md。
+
+## 0.16 嘉立创目标板局部电路
+
+先读 runtime/docs/pcb-testing.md 和 runtime/examples/behavior/pcb-electrical/README.md。用 `circuit run MANIFEST --design SPEC --ngspice EXE --output NEW` 执行。提供外部 ngspice 控制台（已试 47），不向工程目录或系统安装程序。1 表示求解完成但需复核，2 表示输入或求解异常。用 `circuit verify MANIFEST --design SPEC --study DIR` 核对同版；退出 0 仅说明数值复算一致。两者需要 Shapely。无求解器时可复查相同工程的存档，或明确标记未运行，不能将旧数据归给新板。

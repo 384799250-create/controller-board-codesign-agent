@@ -26,6 +26,28 @@ NEW = {"OUT_1": [[655.5, 400.2], [775, 400.2], [800, 375.2]],
        "OUT_3": [[655.5, 500.2], [730, 500.2], [835, 395.2], [835, 0.2]]}
 
 
+def reviewed_controller_plan(spec):
+    """Project an already validated design onto the reviewed four-channel hardware."""
+    hw = deepcopy(spec)
+    # Project the *checked* co-design spec to the hardware-only planner.
+    # Neither the source spec nor its firmware decisions are overwritten.
+    if hw["project"]["mode"] == "codesign":
+        hw["project"]["mode"] = "hardware_only"
+        hw["workflow"]["generate_firmware"] = False
+        hw["firmware"] = None
+    plan = build_plan(hw)
+    need(plan["uart"]["model"] == MODEL and plan["uart"]["baud"] == 115200
+         and "output_header" in spec["workflow"]["locked_components"]
+         and len(plan.get("pulldowns", [])) == 4, "Expected reviewed N8R8 UART and locked four-channel J2")
+    bindings = {r["symbol"]: r["net"] for r in spec["interface_bindings"]}
+    need(bindings == {f"OUTPUT_{i}": f"out_{i}" for i in range(1, 5)}, "Unreviewed channel mapping")
+    plan["parts"][0]["lcsc_id"] = "C2913201"
+    for i in range(1, 5):
+        pins = plan["nets"][f"OUT_{i}"]
+        need(pins[1:] == [f"J2.{i}", f"R{i+2}.1"], "J2 or pulldown order changed")
+    return plan
+
+
 def revision_plans(baseline, candidate, *, pcb=False):
     """Allow only an internal permutation. No inferred permission or unlock."""
     changes = compare_specs(baseline, candidate)
@@ -36,26 +58,7 @@ def revision_plans(baseline, candidate, *, pcb=False):
         return address_plans(baseline, candidate, changes)
     need({c["collection"] for c in changes["changes"]} == {"nets", "interface_bindings"},
          "Only controller pin reassignment within existing nets is supported")
-    plans = []
-    for spec in (baseline, candidate):
-        hw = deepcopy(spec)
-        # Project the *checked* co-design spec to the hardware-only planner.
-        # Neither the source spec nor its firmware decisions are overwritten.
-        if hw["project"]["mode"] == "codesign":
-            hw["project"]["mode"] = "hardware_only"
-            hw["workflow"]["generate_firmware"] = False
-            hw["firmware"] = None
-        plan = build_plan(hw)
-        need(plan["uart"]["model"] == MODEL and plan["uart"]["baud"] == 115200
-             and "output_header" in spec["workflow"]["locked_components"]
-             and len(plan.get("pulldowns", [])) == 4, "Expected reviewed N8R8 UART and locked four-channel J2")
-        bindings = {r["symbol"]: r["net"] for r in spec["interface_bindings"]}
-        need(bindings == {f"OUTPUT_{i}": f"out_{i}" for i in range(1, 5)}, "Unreviewed channel mapping")
-        plan["parts"][0]["lcsc_id"] = "C2913201"
-        for i in range(1, 5):
-            pins = plan["nets"][f"OUT_{i}"]
-            need(pins[1:] == [f"J2.{i}", f"R{i+2}.1"], "J2 or pulldown order changed")
-        plans.append(plan)
+    plans = [reviewed_controller_plan(spec) for spec in (baseline, candidate)]
     before, after = plans
     for p in plans:
         p["pin_nets"] = {a["module_pin"]: a["net"] for a in p["assignments"]}

@@ -1,0 +1,803 @@
+{
+  "schema": "pcb-circuit-v1",
+  "status": "review_required",
+  "scope": "local_rc_transients",
+  "basis": {
+    "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+    "manifest_sha256": "5f03b5733c5c618c1cd89f085f2df4fcf792aed55eead25b13e4d7ab0b54e89b",
+    "profile": "mixed-controller-4.1.126",
+    "pcb_uuid": "fc726fcad029e211",
+    "source_files_sha256": {
+      "pcb_native": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+      "pcb_readback": "400b8ede6bd3b0da9be587ad5f56aa097f3e94a6fae75c2d3d104ad1bc49aaf3",
+      "pcb_netlist": "8bb35092f90db8f772d950e618f01ff1330d00bb94b62ef7625b5b5e92b511ba",
+      "fabrication": "25c6e3d93d3083e987dc5d37e4708171b508a7d0df7722fab54f08642f6bce58",
+      "gerber": "9ca306008978adcf4355515913c51baca7f4e9f70e0d1719aed19d4a71e0d6ca"
+    },
+    "parts": {
+      "C1": {
+        "mpn": "CL21A106KAYNNNE",
+        "lcsc": "C15850",
+        "device": "2abf18ba3f666d53",
+        "footprint": "5a0cf3137084b339",
+        "pads": {
+          "1": "VDD33",
+          "2": "GND"
+        },
+        "value": "10uF",
+        "nominal_si": 1e-05,
+        "tolerance_pct": 10,
+        "dielectric": "X5R"
+      },
+      "C2": {
+        "mpn": "CC0603KRX7R9BB104",
+        "lcsc": "C14663",
+        "device": "6dada06a9df02786",
+        "footprint": "c6d569b2076af09d",
+        "pads": {
+          "1": "VDD33",
+          "2": "GND"
+        },
+        "value": "100nF",
+        "nominal_si": 1e-07,
+        "tolerance_pct": 10,
+        "dielectric": "X7R"
+      },
+      "C3": {
+        "mpn": "CL10A105KB8NNNC",
+        "lcsc": "C15849",
+        "device": "b154a335db759dfc",
+        "footprint": "c6d569b2076af09d",
+        "pads": {
+          "1": "EN",
+          "2": "GND"
+        },
+        "value": "1uF",
+        "nominal_si": 1e-06,
+        "tolerance_pct": 10,
+        "dielectric": "X5R"
+      },
+      "J1": {
+        "mpn": "PZ254V-11-04P",
+        "lcsc": "C492403",
+        "device": "95f4cddbef74477b",
+        "footprint": "21429a7b99fb8fe4",
+        "pads": {
+          "1": "VDD33",
+          "2": "GND",
+          "3": "EN",
+          "4": "BOOT"
+        }
+      },
+      "J2": {
+        "mpn": "PZ254V-11-04P",
+        "lcsc": "C492403",
+        "device": "95f4cddbef74477b",
+        "footprint": "21429a7b99fb8fe4",
+        "pads": {
+          "1": "OUT_1",
+          "2": "OUT_2",
+          "3": "OUT_3",
+          "4": "OUT_4"
+        }
+      },
+      "J3": {
+        "mpn": "PZ254V-11-04P",
+        "lcsc": "C492403",
+        "device": "95f4cddbef74477b",
+        "footprint": "21429a7b99fb8fe4",
+        "pads": {
+          "1": "VDD33",
+          "2": "GND",
+          "3": "UART_TX",
+          "4": "UART_RX"
+        }
+      },
+      "R1": {
+        "mpn": "0603WAF1002T5E",
+        "lcsc": "C25804",
+        "device": "f7d0279f0f93d4ca",
+        "footprint": "9fbc58ff27deef03",
+        "pads": {
+          "1": "VDD33",
+          "2": "EN"
+        },
+        "value": "10kΩ",
+        "nominal_si": 10000,
+        "tolerance_pct": 1
+      },
+      "R2": {
+        "mpn": "0603WAF1002T5E",
+        "lcsc": "C25804",
+        "device": "f7d0279f0f93d4ca",
+        "footprint": "9fbc58ff27deef03",
+        "pads": {
+          "1": "VDD33",
+          "2": "BOOT"
+        },
+        "value": "10kΩ",
+        "nominal_si": 10000,
+        "tolerance_pct": 1
+      },
+      "R3": {
+        "mpn": "0603WAF1002T5E",
+        "lcsc": "C25804",
+        "device": "f7d0279f0f93d4ca",
+        "footprint": "9fbc58ff27deef03",
+        "pads": {
+          "1": "OUT_1",
+          "2": "GND"
+        },
+        "value": "10kΩ",
+        "nominal_si": 10000,
+        "tolerance_pct": 1
+      },
+      "R4": {
+        "mpn": "0603WAF1002T5E",
+        "lcsc": "C25804",
+        "device": "f7d0279f0f93d4ca",
+        "footprint": "9fbc58ff27deef03",
+        "pads": {
+          "1": "OUT_2",
+          "2": "GND"
+        },
+        "value": "10kΩ",
+        "nominal_si": 10000,
+        "tolerance_pct": 1
+      },
+      "R5": {
+        "mpn": "0603WAF1002T5E",
+        "lcsc": "C25804",
+        "device": "f7d0279f0f93d4ca",
+        "footprint": "9fbc58ff27deef03",
+        "pads": {
+          "1": "OUT_3",
+          "2": "GND"
+        },
+        "value": "10kΩ",
+        "nominal_si": 10000,
+        "tolerance_pct": 1
+      },
+      "R6": {
+        "mpn": "0603WAF1002T5E",
+        "lcsc": "C25804",
+        "device": "f7d0279f0f93d4ca",
+        "footprint": "9fbc58ff27deef03",
+        "pads": {
+          "1": "OUT_4",
+          "2": "GND"
+        },
+        "value": "10kΩ",
+        "nominal_si": 10000,
+        "tolerance_pct": 1
+      },
+      "U1": {
+        "mpn": "ESP32-S3-WROOM-1-N8R8",
+        "lcsc": "C2913201",
+        "device": "c4108c300b678ae5",
+        "footprint": "a3c35290e5696e2e",
+        "pads": {
+          "1": "GND",
+          "2": "VDD33",
+          "3": "EN",
+          "4": "OUT_3",
+          "5": "OUT_2",
+          "6": "OUT_1",
+          "7": "OUT_4",
+          "27": "BOOT",
+          "36": "UART_RX",
+          "37": "UART_TX",
+          "40": "GND",
+          "41": "GND"
+        }
+      }
+    },
+    "nets": {
+      "BOOT": [
+        "J1.4",
+        "R2.2",
+        "U1.27"
+      ],
+      "EN": [
+        "C3.1",
+        "J1.3",
+        "R1.2",
+        "U1.3"
+      ],
+      "GND": [
+        "C1.2",
+        "C2.2",
+        "C3.2",
+        "J1.2",
+        "J3.2",
+        "R3.2",
+        "R4.2",
+        "R5.2",
+        "R6.2",
+        "U1.1",
+        "U1.40",
+        "U1.41"
+      ],
+      "OUT_1": [
+        "J2.1",
+        "R3.1",
+        "U1.6"
+      ],
+      "OUT_2": [
+        "J2.2",
+        "R4.1",
+        "U1.5"
+      ],
+      "OUT_3": [
+        "J2.3",
+        "R5.1",
+        "U1.4"
+      ],
+      "OUT_4": [
+        "J2.4",
+        "R6.1",
+        "U1.7"
+      ],
+      "UART_RX": [
+        "J3.4",
+        "U1.36"
+      ],
+      "UART_TX": [
+        "J3.3",
+        "U1.37"
+      ],
+      "VDD33": [
+        "C1.1",
+        "C2.1",
+        "J1.1",
+        "J3.1",
+        "R1.1",
+        "R2.1",
+        "U1.2"
+      ]
+    },
+    "rail_v": {
+      "min_v": 3.2,
+      "max_v": 3.4
+    },
+    "allocation_ma": 600,
+    "controller_ma": 500
+  },
+  "tool": {
+    "name": "ngspice",
+    "version": "47",
+    "version_log_sha256": "32eb6e6fdf14952b7d172e036a175a299e0a68096c26a98bc4881fdc7ab10ed3",
+    "executable_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab"
+  },
+  "cases": [
+    {
+      "id": "start-nom",
+      "kind": "start",
+      "title": "常规上电",
+      "group": "screen",
+      "parameters": {
+        "vdd_v": 3.3,
+        "r1_ohm": 10000.0,
+        "c3_f": 1e-06,
+        "ramp_ms": 1,
+        "off_ms": 0,
+        "fall_ms": 0
+      },
+      "stop_s": 0.033,
+      "max_step_s": 1e-05,
+      "vectors": [
+        "vdd33",
+        "en"
+      ],
+      "samples": 3330,
+      "max_error_v": {
+        "vdd33": 3.5083047578154947e-14,
+        "en": 2.5188883465143697e-07
+      },
+      "metrics": {
+        "stable_s": 0.001,
+        "en_at_stable_v": 0.15963455897343,
+        "guaranteed_low_us": 2380.988849733628,
+        "high_after_stable_us": 13367.110452078068,
+        "high_at_stable": false
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "cae0f1e937319e9ba56d511785a2428e5faffb73cf288aa8be45d9a998535916",
+        "run.log": "a9d1322f60bee7c8cb1b277c331863bef916494a6e0887a731666fea4f43f57d",
+        "curve.dat.gz": "bb28cdcf737537c9914964b624481b93ccad99c580264c525c4ad6ddd9ba23fe"
+      }
+    },
+    {
+      "id": "start-fast",
+      "kind": "start",
+      "title": "最小 RC，快速上电",
+      "group": "screen",
+      "parameters": {
+        "vdd_v": 3.3,
+        "r1_ohm": 9900.0,
+        "c3_f": 9e-07,
+        "ramp_ms": 0.1,
+        "off_ms": 0,
+        "fall_ms": 0
+      },
+      "stop_s": 0.032100000000000004,
+      "max_step_s": 1e-05,
+      "vectors": [
+        "vdd33",
+        "en"
+      ],
+      "samples": 3250,
+      "max_error_v": {
+        "vdd33": 4.6629367034256575e-14,
+        "en": 1.6340658114469275e-07
+      },
+      "metrics": {
+        "stable_s": 0.0001,
+        "en_at_stable_v": 0.01844926916554,
+        "guaranteed_low_us": 2513.295577895344,
+        "high_after_stable_us": 12301.930059407574,
+        "high_at_stable": false
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "675e64dfb2e0c239b0dba4d29d8d8c6b06e31dd01d5295e7350e08ec4570c6b0",
+        "run.log": "7db21e1556e82f04d63df064e440a8a379eca7e559fca2f369975a9b483a89ba",
+        "curve.dat.gz": "1fe2bd0a73cb4d29dd48cca16166b12e8ca4310ce3aa54b33bf06d875706a5c5"
+      }
+    },
+    {
+      "id": "start-large",
+      "kind": "start",
+      "title": "最大 RC，常规上电",
+      "group": "screen",
+      "parameters": {
+        "vdd_v": 3.3,
+        "r1_ohm": 10100.0,
+        "c3_f": 1.1e-06,
+        "ramp_ms": 1,
+        "off_ms": 0,
+        "fall_ms": 0
+      },
+      "stop_s": 0.033,
+      "max_step_s": 1e-05,
+      "vectors": [
+        "vdd33",
+        "en"
+      ],
+      "samples": 3329,
+      "max_error_v": {
+        "vdd33": 4.884981308350689e-14,
+        "en": 2.070880672222497e-07
+      },
+      "metrics": {
+        "stable_s": 0.001,
+        "en_at_stable_v": 0.14415725534147,
+        "guaranteed_low_us": 2699.8996189091035,
+        "high_after_stable_us": 14905.48040307587,
+        "high_at_stable": false
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "76397c93eac29be57861131c1d974c2072ba3dc358aa606461f1edd3ff28e59b",
+        "run.log": "b0546f65aff1ebf6683519612ea13f4fef814a73e616d2555104f64742943b0f",
+        "curve.dat.gz": "b5a18663789b4503da508cbf2484ffe2a855f288b09480280940ee2ac24d293a"
+      }
+    },
+    {
+      "id": "start-derated",
+      "kind": "start",
+      "title": "有效电容减半",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.3,
+        "r1_ohm": 9900.0,
+        "c3_f": 4.5e-07,
+        "ramp_ms": 1,
+        "off_ms": 0,
+        "fall_ms": 0
+      },
+      "stop_s": 0.033,
+      "max_step_s": 1e-05,
+      "vectors": [
+        "vdd33",
+        "en"
+      ],
+      "samples": 3334,
+      "max_error_v": {
+        "vdd33": 4.263256414560601e-14,
+        "en": 1.116175406712383e-06
+      },
+      "metrics": {
+        "stable_s": 0.001,
+        "en_at_stable_v": 0.34414518747732,
+        "guaranteed_low_us": 790.9765495956618,
+        "high_after_stable_us": 5685.289857059453,
+        "high_at_stable": false
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "64f5a4ce20aedb61ee2cc2cc9c2ed787058de5278bf3c319a974098423404393",
+        "run.log": "74584f5b7b6cdddf28d7111c0014f2cacd4973530ad30ef6ba2432dc1d502253",
+        "curve.dat.gz": "2f5ef0640f374028b8f61ca94b884f6540f867d4c9d5132aa9b6a608c5553097"
+      }
+    },
+    {
+      "id": "start-slow",
+      "kind": "start",
+      "title": "慢爬升",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.3,
+        "r1_ohm": 9900.0,
+        "c3_f": 9e-07,
+        "ramp_ms": 50,
+        "off_ms": 0,
+        "fall_ms": 0
+      },
+      "stop_s": 0.082,
+      "max_step_s": 1e-05,
+      "vectors": [
+        "vdd33",
+        "en"
+      ],
+      "samples": 8220,
+      "max_error_v": {
+        "vdd33": 6.88338275267597e-14,
+        "en": 2.264740281421318e-08
+      },
+      "metrics": {
+        "stable_s": 0.05,
+        "en_at_stable_v": 2.7140893298944,
+        "guaranteed_low_us": 0,
+        "high_after_stable_us": null,
+        "high_at_stable": true
+      },
+      "flags": [
+        "EN_LOW_WINDOW"
+      ],
+      "result": "review",
+      "files_sha256": {
+        "case.cir": "de29315462a90e557e9c2b629e1516ea23f1dc9259b4f5c47b274b2207be951d",
+        "run.log": "ec7811e9f106e7ab432b50302334429feab8f4d049d9e3a7fbafe1f4da29902c",
+        "curve.dat.gz": "a371f5aa67070a9910c977399772805245e77b2e1e54a5d4cd1c80d02746dc04"
+      }
+    },
+    {
+      "id": "restart-short",
+      "kind": "start",
+      "title": "短时断电",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.3,
+        "r1_ohm": 10100.0,
+        "c3_f": 1.1e-06,
+        "ramp_ms": 1,
+        "off_ms": 1,
+        "fall_ms": 0.1
+      },
+      "stop_s": 0.034100000000000005,
+      "max_step_s": 1e-05,
+      "vectors": [
+        "vdd33",
+        "en"
+      ],
+      "samples": 3427,
+      "max_error_v": {
+        "vdd33": 1.7763568394002505e-15,
+        "en": 3.009114029062232e-07
+      },
+      "metrics": {
+        "stable_s": 0.0021000000000000003,
+        "en_at_stable_v": 2.8881319405963,
+        "guaranteed_low_us": 0,
+        "high_after_stable_us": null,
+        "high_at_stable": true,
+        "max_en_above_supply_v": 3.2851931335005
+      },
+      "flags": [
+        "EN_LOW_WINDOW",
+        "OFF_RAIL_CLAMP_UNKNOWN"
+      ],
+      "result": "review",
+      "files_sha256": {
+        "case.cir": "27eea2120bf954751ce089003d244b959073a90ca994f5745f7249358a0086dd",
+        "run.log": "4a752021abad0bcbe4a2d5519667dfe10c5a05b0c55c607e5ead7be8a93a3a8e",
+        "curve.dat.gz": "67bb9ab3f34c21c462fc1387a433f18d5bf081c221c7a864f7935c6e3cb59a3d"
+      }
+    },
+    {
+      "id": "restart-long",
+      "kind": "start",
+      "title": "较长断电",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.3,
+        "r1_ohm": 10100.0,
+        "c3_f": 1.1e-06,
+        "ramp_ms": 1,
+        "off_ms": 50,
+        "fall_ms": 0.1
+      },
+      "stop_s": 0.0831,
+      "max_step_s": 1e-05,
+      "vectors": [
+        "vdd33",
+        "en"
+      ],
+      "samples": 8328,
+      "max_error_v": {
+        "vdd33": 1.4699352846037073e-12,
+        "en": 1.731163568052807e-07
+      },
+      "metrics": {
+        "stable_s": 0.051100000000000007,
+        "en_at_stable_v": 0.17749616883168196,
+        "guaranteed_low_us": 2581.906993668129,
+        "high_after_stable_us": 14787.488576301523,
+        "high_at_stable": false,
+        "max_en_above_supply_v": 3.2851931335005
+      },
+      "flags": [
+        "OFF_RAIL_CLAMP_UNKNOWN"
+      ],
+      "result": "review",
+      "files_sha256": {
+        "case.cir": "f632fe73bcb449e2403c249d7d4a95752d4539a3340201a39d498d2bb279c473",
+        "run.log": "30ad2f2f64949470e253bcd123a97b0545d09609428b89d465a3a17056a6e523",
+        "curve.dat.gz": "6555fb380b4ef7250361e8446c68c490ae538c30c856997c20d15a7342c69e59"
+      }
+    },
+    {
+      "id": "reset-long",
+      "kind": "reset",
+      "title": "外部复位 1 ms",
+      "group": "screen",
+      "parameters": {
+        "vdd_v": 3.3,
+        "r1_ohm": 9900.0,
+        "c3_f": 1.1e-06,
+        "sink_ohm": 100,
+        "pulse_us": 1000
+      },
+      "stop_s": 0.022,
+      "max_step_s": 5e-06,
+      "vectors": [
+        "vdd33",
+        "en"
+      ],
+      "samples": 4488,
+      "max_error_v": {
+        "vdd33": 0,
+        "en": 0.0001324355353575779
+      },
+      "metrics": {
+        "min_en_v": 0.033335380441243,
+        "guaranteed_low_us": 3867.9720410738687,
+        "high_after_release_us": 14986.179462700498
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "5e7d60b33531f239a719e0e630434e4f80896daabf4259c3efc7f52698803e76",
+        "run.log": "66b0ca78abd1b198df2c7252f13f6f2e5f6339e0e4e03209c187dee4298aec97",
+        "curve.dat.gz": "f300772d249cdbe67243bb2ddef7e0358b2e251f191b7f162af1d49c6fe51f2f"
+      }
+    },
+    {
+      "id": "reset-short",
+      "kind": "reset",
+      "title": "外部复位 100 µs",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.3,
+        "r1_ohm": 9900.0,
+        "c3_f": 1.1e-06,
+        "sink_ohm": 100,
+        "pulse_us": 100
+      },
+      "stop_s": 0.022,
+      "max_step_s": 5e-06,
+      "vectors": [
+        "vdd33",
+        "en"
+      ],
+      "samples": 4475,
+      "max_error_v": {
+        "vdd33": 0,
+        "en": 0.00013057911071423511
+      },
+      "metrics": {
+        "min_en_v": 1.3370840642957,
+        "guaranteed_low_us": 0,
+        "high_after_release_us": 9439.484755122367
+      },
+      "flags": [
+        "RESET_LOW_WINDOW"
+      ],
+      "result": "review",
+      "files_sha256": {
+        "case.cir": "64a1bbcf949bb48ba71a79a9ac565a3ef62210095b379c6db796fda21902d568",
+        "run.log": "6bbeb65845716c2b6ddeba4e302b133624824ca42e286aca60c7dbb17e8171bd",
+        "curve.dat.gz": "b7cdef008c107b19f59d79568de6c007582461399b0c2a0658189192af1ecca4"
+      }
+    },
+    {
+      "id": "rail-nom",
+      "kind": "rail",
+      "title": "标称去耦与低源阻",
+      "group": "screen",
+      "parameters": {
+        "vdd_v": 3.3,
+        "source_ohm": 0.12,
+        "caps_f": {
+          "C1": 1e-05,
+          "C2": 1e-07
+        },
+        "idle_ma": 50,
+        "peak_ma": 500,
+        "ramp_us": 0.2,
+        "floor_v": 3.2,
+        "device_min_v": 3.0
+      },
+      "stop_s": 3e-05,
+      "max_step_s": 1e-08,
+      "vectors": [
+        "src",
+        "vdd33"
+      ],
+      "samples": 3020,
+      "max_error_v": {
+        "src": 0,
+        "vdd33": 1.6229093535713446e-07
+      },
+      "metrics": {
+        "min_rail_v": 3.2400153254416,
+        "droop_mv": 53.98467455840006,
+        "rail_at_1us_v": 3.2657272873511998,
+        "rail_end_v": 3.2939999791717
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "20cf3cc77476e76e73f7aa243e3e1f126459777b304e53b39da86f861ef5d546",
+        "run.log": "537266dc5341439d885cbf32ea1a406003f5ef9a1ad9a816b31a13f3816cb0fe",
+        "curve.dat.gz": "e1a5167e7335aa2ddb13b0296f7051bd3a141300a528242b9ef50645d9e79799"
+      }
+    },
+    {
+      "id": "rail-derated",
+      "kind": "rail",
+      "title": "最小容差并折半",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.3,
+        "source_ohm": 0.12,
+        "caps_f": {
+          "C1": 4.5e-06,
+          "C2": 4.5e-08
+        },
+        "idle_ma": 50,
+        "peak_ma": 500,
+        "ramp_us": 0.2,
+        "floor_v": 3.2,
+        "device_min_v": 3.0
+      },
+      "stop_s": 3e-05,
+      "max_step_s": 1e-08,
+      "vectors": [
+        "src",
+        "vdd33"
+      ],
+      "samples": 3020,
+      "max_error_v": {
+        "src": 0,
+        "vdd33": 8.68993597524792e-07
+      },
+      "metrics": {
+        "min_rail_v": 3.2400000007102,
+        "droop_mv": 53.99999928979993,
+        "rail_at_1us_v": 3.2504273941416,
+        "rail_end_v": 3.2939999999999
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "634f601cc3ccb8ba6d057a3edb30a86e3b352b58791de66a26c1f8354c2c03f9",
+        "run.log": "d3e40bfdf5f7ddd4ffc838677c1e8dca85987f92e2986bcdeaf86eb891e5b1d7",
+        "curve.dat.gz": "93cc690ae747cbba27d5ba1de3c3c5408fb6c0d8c818805538e29b645d533cdd"
+      }
+    },
+    {
+      "id": "rail-weak",
+      "kind": "rail",
+      "title": "高源阻",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.3,
+        "source_ohm": 0.7,
+        "caps_f": {
+          "C1": 4.5e-06,
+          "C2": 4.5e-08
+        },
+        "idle_ma": 50,
+        "peak_ma": 500,
+        "ramp_us": 0.2,
+        "floor_v": 3.2,
+        "device_min_v": 3.0
+      },
+      "stop_s": 3e-05,
+      "max_step_s": 1e-08,
+      "vectors": [
+        "src",
+        "vdd33"
+      ],
+      "samples": 3020,
+      "max_error_v": {
+        "src": 0,
+        "vdd33": 2.473950790893298e-07
+      },
+      "metrics": {
+        "min_rail_v": 2.9640086918283,
+        "droop_mv": 300.9913081716999,
+        "rail_at_1us_v": 3.18742526831915,
+        "rail_end_v": 3.2639141623484
+      },
+      "flags": [
+        "RAIL_BUDGET",
+        "DEVICE_SUPPLY"
+      ],
+      "result": "review",
+      "files_sha256": {
+        "case.cir": "14e600f2fc2db66d23f7ca5213c47093800462f41be2f925780dfd88d1612ade",
+        "run.log": "9823d3c3d97c0007676d0ca4a79ba4218509f79fa58b6371aaf5fe2e31f997e8",
+        "curve.dat.gz": "c781eb2f14312c90dd2ce767f6f77b6ca61350af49afbb574d3d3732db792483"
+      }
+    }
+  ],
+  "review": [
+    "start-slow",
+    "restart-short",
+    "restart-long",
+    "reset-short",
+    "rail-weak"
+  ],
+  "notes": {
+    "assumptions": [
+      "EN 上电由 R1/C3 决定。以板端线性爬升结束作稳定时刻，要求此后至少 50 µs 留在 ≤0.25 VDD 的保证低区，另报 ≥0.75 VDD 的时刻。比仅检查高阈值更保守；中间区不判定。",
+      "掉电从已充电稳态开始；输入级钳位、电源放电路径、内部电源轨未知，超出正常供电范围只能看被动残压。外部复位按 J1.3 通过 100 Ω 拉低，释放后 RC 继续充电，未建内部上拉和漏电。",
+      "C1+C2 试算 50→500 mA，未计模组内部储能。3.0 V 是模组推荐下限，3.2 V 为本案板端下限。上电、复位、带载分别求解。",
+      "嘉立创原生 PCB、编辑器回读、PCB 网表和两份 CAM 重算。DRC 沿用已有导出。局部模型不证明整板、固件、热、射频、焊接或实物通过。",
+      "25 °C；公差来自网表。电容为理想元件，折半仅作灵敏度假设，未拟合直流偏压、老化、温度、ESR、ESL、回流或走线寄生。",
+      "供电模型用 3.3 V 理想源串电阻，负载 2 µs 开始爬升、12 µs 开始下降，边沿均 0.2 µs。源阻和电流脉冲是试算值，预算不是负载实测；未建稳压器控制环或限流。",
+      "以分段解析解逐点核查 ngspice，偏差须小于 0.5 mV。波形插值取交点，未求芯片内部阈值。压力工况超限需要复核，并不等于已知实际故障。"
+    ],
+    "measurements": [
+      "J1.2 就近取地，双通道记录 J1.1 / U1.2 的 VDD33 和 J1.3 / U1.3 的 EN。测最快、最慢实际电源与重复上电，记录稳定时刻、低区持续时间、启动日志。",
+      "核对复位器输出阻抗和低脉宽，量 EN 实际低电平是否达到 50 µs；记录掉电残压，核查外部接口反向供电、内部钳位与 BOOT 状态。",
+      "在 C1 / C2 和模组电源脚测负载突变、最低电压与恢复，记录电源型号、线阻、负载、探头带宽和温度。必要时复核复位监控方案。"
+    ],
+    "references": [
+      "乐鑫 ESP32-S3-WROOM-1/1U v1.8 表 4-6、6-2、6-3 和 p.41",
+      "乐鑫 ESP32-S3 硬件设计指南 · Chip Power-up and Reset Timing"
+    ]
+  },
+  "pcb_files_sha256": {
+    "pcb-test-report.json": "7a1a0c77de73180879b90ea03450ef0df49192e22281af4414e020153d2b83be",
+    "pcb-test-report.md": "88bdff85836cb094dce7ce13d97bddc5925b199cce3daa5fcecac85920a48739",
+    "target-pcb.svg": "46b78ab6b40b3f9c1592b938dec1e9817f9599788aeb3bdfe64a8e6a75b4eab5",
+    "target-pcb.png": "c66902ddc5ef44d3f27df5f816c3617f53f03746f8279ad3c1e30bc1aca59916"
+  },
+  "decisions": {
+    "user_acceptance": "pending",
+    "physical": "not_run",
+    "manufacturing_approval": "not_granted",
+    "whole_board_simulation": "not_performed",
+    "digital_simulation": "separate"
+  },
+  "study_sha256": "8137b32cd9080f8737516fa2761f3ddf6465ce1d9e02a95eb577f1e41c01f182"
+}

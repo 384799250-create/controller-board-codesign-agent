@@ -50,6 +50,35 @@ def copy_temperature(runtime):
         shutil.copyfile(src, dest)
 
 
+def copy_circuit(runtime):
+    """No executable, model library, external data sheet or solver installation."""
+    folder = Path("artifacts/behavior/2026-12-13-pcb-electrical")
+    source = ROOT / folder
+    manifest = source / "SHA256.json"
+    hashes = json.loads(manifest.read_text(encoding="utf-8"))["files_sha256"]
+    allowed = {"README.md", "sources.json"}
+    for board in ("en", "kit"):
+        report = json.loads((source / board / "circuit-report.json").read_text(encoding="utf-8"))
+        allowed.update(board + "/" + key for key in ("index.html", "version.log", "circuit-report.json",
+                    "circuit-report.md","pcb/pcb-test-report.json","pcb/pcb-test-report.md",
+                    "pcb/target-pcb.png","pcb/target-pcb.svg"))
+        for case in report["cases"]:
+            if not case["id"].isascii() or not case["id"].replace("-", "").isalnum():
+                raise ValueError("Invalid circuit case")
+            allowed.update(f"{board}/{case['id']}/{key}" for key in ("case.cir", "run.log", "curve.dat.gz"))
+    allowed.update("calibration/" + name for name in ("rc-case.cir", "bad-case.cir", "rc-run.log",
+                                                     "bad-run.log", "rc-curve.dat.gz", "results.json"))
+    if set(hashes) != allowed:
+        raise ValueError("Unexpected electrical archive entries")
+    for name in sorted(allowed | {"SHA256.json"}):
+        src = source / name
+        if not src.resolve().is_relative_to(source) or (name in hashes and sha256(src) != hashes[name]):
+            raise ValueError("Electrical evidence changed: " + name)
+        dest = runtime / folder / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
+
+
 def package(output, archive=None):
     output = output.resolve()
     archive = archive.resolve() if archive else None
@@ -86,6 +115,7 @@ def package(output, archive=None):
     copy_tree(ROOT / expansion, runtime / expansion, {".bin", ".elf", ".eprj3", ".esch2", ".ecfg",
                                                        ".epcb2", ".epan2", ".enet", ".tsv", ".zip", ".png", ".ipc"})
     copy_temperature(runtime)
+    copy_circuit(runtime)
     revision = Path("artifacts/behavior/2026-12-13-native-revision")
     for item in ("readback-006-before-sch.json", "readback-026-reopened-sch.json",
                  "readback-027-reopened-pcb.json"):
@@ -102,7 +132,7 @@ def package(output, archive=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / case["report"], target)
     files = {p.relative_to(output).as_posix(): sha256(p) for p in sorted(output.rglob("*")) if p.is_file()}
-    manifest = {"skill": "controller-board-codesign", "package_version": "0.15",
+    manifest = {"skill": "controller-board-codesign", "package_version": "0.16",
                 "core_base_commit": base_commit, "source_worktree_modified": dirty,
                 "identity_note": "Base commit identifies source history; file hashes identify actual packaged bytes, including uncommitted changes. Manifest excludes itself.",
                 "historical_evidence": "Referenced generation reports and bounded replay inputs included; full logs and manufacturing history remain in repository.",

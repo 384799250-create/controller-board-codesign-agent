@@ -105,3 +105,7 @@ logic_image.py 从本案例 Xtensa ELF 符号表提取 output_pins，核对应�
 [温度探头](verification/2026-12-13-devkit-temperature.md)使用同一份 v0.2 规格。devkit.py 把采购板版本、占用、线束和总线约束映射到购买件及扩展板四网。生成器只画自设计的五个器件。devkit_board.py 结合嘉立创 API 执行实际布局和地址改版；重开后用原生文件、导出网表、BOM、坐标与编辑器读回交叉检查。artwork.py 提供两条板级路径共用的受限图形解析，devkit_cam.py 与 devkit_probe.py 分别核对铜连接和测试点文件。
 
 devkit_firmware.py 从实际两份网表读回接口，devkit_build.py 在独立工作区构建，logic_image.py 查找目标 ELF 的 i2c_profile 和应用段。devkit_sim.py 用同一接线和镜像生成验收资料，另从虚拟连线推导连通分组，与实际 PCB 端点比对。工作流每次读历史重新核对文件与镜像，只在单次读取内复用结果。修改采购板、PCB 或镜像后，旧文件不能直接标成新版通过。
+
+## 0.16 局部电路复核
+
+circuit_basis.py 先校验 v0.2 规格，复用受限硬件规划、verify_export 和 pcb_test.run，检查全部端点及制造铜连接。transients.py 从已核实的元件、容差和预算生成固定 SPICE 电路，独立按解析解校核原始波形。circuit.py 调用外部程序、读取日志和压缩采样序列，离线重算时不执行归档文本。circuit_report.py 把同一结果交给中文版表格和可选的本地波形页。输入或规则改变应生成新目录。参见[两块板的验证记录](verification/2026-12-13-pcb-electrical.md)。

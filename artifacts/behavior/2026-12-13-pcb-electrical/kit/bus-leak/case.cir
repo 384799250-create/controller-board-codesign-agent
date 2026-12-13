@@ -1,0 +1,24 @@
+JLCEDA local circuit: bus-leak
+.options reltol=1e-7 abstol=1e-13 vntol=1e-9 method=trap
+.temp 25
+Vrail vdd33 0 3.2
+R1 vdd33 sda 4747
+Cline1 sda 0 150p
+Ileak1 sda 0 12u
+R2 vdd33 scl 4747
+Cline2 scl 0 150p
+Ileak2 scl 0 12u
+.model drain SW(Ron=100 Roff=1e12 Vt=0.5 Vh=0)
+Vctlsda ctlsda 0 PWL(0 1 1.9999995e-06 1 2.0000005e-06 0 1.19999995e-05 0 1.20000005e-05 1)
+Ssda sda 0 ctlsda 0 drain
+Vctlscl ctlscl 0 PWL(0 1 4.9999995e-06 1 5.0000005e-06 0 9.9999995e-06 0 1.00000005e-05 1 1.49999995e-05 1 1.50000005e-05 0)
+Sscl scl 0 ctlscl 0 drain
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=13
+tran 5e-09 2e-05 0 5e-09
+wrdata curve.dat v(vdd33) v(sda) v(scl)
+quit
+.endc
+.end

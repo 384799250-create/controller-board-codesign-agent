@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · 局部电路分析</title>
+<style>
+:root{color:#1e312c;background:#f5f5f0;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;--line:#d6ded9;--green:#115f50;--amber:#9a4617;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0}a{color:var(--green);text-underline-offset:4px}button,select{cursor:pointer;color:inherit;font:inherit;background:#fff;border:1px solid #bdcbc4;border-radius:6px;padding:7px 12px}
+a:focus-visible,summary:focus-visible,button:focus-visible,canvas:focus-visible,select:focus-visible{outline:3px solid #579678;outline-offset:3px}
+header{background:#fff;border-bottom:1px solid var(--line)}.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+main,header>div{max-width:1480px;padding:0 3vw;margin:auto}header>div{height:64px}header b{font-size:16px;display:flex;align-items:center;gap:12px}
+header svg{width:32px;height:32px}h1,h2,p{margin:0}h1{font-size:clamp(23px,2.4vw,32px);font-weight:650}h2{font-size:19px}
+.intro{margin:26px 0 22px}.muted,.intro p,small,footer{color:#55685f}small{font-size:12px}.workspace{display:grid;grid-template-columns:244px minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+aside{padding:18px 12px;background:#fcfcf9;border-right:1px solid var(--line)}aside b{display:block;margin:0 8px 10px}.case{border:0;display:flex;gap:9px;align-items:center;padding:11px 9px;width:100%;background:transparent;text-align:left}
+.case:hover,button:hover{background:#edf4ef}.case[aria-pressed=true]{background:#dfefe8;color:#154f40;font-weight:650}.case span{color:#64786d;font:12px var(--mono)}.case i{margin-left:auto;background:#98ada3;border-radius:50%;width:7px;height:7px;flex-shrink:0}.case.alert i{background:#bf6429}
+article{min-width:0;padding:24px 28px}.note{margin:14px 0;padding:10px 14px;background:#ecf4ed;color:var(--green);border-left:3px solid #50816a}.note.alert{background:#fff3e5;color:#883e14;border-color:#b46125}
+#condition{font-variant-numeric:tabular-nums;margin:4px 0 0}.plot{color:#e0e9e3;background:#132c2c;border-radius:9px;overflow:hidden}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:14px 16px 0}
+#legend{display:flex;gap:16px;font:13px var(--mono)}.bar button{background:transparent;color:#dfeae3;padding:4px 9px;font-size:12px;border:1px solid #65817b}
+.bar button[aria-pressed=true]{background:#d6eee0;color:#113e30;border-color:#d6eee0}
+canvas{display:block;height:clamp(240px,32vh,390px);width:100%;cursor:crosshair;touch-action:pan-y}#cursor{display:block;padding:10px 16px 12px;border-top:1px solid #345250;font:13px/1.6 var(--mono);letter-spacing:.01em}
+.plot+small{display:block;margin-top:8px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:16px;margin:18px 0}.metrics strong{display:block;font:600 16px/1.6 var(--mono)}.links{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+details{border-bottom:1px solid #cbd6cf;padding:16px 0}summary{cursor:pointer;font-size:16px;font-weight:600}li{margin:9px 0}ol,ul{padding-left:22px;max-width:106ch}code{overflow-wrap:anywhere;font:13px var(--mono)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}footer{padding:24px 0 40px}#choose{display:none}.trail{font:13px var(--mono);color:#51665a}
+@media(max-width:900px){.workspace{display:block}aside{border-right:none;border-bottom:1px solid var(--line);padding:10px 16px}aside b,#list{display:none}#choose{display:block;width:100%}article{padding:16px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:590px){header>div{height:54px}.trail{display:none}.intro{margin:16px 0;gap:8px}.intro p{font-size:12px}article{padding:14px 10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#legend{font-size:12px;gap:9px}#cursor{font-size:12px}.bar{padding:12px 12px 0}.workspace{border-radius:8px}.bar button{padding:7px 12px}th,td{font-size:12px;padding:6px 3px}table{table-layout:fixed}td:first-child,th:first-child{width:15%}}
+</style>
+</head>
+<body>
+<header><div class="row"><b><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#115f50"/><path d="M4 17h6l3-10 5 18 3-10h7" fill="none" stroke="#fff" stroke-width="2"/></svg>主控板协同设计 · 电路分析</b><span id="tool" class="trail"></span></div></header>
+<main>
+<section class="row intro"><div><h1>{{title}}</h1><p id="subtitle"></p></div><div><b id="count"></b><p>仅局部模型 · 用户未验收 · 实板待测</p></div></section>
+<div class="workspace">
+<aside><b>工况 <small>橙点为需复核项</small></b><div id="list"></div><select id="choose" aria-label="选择工况"></select></aside>
+<article>
+<div class="row"><h2 id="name"></h2><small id="group"></small></div>
+<p class="muted" id="condition"></p>
+<p id="flag" class="note" role="status"></p>
+<div class="plot">
+<div class="bar"><div id="legend"></div><div><button id="whole">全程</button> <button id="focus">局部放大</button></div></div>
+<canvas id="wave" tabindex="0" aria-label="电压波形，移动光标或使用左右键读取数值"></canvas>
+<output id="cursor"></output>
+</div>
+<small id="thresholds"></small><div class="metrics" id="measures"></div>
+<div class="links"><a id="cir">SPICE 输入</a><a id="log">求解日志</a><a id="dat" download>原始波形 .gz</a><a href="pcb/target-pcb.svg">查看 PCB 铜层</a><a href="circuit-report.json">完整记录</a></div>
+</article></div>
+<details open><summary>实板要测什么</summary><ol id="steps"></ol></details>
+<details><summary>条件与判断依据</summary><ul id="assumptions"></ul><div id="refs"></div></details>
+<details><summary>网络、物料与版本</summary><div id="parts"></div></details>
+<footer>配套检查 · 嘉立创 EDA 原生工程仍是硬件交付依据。仿真与分析不代表实板、工厂或赛事审核。</footer>
+</main>
+<script>
+"use strict";
+const study=/*STUDY*/;
+const $=id=>document.getElementById(id);
+const add=(parent,tag,text="")=>{
+  const e=document.createElement(tag); e.textContent=text; parent.appendChild(e); return e;
+};
+const marks=study.cases.filter(c=>c.flags.length);
+$("tool").textContent="PCB2 / "+study.pcb+"  ·  ngspice "+study.tool;
+$("subtitle").textContent=study.detail;
+$("count").textContent=study.cases.length+" 个工况 · "+marks.length+" 个需复核";
+for(const [id,key] of [["steps","measurements"],["assumptions","assumptions"],["refs","references"]]){
+  study.notes[key].forEach(t=>add($(id),id==="refs"?"p":"li",t));
+}
+function table(titles,rows) {
+  const tbl=add($("parts"),"table");
+  const head=add(tbl,"tr"); titles.forEach(t=>add(head,"th",t));
+  for (const row of rows){const tr=add(tbl,"tr");row.forEach(t=>add(tr,"td",t));}
+}
+table(["网络","端点"],Object.entries(study.nets).map(([k,v])=>[k,v.join(" · ")]));
+table(["位号","型号","立创编号","标称值"],Object.entries(study.parts).map(([k,p])=>[k,p.mpn,p.lcsc,p.value?p.value+" ±"+p.tolerance_pct+"%":"—"]));
+for (const [k,v] of [["原生板",study.native],["分析",study.key]]) add(add($("parts"),"p",k+" SHA256："),"code",v);
+const cvs=$("wave"),ctx=cvs.getContext("2d");
+const colors=["#69d6af","#ffbc76","#9bc4ff"];
+let active,zoom,pointer,start,end,scale;
+function pick(i){
+  active=study.cases[i];zoom=false;pointer=null;
+  $("name").textContent=active.title;
+  $("group").textContent=(active.group==="stress"?"压力工况":"筛查工况")+" · "+active.points.length+" 点";
+  $("condition").textContent=active.condition;
+  $("flag").textContent=active.flags.length?active.flags.join("；"):"在这组假设下，所查指标未超限";
+  $("flag").classList.toggle("alert",active.flags.length>0);
+  $("measures").replaceChildren();
+  for(const [k,v] of active.values){const item=add($("measures"),"div");add(item,"small",k);add(item,"strong",v);}
+  for(const [id,f] of [["cir","case.cir"],["log","run.log"],["dat","curve.dat.gz"]])$(id).href=active.id+"/"+f;
+  $("choose").selectedIndex=i;
+  $("thresholds").textContent=active.kind==="bus"?"虚线：30% / 70% VDD，边沿与脉宽读数基准":active.kind==="rail"?"虚线：板端下限 / 器件下限（仅在图中范围内显示）":"横虚线：稳定后 25% / 75% VDD"+(active.kind==="start"?" · 竖虚线：供电稳定时刻":"");
+  [...$("list").children].forEach((el,j)=>el.setAttribute("aria-pressed",j===i));
+  $("legend").replaceChildren();
+  active.vectors.forEach((v,j)=>{add($("legend"),"span","━ "+v.toUpperCase()).style.color=colors[j];});
+  render();
+}
+function render(){
+  const p=active.parameters, pts=active.points, full=pts[pts.length-1][0];
+  const w=cvs.clientWidth,h=cvs.clientHeight,ratio=window.devicePixelRatio || 1;
+  if(!w||!h)return;
+  cvs.width=w*ratio;cvs.height=h*ratio;ctx.scale(ratio,ratio);
+  const x0=50,x1=w-23,y0=24,y1=h-34;
+  const rail=active.kind==="rail";
+  const floor=rail?Math.min(...pts.map(row=>row[2])):0;
+  let vmin=rail?Math.floor((floor-0.002)*100)/100:0,vmax=rail?3.31:3.6;
+  start=0;end=full;
+  const stable=(p.ramp_ms||0)+(p.off_ms||0)+(p.fall_ms||0);
+  if(zoom) {
+    if(active.kind==="start"){start=Math.max(0,stable-0.3);end=stable+3;}
+    if(active.kind==="reset")end=p.pulse_us/1000+0.55;
+    if(active.kind==="bus"){start=4.8;end=7.8;}
+    if(rail){start=1.8;end=4;}
+  }
+  $("whole").setAttribute("aria-pressed",!zoom);$("focus").setAttribute("aria-pressed",zoom);
+  const x=t=>x0+(x1-x0)*(t-start)/(end-start),y=v=>y1-(y1-y0)*(v-vmin)/(vmax-vmin);
+  scale=u=>Math.max(start,Math.min(end,start+(end-start)*(u-x0)/(x1-x0)));
+  const line=(a,b,c,d,col,weight=1)=>{
+    ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.strokeStyle=col;ctx.lineWidth=weight;ctx.stroke();
+  };
+  ctx.font="12px Consolas, monospace";ctx.fillStyle="#bad0ca";
+  const ticks=w>500?6:3;
+  for(let i=0;i<=ticks;i++){
+    const t=start+(end-start)*i/ticks;
+    line(x(t),y0,x(t),y1,"#33504f");
+    ctx.textAlign="center";ctx.fillText(String(+t.toFixed(2)),x(t),y1+18);
+  }
+  for(let i=0;i<=4;i++){
+    const v=vmin+(vmax-vmin)*i/4;
+    line(x0,y(v),x1,y(v),"#33504f");
+    ctx.textAlign="right";ctx.fillText(v.toFixed(rail?3:2),x0-7,y(v)+4);
+  }
+  ctx.fillText("V",x0-7,14);ctx.fillText(active.unit,w-5,h-3);
+  ctx.save();ctx.beginPath();ctx.rect(x0,y0,x1-x0,y1-y0);ctx.clip();
+  ctx.setLineDash([5,4]);
+  const refs=rail?[3.2,p.device_min_v]:active.kind==="bus"?[.3*p.vdd_v,.7*p.vdd_v]:[.25*p.vdd_v,.75*p.vdd_v];
+  for(const v of refs)line(x0,y(v),x1,y(v),"#a3b4aa");
+  if(stable)line(x(stable),y0,x(stable),y1,"#c0dace");
+  ctx.setLineDash([]);
+  active.vectors.forEach((v,i)=>{
+    ctx.beginPath();ctx.strokeStyle=colors[i];ctx.lineWidth=2;
+    pts.forEach(row=>ctx.lineTo(x(row[0]),y(row[i+1])));ctx.stroke();
+  });
+  const aim=pointer??(zoom?(start+end)/2:stable||(rail?12:active.kind==="bus"?6:.1+p.pulse_us/1000));
+  let a=0,b=pts.length-1;
+  while(b-a>1){let m=(a+b)>>1;if(pts[m][0]<aim)a=m;else b=m;}
+  const row=aim-pts[a][0]<pts[b][0]-aim?pts[a]:pts[b];
+  pointer=aim;
+  line(x(row[0]),y0,x(row[0]),y1,"#e7f4eb");
+  active.vectors.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(row[0]),y(row[i+1]),4,0,Math.PI*2);ctx.fillStyle=colors[i];ctx.fill();});
+  ctx.restore();
+  $("cursor").textContent=[row[0].toFixed(4)+" "+active.unit,...active.vectors.map((n,i)=>n.toUpperCase()+" "+row[i+1].toFixed(4)+" V")].join("   ·   ");
+}
+function cursor(e){pointer=scale(e.clientX-cvs.getBoundingClientRect().left);render();}
+cvs.addEventListener("pointermove",cursor);
+cvs.addEventListener("pointerdown",cursor);
+cvs.addEventListener("keydown",e=>{
+  if(!["ArrowLeft","ArrowRight"].includes(e.key))return;
+  e.preventDefault();pointer=Math.min(end,Math.max(start,(pointer??(start+end)/2)+(e.key==="ArrowLeft"?-1:1)*(end-start)/200));render();
+});
+$("whole").onclick=()=>{zoom=false;pointer=null;render();};
+$("focus").onclick=()=>{zoom=true;pointer=null;render();};
+study.cases.forEach((c,i)=>{
+  const btn=add($("list"),"button");btn.className="case"+(c.flags.length?" alert":"");
+  add(btn,"span",String(i+1).padStart(2,"0"));btn.append(c.title);add(btn,"i");
+  btn.setAttribute("aria-label",c.title+(c.flags.length?"，需复核":""));
+  btn.onclick=()=>pick(i); add($("choose"),"option",c.title+(c.flags.length?" · 需复核":""));
+});
+$("choose").onchange=e=>pick(e.target.selectedIndex);
+pick(Math.max(0,study.cases.indexOf(marks[0])));
+new ResizeObserver(render).observe(cvs);
+</script>
+</body>
+</html>

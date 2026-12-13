@@ -1,0 +1,714 @@
+{
+  "schema": "pcb-circuit-v1",
+  "status": "review_required",
+  "scope": "local_rc_transients",
+  "basis": {
+    "design_sha256": "0591757e8c6c1cd86c2e83643c04c7817621ca153563696521afcd056587bdfb",
+    "manifest_sha256": "dd04c2b085fd10b6d2f192dad2fd98557159fcf01778ae1a35c14d243b29e068",
+    "profile": "devkit-lm75b-4.1.126",
+    "pcb_uuid": "db4572c840d5a419",
+    "source_files_sha256": {
+      "pcb_native": "8554eb4a6bf1cb19af7c5c59c925282f25da1dda0950c37b57449d177b8829c9",
+      "pcb_readback": "58a4fe8d3f778c588a789f1b28ace0f422a8e5c6805ec4127528418d1be83c76",
+      "pcb_netlist": "d8c90d6d6bc134da9daf40d6ef83d510658f646f075e82195667806cecff24ce",
+      "fabrication": "85bc3c1f22356f7a4b045c944b604b066ff0f9e7ace3073faf3bdc7a9c9a89b9",
+      "gerber": "3fded1a1e3b32ba24078b7753becee4d0452566d124184c44c7d6fcbfcbf02e2"
+    },
+    "parts": {
+      "C1": {
+        "mpn": "CC0603KRX7R9BB104",
+        "lcsc": "C14663",
+        "device": "5a8cedb3c99d8d18",
+        "footprint": "657c61cd32cfe2ea",
+        "pads": {
+          "1": "VDD33",
+          "2": "GND"
+        },
+        "value": "100nF",
+        "nominal_si": 1e-07,
+        "tolerance_pct": 10,
+        "dielectric": "X7R"
+      },
+      "J1": {
+        "mpn": "PZ254V-11-04P",
+        "lcsc": "C492403",
+        "device": "87e7fb930f3efca3",
+        "footprint": "c7530311d67a1e7e",
+        "pads": {
+          "1": "VDD33",
+          "2": "SDA",
+          "3": "SCL",
+          "4": "GND"
+        }
+      },
+      "R1": {
+        "mpn": "0603WAF4701T5E",
+        "lcsc": "C23162",
+        "device": "543ffc333fec6e02",
+        "footprint": "60ef8a3ff05fd7d9",
+        "pads": {
+          "1": "VDD33",
+          "2": "SDA"
+        },
+        "value": "4.7kΩ",
+        "nominal_si": 4700,
+        "tolerance_pct": 1
+      },
+      "R2": {
+        "mpn": "0603WAF4701T5E",
+        "lcsc": "C23162",
+        "device": "543ffc333fec6e02",
+        "footprint": "60ef8a3ff05fd7d9",
+        "pads": {
+          "1": "VDD33",
+          "2": "SCL"
+        },
+        "value": "4.7kΩ",
+        "nominal_si": 4700,
+        "tolerance_pct": 1
+      },
+      "U1": {
+        "mpn": "LM75BD,118",
+        "lcsc": "C34565",
+        "device": "01f220559d6f9ca0",
+        "footprint": "3402ea70fef656eb",
+        "pads": {
+          "1": "SDA",
+          "2": "SCL",
+          "4": "GND",
+          "5": "GND",
+          "6": "GND",
+          "7": "VDD33",
+          "8": "VDD33"
+        }
+      }
+    },
+    "nets": {
+      "GND": [
+        "C1.2",
+        "J1.4",
+        "U1.4",
+        "U1.5",
+        "U1.6"
+      ],
+      "SCL": [
+        "J1.3",
+        "R2.2",
+        "U1.2"
+      ],
+      "SDA": [
+        "J1.2",
+        "R1.2",
+        "U1.1"
+      ],
+      "VDD33": [
+        "C1.1",
+        "J1.1",
+        "R1.1",
+        "R2.1",
+        "U1.7",
+        "U1.8"
+      ]
+    },
+    "rail_v": {
+      "min_v": 3.2,
+      "max_v": 3.4
+    },
+    "allocation_ma": 3,
+    "i2c": {
+      "sda": 8,
+      "scl": 9,
+      "address": 73,
+      "frequency_hz": 100000,
+      "line_pf": 150,
+      "sample_ms": 1000,
+      "settle_ms": 250,
+      "pull_ohm": 4700,
+      "internal_pullups": false,
+      "budget": {
+        "r_min_ohm": 4653.0,
+        "r_max_ohm": 4747.0,
+        "rise_30_70_ns": 603.32,
+        "sink_at_vol_0_4_ma": 0.644745,
+        "both_low_plus_sensor_ma": 1.761423,
+        "high_margin_v": 0.593036,
+        "sensor_low_margin_v": 0.4,
+        "limits": [
+          "Declared pF, rail, leakage and load envelope; not an LDO or transient measurement.",
+          "Measure rise/fall, LOW/HIGH widths, setup/hold, sink VOL, cable and loaded 3V3 on hardware."
+        ]
+      }
+    },
+    "cable_mm": 100,
+    "kit": "ESP32-S3-DevKitC-1-N16R8",
+    "revision": "v1.1",
+    "harness": {
+      "1": {
+        "devkit": "J1.1",
+        "net": "VDD33"
+      },
+      "2": {
+        "devkit": "J1.12",
+        "gpio": 8,
+        "net": "SDA"
+      },
+      "3": {
+        "devkit": "J1.15",
+        "gpio": 9,
+        "net": "SCL"
+      },
+      "4": {
+        "devkit": "J1.22",
+        "net": "GND"
+      }
+    }
+  },
+  "tool": {
+    "name": "ngspice",
+    "version": "47",
+    "version_log_sha256": "32eb6e6fdf14952b7d172e036a175a299e0a68096c26a98bc4881fdc7ab10ed3",
+    "executable_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab"
+  },
+  "cases": [
+    {
+      "id": "bus-nom",
+      "kind": "bus",
+      "title": "标称负载",
+      "group": "screen",
+      "parameters": {
+        "vdd_v": 3.3,
+        "r1_ohm": 4700.0,
+        "r2_ohm": 4700.0,
+        "cap_pf": 150,
+        "sink_ohm": 100,
+        "leak_ua": 0,
+        "clock_hz": 100000
+      },
+      "stop_s": 2e-05,
+      "max_step_s": 5e-09,
+      "vectors": [
+        "vdd33",
+        "sda",
+        "scl"
+      ],
+      "samples": 4385,
+      "max_error_v": {
+        "vdd33": 0,
+        "sda": 0.00013972904111358986,
+        "scl": 0.00013958577827954954
+      },
+      "metrics": {
+        "sda": {
+          "vol_v": 0.06875,
+          "voh_v": 3.299997750199,
+          "rise_ns": 597.3467133296484,
+          "fall_ns": 13.056005058161833
+        },
+        "scl": {
+          "vol_v": 0.06875,
+          "voh_v": 3.2973130635862,
+          "rise_ns": 597.3418098733628,
+          "fall_ns": 13.055933033776341,
+          "high_us": 4.1714047987139375,
+          "low_us": 5.21819380799857
+        }
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "0634b9052c60534b5c09e29ef12df00ce104fbc1e45311b202c02c9d206fc4ea",
+        "run.log": "6541908e1c8b97bd6dca892be8c05d919272de2b2589d39193787b66fe3f96ac",
+        "curve.dat.gz": "d215930263037d8093c02e05d88c9c013790df6de729a035e7d0d7d52bc47341"
+      }
+    },
+    {
+      "id": "bus-high-r",
+      "kind": "bus",
+      "title": "上拉电阻上限",
+      "group": "screen",
+      "parameters": {
+        "vdd_v": 3.3,
+        "r1_ohm": 4747.0,
+        "r2_ohm": 4747.0,
+        "cap_pf": 150,
+        "sink_ohm": 100,
+        "leak_ua": 0,
+        "clock_hz": 100000
+      },
+      "stop_s": 2e-05,
+      "max_step_s": 5e-09,
+      "vectors": [
+        "vdd33",
+        "sda",
+        "scl"
+      ],
+      "samples": 4385,
+      "max_error_v": {
+        "vdd33": 0,
+        "sda": 0.0001397269579714866,
+        "scl": 0.00013957405402642564
+      },
+      "metrics": {
+        "sda": {
+          "vol_v": 0.068083350526098,
+          "voh_v": 3.2999974126236,
+          "rise_ns": 603.314144809416,
+          "fall_ns": 13.05239119568549
+        },
+        "scl": {
+          "vol_v": 0.068083350526098,
+          "voh_v": 3.2971170090475,
+          "rise_ns": 603.3176325617898,
+          "fall_ns": 13.052309993247391,
+          "high_us": 4.162915875854882,
+          "low_us": 5.220715774185571
+        }
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "8b2d23ec95d2bd8f3437c2259812a42f5bb58c60e1965dd4eb16d441a3545791",
+        "run.log": "68029a6b5a3b94a5a187b27db53b9ba92bd2b6a45cc7d5dac777548cfabf0732",
+        "curve.dat.gz": "a1581c8d98554499560c56fac585453a53b1c86bcefc4772e507c743fcc190b2"
+      }
+    },
+    {
+      "id": "bus-leak",
+      "kind": "bus",
+      "title": "低电压与漏电假设",
+      "group": "screen",
+      "parameters": {
+        "vdd_v": 3.2,
+        "r1_ohm": 4747.0,
+        "r2_ohm": 4747.0,
+        "cap_pf": 150,
+        "sink_ohm": 100,
+        "leak_ua": 12,
+        "clock_hz": 100000
+      },
+      "stop_s": 2e-05,
+      "max_step_s": 5e-09,
+      "vectors": [
+        "vdd33",
+        "sda",
+        "scl"
+      ],
+      "samples": 4385,
+      "max_error_v": {
+        "vdd33": 0,
+        "sda": 0.0001330808662565186,
+        "scl": 0.0001329353110273157
+      },
+      "metrics": {
+        "sda": {
+          "vol_v": 0.064844976273984,
+          "voh_v": 3.1430335356917,
+          "rise_ns": 628.5304424662862,
+          "fall_ns": 13.042582905136243
+        },
+        "scl": {
+          "vol_v": 0.064844976273984,
+          "voh_v": 3.1402901380752,
+          "rise_ns": 628.5334827349409,
+          "fall_ns": 13.04250212301114,
+          "high_us": 4.131876478264164,
+          "low_us": 5.226550271590228
+        }
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "d2014fb7b0856dbd171c72f6fd95f95c9d6973a61a85f8fbce191f2ccd22c7a2",
+        "run.log": "286ff07f956ee65fcf84159c489b9ca4e462c080ff8f11874284476c243b9ef5",
+        "curve.dat.gz": "f11d77406b1f96d26a38826bccfba9c6974d055bf972658209649e5e214200ab"
+      }
+    },
+    {
+      "id": "bus-sink",
+      "kind": "bus",
+      "title": "高电压与最小上拉电阻",
+      "group": "screen",
+      "parameters": {
+        "vdd_v": 3.4,
+        "r1_ohm": 4653.0,
+        "r2_ohm": 4653.0,
+        "cap_pf": 150,
+        "sink_ohm": 100,
+        "leak_ua": 0,
+        "clock_hz": 100000
+      },
+      "stop_s": 2e-05,
+      "max_step_s": 5e-09,
+      "vectors": [
+        "vdd33",
+        "sda",
+        "scl"
+      ],
+      "samples": 4385,
+      "max_error_v": {
+        "vdd33": 0,
+        "sda": 0.00014396557635976137,
+        "scl": 0.00014382720576455732
+      },
+      "metrics": {
+        "sda": {
+          "vol_v": 0.071533768146434,
+          "voh_v": 3.3999979898899,
+          "rise_ns": 591.3675829569332,
+          "fall_ns": 13.05969258816256
+        },
+        "scl": {
+          "vol_v": 0.071533768146434,
+          "voh_v": 3.3974235685024,
+          "rise_ns": 591.367480442516,
+          "fall_ns": 13.059629030730266,
+          "high_us": 4.179894169262474,
+          "low_us": 5.215680292922793
+        }
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "b573f0e02af89253904654de4429cad7d75d0f89aaa32dc190314da19015d3e4",
+        "run.log": "897cbf5c466e79c856141c38e8465cf03f932832a91c589efb4195e6aa337339",
+        "curve.dat.gz": "be00c479d25bdb61a5f9509ec0884dbf110a7fb89e6b375f7256559f250dd120"
+      }
+    },
+    {
+      "id": "bus-width",
+      "kind": "bus",
+      "title": "线电容增加 20%",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.2,
+        "r1_ohm": 4747.0,
+        "r2_ohm": 4747.0,
+        "cap_pf": 180,
+        "sink_ohm": 100,
+        "leak_ua": 12,
+        "clock_hz": 100000
+      },
+      "stop_s": 2e-05,
+      "max_step_s": 5e-09,
+      "vectors": [
+        "vdd33",
+        "sda",
+        "scl"
+      ],
+      "samples": 4373,
+      "max_error_v": {
+        "vdd33": 0,
+        "sda": 0.00013100247447961344,
+        "scl": 0.00013058161048307149
+      },
+      "metrics": {
+        "sda": {
+          "vol_v": 0.064844976273984,
+          "voh_v": 3.1430105400132,
+          "rise_ns": 754.2370176823293,
+          "fall_ns": 15.648437570489984
+        },
+        "scl": {
+          "vol_v": 0.064844976273984,
+          "voh_v": 3.1341858603202,
+          "rise_ns": 754.2383333106591,
+          "fall_ns": 15.648318886965942,
+          "high_us": 3.9582168661969535,
+          "low_us": 5.27189691114696
+        }
+      },
+      "flags": [
+        "SCL_WIDTH"
+      ],
+      "result": "review",
+      "files_sha256": {
+        "case.cir": "d61f467a53fa57044c2f186b683e3acda69fce2848640d14a760718f5dcb4efe",
+        "run.log": "07980d20de48615983ce31126a7e83a243d71ca8a74c838d22ee85cb96afd56a",
+        "curve.dat.gz": "74126167e2cbf48993ae1fb5085f0a3a7f40ac2965fc546001fe2d7ddb9e9f42"
+      }
+    },
+    {
+      "id": "bus-heavy",
+      "kind": "bus",
+      "title": "线电容翻倍",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.2,
+        "r1_ohm": 4747.0,
+        "r2_ohm": 4747.0,
+        "cap_pf": 300,
+        "sink_ohm": 100,
+        "leak_ua": 12,
+        "clock_hz": 100000
+      },
+      "stop_s": 2e-05,
+      "max_step_s": 5e-09,
+      "vectors": [
+        "vdd33",
+        "sda",
+        "scl"
+      ],
+      "samples": 4330,
+      "max_error_v": {
+        "vdd33": 0,
+        "sda": 0.00012913991386964696,
+        "scl": 0.00012536597296897156
+      },
+      "metrics": {
+        "sda": {
+          "vol_v": 0.064844976273984,
+          "voh_v": 3.1402900777622,
+          "rise_ns": 1257.0632764818974,
+          "fall_ns": 26.085007642012844
+        },
+        "scl": {
+          "vol_v": 0.064844976273984,
+          "voh_v": 3.0510989185473,
+          "rise_ns": 1257.0658517182028,
+          "fall_ns": 26.084283337983408,
+          "high_us": 3.2628879761749614,
+          "low_us": 5.453962880440172
+        }
+      },
+      "flags": [
+        "SDA_RISE",
+        "SCL_RISE",
+        "SCL_WIDTH"
+      ],
+      "result": "review",
+      "files_sha256": {
+        "case.cir": "54f3daf28a4c6c3c786c69cd6514ac2e806bda31d0ebd7f1bce88900db5b29dc",
+        "run.log": "1acdf4af82a0a65846040a0c5100c392f746df3906ea1ec8dc7de581d73c7748",
+        "curve.dat.gz": "08287af1b3cb1267e29edf9c86ca406a8fdd907294fdb2815c9aad6bafebf5da"
+      }
+    },
+    {
+      "id": "bus-weak",
+      "kind": "bus",
+      "title": "下拉能力不足",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.4,
+        "r1_ohm": 4653.0,
+        "r2_ohm": 4653.0,
+        "cap_pf": 150,
+        "sink_ohm": 1500,
+        "leak_ua": 0,
+        "clock_hz": 100000
+      },
+      "stop_s": 2e-05,
+      "max_step_s": 5e-09,
+      "vectors": [
+        "vdd33",
+        "sda",
+        "scl"
+      ],
+      "samples": 4115,
+      "max_error_v": {
+        "vdd33": 0,
+        "sda": 6.665920359227862e-05,
+        "scl": 6.658554176874887e-05
+      },
+      "metrics": {
+        "sda": {
+          "vol_v": 0.82886396879571,
+          "voh_v": 3.3999984436545,
+          "rise_ns": 591.3679447812538,
+          "fall_ns": 356.2254068505398
+        },
+        "scl": {
+          "vol_v": 0.82886396879571,
+          "voh_v": 3.3980097836764,
+          "rise_ns": 591.3665193791304,
+          "fall_ns": 356.2224851073921,
+          "high_us": 4.440573306254039,
+          "low_us": 4.6118388712091765
+        }
+      },
+      "flags": [
+        "SDA_LEVEL",
+        "SDA_FALL",
+        "SCL_LEVEL",
+        "SCL_FALL",
+        "SCL_WIDTH"
+      ],
+      "result": "review",
+      "files_sha256": {
+        "case.cir": "0f9650ecad575345bf6de3ee203a2d655e2e2fbb2e061c82f29bf03c37958568",
+        "run.log": "dcd285e3872d9e0c72c31040572c29899f76bd5772faafd15aff440625eb743b",
+        "curve.dat.gz": "7fed74d052e304623746c9daeb2a37ca66178968905a325c1fcbc9150e26b313"
+      }
+    },
+    {
+      "id": "rail-nom",
+      "kind": "rail",
+      "title": "标称去耦与低源阻",
+      "group": "screen",
+      "parameters": {
+        "vdd_v": 3.3,
+        "source_ohm": 1,
+        "caps_f": {
+          "C1": 1e-07
+        },
+        "idle_ma": 0.1,
+        "peak_ma": 3,
+        "ramp_us": 0.2,
+        "floor_v": 3.2,
+        "device_min_v": 2.8
+      },
+      "stop_s": 3e-05,
+      "max_step_s": 1e-08,
+      "vectors": [
+        "src",
+        "vdd33"
+      ],
+      "samples": 3020,
+      "max_error_v": {
+        "src": 0,
+        "vdd33": 3.8257739998215357e-07
+      },
+      "metrics": {
+        "min_rail_v": 3.297,
+        "droop_mv": 2.8999999999999027,
+        "rail_at_1us_v": 3.29700041846545,
+        "rail_end_v": 3.2999
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "da066041d0568d021860a324a7315bcfd629e9e9eb89f46f8ce7ef16689c2b27",
+        "run.log": "5355e9add1c9fd6914660522fc97997b3ad5fcc85234f7e70cdd39c1841090ee",
+        "curve.dat.gz": "a22b006c04a7ea062260f031d1d651af03a7ba037428fb712049cf65171f8d3a"
+      }
+    },
+    {
+      "id": "rail-derated",
+      "kind": "rail",
+      "title": "最小容差并折半",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.3,
+        "source_ohm": 1,
+        "caps_f": {
+          "C1": 4.5e-08
+        },
+        "idle_ma": 0.1,
+        "peak_ma": 3,
+        "ramp_us": 0.2,
+        "floor_v": 3.2,
+        "device_min_v": 2.8
+      },
+      "stop_s": 3e-05,
+      "max_step_s": 1e-08,
+      "vectors": [
+        "src",
+        "vdd33"
+      ],
+      "samples": 3020,
+      "max_error_v": {
+        "src": 0,
+        "vdd33": 7.631636727012392e-07
+      },
+      "metrics": {
+        "min_rail_v": 3.297,
+        "droop_mv": 2.8999999999999027,
+        "rail_at_1us_v": 3.29700000001145,
+        "rail_end_v": 3.2999
+      },
+      "flags": [],
+      "result": "within_model",
+      "files_sha256": {
+        "case.cir": "67b7bae3c13da2bdd4a0f812fb5c8a58f758c091074392c365374e85ba4f36ae",
+        "run.log": "bf70a95b0dc9c14aa7e1d440fac550463f798179b73d6901b95e9b21546e168a",
+        "curve.dat.gz": "db48f9874b7000c14b0fc1ccdc797a6c177638b5821501ac363f8499d9885722"
+      }
+    },
+    {
+      "id": "rail-weak",
+      "kind": "rail",
+      "title": "高源阻",
+      "group": "stress",
+      "parameters": {
+        "vdd_v": 3.3,
+        "source_ohm": 40,
+        "caps_f": {
+          "C1": 4.5e-08
+        },
+        "idle_ma": 0.1,
+        "peak_ma": 3,
+        "ramp_us": 0.2,
+        "floor_v": 3.2,
+        "device_min_v": 2.8
+      },
+      "stop_s": 3e-05,
+      "max_step_s": 1e-08,
+      "vectors": [
+        "src",
+        "vdd33"
+      ],
+      "samples": 3020,
+      "max_error_v": {
+        "src": 0,
+        "vdd33": 1.6096212007710164e-07
+      },
+      "metrics": {
+        "min_rail_v": 3.1804743032673,
+        "droop_mv": 115.52569673269986,
+        "rail_at_1us_v": 3.25039402248655,
+        "rail_end_v": 3.2959944515549
+      },
+      "flags": [
+        "RAIL_BUDGET"
+      ],
+      "result": "review",
+      "files_sha256": {
+        "case.cir": "14e849bbe66207dcb72522889482d4be0097c4f2470b8dce41d463ed5193fab3",
+        "run.log": "2cd2a15c6949f9166717357dbdc1783614b2708e8a04467670ca164587c09d92",
+        "curve.dat.gz": "85de5eae804f101d8c3a45fa5656c0336132e5784084b61974e23b75bdeeee4d"
+      }
+    }
+  ],
+  "review": [
+    "bus-width",
+    "bus-heavy",
+    "bus-weak",
+    "rail-weak"
+  ],
+  "notes": {
+    "assumptions": [
+      "ESP32-S3-DevKitC-1-N16R8 v1.1，线束 100 mm。开漏，未启用额外上拉；单线 150 pF 含器件、线束与板，非从线长推算。SDA、SCL 为独立边沿激励，不构成温度事务。",
+      "100 kHz、50% 命令占空比；不含控制器等待高电平、时钟拉伸与毛刺滤波；假设开关 100 Ω（弱驱动 1.5 kΩ）、关断 1 TΩ，0 或 12 µA 每线恒定漏电，不是芯片模型。3.2/3.4 V 时沿用比例作估计。",
+      "标准模式 30–70% 上升 ≤1000 ns，70–30% 下降 ≤300 ns；SCL 高 ≥4.0 µs、低 ≥4.7 µs。按 70% 到 70%、30% 到 30% 取宽。共同电平筛查 25%/75%，低电平另看 0.4 V；LM75B 的 0.4 V 条件为 3 mA，不作真实驱动承诺。",
+      "C1 供电试算为 0.1→3 mA 整支路阶跃；2.8 V 是传感器下限，3.2 V 为本案板端下限。总线与电源分别求解，未模拟成品板电源。",
+      "嘉立创原生 PCB、编辑器回读、PCB 网表和两份 CAM 重算。DRC 沿用已有导出。局部模型不证明整板、固件、热、射频、焊接或实物通过。",
+      "25 °C；公差来自网表。电容为理想元件，折半仅作灵敏度假设，未拟合直流偏压、老化、温度、ESR、ESL、回流或走线寄生。",
+      "供电模型用 3.3 V 理想源串电阻，负载 2 µs 开始爬升、12 µs 开始下降，边沿均 0.2 µs。源阻和电流脉冲是试算值，预算不是负载实测；未建稳压器控制环或限流。",
+      "以分段解析解逐点核查 ngspice，偏差须小于 0.5 mV。波形插值取交点，未求芯片内部阈值。压力工况超限需要复核，并不等于已知实际故障。"
+    ],
+    "measurements": [
+      "核对开发板版本、USB-UART 单路供电、线束和附加上拉。J1.4 作地，对照开发板 J1.12 / J1.15 与扩展板 J1.2 / J1.3，记录探头电容、实际频率和占空比。",
+      "同时量 SDA、SCL 的 VOL、上升、下降与高低脉宽；分别看主控写入、从机应答，核查起止、建立和保持。边沿通过不代表脉宽足够。",
+      "在 J1.1 和 C1.1 / U1.8 量满载电压、跌落及恢复；记录线束长度、温度、实际负载和地址应答。先核对实测，再评估时序或上拉调整。"
+    ],
+    "references": [
+      "NXP LM75B Rev 6.1，表 18–19",
+      "NXP UM10204 Rev.7，表 11、p.50",
+      "TI SLVA689A，pp.3–4",
+      "乐鑫 ESP32-S3 v2.2 表 5-4、DevKitC-1 v1.1 原理图 p.2"
+    ]
+  },
+  "pcb_files_sha256": {
+    "pcb-test-report.json": "4cad24d7d38bddcc83ec636711176f6a61e735bcb4e9ddbafced120b37263faf",
+    "pcb-test-report.md": "b7f906df264c592882550cab3c5f1ead8d31a4b2843d4380ef8f16d72e11f1df",
+    "target-pcb.svg": "581cb18f37c6caed749c13d03c6fb25f0cad65ab6c30d8932000df3de6e4e66a",
+    "target-pcb.png": "d4529a7b664bc046ce2517065f324be6cbef28d94b2f4458b41f6323b9f6b22d"
+  },
+  "decisions": {
+    "user_acceptance": "pending",
+    "physical": "not_run",
+    "manufacturing_approval": "not_granted",
+    "whole_board_simulation": "not_performed",
+    "digital_simulation": "separate"
+  },
+  "study_sha256": "5f5787c839483f4f0ab7df8b506c2c37ce7e31cb89aa638eaec8c980f1000f60"
+}

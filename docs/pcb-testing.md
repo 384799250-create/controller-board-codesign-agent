@@ -19,11 +19,11 @@ CAM实际运算需要可用shapely；缺依赖明确报错，不假通过。SVG�
 | 测试 | 输入和输出 | 能证明的范围 |
 | --- | --- | --- |
 | 目标PCB/CAM | 原生epcb2、准确位号/物料、物理焊盘、铜区/走线/镀铜孔 | 文件对应关系、网络导通/隔离、孔注册与本例板框 |
-| 无源电路分析 | 实际PCB网表的R/C值与连接 | 理想电源/无漏电/无容差/无寄生条件下的RC及静态负载计算；不是瞬态仿真或电气合格判定 |
+| 局部电路分析 | 实际 PCB 网表的 R/C 值、容差、器件身份、连接及边界条件 | pcb-test 输出理想估算；circuit 另做有限拓扑瞬态与敏感性分析，不是整板电气合格判定 |
 | 固件数字行为 | 对应BIN与由PCB网络生成的Wokwi测试台 | 在MCU执行模型上的UART/GPIO等所测行为；开发板USB/稳压器不计入目标PCB |
 | 实际电气/实板 | 模型/测量的电源、EN/BOOT、带载输出、RF/热/加工焊接 | 只有相应分析或实际执行之后才更新；其他项不能代替 |
 
-本例R1=10kΩ/C3=1µF，理想RC时间常数10ms，90%充电约23.026ms。R3～R6高电平3.3V时理想每路0.33mA。这些从实际网表限定值计算，不是电源爬升、MCU EN门限、ESR/漏电、GPIO驱动、PCB寄生或实测结果。本例没有可用且经验证的完整N8R8混合信号/布局寄生模型，整板物理仿真仍未实现。后续电路仿真需真实器件模型及供电/负载条件，实板测试表在mixed-controller/physical-test.md；不能以检查清单替代执行。
+本例R1=10kΩ/C3=1µF，理想RC时间常数10ms，90%充电约23.026ms。R3～R6高电平3.3V时理想每路0.33mA。这些从实际网表限定值计算，不是电源爬升、MCU EN门限、ESR/漏电、GPIO驱动、PCB寄生或实测结果。本例没有可用且经验证的完整N8R8混合信号/布局寄生模型，整板物理仿真仍未实现。进一步的器件级仿真需真实器件模型及供电/负载条件，实板测试表在mixed-controller/physical-test.md；不能以检查清单替代执行。
 
 ## PCB派生的Wokwi测试台
 
@@ -51,3 +51,14 @@ N8R8 改版仅在明确使用 mixed-4.1.126-pad-stubs 时容许重开 API 少列
 [实测](verification/2026-12-13-devkit-temperature.md)以 PCB2 为准：4 网、17 个有网焊盘，另有 U1.3 隔离，7 个过孔和 4 个排针孔。检查板框、顶底层铜、不同网络的隔离、未归属铜岛、钻孔注册、阻焊和钢网形状。独立 `pcb-test` 使用五份文件，另在完整硬件核验时对照 IPC-D-356A 与飞针导出；没有对实板做飞针测试。
 
 `verify.py` 基础模式重读实际工程和已有报告；`--full` 重新计算五份 CAM 并核对两版差异。离线运算需要 Shapely 2.x，可选 Pillow 输出 PNG；生成新板或执行改版需要两者。接线、上拉与 C1 需要另行验证，见[实板验收单](../examples/behavior/devkit-temperature/assembly.md)。
+
+## 0.16 局部电路分析
+
+[两块目标板和使用示例](../examples/behavior/pcb-electrical/README.md) · [实际数据及来源](verification/2026-12-13-pcb-electrical.md)。从同一版 PCB 清单与规格调用：
+
+```text
+python <skill>/scripts/run_tool.py circuit run MANIFEST --design SPEC --ngspice EXE --output NEW
+python <skill>/scripts/run_tool.py circuit verify MANIFEST --design SPEC --study NEW
+```
+
+run 始终重算 CAM；只用工具生成的固定电路，外部控制台程序在 20 秒单次超时内输出波形。0 表示有限筛查未超限，1 表示计算完成但有风险或模型边界需要复核，2 表示异常。verify 不启动求解器，逐项比对版本、原始曲线、解析解、读数、结论和网页；退出 0 仅说明复算一致，异常为 2。查报告的 review 与 notes，按对应测点安排实测。换板、改网、改料或改变测试条件后重新核实。

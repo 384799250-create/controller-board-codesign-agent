@@ -142,6 +142,18 @@ def main(argv=None):
         command.add_argument("--output", type=Path, required=True)
         if action == "observe":
             command.add_argument("--observation", type=Path, required=True, help="宿主根据真实运行/用户原反馈整理的版本绑定记录")
+    local = commands.add_parser("circuit", help="从嘉立创目标板核对局部 RC 电路、求解与离线复核")
+    local_tasks = local.add_subparsers(dest="circuit_action", required=True)
+    for action in ("run", "verify"):
+        task = local_tasks.add_parser(action, help="ngspice 本地计算" if action=="run" else "离线重算波形指标")
+        task.add_argument("manifest", type=Path)
+        task.add_argument("--design", type=Path, required=True)
+        if action=="run":
+            task.add_argument("--ngspice", type=Path, required=True)
+            task.add_argument("--output", type=Path, required=True)
+        else:
+            task.add_argument("--study", type=Path, required=True)
+
     pcb_tester = commands.add_parser("pcb-test", help="从嘉立创原生PCB、焊盘回读与CAM实际检查目标板（受限适配器）")
     pcb_tester.add_argument("spec", type=Path)
     pcb_tester.add_argument("--output", type=Path, required=True)
@@ -188,6 +200,20 @@ def main(argv=None):
                         'note':'记录一致性不等于工程/用户/工厂/实板通过'}
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
+        if args.command == "circuit":
+            from . import circuit
+            replay = args.circuit_action == "verify"
+            try:
+                if replay:
+                    result = circuit.verify(args.manifest, args.design, args.study)
+                else:
+                    result = circuit.run(args.manifest, args.design, args.ngspice, args.output)
+            except (KeyError, TypeError, IndexError, StopIteration, ImportError, BadZipFile,
+                    ArithmeticError, EOFError) as error:
+                raise ValueError(f"电路输入、依赖或波形异常：{error}") from error
+            print(json.dumps(circuit.receipt(result,replay=replay),ensure_ascii=False,indent=2))
+            return 0 if replay or not result["review"] else 1
+
         data, digest = read_spec(args.spec)
         if args.command.startswith("expansion-"):
             from .eda_runner import EdaError

@@ -1,0 +1,15 @@
+JLCEDA local circuit: start-slow
+.options reltol=1e-7 abstol=1e-13 vntol=1e-9 method=trap
+.temp 25
+Vrail vdd33 0 PWL(0 0 0.05 3.3)
+R1 vdd33 en 9900
+C3 en 0 9e-07
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=13
+tran 1e-05 0.082 0 1e-05
+wrdata curve.dat v(vdd33) v(en)
+quit
+.endc
+.end

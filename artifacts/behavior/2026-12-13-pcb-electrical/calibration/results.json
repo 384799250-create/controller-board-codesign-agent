@@ -1,0 +1,19 @@
+{
+  "solver": "ngspice-47",
+  "command": "ngspice_con.exe -n -b case.cir",
+  "rc": {
+    "exit_code": 0,
+    "rows": 2013,
+    "max_abs_error_v": 9.985337001694461e-08
+  },
+  "bad": {
+    "exit_code": 0,
+    "waveform_created": false,
+    "log_error": "Error: no such vector missing"
+  },
+  "notes": [
+    "Calibration uses UIC, default temperature 27 C. PCB decks use initial operating point, 25 C.",
+    "Other setup: tar did not extract the LZMA archive; partial WinRAR extraction timed out; py7zr extraction succeeded.",
+    "Early circuit CLI dispatch went through the spec-only parser. Moved dispatch ahead of read_spec and reran both boards."
+  ]
+}
