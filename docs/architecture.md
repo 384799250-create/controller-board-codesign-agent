@@ -109,3 +109,9 @@ devkit_firmware.py 从实际两份网表读回接口，devkit_build.py 在独立
 ## 0.16 局部电路复核
 
 circuit_basis.py 先校验 v0.2 规格，复用受限硬件规划、verify_export 和 pcb_test.run，检查全部端点及制造铜连接。transients.py 从已核实的元件、容差和预算生成固定 SPICE 电路，独立按解析解校核原始波形。circuit.py 调用外部程序、读取日志和压缩采样序列，离线重算时不执行归档文本。circuit_report.py 把同一结果交给中文版表格和可选的本地波形页。输入或规则改变应生成新目录。参见[两块板的验证记录](verification/2026-12-13-pcb-electrical.md)。
+
+## 0.17 版本化电路证据
+
+workflow_circuit.py 从指定输入构造封闭的本地分析包。导入和完整复核从包内重算 PCB/CAM 与所有工况，依设计、原生 PCB、编辑器回读、网表、两份 CAM 的摘要及网络和板 UUID 对齐活跃设计。workflow_version 0.3 在原 11 阶段外按需加入 electrical，依赖 PCB，参与制造门禁。共享设计规格仍为 v0.2。
+
+workflow_study.py 只提供对应版本的数据和三种逐工况原始文件。工作流页与独立查看器复用本地静态资源；离线 0.16 报告仍可按原字节复算。浏览器回看时从原始波形重新计算读数，不直接执行归档的脚本和图形。旧版本、电路失效及直接采购分支见[工作流使用说明](workflow-web.md)。

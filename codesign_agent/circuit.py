@@ -188,11 +188,13 @@ def evidence(basis, folder, executable=None):
     return report
 
 
-def run(manifest, design, executable, output):
+def run(manifest, design, executable, output, *, before_solve=None):
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     try:
         basis = inputs(manifest, design, output / "pcb")
+        if before_solve:
+            before_solve(basis)
         return evidence(basis, output, executable)
     except (
         OSError,

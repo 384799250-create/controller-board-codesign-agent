@@ -1,0 +1,14 @@
+{
+  "files_sha256": {
+    "en.json": "0189923441fb9c318efaa5da45dbda45484e0f1afacd599e243bb955b375f9aa",
+    "kit.json": "3d386a69b06d88dec9bdb3eda65ade210cdf5ec53b6577f8c21191629decf9da",
+    "README.md": "db840319ede356e78c46b9a1e8a45c3436fa9e155e195743ec76f2da536676b7",
+    "web/board-detail.png": "f6e5d304dba7ffe60755ad52189cb66120b5dd8b9993e229f0ca64bec74c913d",
+    "web/board.png": "92b6e887bbdf7f314a86901f04d7bf148b15bf30726d09c12bfaddedea2d08ac",
+    "web/detail-mobile.png": "6d68c4c75e2635fa62b7c38363b58d5d79ac2eb49d61185f3cf138a581f2e3bc",
+    "web/kit-mobile.png": "353a98e991c45d26e0c09ccfe70f62363fe6f3630d9d0f1d0c89920afdc7d990",
+    "web/kit.png": "909ba70e898d423a74020860567ca27ab771bbcc1ea8f35d9b859929a8d4031d",
+    "web/overview.png": "7484d12c6e39e143648234ada2095f1acd64848e46cf8dc8392bf9db432166be",
+    "web/preview.png": "1beeebc373aac9aba93bd42127c20088070ef8a4f36223760f5a544d93a808d8"
+  }
+}

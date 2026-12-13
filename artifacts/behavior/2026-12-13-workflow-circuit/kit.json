@@ -1,0 +1,239 @@
+{
+  "board": "db4572c840d5a419",
+  "recorded_execution": "workflow run-circuit",
+  "return_code": 1,
+  "stored": {
+    "kind": "circuit_run",
+    "started_at": "2026-12-13T07:56:59.704514+00:00",
+    "base_revision": 13,
+    "same_study_as_previous": true,
+    "solver_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+    "stage": "electrical",
+    "note": "重新求解（结果相同）。ngspice 47 · 10 个工况，4 个需复核。只分析本版局部电路，未执行实板测量。",
+    "affected": [],
+    "study_sha256": "5f5787c839483f4f0ab7df8b506c2c37ce7e31cb89aa638eaec8c980f1000f60"
+  },
+  "recomputed_files": {
+    "bus-heavy/case.cir": "54f3daf28a4c6c3c786c69cd6514ac2e806bda31d0ebd7f1bce88900db5b29dc",
+    "bus-heavy/curve.dat.gz": "08287af1b3cb1267e29edf9c86ca406a8fdd907294fdb2815c9aad6bafebf5da",
+    "bus-heavy/run.log": "1acdf4af82a0a65846040a0c5100c392f746df3906ea1ec8dc7de581d73c7748",
+    "bus-high-r/case.cir": "8b2d23ec95d2bd8f3437c2259812a42f5bb58c60e1965dd4eb16d441a3545791",
+    "bus-high-r/curve.dat.gz": "a1581c8d98554499560c56fac585453a53b1c86bcefc4772e507c743fcc190b2",
+    "bus-high-r/run.log": "68029a6b5a3b94a5a187b27db53b9ba92bd2b6a45cc7d5dac777548cfabf0732",
+    "bus-leak/case.cir": "d2014fb7b0856dbd171c72f6fd95f95c9d6973a61a85f8fbce191f2ccd22c7a2",
+    "bus-leak/curve.dat.gz": "f11d77406b1f96d26a38826bccfba9c6974d055bf972658209649e5e214200ab",
+    "bus-leak/run.log": "286ff07f956ee65fcf84159c489b9ca4e462c080ff8f11874284476c243b9ef5",
+    "bus-nom/case.cir": "0634b9052c60534b5c09e29ef12df00ce104fbc1e45311b202c02c9d206fc4ea",
+    "bus-nom/curve.dat.gz": "d215930263037d8093c02e05d88c9c013790df6de729a035e7d0d7d52bc47341",
+    "bus-nom/run.log": "6541908e1c8b97bd6dca892be8c05d919272de2b2589d39193787b66fe3f96ac",
+    "bus-sink/case.cir": "b573f0e02af89253904654de4429cad7d75d0f89aaa32dc190314da19015d3e4",
+    "bus-sink/curve.dat.gz": "be00c479d25bdb61a5f9509ec0884dbf110a7fb89e6b375f7256559f250dd120",
+    "bus-sink/run.log": "897cbf5c466e79c856141c38e8465cf03f932832a91c589efb4195e6aa337339",
+    "bus-weak/case.cir": "0f9650ecad575345bf6de3ee203a2d655e2e2fbb2e061c82f29bf03c37958568",
+    "bus-weak/curve.dat.gz": "7fed74d052e304623746c9daeb2a37ca66178968905a325c1fcbc9150e26b313",
+    "bus-weak/run.log": "dcd285e3872d9e0c72c31040572c29899f76bd5772faafd15aff440625eb743b",
+    "bus-width/case.cir": "d61f467a53fa57044c2f186b683e3acda69fce2848640d14a760718f5dcb4efe",
+    "bus-width/curve.dat.gz": "74126167e2cbf48993ae1fb5085f0a3a7f40ac2965fc546001fe2d7ddb9e9f42",
+    "bus-width/run.log": "07980d20de48615983ce31126a7e83a243d71ca8a74c838d22ee85cb96afd56a",
+    "circuit-report.json": "782054df14fe207dc2df17be0203ee5cd977102206ec6046e2da818038ab326b",
+    "circuit-report.md": "9a93485f00b161fd5ed6ad0991cbd653c1e4127295737b71a1bf9ef47eec43ba",
+    "index.html": "77eb680afadb2fe23fcbed25f966c8414a9fca3baa45af9154ca9010c007ed6a",
+    "pcb/pcb-test-report.json": "4cad24d7d38bddcc83ec636711176f6a61e735bcb4e9ddbafced120b37263faf",
+    "pcb/pcb-test-report.md": "b7f906df264c592882550cab3c5f1ead8d31a4b2843d4380ef8f16d72e11f1df",
+    "pcb/target-pcb.png": "d4529a7b664bc046ce2517065f324be6cbef28d94b2f4458b41f6323b9f6b22d",
+    "pcb/target-pcb.svg": "581cb18f37c6caed749c13d03c6fb25f0cad65ab6c30d8932000df3de6e4e66a",
+    "rail-derated/case.cir": "67b7bae3c13da2bdd4a0f812fb5c8a58f758c091074392c365374e85ba4f36ae",
+    "rail-derated/curve.dat.gz": "db48f9874b7000c14b0fc1ccdc797a6c177638b5821501ac363f8499d9885722",
+    "rail-derated/run.log": "bf70a95b0dc9c14aa7e1d440fac550463f798179b73d6901b95e9b21546e168a",
+    "rail-nom/case.cir": "da066041d0568d021860a324a7315bcfd629e9e9eb89f46f8ce7ef16689c2b27",
+    "rail-nom/curve.dat.gz": "a22b006c04a7ea062260f031d1d651af03a7ba037428fb712049cf65171f8d3a",
+    "rail-nom/run.log": "5355e9add1c9fd6914660522fc97997b3ad5fcc85234f7e70cdd39c1841090ee",
+    "rail-weak/case.cir": "14e849bbe66207dcb72522889482d4be0097c4f2470b8dce41d463ed5193fab3",
+    "rail-weak/curve.dat.gz": "85de5eae804f101d8c3a45fa5656c0336132e5784084b61974e23b75bdeeee4d",
+    "rail-weak/run.log": "2cd2a15c6949f9166717357dbdc1783614b2708e8a04467670ca164587c09d92",
+    "version.log": "32eb6e6fdf14952b7d172e036a175a299e0a68096c26a98bc4881fdc7ab10ed3"
+  },
+  "byte_identical_with_0_16": true,
+  "states": {
+    "inventory": "completed",
+    "requirements": "completed",
+    "solution": "completed",
+    "circuit": "completed",
+    "firmware": "completed",
+    "agent_test": "blocked",
+    "user_test": "pending",
+    "pcb": "completed",
+    "manufacturing": "blocked",
+    "physical": "pending",
+    "delivery": "blocked",
+    "electrical": "blocked"
+  },
+  "snapshots": {
+    "12": {
+      "sha256": "053b49a2913252dadac6d407fdac36f179bfc1039dfa997eb81c715f8ac271fa",
+      "event": {
+        "kind": "host_record",
+        "stage": "delivery",
+        "note": "原生工程、固件和数字测试资料可复核。",
+        "affected": []
+      },
+      "created_at": "2026-12-13T05:53:47.757955+00:00"
+    },
+    "13": {
+      "sha256": "e61433e19e82540168f52a81ab7ebeeeb57f4d3f68fae00d38d69e66bd0f0957",
+      "event": {
+        "kind": "circuit_import",
+        "stage": "electrical",
+        "note": "ngspice 47 · 10 个工况，4 个需复核。只分析本版局部电路，未执行实板测量。",
+        "affected": [],
+        "study_sha256": "5f5787c839483f4f0ab7df8b506c2c37ce7e31cb89aa638eaec8c980f1000f60"
+      },
+      "created_at": "2026-12-13T07:36:05.592098+00:00"
+    },
+    "14": {
+      "sha256": "4022cec81362428f198634869da4258452f7d5ca5648985194cdd54bcc5fd675",
+      "event": {
+        "kind": "circuit_run",
+        "started_at": "2026-12-13T07:56:59.704514+00:00",
+        "base_revision": 13,
+        "same_study_as_previous": true,
+        "solver_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+        "stage": "electrical",
+        "note": "重新求解（结果相同）。ngspice 47 · 10 个工况，4 个需复核。只分析本版局部电路，未执行实板测量。",
+        "affected": [],
+        "study_sha256": "5f5787c839483f4f0ab7df8b506c2c37ce7e31cb89aa638eaec8c980f1000f60"
+      },
+      "created_at": "2026-12-13T07:57:03.102202+00:00"
+    }
+  },
+  "cases": {
+    "bus-nom": {
+      "samples": 4385,
+      "flags": []
+    },
+    "bus-high-r": {
+      "samples": 4385,
+      "flags": []
+    },
+    "bus-leak": {
+      "samples": 4385,
+      "flags": []
+    },
+    "bus-sink": {
+      "samples": 4385,
+      "flags": []
+    },
+    "bus-width": {
+      "samples": 4373,
+      "flags": [
+        "SCL_WIDTH"
+      ]
+    },
+    "bus-heavy": {
+      "samples": 4330,
+      "flags": [
+        "SDA_RISE",
+        "SCL_RISE",
+        "SCL_WIDTH"
+      ]
+    },
+    "bus-weak": {
+      "samples": 4115,
+      "flags": [
+        "SDA_LEVEL",
+        "SDA_FALL",
+        "SCL_LEVEL",
+        "SCL_FALL",
+        "SCL_WIDTH"
+      ]
+    },
+    "rail-nom": {
+      "samples": 3020,
+      "flags": []
+    },
+    "rail-derated": {
+      "samples": 3020,
+      "flags": []
+    },
+    "rail-weak": {
+      "samples": 3020,
+      "flags": [
+        "RAIL_BUDGET"
+      ]
+    }
+  },
+  "evidence": {
+    ".json": "782054df14fe207dc2df17be0203ee5cd977102206ec6046e2da818038ab326b",
+    ".md": "9a93485f00b161fd5ed6ad0991cbd653c1e4127295737b71a1bf9ef47eec43ba",
+    ".zip": "ffc2a98b7f65b71fc32601bbe8823d9e081c63f891f991bf0c31f32b53b15ec4"
+  },
+  "preview": {
+    "requirements": [
+      "requirements",
+      "solution",
+      "circuit",
+      "firmware",
+      "agent_test",
+      "user_test",
+      "pcb",
+      "electrical",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "pins": [
+      "circuit",
+      "firmware",
+      "agent_test",
+      "user_test",
+      "pcb",
+      "electrical",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "power": [
+      "solution",
+      "circuit",
+      "firmware",
+      "agent_test",
+      "user_test",
+      "pcb",
+      "electrical",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "mechanical": [
+      "agent_test",
+      "user_test",
+      "pcb",
+      "electrical",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "firmware": [
+      "firmware",
+      "agent_test",
+      "user_test",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "models": [
+      "agent_test",
+      "user_test",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "electrical": [
+      "electrical",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "documentation": []
+  }
+}

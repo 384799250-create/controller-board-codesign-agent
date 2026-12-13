@@ -203,7 +203,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.16')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.17')
 
     def test_transient_replay_includes_both_boards_without_a_solver(self):
         arc=self.bundle/"runtime/artifacts/behavior/2026-12-13-pcb-electrical"
@@ -214,6 +214,22 @@ class SkillPackageTests(unittest.TestCase):
             self.assertTrue((arc / board / "index.html").is_file())
             self.assertTrue((arc / board / "rail-weak/curve.dat.gz").is_file())
         self.assertTrue((self.bundle/"runtime/codesign_agent/web/circuit.html").is_file())
+
+    def test_both_workflow_histories_and_electrical_artifacts_are_portable(self):
+        runtime = self.bundle / "runtime"
+        script = runtime / "examples/behavior/pcb-electrical/workflow.py"
+        for name in ("workflow-study.js", "workflow-study.css", "circuit.html", "circuit.css", "circuit.js"):
+            self.assertTrue((runtime / "codesign_agent/web" / name).is_file())
+        for tag, risks in (("en",5),("kit",4)):
+            output = self.caller / ("portable flow " + tag)
+            result = subprocess.run([sys.executable, str(script), tag, "--output", str(output)],
+                                    cwd=self.caller, env=self.env, capture_output=True, encoding="utf-8")
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual((report["revision"], report["review"], report["electrical"]), (13,risks,"blocked"))
+            checked = self.run_tool("workflow","check",output)
+            self.assertEqual(checked.returncode,0,checked.stderr)
+            self.assertEqual(json.loads(checked.stdout)["stages"]["manufacturing"],"blocked")
 
     def test_native_revision_replays_from_portable_files(self):
         case = self.bundle / 'runtime/examples/behavior/native-revision'

@@ -94,3 +94,9 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 ## 0.16 嘉立创目标板局部电路
 
 先读 runtime/docs/pcb-testing.md 和 runtime/examples/behavior/pcb-electrical/README.md。用 `circuit run MANIFEST --design SPEC --ngspice EXE --output NEW` 执行。提供外部 ngspice 控制台（已试 47），不向工程目录或系统安装程序。1 表示求解完成但需复核，2 表示输入或求解异常。用 `circuit verify MANIFEST --design SPEC --study DIR` 核对同版；退出 0 仅说明数值复算一致。两者需要 Shapely。无求解器时可复查相同工程的存档，或明确标记未运行，不能将旧数据归给新板。
+
+## 0.17 版本与局部电路
+
+先读取 runtime/docs/workflow-web.md。用 `workflow check PROJECT` 确认当前版本。由宿主执行 `workflow import-circuit PROJECT --manifest MANIFEST --design SPEC --study DIR --base-revision N` 核对和导入；实际新求解用 `workflow run-circuit PROJECT --manifest MANIFEST --design SPEC --ngspice EXE --output NEW --base-revision N`，退出 1 说明已存档仍有工程待办。用 `workflow check-circuit PROJECT [--revision N]` 从存档重算，不能把退出 0 当用户验收或整板通过。
+
+在独立新目录以 `python -X utf8 runtime/examples/behavior/pcb-electrical/workflow.py kit --output NEW` 重建 13 版温度案例，en 为四路底板，配合 `workflow serve NEW` 查看。主交付请保留完整嘉立创 EDA 原生可编辑工程、原生 BOM、立创准确 C 编号、坐标、制造文件和审核状态。

@@ -38,6 +38,7 @@ AREAS = {
     'mechanical': ('尺寸/外壳/安装', {'pcb', 'physical'}),
     'firmware': ('程序行为', {'firmware', 'agent_test'}),
     'models': ('仿真模型/验收场景', {'agent_test'}),
+    'electrical': ('电路工况/边界条件', {'electrical'}),
     'documentation': ('仅说明文字', set()),
 }
 STATUSES = {'pending', 'in_progress', 'awaiting_user', 'blocked', 'completed', 'not_applicable', 'stale'}
@@ -76,7 +77,16 @@ def configuration(delivery, firmware):
         need(delivery['purchased'], 'Purchased board identity required')
 
 
+def stages_for(state):
+    if state.get("workflow_version") != "0.3":
+        return STAGES
+    from .workflow_circuit import STAGE
+    return [*STAGES[:8], STAGE, *STAGES[8:]]
+
+
 def applicable(stage, state):
+    if stage == "electrical":
+        return state["delivery"]["custom_pcb"] and test_scope(state)=="target_pcb"
     if stage in ('pcb', 'manufacturing') and not state['delivery']['custom_pcb']: return False
     if stage == 'firmware' and not state['firmware']['generate']: return False
     if stage == 'user_test' and not state['firmware']['runnable']: return False
@@ -91,15 +101,23 @@ def test_scope(state):
 def dependency_graph(state):
     """Single source for validation, visual edges, preview and record replacement."""
     graph = {key: [k for k in deps if applicable(k, state)]
-             for key, _, deps in STAGES if applicable(key, state)}
+             for key, _, deps in stages_for(state) if applicable(key, state)}
     if test_scope(state) == "target_pcb":
         graph["agent_test"].append("pcb")
     prerequisite = "user_test" if "user_test" in graph else "agent_test"
     if "manufacturing" in graph:
         graph["manufacturing"] = ["pcb", prerequisite]
+        if "electrical" in graph:
+            graph["manufacturing"].append("electrical")
     else:
         graph["physical"] = [prerequisite]
     return graph
+
+
+def areas_for(state):
+    if 'electrical' in dependency_graph(state):
+        return AREAS
+    return {key: value for key, value in AREAS.items() if key != "electrical"}
 
 
 def affected_stages(state, roots):
@@ -288,7 +306,7 @@ def _check_target(state, by_id, base):
                if d.get("pcb_test_version") == "0.1" and d.get("status") == "pcb_connectivity_checks_passed"]
     reports = [d for d in _stage_documents(agent, base) if "acceptance_target" in d]
     needs_report = state["firmware"]["runnable"] and (
-        state["workflow_version"] == "0.2" or user["status"] == "completed")
+        state["workflow_version"] in ("0.2", "0.3") or user["status"] == "completed")
     if needs_report or reports:
         need(len(reports) == 1, "Target feedback needs a bound agent simulation report")
         need(len(sources) == 1 and isinstance(sources[0], dict) and
@@ -337,11 +355,12 @@ def _check_target(state, by_id, base):
 
 def validate(state, base, *, _checked=None):
     checked = {} if _checked is None else _checked
-    need(state['workflow_version'] in ('0.1', '0.2'), 'Unsupported workflow version')
+    need(state['workflow_version'] in ('0.1', '0.2', '0.3'), 'Unsupported workflow version')
     fields(state['project'], ['id', 'title'], 'project')
     identifier(state['project']['id'], 'project ID'); string(state['project']['title'], 'project title')
     configuration(state['delivery'], state['firmware'])
-    need({r['id'] for r in state['stages']} == STAGE_IDS and len(state['stages']) == len(STAGES), 'Incomplete/duplicate workflow stages')
+    expected = {key for key, _, _ in stages_for(state)}
+    need({r['id'] for r in state['stages']} == expected and len(state['stages']) == len(expected), 'Incomplete/duplicate workflow stages')
     graph = dependency_graph(state)
     by_id = {s['id']: s for s in state['stages']}
     for row in state['stages']:
@@ -370,6 +389,9 @@ def validate(state, base, *, _checked=None):
                  'Completed stage has unresolved upstream dependencies')
     _check_design(state, by_id, base, checked)
     _check_target(state, by_id, base)
+    if 'electrical' in by_id:
+        from .workflow_circuit import validate_stage
+        validate_stage(state, base, by_id['electrical'], checked)
     if state['delivery']['form'] == 'development_board' and by_id['solution']['status'] == 'completed':
         need(any(p.get('revision') and p['id'] == 'controller' for p in state['delivery']['purchased']),
              'Completed development board solution requires controller model and hardware revision')
@@ -391,10 +413,10 @@ def normalize(state):
 def preview(state, change):
     fields(change, ['base_revision', 'stage', 'areas', 'note', 'configuration'], 'change request')
     need(change['base_revision']==state['revision'], 'Revision conflict: reload before saving')
-    need(change['stage'] in STAGE_IDS, 'Unknown stage')
+    need(change['stage'] in {key for key, _, _ in stages_for(state)}, 'Unknown stage')
     string(change['note'], 'change note')
     need(len(change['note'])<=12000, 'Change note too long')
-    need(isinstance(change['areas'],list) and change['areas'] and all(a in AREAS for a in change['areas']), 'Choose a valid change area')
+    need(isinstance(change['areas'],list) and change['areas'] and all(a in areas_for(state) for a in change['areas']), 'Choose a valid change area')
     result=deepcopy(state)
     affected=set().union(*(AREAS[a][1] for a in change['areas']))
     if change['configuration'] is not None:
@@ -412,7 +434,7 @@ def preview(state, change):
         result.update(delivery=deepcopy(d), firmware=deepcopy(f))
     normalize(result)
     affected=affected_stages(result, affected)
-    return result, [key for key,_,_ in STAGES if key in affected]
+    return result, [key for key,_,_ in stages_for(result) if key in affected]
 
 
 class Store:
@@ -455,12 +477,17 @@ class Store:
             history.append({k: item[k] for k in ("revision", "created_at", "event")})
         stages=[]
         graph = dependency_graph(state)
-        for key,title,deps in STAGES:
+        for key,title,deps in stages_for(state):
             row=deepcopy(next(s for s in state['stages'] if s['id']==key))
             row.update(title=title, dependencies=graph.get(key, []))
+            if key == 'electrical' and row['status'] in ('completed', 'blocked'):
+                from .workflow_circuit import identify
+                result = read_json(identify(row,self.root)[".json"])
+                row['study'] = dict(review=result["review"], cases=len(result["cases"]),
+                                    pcb=result["basis"]["pcb_uuid"])
             stages.append(row)
         return dict(state=state, stages=stages, forms=FORMS,
-            areas={k:v[0] for k,v in AREAS.items()},
+            areas={k:v[0] for k,v in areas_for(state).items()},
             history=history, current_revision=head["revision"])
 
     def change(self, change):
@@ -479,11 +506,12 @@ class Store:
         with self.lock:
             fields(observation,['base_revision','stage','status','note','blockers','evidence'],'host stage record')
             old=self.load(); need(observation['base_revision']==old['revision'],'Revision conflict: reload before recording')
+            need(observation['stage']!="electrical", "Use workflow import-circuit with the actual traces")
             need(observation['stage'] in STAGE_IDS and observation['status'] in STATUSES-{'stale','not_applicable'}, 'Invalid host result')
             state=deepcopy(old); row=next(s for s in state['stages'] if s['id']==observation['stage'])
             need(applicable(row['id'], state), 'Cannot record a non-applicable stage')
             old_agent = deepcopy(row) if row['id'] == 'agent_test' and row['status'] == 'stale' else None
-            if row['id'] in ('agent_test', 'user_test'):
+            if row['id'] in ('agent_test', 'user_test') and state["workflow_version"]=="0.1":
                 state['workflow_version'] = '0.2'
             row.update(status=observation['status'], note=observation['note'], blockers=observation['blockers'],
                        evidence=self._copy_evidence(observation['evidence'],base), stale_reason='')

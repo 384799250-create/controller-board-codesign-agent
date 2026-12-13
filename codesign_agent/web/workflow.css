@@ -35,3 +35,11 @@
 .zoom-25{width:560px;height:120px}.zoom-25 .graph{transform:scale(0.25)}
 .zoom-40{width:896px;height:192px}.zoom-40 .graph{transform:scale(0.4)}
 .zoom-60{width:1344px;height:288px}.zoom-60 .graph{transform:scale(0.6)}
+
+.study-link{margin:18px 0 24px}
+.study-link a{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:6px;color:#fff;background:var(--green);font-weight:600;text-decoration:none}
+.study-link a:hover{background:#194533}
+.study-link small{display:block;color:var(--muted);font:12px/1.6 Consolas,monospace;margin-top:8px}
+.study-items{padding-left:22px;font-size:13px;color:var(--amber);margin:8px 0 24px}
+.study-items li{margin-bottom:12px}
+.study-items a{display:inline-block;font-size:14px;font-weight:600;margin-bottom:3px}

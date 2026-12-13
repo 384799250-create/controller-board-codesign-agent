@@ -196,7 +196,7 @@ def markdown(report):
     return "\n".join(lines) + "\n"
 
 
-def html(report, curves):
+def payload(report, curves):
     b = report["basis"]
     title, detail = names(report)
     cases = []
@@ -212,7 +212,7 @@ def html(report, curves):
             points=[[round(row[0] * units, 9), *[round(y, 7) for y in row[1:]]] for row in curves[c["id"]]],
         )
         cases.append(view)
-    payload = {
+    return {
         "title": title,
         "detail": detail,
         "pcb": b["pcb_uuid"],
@@ -224,11 +224,41 @@ def html(report, curves):
         "nets": b["nets"],
         "parts": b["parts"],
     }
+
+
+def html(report, curves):
+    title, _ = names(report)
+    # Keep the byte format of archived pcb-circuit-v1 standalone reports.
+    web = Path(__file__).parent / "web"
+    style = (web / "circuit.css").read_text(encoding="utf-8")
+    script = (web / "circuit.js").read_text(encoding="utf-8")
+    data = json.dumps(
+        payload(report, curves), ensure_ascii=False, separators=(",", ":"), allow_nan=False
+    ).replace("<", "\\u003c")
+    return page(
+        title,
+        "仅局部模型 · 用户未验收 · 实板待测",
+        style=f"<style>\n{style}</style>",
+        script=f'<script>\n"use strict";\nconst study={data};\n{script}</script>',
+        navigation="",
+        links='<a href="pcb/target-pcb.svg">查看 PCB 铜层</a><a href="circuit-report.json">完整记录</a>',
+    )
+
+
+def page(title, scope, *, style, script, navigation, links, attributes=""):
+    """Render the local template. Only the standalone export embeds code/data inline."""
     template = (Path(__file__).parent / "web/circuit.html").read_text(encoding="utf-8")
-    need(template.count("/*STUDY*/") == 1, "Missing circuit report template")
-    return template.replace(
-        "/*STUDY*/",
-        json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace(
-            "<", "\\u003c"
-        ),
-    ).replace("{{title}}", escape(title))
+    substitutions = {
+        "title": escape(title),
+        "scope": escape(scope),
+        "attributes": attributes,
+        "style": style,
+        "navigation": navigation,
+        "links": links,
+        "script": script,
+    }
+    for name, value in substitutions.items():
+        marker = "{{" + name + "}}"
+        need(marker in template, "Missing circuit report template field: " + name)
+        template = template.replace(marker, value)
+    return template

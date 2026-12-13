@@ -37,12 +37,26 @@ def server(project,port=8765):
                     return self.respond(store.view(int(revision) if revision else None))
                 if route.path=='/':
                     return self.respond((assets/'workflow.html').read_text(encoding='utf-8').replace('__CSRF__',token),'text/html; charset=utf-8')
-                if route.path in ('/workflow.css','/workflow.js'):
+                if route.path.startswith('/api/circuit/'):
+                    from .workflow_study import data
+                    _,_,_,revision=route.path.split('/')
+                    return self.respond(data(store,int(revision)))
+                if route.path.startswith('/circuit/'):
+                    from .workflow_study import view,sample
+                    _,_,revision,*parts=route.path.split('/')
+                    if parts==['']:
+                        return self.respond(view(store,int(revision)),'text/html; charset=utf-8')
+                    if len(parts)==2:
+                        return self.respond(*sample(store,int(revision),*parts))
+                    return self.respond({'error':'Unknown circuit path'},status=404)
+                if route.path in ('/workflow.css','/workflow.js','/circuit.js','/circuit.css',
+                                  '/workflow-study.js','/workflow-study.css'):
                     path=assets/route.path[1:]
                     return self.respond(path.read_bytes(),'text/css; charset=utf-8' if path.suffix=='.css' else 'text/javascript; charset=utf-8')
                 if route.path.startswith('/artifact/'):
                     _,_,revision,stage,index=route.path.split('/')
                     state=store.load(int(revision)); row=next(r for r in state['stages'] if r['id']==stage)
+                    if not index.isdecimal(): return self.respond({'error':'Invalid artifact index'},status=400)
                     proof=row['evidence'][int(index)];path=store.root/proof['path']
                     # Never execute imported HTML/SVG/JS under this app's origin.
                     kind='image/png' if path.suffix=='.png' else 'text/plain; charset=utf-8' if path.suffix in ('.json','.md','.txt','.enet') else 'application/octet-stream'

@@ -1,0 +1,9 @@
+nav{padding:18px 0 0;display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap}
+nav a{font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav span{color:#58685f;font-size:13px;font-variant-numeric:tabular-nums}
+.loading>:not(nav):not(#load-status){display:none}
+.intro{margin-top:14px}
+#load-status{margin:28px 0}
+#subtitle{overflow-wrap:anywhere}
+@media(max-width:590px){nav{padding-top:12px}.intro h1{font-size:22px}}

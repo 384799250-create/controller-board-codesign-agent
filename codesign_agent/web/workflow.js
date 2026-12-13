@@ -58,10 +58,16 @@ function renderGraph(){
     return col;
   }
   active.forEach(level);
+  // Align the firmware lane with digital tests when the PCB feeds two branches.
+  if(active.some(s=>s.id==='electrical')){
+    const design=columns[levels.get('circuit')];
+    if(design.length===2&&design[1].id==='firmware')design.reverse();
+  }
   const ordered=[...columns.flat(),...inactive];
   $('stage-jump').innerHTML=ordered.map(s=>`<option value="${s.id}">${esc(s.title)} · ${labels[s.status]}</option>`).join('');
   $('stage-jump').value=selected;
-  const button=s=>`<button type="button" class="node ${s.status}${s.id===selected?' selected':''}" data-stage="${s.id}" aria-pressed="${s.id===selected}"><span>${esc(s.title)}</span><span class="state">${labels[s.status]}</span></button>`;
+  const badge=s=>s.study?`${s.study.cases} 个工况 · ${s.study.review.length} 个待复核`:labels[s.status];
+  const button=s=>`<button type="button" class="node ${s.status}${s.id===selected?' selected':''}" data-stage="${s.id}" aria-pressed="${s.id===selected}"><span>${esc(s.title)}</span><span class="state">${badge(s)}</span></button>`;
   $('nodes').innerHTML=columns.map(col=>`<div class="flow-column">${col.map(button).join('')}</div>`).join('');
   $('inactive').hidden=!inactive.length;
   $('inactive').innerHTML=inactive.length?'<strong>本方案不适用</strong>'+inactive.map(button).join(''):'';
@@ -75,10 +81,16 @@ function renderGraph(){
     const parents=stage.dependencies.filter(dep=>!stage.dependencies.some(other=>ancestors.get(other).has(dep)));
     for(const dep of parents){
       const a=node(dep),b=node(stage.id);
-      const ax=a.offsetLeft+a.offsetWidth,ay=a.offsetTop+a.offsetHeight/2,bx=b.offsetLeft-8,by=b.offsetTop+b.offsetHeight/2;
-      const columnGap=levels.get(stage.id)-levels.get(dep);
-      const long=columnGap>1;
-      const path=long?`M${ax} ${ay} h14 V${ay>=240?409:71} H${bx-14} V${by} H${bx}`:
+      const ax=a.offsetLeft+a.offsetWidth,ay=a.offsetTop+a.offsetHeight/2,bx=b.offsetLeft-8;
+      const long=levels.get(stage.id)-levels.get(dep)>1;
+      const port=parents.length===1?0:(parents.indexOf(dep)===0?-14:14);
+      const by=b.offsetTop+b.offsetHeight/2+port;
+      const lane=ay>=240?409:71;
+      const clear=long&&columns.slice(levels.get(dep)+1,levels.get(stage.id)).flat().every(r=>{
+        const obstacle=node(r.id);
+        return ay<obstacle.offsetTop-12||ay>obstacle.offsetTop+obstacle.offsetHeight+12;
+      });
+      const path=long?`M${ax} ${ay} h12 V${clear?ay:lane} H${bx-10} V${by} H${bx}`:
           `M${ax} ${ay} H${(ax+bx)/2} V${by} H${bx}`;
       edges+=`<path data-from="${dep}" data-to="${stage.id}" d="${path}" marker-end="url(#arrow)"/>`;
     }
@@ -89,12 +101,22 @@ function selectStage(id){
   if(edited){$('stage-jump').value=selected;notice('当前修改尚未保存，请先保存，或使用“刷新记录”放弃草稿。');return;}
   selected=id;renderGraph();renderDetail();showDetail();locateStage();
 }
+function syncLocation(){
+  const url=new URL(location.href);
+  if(data.state.revision===data.current_revision)url.searchParams.delete('revision');
+  else url.searchParams.set('revision',String(data.state.revision));
+  if(selected==='electrical'&&!$('detail').hidden)url.searchParams.set('stage',selected);
+  else url.searchParams.delete('stage');
+  if(url.href!==location.href)history.replaceState(null,'',url);
+}
 function showDetail(){
   $('detail').hidden=false;$('open-detail').setAttribute('aria-expanded','true');
   $('detail').focus({preventScroll:true});
+  if(data)syncLocation();
 }
 function closeDetail(){
   $('detail').hidden=true;$('open-detail').setAttribute('aria-expanded','false');
+  syncLocation();
   document.querySelector(`[data-stage="${selected}"]`)?.focus({preventScroll:true});
 }
 function setZoom(value){
@@ -120,7 +142,16 @@ function renderDetail(){
   const s=data.stages.find(r=>r.id===selected);const state=data.state;
   let html=`<span class="status-tag ${s.status}">${labels[s.status]}</span><h2>${esc(s.title)}</h2><p class="note">${esc(s.note)}</p>`;
   if(s.stale_reason)html+=`<p class="error">${esc(s.stale_reason)}</p>`;
-  if(s.blockers.length)html+=`<h3>待解决事项</h3><ul class="blockers">${s.blockers.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;
+  if(s.study){
+    const href='/circuit/'+state.revision+'/';
+    const where=state.revision===data.current_revision?'查看交互波形':'查看历史波形';
+    html+=`<div class="study-link"><a href="${href}">${where}与实板测点 <span aria-hidden="true">→</span></a>
+      <small>v${state.revision} · PCB ${esc(s.study.pcb)}</small></div>`;
+    if(s.blockers.length)html+='<h3>待复核工况</h3><ol class="study-items">'+s.blockers.map((b,i)=>{
+      const cut=b.indexOf('：');
+      return `<li><a href="${href}#${encodeURIComponent(s.study.review[i])}">${esc(b.slice(0,cut))}</a><br>${esc(b.slice(cut+1))}</li>`;
+    }).join('')+'</ol>';
+  }else if(s.blockers.length)html+=`<h3>${['stale','not_applicable'].includes(s.status)?'历史记录中的待办':'待解决事项'}</h3><ul class="blockers">${s.blockers.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;
   if(selected==='solution'){
     const items=data.forms[state.delivery.form].deliverables;
     html+=`<h3>交付范围</h3><ul class="purchased">${(state.delivery.custom_pcb?items:items.slice(0,2)).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -152,20 +183,23 @@ function renderDetail(){
 function render(){
   const state=data.state;$('project-title').textContent=state.project.title;
   $('connection').textContent='本地工程 · 已连接';
-  $('flow-note').textContent=data.stages.find(s=>s.id==='agent_test').dependencies.includes('pcb')?
+  $('flow-note').textContent=data.stages.some(s=>s.id==='electrical'&&s.status!=='not_applicable')?
+    '测试对象：嘉立创 EDA 目标 PCB。局部电路分析与数字自测并行；制造审核需同时核对电路问题和适用的验收记录。':
+    data.stages.find(s=>s.id==='agent_test').dependencies.includes('pcb')?
     '测试对象：嘉立创 EDA 目标 PCB。先检查候选板，再进行自测与适用的用户验收；制造和实板另行审核。':
     (state.delivery.custom_pcb?'测试对象：仅接口行为。定制板定稿前还需核对目标 PCB。':'直接集成采购板：核对版本、连接与供电，完成适用的接口和实板验证。');
   $('revision').innerHTML=[...data.history].reverse().map(h=>`<option value="${h.revision}">版本 ${h.revision}${h.revision===data.current_revision?' · 当前':''}</option>`).join('');$('revision').value=state.revision;
   $('hardware-summary').textContent=state.delivery.custom_pcb?data.forms[state.delivery.form].title:'直接集成成品开发板';
   $('firmware-summary').textContent=`${state.firmware.generate?'生成固件':'不生成固件'} / ${state.firmware.reference?'参考源码':'无参考源码'} / ${{unspecified:'未约定（只读）',forbidden:'只读',allowed:'允许修改',not_applicable:'不适用'}[state.firmware.modification]}`;
   const next=data.stages.find(s=>['awaiting_user','blocked','stale'].includes(s.status))||data.stages.find(s=>s.status==='pending');
-  if(!selected)selected=next?.id||'delivery';
+  if(selected==='electrical'&&!data.stages.some(s=>s.id===selected))selected='pcb';
+  if(!data.stages.some(s=>s.id===selected))selected=next?.id||'delivery';
   $('next-action').textContent=next?next.title+' · '+labels[next.status]:'当前记录已完成';
   $('next-action').disabled=!next;
   $('next-action').onclick=next?()=>selectStage(next.id):null;
   $('history-list').innerHTML=[...data.history].reverse().map(h=>`<div class="history-row"><button data-revision="${h.revision}" type="button">v${h.revision}</button><p>${esc(h.event.note)}${h.event.affected?.length?'<br><span class="muted">待复核：'+h.event.affected.map(title).map(esc).join('、')+'</span>':''}</p><small>${esc(new Date(h.created_at).toLocaleString('zh-CN',{hour12:false}))}</small></div>`).join('');
   for(const button of document.querySelectorAll('[data-revision]'))button.addEventListener('click',()=>load(Number(button.dataset.revision)));
-  renderGraph();renderDetail();
+  renderGraph();renderDetail();syncLocation();
 }
 async function load(revision){
   if(edited){$('revision').value=data.state.revision;notice('请先保存当前草稿，或使用“刷新记录”放弃草稿。');return;}
@@ -174,7 +208,9 @@ async function load(revision){
     const snapshot=await request('/api/state'+(revision?'?revision='+revision:''));
     if(ticket!==loading)return;
     if(edited){$('revision').value=data.state.revision;return;}
+    const returning=!data&&selected==='electrical';
     data=snapshot;render();
+    if(returning){showDetail();locateStage();}
     notice(revision&&revision!==data.current_revision?'正在查看历史版本，修改请切换到当前版本。':'');
   }catch(error){if(ticket===loading){$('connection').textContent='连接中断';notice(error.message,true);}}
 }
@@ -236,4 +272,11 @@ setInterval(async()=>{
   try{const latest=await request('/api/state');if(edited||busy||ticket!==loading||data.state.revision!==data.current_revision)return;if(latest.current_revision!==data.current_revision){data=latest;render();notice('工程记录已更新。');}$('connection').textContent='本地工程 · 已连接';}
   catch{$('connection').textContent='连接中断 · 请启动本地服务';}
 },5000);
-load();
+$('stage-content').addEventListener('click',event=>{
+  if(edited&&event.target.closest('a[href^="/circuit/"]')){
+    event.preventDefault();notice('有未保存的修改。请先保存，或刷新记录放弃草稿。');$('form-error').textContent='有未保存的修改，请先保存或放弃草稿。';
+  }
+});
+const route=new URLSearchParams(location.search);
+if(route.get('stage')==='electrical')selected='electrical';
+load(Number(route.get('revision'))||undefined);

@@ -1,0 +1,251 @@
+{
+  "board": "fc726fcad029e211",
+  "recorded_execution": "workflow run-circuit",
+  "return_code": 1,
+  "stored": {
+    "kind": "circuit_run",
+    "started_at": "2026-12-13T07:56:59.637529+00:00",
+    "base_revision": 13,
+    "same_study_as_previous": true,
+    "solver_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+    "stage": "electrical",
+    "note": "重新求解（结果相同）。ngspice 47 · 12 个工况，5 个需复核。只分析本版局部电路，未执行实板测量。",
+    "affected": [],
+    "study_sha256": "8137b32cd9080f8737516fa2761f3ddf6465ce1d9e02a95eb577f1e41c01f182"
+  },
+  "recomputed_files": {
+    "circuit-report.json": "77321cc66478c8fe53cc94fa43f0416ecc6c09f74d2783b19b43edb60f2602dd",
+    "circuit-report.md": "ee57578b3f1404713384207675f12f7607f98eee51116c2fe8787cc57e9592ed",
+    "index.html": "420440bae227aedc62f70b8aeb4c33f352ec48a3b86a035056216a333e2773c3",
+    "pcb/pcb-test-report.json": "7a1a0c77de73180879b90ea03450ef0df49192e22281af4414e020153d2b83be",
+    "pcb/pcb-test-report.md": "88bdff85836cb094dce7ce13d97bddc5925b199cce3daa5fcecac85920a48739",
+    "pcb/target-pcb.png": "c66902ddc5ef44d3f27df5f816c3617f53f03746f8279ad3c1e30bc1aca59916",
+    "pcb/target-pcb.svg": "46b78ab6b40b3f9c1592b938dec1e9817f9599788aeb3bdfe64a8e6a75b4eab5",
+    "rail-derated/case.cir": "634f601cc3ccb8ba6d057a3edb30a86e3b352b58791de66a26c1f8354c2c03f9",
+    "rail-derated/curve.dat.gz": "93cc690ae747cbba27d5ba1de3c3c5408fb6c0d8c818805538e29b645d533cdd",
+    "rail-derated/run.log": "d3e40bfdf5f7ddd4ffc838677c1e8dca85987f92e2986bcdeaf86eb891e5b1d7",
+    "rail-nom/case.cir": "20cf3cc77476e76e73f7aa243e3e1f126459777b304e53b39da86f861ef5d546",
+    "rail-nom/curve.dat.gz": "e1a5167e7335aa2ddb13b0296f7051bd3a141300a528242b9ef50645d9e79799",
+    "rail-nom/run.log": "537266dc5341439d885cbf32ea1a406003f5ef9a1ad9a816b31a13f3816cb0fe",
+    "rail-weak/case.cir": "14e600f2fc2db66d23f7ca5213c47093800462f41be2f925780dfd88d1612ade",
+    "rail-weak/curve.dat.gz": "c781eb2f14312c90dd2ce767f6f77b6ca61350af49afbb574d3d3732db792483",
+    "rail-weak/run.log": "9823d3c3d97c0007676d0ca4a79ba4218509f79fa58b6371aaf5fe2e31f997e8",
+    "reset-long/case.cir": "5e7d60b33531f239a719e0e630434e4f80896daabf4259c3efc7f52698803e76",
+    "reset-long/curve.dat.gz": "f300772d249cdbe67243bb2ddef7e0358b2e251f191b7f162af1d49c6fe51f2f",
+    "reset-long/run.log": "66b0ca78abd1b198df2c7252f13f6f2e5f6339e0e4e03209c187dee4298aec97",
+    "reset-short/case.cir": "64a1bbcf949bb48ba71a79a9ac565a3ef62210095b379c6db796fda21902d568",
+    "reset-short/curve.dat.gz": "b7cdef008c107b19f59d79568de6c007582461399b0c2a0658189192af1ecca4",
+    "reset-short/run.log": "6bbeb65845716c2b6ddeba4e302b133624824ca42e286aca60c7dbb17e8171bd",
+    "restart-long/case.cir": "f632fe73bcb449e2403c249d7d4a95752d4539a3340201a39d498d2bb279c473",
+    "restart-long/curve.dat.gz": "6555fb380b4ef7250361e8446c68c490ae538c30c856997c20d15a7342c69e59",
+    "restart-long/run.log": "30ad2f2f64949470e253bcd123a97b0545d09609428b89d465a3a17056a6e523",
+    "restart-short/case.cir": "27eea2120bf954751ce089003d244b959073a90ca994f5745f7249358a0086dd",
+    "restart-short/curve.dat.gz": "67bb9ab3f34c21c462fc1387a433f18d5bf081c221c7a864f7935c6e3cb59a3d",
+    "restart-short/run.log": "4a752021abad0bcbe4a2d5519667dfe10c5a05b0c55c607e5ead7be8a93a3a8e",
+    "start-derated/case.cir": "64f5a4ce20aedb61ee2cc2cc9c2ed787058de5278bf3c319a974098423404393",
+    "start-derated/curve.dat.gz": "2f5ef0640f374028b8f61ca94b884f6540f867d4c9d5132aa9b6a608c5553097",
+    "start-derated/run.log": "74584f5b7b6cdddf28d7111c0014f2cacd4973530ad30ef6ba2432dc1d502253",
+    "start-fast/case.cir": "675e64dfb2e0c239b0dba4d29d8d8c6b06e31dd01d5295e7350e08ec4570c6b0",
+    "start-fast/curve.dat.gz": "1fe2bd0a73cb4d29dd48cca16166b12e8ca4310ce3aa54b33bf06d875706a5c5",
+    "start-fast/run.log": "7db21e1556e82f04d63df064e440a8a379eca7e559fca2f369975a9b483a89ba",
+    "start-large/case.cir": "76397c93eac29be57861131c1d974c2072ba3dc358aa606461f1edd3ff28e59b",
+    "start-large/curve.dat.gz": "b5a18663789b4503da508cbf2484ffe2a855f288b09480280940ee2ac24d293a",
+    "start-large/run.log": "b0546f65aff1ebf6683519612ea13f4fef814a73e616d2555104f64742943b0f",
+    "start-nom/case.cir": "cae0f1e937319e9ba56d511785a2428e5faffb73cf288aa8be45d9a998535916",
+    "start-nom/curve.dat.gz": "bb28cdcf737537c9914964b624481b93ccad99c580264c525c4ad6ddd9ba23fe",
+    "start-nom/run.log": "a9d1322f60bee7c8cb1b277c331863bef916494a6e0887a731666fea4f43f57d",
+    "start-slow/case.cir": "de29315462a90e557e9c2b629e1516ea23f1dc9259b4f5c47b274b2207be951d",
+    "start-slow/curve.dat.gz": "a371f5aa67070a9910c977399772805245e77b2e1e54a5d4cd1c80d02746dc04",
+    "start-slow/run.log": "ec7811e9f106e7ab432b50302334429feab8f4d049d9e3a7fbafe1f4da29902c",
+    "version.log": "32eb6e6fdf14952b7d172e036a175a299e0a68096c26a98bc4881fdc7ab10ed3"
+  },
+  "byte_identical_with_0_16": true,
+  "states": {
+    "inventory": "completed",
+    "requirements": "completed",
+    "solution": "completed",
+    "circuit": "completed",
+    "firmware": "completed",
+    "agent_test": "completed",
+    "user_test": "awaiting_user",
+    "pcb": "completed",
+    "manufacturing": "blocked",
+    "physical": "pending",
+    "delivery": "blocked",
+    "electrical": "blocked"
+  },
+  "snapshots": {
+    "12": {
+      "sha256": "28bd4c855744ac05f14c254058cdbc12bd965f3e50cf228188a6714626597fec",
+      "event": {
+        "kind": "host_record",
+        "stage": "delivery",
+        "note": "已备原生工程、固件和配套仿真，仍未生产定稿。",
+        "affected": []
+      },
+      "created_at": "2026-12-13T04:10:57.051667+00:00"
+    },
+    "13": {
+      "sha256": "c024fe5f69ad99a48ce555558f8567dbdeb8967eea1a6bed96c1e546cac312c3",
+      "event": {
+        "kind": "circuit_import",
+        "stage": "electrical",
+        "note": "ngspice 47 · 12 个工况，5 个需复核。只分析本版局部电路，未执行实板测量。",
+        "affected": [],
+        "study_sha256": "8137b32cd9080f8737516fa2761f3ddf6465ce1d9e02a95eb577f1e41c01f182"
+      },
+      "created_at": "2026-12-13T07:36:12.876109+00:00"
+    },
+    "14": {
+      "sha256": "e44188f28801194e0d3c7b6fa6da1638a08a680c28f88ea9724e963c4cd84d03",
+      "event": {
+        "kind": "circuit_run",
+        "started_at": "2026-12-13T07:56:59.637529+00:00",
+        "base_revision": 13,
+        "same_study_as_previous": true,
+        "solver_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+        "stage": "electrical",
+        "note": "重新求解（结果相同）。ngspice 47 · 12 个工况，5 个需复核。只分析本版局部电路，未执行实板测量。",
+        "affected": [],
+        "study_sha256": "8137b32cd9080f8737516fa2761f3ddf6465ce1d9e02a95eb577f1e41c01f182"
+      },
+      "created_at": "2026-12-13T07:57:17.330852+00:00"
+    }
+  },
+  "cases": {
+    "start-nom": {
+      "samples": 3330,
+      "flags": []
+    },
+    "start-fast": {
+      "samples": 3250,
+      "flags": []
+    },
+    "start-large": {
+      "samples": 3329,
+      "flags": []
+    },
+    "start-derated": {
+      "samples": 3334,
+      "flags": []
+    },
+    "start-slow": {
+      "samples": 8220,
+      "flags": [
+        "EN_LOW_WINDOW"
+      ]
+    },
+    "restart-short": {
+      "samples": 3427,
+      "flags": [
+        "EN_LOW_WINDOW",
+        "OFF_RAIL_CLAMP_UNKNOWN"
+      ]
+    },
+    "restart-long": {
+      "samples": 8328,
+      "flags": [
+        "OFF_RAIL_CLAMP_UNKNOWN"
+      ]
+    },
+    "reset-long": {
+      "samples": 4488,
+      "flags": []
+    },
+    "reset-short": {
+      "samples": 4475,
+      "flags": [
+        "RESET_LOW_WINDOW"
+      ]
+    },
+    "rail-nom": {
+      "samples": 3020,
+      "flags": []
+    },
+    "rail-derated": {
+      "samples": 3020,
+      "flags": []
+    },
+    "rail-weak": {
+      "samples": 3020,
+      "flags": [
+        "RAIL_BUDGET",
+        "DEVICE_SUPPLY"
+      ]
+    }
+  },
+  "evidence": {
+    ".json": "77321cc66478c8fe53cc94fa43f0416ecc6c09f74d2783b19b43edb60f2602dd",
+    ".md": "ee57578b3f1404713384207675f12f7607f98eee51116c2fe8787cc57e9592ed",
+    ".zip": "8e357075f3f1555db14fbab2f965acd981da5c0fde047bb24da0a55446c5c3be"
+  },
+  "preview": {
+    "requirements": [
+      "requirements",
+      "solution",
+      "circuit",
+      "firmware",
+      "agent_test",
+      "user_test",
+      "pcb",
+      "electrical",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "pins": [
+      "circuit",
+      "firmware",
+      "agent_test",
+      "user_test",
+      "pcb",
+      "electrical",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "power": [
+      "solution",
+      "circuit",
+      "firmware",
+      "agent_test",
+      "user_test",
+      "pcb",
+      "electrical",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "mechanical": [
+      "agent_test",
+      "user_test",
+      "pcb",
+      "electrical",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "firmware": [
+      "firmware",
+      "agent_test",
+      "user_test",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "models": [
+      "agent_test",
+      "user_test",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "electrical": [
+      "electrical",
+      "manufacturing",
+      "physical",
+      "delivery"
+    ],
+    "documentation": []
+  }
+}

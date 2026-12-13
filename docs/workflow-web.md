@@ -9,7 +9,7 @@ python <skill>/scripts/run_tool.py workflow check <工作流目录>
 python <skill>/scripts/run_tool.py workflow serve <工作流目录> --port 8765
 ```
 
-打开输出的`http://127.0.0.1:8765`。服务只绑定本机回环，不对局域网开放，不是云端发布。关闭终端或Ctrl+C停止。网页需此本地服务，不能双击HTML代替；保留原CLI无界面使用方式。本机安装版仍0.7，使用0.15便携包时传其明确路径。
+打开输出的`http://127.0.0.1:8765`。服务只绑定本机回环，不对局域网开放，不是云端发布。关闭终端或Ctrl+C停止。网页需此本地服务，不能双击HTML代替；保留原CLI无界面使用方式。本机安装版仍0.7，使用0.17便携包时传其明确路径。
 
 真实案例只读种子位于`runtime/examples/workflow-project/ready`；先整体复制到自己的项目目录再运行，避免更改样例。其状态来自实际mixed-controller记录，未重新执行EDA/构建：用户pending、工厂D01～D04 open、实板未做、完整整板物理仿真未实现。历史日期为本地初始化时间，原工程日期/范围见证据。
 
@@ -76,3 +76,40 @@ python -X utf8 -m codesign_agent workflow serve work/kit-flow-01 --port 8765
 ```
 
 v1 是 0x48，v2 请求换地址，v3～12 逐项导入 0x49 的设计、实测证据和待办。顶部可定位当前待办。选择历史版本只读查看旧产物；历史截图中的固件不能算当前通过。预览机械修改会使 PCB、目标板自测与用户验收、制造、实板和交付需复核，保留独立的固件构建。当前 Agent 受阻于本版 Wokwi 实跑，用户 pending，制造及交付 blocked。[实测截图和状态](verification/2026-12-13-devkit-temperature.md)。
+
+## 0.17 在画布上核对本版电路
+
+在仓库根或便携包 runtime 从零重建一条流程。Python 3.12 与 Shapely 2.1.2 已验证。选 `en` 复查模组底板，选 `kit` 复查成品开发板配套的温度扩展板。每次选择新目录。宿主负责准备和导入，用户直接看图或用自然语言提修改。
+
+```powershell
+python -X utf8 examples/behavior/pcb-electrical/workflow.py en --output work/en-flow-01
+python -X utf8 -m codesign_agent workflow check-circuit work/en-flow-01 --revision 13
+python -X utf8 -m codesign_agent workflow serve work/en-flow-01 --port 8765
+```
+
+打开本机 http://127.0.0.1:8765 ，按“跳转阶段 → 局部电路分析 → 短时断电”，可切换工况、局部放大、读光标、对照实板测点或下载离线 ZIP。每条工况链接包含版本；“返回开发流程”回到对应节点。v1～12 保持原历史，v13 增加电路分析。选 v12 会回到 PCB 阶段。实板测点是建议，不是实物读数。查看[浏览器验证记录](verification/2026-12-13-workflow-circuit.md)。
+
+### 用现有工程与自己的新结果
+
+工作流格式 0.3 在首次成功导入或真实运行时启用。要求当前方案是自设计 PCB、测试对象是目标板、设计与 PCB 均有匹配证据。已有 0.1 / 0.2 不自动升级；历史只有接口证据时先补充目标板的对应记录。直接集成采购板不要求自设计 PCB 分析。
+
+```powershell
+# 已有温度板 v12 时，核对并导入已有求解（与上面的 kit 快捷脚本二选一）
+$p = 'examples/behavior/devkit-temperature/ready/project'
+$m = "$p/hardware/pcb-test-manifest.json"
+$d = "$p/design.json"
+python -X utf8 -m codesign_agent workflow import-circuit work/kit-flow-01 --manifest $m --design $d --study artifacts/behavior/2026-12-13-pcb-electrical/kit --base-revision 12
+
+# 有外部 ngspice 时，从当前 v13 真实重算，另存新目录，并复核 v14
+python -X utf8 -m codesign_agent workflow run-circuit work/kit-flow-01 --manifest $m --design $d --ngspice 'D:/tools/Spice64/bin/ngspice_con.exe' --output work/kit-run-02 --base-revision 13
+python -X utf8 -m codesign_agent workflow check-circuit work/kit-flow-01 --revision 14
+```
+
+- `workflow check` 核对阶段、归档成员、文件和报告摘要、工况与阻断关系。无需新开 EDA、启动求解器或重做几何检查。
+- `import-circuit` 先打包，再从临时目录检查同版规格和五份 PCB 输入、重算 CAM 与波形。不能用 `record` 代替，也不能把同一分析摘要重新导入充当重算。导入成功退出 0 后仍要读 electrical 与 blockers。
+- `run-circuit` 由宿主指定本地程序，先检查板版，实际求解后复核归档。即使结果相同也会产生新运行事件，标出是否与上次结果相同、程序摘要与起始时间。退出 1 表示已保存但有工况需工程复核；异常退出 2，不更新工作流版本。
+- `check-circuit` 只依赖工作流目录与复核工具。复算整套证据，退出 0 表示结果一致。也可解开节点提供的 ZIP，在解压目录使用 `circuit verify inputs/board/pcb-test-manifest.json --design inputs/design.json --study study`，或直接用浏览器打开其中的 `study/index.html`。解压包仅为分析证据，嘉立创原生可编辑工程请使用完整交付目录。
+
+### 变更如何传播
+
+当前支持的两类分析固定使用[已核实的电路条件](pcb-testing.md)，未展开到任意电路。电路结果是制造审核的独立前置项，数字自测和用户反馈另行处理。实际引脚、供电、器件和机械变更会使目标 PCB 及其电路证据过期。纯程序行为、数字模型变化保留局部 RC 记录；若涉及总线时钟、负载、供电、上拉等，必须同时选择相关硬件或电路范围。单选“电路工况/边界条件”只影响局部分析、制造、实板和交付。预览和保存只记录请求，不解析文本生成任意求解条件。若改了条件，宿主须核实并适配新模型，原条件复跑不能代表新条件已测。

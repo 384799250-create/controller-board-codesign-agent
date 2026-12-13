@@ -79,6 +79,32 @@ def copy_circuit(runtime):
         shutil.copyfile(src, dest)
 
 
+def copy_revision_flow(runtime, revision):
+    """Include just the reviewed board records needed by native-revision/workflow.py."""
+    source = ROOT / revision
+    inventory = source / "SHA256SUMS"
+    if sha256(inventory) != "992f2f0edc82d50ab4445f7a2679b77765fd06ea753bc685faa0ff85b1e2b149":
+        raise ValueError("Check updated native-revision inventory before releasing the example")
+    hashes = {name: key for key, name in (line.split("  ", 1) for line in
+              inventory.read_text(encoding="utf-8").splitlines())}
+    review = "manufacturing/review/"
+    names = {"change-report.json", "revision-report.json", "exports/schematic.png",
+             "exports/bom-utf8.tsv", "manufacturing/cam-delta.json",
+             review + "review.json", review + "production-report.json"}
+    entries = json.loads((source / review / "review.json").read_text(encoding="utf-8"))
+    for candidate in (entries, entries["baseline"]):
+        names.update(review + item["path"] for item in candidate["candidate"]["files"])
+    if len(names) != 37:
+        raise ValueError("Unexpected engineering review inputs")
+    for name in sorted(names):
+        src = source / name
+        if name not in hashes or not src.resolve().is_relative_to(source) or sha256(src) != hashes[name]:
+            raise ValueError("Revision workflow input changed: " + name)
+        dest = runtime / revision / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
+
+
 def package(output, archive=None):
     output = output.resolve()
     archive = archive.resolve() if archive else None
@@ -122,6 +148,7 @@ def package(output, archive=None):
         target = runtime / revision / item
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / revision / item, target)
+    copy_revision_flow(runtime, revision)
     source = revision / "source-project"
     copy_tree(ROOT / source, runtime / source, {".eprj3", ".esch2", ".ecfg", ".epcb2", ".epan2", ".md"})
     repair = runtime / "tools/cli-probe/normalize-pcb-config.py"
@@ -132,7 +159,7 @@ def package(output, archive=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / case["report"], target)
     files = {p.relative_to(output).as_posix(): sha256(p) for p in sorted(output.rglob("*")) if p.is_file()}
-    manifest = {"skill": "controller-board-codesign", "package_version": "0.16",
+    manifest = {"skill": "controller-board-codesign", "package_version": "0.17",
                 "core_base_commit": base_commit, "source_worktree_modified": dirty,
                 "identity_note": "Base commit identifies source history; file hashes identify actual packaged bytes, including uncommitted changes. Manifest excludes itself.",
                 "historical_evidence": "Referenced generation reports and bounded replay inputs included; full logs and manufacturing history remain in repository.",

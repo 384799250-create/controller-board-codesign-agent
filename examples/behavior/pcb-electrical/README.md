@@ -38,3 +38,7 @@ python -X utf8 -m codesign_agent circuit verify "$probe/hardware/pcb-test-manife
 ## 适用范围
 
 仅支持上述两类已审查拓扑、标称值、供电与总线预算。求解的是从实际板提取的局部 R/C，一次只施加一种激励。仿真包含 25 °C 理想元件、容差边界与明确的敏感性假设，不是整板器件级仿真。Wokwi 数字交互、嘉立创制造审核、用户反馈和实板测试另行记录。具体数字、依据、未建模项与下一步见[验证报告](../../../docs/verification/2026-12-13-pcb-electrical.md)。
+
+## 在横向流程里查看
+
+从仓库根或便携包 runtime 运行 `python -X utf8 examples/behavior/pcb-electrical/workflow.py kit --output work/probe-flow-01`，再执行 `python -X utf8 -m codesign_agent workflow serve work/probe-flow-01`。底板将 kit 改为 en，并使用新目录。点击“局部电路分析”，即可从待办跳到对应波形。见[版本、真实重算与离线复核](../../../docs/workflow-web.md)。

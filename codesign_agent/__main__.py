@@ -161,12 +161,23 @@ def main(argv=None):
         command.add_argument("--baseline", type=Path, help="先比较实际基线并阻断锁定冲突，再执行本命令")
     flow = commands.add_parser('workflow', help='硬件组合、工程阶段/产物/版本及可选本地网页流程图')
     actions = flow.add_subparsers(dest='workflow_action', required=True)
-    for action in ('prepare', 'check', 'record', 'serve', 'import-simulation'):
+    for action in ('prepare', 'check', 'record', 'serve', 'import-simulation', 'import-circuit', 'run-circuit', 'check-circuit'):
         command = actions.add_parser(action)
         command.add_argument('spec', type=Path, help='prepare用宿主清单，其余用工作流目录')
         if action == 'prepare': command.add_argument('--output', type=Path, required=True)
         if action == 'record': command.add_argument('--observation', type=Path, required=True)
         if action == 'serve': command.add_argument('--port', type=int, default=8765)
+        if action in ('import-circuit','run-circuit'):
+            command.add_argument('--manifest',type=Path,required=True)
+            command.add_argument('--design',type=Path,required=True)
+            if action == 'import-circuit':
+                command.add_argument('--study',type=Path,required=True)
+            else:
+                command.add_argument('--ngspice',type=Path,required=True)
+                command.add_argument('--output',type=Path,required=True)
+            command.add_argument('--base-revision',type=int,required=True)
+        if action == 'check-circuit':
+            command.add_argument('--revision',type=int)
         if action == 'import-simulation':
             command.add_argument('--session', type=Path, required=True)
             command.add_argument('--actor', choices=['agent', 'user'], required=True)
@@ -182,6 +193,24 @@ def main(argv=None):
             if args.workflow_action == 'prepare':
                 data, _ = read_spec(args.spec)
                 result = prepare(data, args.spec.resolve().parent, args.output)
+            elif args.workflow_action in ('import-circuit','run-circuit','check-circuit'):
+                from .workflow_circuit import check_stored,import_circuit,run_circuit
+                try:
+                    store = Store(args.spec)
+                    if args.workflow_action=='check-circuit':
+                        result = check_stored(store,args.revision)
+                    else:
+                        if args.workflow_action=='run-circuit':
+                            state = run_circuit(store,args.manifest,args.design,args.ngspice,
+                                                args.output,args.base_revision)
+                        else:
+                            state = import_circuit(store,args.manifest,args.design,args.study,args.base_revision)
+                        stage = next(r for r in state['stages'] if r['id']=='electrical')
+                        result = dict(status='circuit_record_saved',revision=state['revision'],
+                                      electrical=stage['status'],blockers=stage['blockers'],event=state['event'])
+                except (KeyError,TypeError,IndexError,StopIteration,ImportError,BadZipFile,EOFError,
+                        AttributeError,ArithmeticError) as error:
+                    raise ValueError(f"电路证据复核失败：{error}") from error
             elif args.workflow_action == 'import-simulation':
                 from .workflow import import_simulation
                 try:
@@ -199,6 +228,8 @@ def main(argv=None):
                         'stages':{s['id']:s['status'] for s in state['stages']},
                         'note':'记录一致性不等于工程/用户/工厂/实板通过'}
             print(json.dumps(result, ensure_ascii=False, indent=2))
+            if args.workflow_action == 'run-circuit' and result['electrical']=='blocked':
+                return 1
             return 0
         if args.command == "circuit":
             from . import circuit
