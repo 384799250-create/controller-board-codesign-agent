@@ -107,3 +107,9 @@ Skill 已明确已有硬件、只有产品目标和混合入口，并独立处�
 ## 包0.12与横向画布
 
 本阶段仅更新网页布局资源为水平工作流、缩放/平移/定位和按需详情；底层阶段/工程证据保持。包仍支持仓库外运行，不覆盖安装0.7。已有0.11包保留。
+
+## 0.13～0.15 可移动验证
+
+0.13 统一端点与改版失效，0.14 加入 N8R8 原生改版和新镜像证据，0.15 增加准确成品板配嘉立创扩展板的完整路径。安装版仍为 0.7；请显式调用新包。打包工具只按白名单带入原生工程与二进制，温度案例证据另核对 SHA256.json 中 portable 子集。SDK、开发工具和完整调试记录另存。
+
+在解压后的 controller-board-codesign 目录执行 `python -X utf8 runtime/examples/behavior/devkit-temperature/verify.py`。基础复核只用标准库；加 `--full` 需要 Shapely 和 Node，Pillow 可选。重建工程、重新编译和浏览流程分别见[案例说明](../examples/behavior/devkit-temperature/README.md)。不要只复制 .eprj3，或把重编译镜像放进原来的验收包。

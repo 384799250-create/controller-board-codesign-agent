@@ -1,0 +1,189 @@
+{
+  "status": "schematic_verified",
+  "recipe": "devkitc-lm75b-v1",
+  "input_sha256": "50415b164690c74a5445b0dd03d77b7421f62bab946260c1cdab4efb2e302967",
+  "checks": {
+    "spec_consistency": "passed",
+    "part_support": "passed_for_recipe",
+    "library_identity": "passed",
+    "runtime_match": "pinned_expansion_no_module_search",
+    "eda": "passed",
+    "schematic_drc": "passed",
+    "format": "passed_with_warnings",
+    "reopen": "passed",
+    "pcb": "not_run",
+    "firmware_build": "not_run",
+    "hardware_test": "not_run",
+    "saved_output_caption": "passed"
+  },
+  "limits": [
+    "Expansion only; purchased board, cable and loaded 3V3 require inspection.",
+    "Prototype, not approval for manufacture, user acceptance or hardware qualification."
+  ],
+  "format_summary": {
+    "error": 0,
+    "warning": 1,
+    "info": 1,
+    "byCode": {
+      "COMPANION_MISSING": 1,
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "purchased": {
+    "controller": "ESP32-S3-DevKitC-1-N16R8",
+    "revision": "v1.1",
+    "module": "ESP32-S3-WROOM-1-N16R8",
+    "flash_mib": 16,
+    "psram_mib": 8,
+    "memory": "Quad Flash / Octal PSRAM",
+    "reserved": {
+      "octal": [
+        35,
+        36,
+        37
+      ],
+      "rgb": [
+        38
+      ],
+      "usb": [
+        19,
+        20
+      ],
+      "uart0": [
+        43,
+        44
+      ],
+      "strapping": [
+        0,
+        3,
+        45,
+        46
+      ]
+    },
+    "harness": {
+      "1": {
+        "devkit": "J1.1",
+        "net": "VDD33"
+      },
+      "2": {
+        "devkit": "J1.12",
+        "gpio": 8,
+        "net": "SDA"
+      },
+      "3": {
+        "devkit": "J1.15",
+        "gpio": 9,
+        "net": "SCL"
+      },
+      "4": {
+        "devkit": "J1.22",
+        "net": "GND"
+      }
+    }
+  },
+  "i2c": {
+    "sda": 8,
+    "scl": 9,
+    "address": 72,
+    "frequency_hz": 100000,
+    "line_pf": 150,
+    "sample_ms": 1000,
+    "settle_ms": 250,
+    "pull_ohm": 4700,
+    "internal_pullups": false,
+    "budget": {
+      "r_min_ohm": 4653.0,
+      "r_max_ohm": 4747.0,
+      "rise_30_70_ns": 603.32,
+      "sink_at_vol_0_4_ma": 0.644745,
+      "both_low_plus_sensor_ma": 1.761423,
+      "high_margin_v": 0.593036,
+      "sensor_low_margin_v": 0.4,
+      "limits": [
+        "Declared pF, rail, leakage and load envelope; not an LDO or transient measurement.",
+        "Measure rise/fall, LOW/HIGH widths, setup/hold, sink VOL, cable and loaded 3V3 on hardware."
+      ]
+    }
+  },
+  "parts": {
+    "U1": {
+      "Unique ID": "gge1",
+      "Footprint": "3402ea70fef656eb",
+      "Device": "01f220559d6f9ca0",
+      "Manufacturer Part": "LM75BD,118",
+      "Supplier Part": "C34565"
+    },
+    "J1": {
+      "Unique ID": "gge2",
+      "Footprint": "c7530311d67a1e7e",
+      "Device": "87e7fb930f3efca3",
+      "Manufacturer Part": "PZ254V-11-04P",
+      "Supplier Part": "C492403"
+    },
+    "R1": {
+      "Unique ID": "gge3",
+      "Footprint": "60ef8a3ff05fd7d9",
+      "Device": "543ffc333fec6e02",
+      "Manufacturer Part": "0603WAF4701T5E",
+      "Supplier Part": "C23162"
+    },
+    "R2": {
+      "Unique ID": "gge4",
+      "Footprint": "60ef8a3ff05fd7d9",
+      "Device": "543ffc333fec6e02",
+      "Manufacturer Part": "0603WAF4701T5E",
+      "Supplier Part": "C23162"
+    },
+    "C1": {
+      "Unique ID": "gge5",
+      "Footprint": "657c61cd32cfe2ea",
+      "Device": "5a8cedb3c99d8d18",
+      "Manufacturer Part": "CC0603KRX7R9BB104",
+      "Supplier Part": "C14663"
+    }
+  },
+  "output_caption": "U1: LM75BD,118 / 7-bit 0x48 / A2:A1:A0 = 000",
+  "project_path": "project",
+  "manifest": "Codesign-kit_temp-588b2bcd31.eprj3",
+  "page_id": "a245417ecf21828d",
+  "schematic_name": "Schematic1",
+  "actual_nets": {
+    "SDA": [
+      "U1.1",
+      "J1.2",
+      "R1.2"
+    ],
+    "SCL": [
+      "U1.2",
+      "J1.3",
+      "R2.2"
+    ],
+    "GND": [
+      "U1.4",
+      "U1.5",
+      "U1.6",
+      "U1.7",
+      "J1.4",
+      "C1.2"
+    ],
+    "VDD33": [
+      "U1.8",
+      "J1.1",
+      "R1.1",
+      "R2.1",
+      "C1.1"
+    ]
+  },
+  "unused_pins": [
+    {
+      "endpoint": "U1.3",
+      "pinName": "OS",
+      "reason": "not used by this limited interface recipe"
+    }
+  ],
+  "part_count": 5,
+  "cli_version": "4.1.126.e878aa07",
+  "mode": "HALF_OFFLINE",
+  "session_cleanup": "passed",
+  "archive_note": "project_path made relative; original report SHA256 4ed91228376847e4f142ebb354f3b259df6ac2449ce20d882655389568285c50"
+}

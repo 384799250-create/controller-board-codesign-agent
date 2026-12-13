@@ -91,8 +91,8 @@ def editor(client, manifest, ids, report, stage):
         # Observed JLCEDA 4.1.126 Windows local folder identity; fail closed on other conventions.
         uuid = hashlib.sha256(str(manifest.parent).encode()).hexdigest()
 
-        def run(name, **args):
-            return client.invoke(name, session, code_file=SCRIPT,
+        def run(name, *, operation=SCRIPT, **args):
+            return client.invoke(name, session, code_file=operation,
                                  args={**ids, "path": path, "projectId": uuid, **args})
         yield run
     finally:
@@ -112,9 +112,11 @@ def board_readback(result, path, plan, parts, folder, name):
     need(verify_export(netlist, plan, pcb=True) == parts, "PCB and schematic identities differ")
     check_tables(folder, parts, rb["components"])
     write_json(folder.parent / (name + "-editor.json"), rb)
-    rb["reopen_profile"] = "mixed-4.1.126-pad-stubs"
+    expansion = plan["recipe"] == "devkitc-lm75b-v1"
+    if not expansion:
+        rb["reopen_profile"] = "mixed-4.1.126-pad-stubs"
     native = decode_native(path)
-    summary = native_consistency(native, rb, netlist)
+    summary = native_consistency(native, rb, netlist, expansion=expansion)
     records = document(path, "PCB", native["pcb_uuid"])
     for c in rb["components"]:
         need(c["unique"] == parts[c["designator"]]["Unique ID"] and
@@ -123,10 +125,11 @@ def board_readback(result, path, plan, parts, folder, name):
     return summary
 
 
-def pcb_checks(output, path):
+def pcb_checks(output, path, *, expansion=False):
     release = output / "pcb/release"
-    fabrication(release)
-    manifest = {"pcb_test_version": "0.1", "profile": "mixed-controller-4.1.126", "files": []}
+    if not expansion or not (release / "fabrication.zip").exists():
+        fabrication(release)
+    manifest = {"pcb_test_version": "0.1", "profile": "devkit-lm75b-4.1.126" if expansion else "mixed-controller-4.1.126", "files": []}
     for role, f in {"pcb_native": path, "pcb_readback": output / "pcb/final-readback.json",
                     "pcb_netlist": release / "netlist.enet", "fabrication": release / "fabrication.zip",
                     "gerber": release / "gerber.zip"}.items():
@@ -146,7 +149,15 @@ def revise(baseline, candidate, source, executable, output, *, pcb=False):
     ids = project_ids(source)
     sch = document(root / SCH, "SCH_PAGE", ids["pageId"])
     board = document(root / PCB, "PCB", ids["pcbId"])
-    patch = route_plan(board) if pcb else None
+    expansion = "expansion" in candidate
+    if expansion:
+        from .devkit_board import address_patch, check_preview_tools, sheet_identity
+        sheet_identity(sch, before)
+        if pcb:
+            check_preview_tools()
+        patch = address_patch(board, before) if pcb else None
+    else:
+        patch = route_plan(board) if pcb else None
     output.mkdir(parents=True, exist_ok=False)
     report = {"revision_version": "0.1", "status": "running", "sessions": [], "documents": ids,
               "cli_version": before["tested_cli"], "source_sha256": original, "checks": {},
@@ -195,7 +206,7 @@ def revise(baseline, candidate, source, executable, output, *, pcb=False):
                 need(drc["state"] == "passed" and not drc["failedItems"] and not drc["totalCount"]
                      and not drc["violations"], "Local route failed PCB DRC")
             u1 = next(c["id"] for c in old["readback"]["components"] if c["designator"] == "U1")
-            report["copper_delta"] = check_pcb(board, document(project / PCB, "PCB", ids["pcbId"]), patch, u1)
+            report["copper_delta"] = check_pcb(board, document(project / PCB, "PCB", ids["pcbId"]), patch, u1, expansion=expansion)
             checks["pcb_routed_drc"] = "passed"
         check_manifest(source, manifest, ids, pcb)
         saved = tree_hashes(project)
@@ -229,7 +240,7 @@ def revise(baseline, candidate, source, executable, output, *, pcb=False):
                     need(old["readback"][key] == new["readback"][key], "Changed PCB " + key)
         need(tree_hashes(project) == saved, "Read-only verification modified the project")
         if patch:
-            checks["cam"] = pcb_checks(output, project / PCB)["cam_connectivity"]
+            checks["cam"] = pcb_checks(output, project / PCB, expansion=expansion)["cam_connectivity"]
             report["pcb"] = "local_checks_passed"
         report.update(status="board_revised" if pcb else "schematic_revised_pcb_stale",
                       manifest=manifest.name, project_sha256=saved, calls=client.counter, parts=parts)

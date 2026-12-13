@@ -1,0 +1,2 @@
+await new Promise(r=>setTimeout(r,2350));
+const out={};for(const id of ["16898f8cfee9460099b731d841af8f30","0f0661658cdd4f45888ea39caf7e9650","96b39256cc3f4d80bd3b503deb4f3328","a8ab073886ea4fd18b9f67493056e243"]){const d=await eda.lib_Device.get(id,'0819f05c4eef4c71ace90d822a990e87');const s=d.association.symbol,f=d.association.footprint;out[d.name]={d,symbol:await eda.lib_Symbol.getGeometry(s.uuid,s.libraryUuid),footprint:await eda.lib_Footprint.getGeometry(f.uuid,f.libraryUuid)}}return out;

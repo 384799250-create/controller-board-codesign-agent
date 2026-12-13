@@ -1,0 +1,438 @@
+{
+  "revision_version": "0.1",
+  "status": "board_revised",
+  "sessions": [
+    {
+      "stage": "baseline",
+      "closed": true
+    },
+    {
+      "stage": "pcb",
+      "closed": true
+    },
+    {
+      "stage": "verify",
+      "closed": true
+    }
+  ],
+  "documents": {
+    "schematicId": "700d66060a445236",
+    "pageId": "a245417ecf21828d",
+    "pcbId": "db4572c840d5a419"
+  },
+  "cli_version": "4.1.126.e878aa07",
+  "source_sha256": {
+    "Codesign-kit_temp-588b2bcd31.eprj3": "58dc0278155f63de65c7c93dbce1091dae6d3028491ed6b648828348aa7daa81",
+    "eprj3-intro.md": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f",
+    "panel/Panel1.epan2": "f194b9ac9370af6f614e26ce3231a1be0137d5ac22ba19a99d4b7bc3b47d0a66",
+    "pcb/PCB1.epcb2": "564fc8c98cc8450e816b1a46c2d9f3c6f7a7fc793cffb88973879c5d9946266a",
+    "pcb/PCB2.epcb2": "b62915296701a90a700677562d0ad7297eefcadee86db34096c87bda78864342",
+    "sch/Schematic1/P1.esch2": "d15fc67d88135a3116b07b6f3199c0bc524cee0e43c7c82f949b4561c4bf0cab",
+    "sch/Schematic1/Schematic1.ecfg": "13cec4250ff1651ec5bdf16ac78b3f9bdc97800d0de42f412e57384b7483f70e",
+    "sch/Schematic1_1/P1.esch2": "1dc5e2bbfb547440fe620b8db8252df0ca475f39eb193abfad56d83bba693bec",
+    "sch/Schematic1_1/Schematic1_1.ecfg": "fb9c2dd0bcd4d0aa613dd7b8c6d851184c0ce30d90a082aef8c71998fa2232fa"
+  },
+  "checks": {
+    "baseline_pcb": {
+      "parts": 5,
+      "physical_pads": 18,
+      "connected_contacts": 17,
+      "networks": {
+        "GND": [
+          "C1.2",
+          "J1.4",
+          "U1.4",
+          "U1.5",
+          "U1.6",
+          "U1.7"
+        ],
+        "SCL": [
+          "J1.3",
+          "R2.2",
+          "U1.2"
+        ],
+        "SDA": [
+          "J1.2",
+          "R1.2",
+          "U1.1"
+        ],
+        "VDD33": [
+          "C1.1",
+          "J1.1",
+          "R1.1",
+          "R2.1",
+          "U1.8"
+        ]
+      },
+      "copper_tracks": 28,
+      "vias": 7,
+      "outline_mm": [
+        22.86,
+        21.59
+      ],
+      "copper_pour_definitions": 2,
+      "drc": "existing export evidence rechecked against unchanged native PCB; not a fresh EDA DRC run"
+    },
+    "baseline": "passed",
+    "saved_schematic": "passed",
+    "pcb_routed_drc": "passed",
+    "schematic_format": {
+      "error": 0,
+      "warning": 1,
+      "info": 1,
+      "byCode": {
+        "COMPANION_MISSING": 1,
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "pcb_format": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "reopened_schematic": "passed",
+    "reopened_pcb": {
+      "parts": 5,
+      "physical_pads": 18,
+      "connected_contacts": 17,
+      "networks": {
+        "GND": [
+          "C1.2",
+          "J1.4",
+          "U1.4",
+          "U1.5",
+          "U1.6"
+        ],
+        "SCL": [
+          "J1.3",
+          "R2.2",
+          "U1.2"
+        ],
+        "SDA": [
+          "J1.2",
+          "R1.2",
+          "U1.1"
+        ],
+        "VDD33": [
+          "C1.1",
+          "J1.1",
+          "R1.1",
+          "R2.1",
+          "U1.7",
+          "U1.8"
+        ]
+      },
+      "copper_tracks": 28,
+      "vias": 7,
+      "outline_mm": [
+        22.86,
+        21.59
+      ],
+      "copper_pour_definitions": 2,
+      "drc": "existing export evidence rechecked against unchanged native PCB; not a fresh EDA DRC run"
+    },
+    "cam": {
+      "status": "passed",
+      "method": "Gerber plated-hole graph, pad/track/NC and aperture registration",
+      "parts": 5,
+      "connected_contacts": 17,
+      "nets": 4,
+      "plated_holes": 11,
+      "vias": 7,
+      "header_holes": 4,
+      "outline_mm": [
+        22.86,
+        21.59
+      ],
+      "isolated": [
+        "U1.3"
+      ],
+      "address_7bit": 73,
+      "copper_outside_outline": false,
+      "duplicate_drilling": false,
+      "silk_mask_gap_mm": 0.052195,
+      "paste_apertures": 14,
+      "paste_beyond_mask_mm2": 0.126016,
+      "paste_beyond_copper_mm2": 0.333452,
+      "review_stencil": [
+        "R1.1",
+        "R1.2",
+        "R2.1",
+        "R2.2"
+      ],
+      "manufacturing": "blocked",
+      "physical_test": "not_run"
+    },
+    "original_unchanged": true
+  },
+  "pcb": "local_checks_passed",
+  "firmware": "rebuild_required",
+  "simulation": "not_run",
+  "user": "pending",
+  "production": "blocked",
+  "physical": "not_run",
+  "mode": "HALF_OFFLINE",
+  "edits": {
+    "wires": [
+      {
+        "pin": "7",
+        "wire": "23b0d53ae8aa8dc2",
+        "attribute": "41eed6d3aa8f0c10",
+        "from": "GND",
+        "to": "VDD33",
+        "line": [
+          715,
+          490,
+          760,
+          490
+        ]
+      }
+    ],
+    "caption": {
+      "id": "e890fb7377ee61ba",
+      "from": "U1: LM75BD,118 / 7-bit 0x48 / A2:A1:A0 = 000",
+      "to": "U1: LM75BD,118 / 7-bit 0x49 / A2:A1:A0 = 001"
+    }
+  },
+  "retained_texts": [
+    {
+      "id": "b3b26af60420871a",
+      "content": "LM75B  /  I2C TEMPERATURE EXPANSION     3V3 ONLY     100 kHz",
+      "x": 140,
+      "y": 750
+    },
+    {
+      "id": "d39c1bc8f728c83d",
+      "content": "J1: 1=3V3  2=SDA  3=SCL  4=GND",
+      "x": 165,
+      "y": 545
+    },
+    {
+      "id": "306d2e4b11ec04e8",
+      "content": "R1/R2  4.7k to 3V3  /  open-drain",
+      "x": 440,
+      "y": 705
+    },
+    {
+      "id": "8db902f4a2e51e8d",
+      "content": "C1: at U1.8",
+      "x": 920,
+      "y": 545
+    },
+    {
+      "id": "e2806f8902f7fdac",
+      "content": "ESP32-S3-DevKitC-1-N16R8 v1.1  /  USB-UART power only",
+      "x": 155,
+      "y": 355
+    },
+    {
+      "id": "1bec6115145b2856",
+      "content": "J1.1 -> 3V3   J1.12 -> SDA (IO8)   J1.15 -> SCL (IO9)   J1.22 -> GND",
+      "x": 155,
+      "y": 315
+    },
+    {
+      "id": "f1c8f0765e8738a7",
+      "content": "Separate 100 mm harness. No 5V. OS unused.",
+      "x": 155,
+      "y": 275
+    }
+  ],
+  "eco_drc_before_route": {
+    "state": "failed",
+    "totalCount": 5,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 475,
+          "y": 611.5
+        },
+        "obj1": "b00617f90ba25c1f",
+        "obj1Type": "Track",
+        "obj2": "679301d945e1a93be27",
+        "obj2Type": "SMD Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.59843,
+        "globalIndex": "err1"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 475,
+          "y": 611.5
+        },
+        "obj1": "11fd29d9a455b6c3",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "679301d945e1a93be27",
+        "obj2Type": "SMD Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err2"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 475,
+          "y": 611.5
+        },
+        "obj1": "80c94ab460515824",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "679301d945e1a93be27",
+        "obj2Type": "SMD Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err3"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 425,
+          "y": 611.5
+        },
+        "obj1": "679301d945e1a93be26",
+        "obj1Type": "SMD Pad",
+        "explanation": "Common",
+        "globalIndex": "err4"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 475,
+          "y": 611.5
+        },
+        "obj1": "679301d945e1a93be27",
+        "obj1Type": "SMD Pad",
+        "explanation": "Common",
+        "globalIndex": "err5"
+      }
+    ],
+    "checkedAt": 1797137560344,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 2
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 1
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ]
+  },
+  "copper_delta": {
+    "pads": {
+      "7": "VDD33"
+    },
+    "removed": [
+      "b00617f90ba25c1f"
+    ],
+    "added": [
+      "8977e8c9a482a424"
+    ],
+    "retained_tracks": 27,
+    "locked_components": [
+      "08d6924d75c12dfc"
+    ]
+  },
+  "manifest": "Codesign-kit_temp-588b2bcd31.eprj3",
+  "project_sha256": {
+    "Codesign-kit_temp-588b2bcd31.eprj3": "7cb53923eb58985cec7a220c841e0c3b60ab3306431b8c4a998487327fabb4aa",
+    "eprj3-intro.md": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f",
+    "panel/Panel1.epan2": "f194b9ac9370af6f614e26ce3231a1be0137d5ac22ba19a99d4b7bc3b47d0a66",
+    "pcb/PCB1.epcb2": "564fc8c98cc8450e816b1a46c2d9f3c6f7a7fc793cffb88973879c5d9946266a",
+    "pcb/PCB2.epcb2": "8554eb4a6bf1cb19af7c5c59c925282f25da1dda0950c37b57449d177b8829c9",
+    "sch/Schematic1/P1.esch2": "1cd2da68ef2a37162a44e9809587d260fca1912aaec1fcf319c9d5080436a8ef",
+    "sch/Schematic1/Schematic1.ecfg": "13cec4250ff1651ec5bdf16ac78b3f9bdc97800d0de42f412e57384b7483f70e",
+    "sch/Schematic1_1/P1.esch2": "1dc5e2bbfb547440fe620b8db8252df0ca475f39eb193abfad56d83bba693bec",
+    "sch/Schematic1_1/Schematic1_1.ecfg": "fb9c2dd0bcd4d0aa613dd7b8c6d851184c0ce30d90a082aef8c71998fa2232fa"
+  },
+  "calls": 28,
+  "parts": {
+    "U1": {
+      "Unique ID": "gge1",
+      "Footprint": "3402ea70fef656eb",
+      "Device": "01f220559d6f9ca0",
+      "Manufacturer Part": "LM75BD,118",
+      "Supplier Part": "C34565"
+    },
+    "J1": {
+      "Unique ID": "gge2",
+      "Footprint": "c7530311d67a1e7e",
+      "Device": "87e7fb930f3efca3",
+      "Manufacturer Part": "PZ254V-11-04P",
+      "Supplier Part": "C492403"
+    },
+    "R1": {
+      "Unique ID": "gge3",
+      "Footprint": "60ef8a3ff05fd7d9",
+      "Device": "543ffc333fec6e02",
+      "Manufacturer Part": "0603WAF4701T5E",
+      "Supplier Part": "C23162"
+    },
+    "R2": {
+      "Unique ID": "gge4",
+      "Footprint": "60ef8a3ff05fd7d9",
+      "Device": "543ffc333fec6e02",
+      "Manufacturer Part": "0603WAF4701T5E",
+      "Supplier Part": "C23162"
+    },
+    "C1": {
+      "Unique ID": "gge5",
+      "Footprint": "657c61cd32cfe2ea",
+      "Device": "5a8cedb3c99d8d18",
+      "Manufacturer Part": "CC0603KRX7R9BB104",
+      "Supplier Part": "C14663"
+    }
+  }
+}

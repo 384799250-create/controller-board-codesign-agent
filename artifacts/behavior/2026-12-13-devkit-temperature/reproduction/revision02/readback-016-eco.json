@@ -1,0 +1,165 @@
+{
+  "drc": {
+    "state": "failed",
+    "totalCount": 5,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 475,
+          "y": 611.5
+        },
+        "obj1": "02d1e26243066235",
+        "obj1Type": "Track",
+        "obj2": "3e3df50d1304287ee27",
+        "obj2Type": "SMD Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 0.59843,
+        "globalIndex": "err1"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 475,
+          "y": 611.5
+        },
+        "obj1": "9a54c5ed34201b8c",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "3e3df50d1304287ee27",
+        "obj2Type": "SMD Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err2"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 475,
+          "y": 611.5
+        },
+        "obj1": "10399db2d94aa678",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "3e3df50d1304287ee27",
+        "obj2Type": "SMD Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err3"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 425,
+          "y": 611.5
+        },
+        "obj1": "3e3df50d1304287ee26",
+        "obj1Type": "SMD Pad",
+        "explanation": "Common",
+        "globalIndex": "err4"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 475,
+          "y": 611.5
+        },
+        "obj1": "3e3df50d1304287ee27",
+        "obj1Type": "SMD Pad",
+        "explanation": "Common",
+        "globalIndex": "err5"
+      }
+    ],
+    "checkedAt": 1797142696861,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 2
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 1
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ]
+  },
+  "pads": [
+    [
+      "1",
+      "SDA"
+    ],
+    [
+      "2",
+      "SCL"
+    ],
+    [
+      "3",
+      ""
+    ],
+    [
+      "4",
+      "GND"
+    ],
+    [
+      "8",
+      "VDD33"
+    ],
+    [
+      "7",
+      "VDD33"
+    ],
+    [
+      "6",
+      "GND"
+    ],
+    [
+      "5",
+      "GND"
+    ]
+  ]
+}

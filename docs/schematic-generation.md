@@ -17,7 +17,7 @@
 
 要求外接稳定电源，声明电压区间须落在 3.0–3.6V 内，电源能力至少 500mA；示例为 3.2–3.4V、600mA，给模组预留 500mA。该预算不包含外部负载。EN RC 和电容参考乐鑫资料，实际电源上升/下降时序仍须测量。
 
-输入只支持 `hardware_only`，一个主控和一个 GPIO 排针声明，以及 1–4 路数字输出直连。GPIO 白名单为 4/5/6/7；`GPIO4` 与 `IO4` 视为同一物理脚。模组物理脚号从实测库映射读取，不能把任意 GPIO 编号当作物理脚号。
+本节的模组 GPIO 输入只支持 `hardware_only`，一个主控和一个 GPIO 排针声明，以及 1–4 路数字输出直连。GPIO 白名单为 4/5/6/7；`GPIO4` 与 `IO4` 视为同一物理脚。模组物理脚号从实测库映射读取，不能把任意 GPIO 编号当作物理脚号。
 
 GPIO35/36/37 被该型号 Octal PSRAM 占用；启动绑带、USB、UART 脚不作为通用输出分配。没有支持的型号、约束或引脚会明确阻断，不模糊替换，不忽略额外引脚。未使用的模组 IO/J2 触点带显式 NC 标记和原因，供电/EN/启动/UART 必须连接。
 
@@ -85,6 +85,10 @@ python -m codesign_agent validate examples/hardware/s3_gpio_breakout.json --outp
 
 ## 可选的上游选型门禁
 
-新增 `select` 和 `plan/generate --selection REQUEST.json`，详见[模组选型](module-selection.md)。目录可比较 34 个 ESP32 型号，当前 PCB 天线 S3-WROOM-1 的 9 个已核实型号可尝试共用系列规则；N8R8/N16R8/N8R2 已实跑原理图生成与重开。[N8R2 两路案例](verification/2026-12-12-reassessment.md)的 J2 固定文字与实际连接不同，须另核对。选型报告不能替代库身份、工程回读、DRC、格式、编译或实板检查。
+新增 `select` 和 `plan/generate --selection REQUEST.json`，详见[模组选型](module-selection.md)。目录可比较 34 个 ESP32 型号，当前 PCB 天线 S3-WROOM-1 的 9 个已核实型号可尝试共用系列规则；N8R8/N16R8/N8R2 已实跑原理图生成与重开。[N8R2 两路案例](verification/2026-12-13-consistency.md)已修正早期 J2 文字并按实际接线重开核对。选型报告不能替代库身份、工程回读、DRC、格式、编译或实板检查。
 
 当前运行时匹配后的 plan/resolution/cache 等输出和限制，以[系列匹配说明](runtime-matching.md)为准。表中 U1/C2913201 是历史 N8R8 案例；选择 N16R8 时由实际库查询获得 C2913202，没有固定替换表。
+
+## 0.15：成品板外接的原生温度探头
+
+独立适配器使用 v0.2 声明的扩展板，`plan/generate` 接受已核对的硬件及协同输入。只在扩展板放置 U1、J1、R1、R2、C1，图上标明外接开发板的准确版本、四线连接、供电、线长与地址。100 mm 主案例与 75 mm 仅硬件变体均已真实重开，后者没有固件构建。生成原理图后再用 `expansion-board` 创建 PCB，不把原理图通过当成整板完成。[复现条件与命令](../examples/behavior/devkit-temperature/README.md)。

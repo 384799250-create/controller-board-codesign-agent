@@ -1,0 +1,160 @@
+{
+  "status": "blocked",
+  "project_id": "kit_temp",
+  "revision": "kit-lm75b-49-single",
+  "purpose": "actual",
+  "candidate_sha256": "13939c23d8312ae1bcc5daf4ff6f6f66b8c07d60318ee97e543f69bdf1053735",
+  "recorded_checks_complete": false,
+  "release_eligible_from_records": false,
+  "accepted_checks": [],
+  "blockers": [
+    {
+      "id": "local_verification",
+      "reason": "open",
+      "action": "Run and review the applicable local geometry/electrical/format checks for these exact files."
+    },
+    {
+      "id": "factory_dfm",
+      "reason": "open",
+      "action": "Read the factory engineering/DFM approval for these exact production files."
+    },
+    {
+      "id": "final_production_review",
+      "reason": "open",
+      "action": "Read the returned production drawing and independently reconcile files/BOM/CPL/origin/pin-1."
+    },
+    {
+      "id": "materials_placement",
+      "reason": "open",
+      "action": "Confirm exact parts, assembly groups, supply rotation, soldering/MSL/reflow and THT handling."
+    },
+    {
+      "id": "issue_K01",
+      "reason": "open",
+      "action": "确认 R1/R2 四个钢网开口超出阻焊和铜的原因、印刷及补偿；复核最小丝印到阻焊间距约 0.052 mm。"
+    },
+    {
+      "id": "issue_K02",
+      "reason": "open",
+      "action": "核实 1.10002 mm 排针孔的成品孔公差与方针对角、0.3048 mm 过孔工艺和阻焊覆盖。"
+    },
+    {
+      "id": "issue_K03",
+      "reason": "open",
+      "action": "22.86 × 21.59 mm 单板是否需拼板、工艺边、MARK 及分板留量？若需要，另做载框并重算坐标。"
+    },
+    {
+      "id": "issue_K04",
+      "reason": "open",
+      "action": "确认 SO8 供料方向、贴片 1 脚与排针方焊盘 1 脚；4 SMD 与 1 THT 是否分开装配，复核在线可供与可贴性。"
+    },
+    {
+      "id": "candidate_stage",
+      "reason": "Engineering review files are not a final production candidate",
+      "action": "Prepare actual final factory production files as a new candidate; repeat affected checks."
+    }
+  ],
+  "change_comparison": {
+    "baseline_sha256": "9b7acd8b833dc5005b3a42df81589b3e43e56c60e61121c0eaf9a173b30b37f8",
+    "candidate_sha256": "13939c23d8312ae1bcc5daf4ff6f6f66b8c07d60318ee97e543f69bdf1053735",
+    "files": [
+      {
+        "id": "board",
+        "change": "modified",
+        "before_sha256": "b62915296701a90a700677562d0ad7297eefcadee86db34096c87bda78864342",
+        "after_sha256": "8554eb4a6bf1cb19af7c5c59c925282f25da1dda0950c37b57449d177b8829c9"
+      },
+      {
+        "id": "fab",
+        "change": "modified",
+        "before_sha256": "c95d7507b3c8cb3167e88a98f139385f25c26530a89e5e82a2c7b4b7a2645c89",
+        "after_sha256": "85bc3c1f22356f7a4b045c944b604b066ff0f9e7ace3073faf3bdc7a9c9a89b9"
+      },
+      {
+        "id": "ipc",
+        "change": "modified",
+        "before_sha256": "020d0b6908d71ff3f5cabdea295071896db7f83ec00ec6e31dd093c0af38e4ec",
+        "after_sha256": "294d4b2e9fd855dfe827e85ac06fa6453ac745531c623b85d7db308534564fae"
+      },
+      {
+        "id": "validation",
+        "change": "modified",
+        "before_sha256": "404b133ddb3207ea620bb9610020dbed6119c9927ba564e1d9ace942498adfe2",
+        "after_sha256": "4cad24d7d38bddcc83ec636711176f6a61e735bcb4e9ddbafced120b37263faf"
+      }
+    ],
+    "bom": [],
+    "placements": [],
+    "unexplained_uniform_shift_mm": null,
+    "declared_frame_changed": false,
+    "semantic_bom_cpl_changed": false,
+    "prior_approvals_reusable": false
+  },
+  "files": [
+    {
+      "id": "fab",
+      "role": "fabrication",
+      "name": "fabrication.zip",
+      "sha256": "85bc3c1f22356f7a4b045c944b604b066ff0f9e7ace3073faf3bdc7a9c9a89b9"
+    },
+    {
+      "id": "bom",
+      "role": "bom",
+      "name": "jlc-bom.csv",
+      "sha256": "6e66d975e33bbd8195de9f90874b0555bb0a3a729b8be3b0bed91080372eb5c9"
+    },
+    {
+      "id": "smd",
+      "role": "cpl_smd",
+      "name": "jlc-smd.csv",
+      "sha256": "be1bc0fc787f31f4f1724692b24c8fe4271990d524700043135deecb355c0385"
+    },
+    {
+      "id": "tht",
+      "role": "cpl_tht",
+      "name": "jlc-tht.csv",
+      "sha256": "6dbf858788a562a14f6ebbb8edc9e199458a1110961ac666dc133b13dce2e134"
+    },
+    {
+      "id": "native_bom",
+      "role": "additional",
+      "name": "bom.tsv",
+      "sha256": "5de5612f70bfa7998f87717d3a6c303e9fb4f12e75cffe29ebc5516beef58ec3"
+    },
+    {
+      "id": "native_cpl",
+      "role": "additional",
+      "name": "placement.tsv",
+      "sha256": "e396e478c88b01ebe349a96dd65ffe832b17f202cddc166b2a841a426563050e"
+    },
+    {
+      "id": "ipc",
+      "role": "additional",
+      "name": "ipc356.ipc",
+      "sha256": "294d4b2e9fd855dfe827e85ac06fa6453ac745531c623b85d7db308534564fae"
+    },
+    {
+      "id": "board",
+      "role": "additional",
+      "name": "PCB2.epcb2",
+      "sha256": "8554eb4a6bf1cb19af7c5c59c925282f25da1dda0950c37b57449d177b8829c9"
+    },
+    {
+      "id": "validation",
+      "role": "additional",
+      "name": "pcb-test-report.json",
+      "sha256": "4cad24d7d38bddcc83ec636711176f6a61e735bcb4e9ddbafced120b37263faf"
+    }
+  ],
+  "parts": 5,
+  "placements": 5,
+  "factory_authenticity_verified": false,
+  "external_actions_performed": false,
+  "physical_test": "not_run",
+  "limits": [
+    "Checks hashes, normalized BOM/CPL and recorded review completeness; does not authenticate a supplier or interpret raw engineering evidence.",
+    "The host must read the cited replies/drawings and run the applicable checks; accepted records alone do not prove manufacturability.",
+    "Only the supplied baseline is protected. This tool does not discover prior revisions or grant design-change, communication, ordering or payment permission.",
+    "PCB/PCBA trial release records do not imply physical verification or mass-production qualification."
+  ]
+}

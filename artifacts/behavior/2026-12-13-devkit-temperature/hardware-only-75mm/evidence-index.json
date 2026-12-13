@@ -1,0 +1,419 @@
+{
+  "note": "Command type, time, hashes of original local CLI files, outcome. Selected values only; no full payloads or session IDs.",
+  "steps": [
+    {
+      "step": "001-doctor-before",
+      "command": "doctor",
+      "started_at": "2026-12-13T05:47:04.188815+00:00",
+      "command_sha256": "35b5439d442e2f06616b8e97b1a433b719e2fc92db3b73f2715ab89510e5a263",
+      "response_sha256": "e4a522b5d7014204bc308d73b5c4271fdd9b140e4ace98ed5553203ea18f0b1e",
+      "ok": true,
+      "duration_ms": 3
+    },
+    {
+      "step": "002-open",
+      "command": "open",
+      "started_at": "2026-12-13T05:47:04.960493+00:00",
+      "command_sha256": "d03a5cc1ea5c28392d68c65e32fe03240f7fca7996eaa82b439aba45d41af725",
+      "response_sha256": "27a8609af09e50a1508d44d861d842c1a5a39ebfc36a38acc7330c35f721700f",
+      "ok": true,
+      "duration_ms": 487
+    },
+    {
+      "step": "003-doctor",
+      "command": "doctor",
+      "started_at": "2026-12-13T05:47:06.233163+00:00",
+      "command_sha256": "0027ee24b52ea9c3e4631f35f6ec4c519221f0161bdca491f6aef062eecf64cd",
+      "response_sha256": "e9ea209d84af282a7510796db896be09030c58607a8b25f385e724824d868b5a",
+      "ok": true,
+      "duration_ms": 3
+    },
+    {
+      "step": "004-mode",
+      "command": "mode",
+      "started_at": "2026-12-13T05:47:06.970314+00:00",
+      "command_sha256": "111dfbd2cc01df15e891837fca606b225a7184c7393090d1354b0a3aa1829b72",
+      "response_sha256": "56ff34b17e8177beace535512d2ec9805f69a1753b92181574feea51167c2068",
+      "ok": true,
+      "duration_ms": 0
+    },
+    {
+      "step": "005-doc-SYS_Environment-getEditorCurrentVersion",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:07.806441+00:00",
+      "command_sha256": "7155a56d5fae853dd2d4f8094b4c07844afd0da56718a0c7180b98c3c922a883",
+      "response_sha256": "f91906336fdf787ca6efebc92f504920e1c2e9cec12f58a798660bd23211250c",
+      "ok": true,
+      "duration_ms": 155
+    },
+    {
+      "step": "006-doc-SYS_FileSystem-getProjectsPaths",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:08.769102+00:00",
+      "command_sha256": "bf20a58a759d31966a1de68b9a0c8609619d222395060a75964ec630e1b6a220",
+      "response_sha256": "ede1a81c0674ffd8103f1491aab8a26e6fb77789223a70f0eb0171e9b67a2c21",
+      "ok": true,
+      "duration_ms": 145
+    },
+    {
+      "step": "007-doc-LIB_Device-get",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:09.679439+00:00",
+      "command_sha256": "815b095ada4d66165137c7884cb24659e593c47d1045f027574e88b21608d7f6",
+      "response_sha256": "19c55ca70f78c16ebf660b582539d71c799622c92e086528e791bc537a535174",
+      "ok": true,
+      "duration_ms": 140
+    },
+    {
+      "step": "008-doc-LIB_Device-searchByProperties",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:10.546317+00:00",
+      "command_sha256": "2f8769288836f353473d5e1b691c82aaaceb6ebb4ff14cc92a9cf3483e65c26a",
+      "response_sha256": "a04d131aa2d691a7fcec8c4095c06b0b6841bf1cb030cee2fe2c09a0c43f0dd9",
+      "ok": true,
+      "duration_ms": 154
+    },
+    {
+      "step": "009-doc-LIB_Device-search",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:11.437016+00:00",
+      "command_sha256": "6bf430499d41660d2950d9f047826c46ec1613710c9a2b5bf84b1cdc4f632ef8",
+      "response_sha256": "b9258245212f80f7ad974f793d0268040375a54845df0b5f6a5b967e3c2f1b76",
+      "ok": true,
+      "duration_ms": 157
+    },
+    {
+      "step": "010-doc-LIB_Symbol-getGeometry",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:12.351310+00:00",
+      "command_sha256": "31b902b081d2a1dcdee02be3b604cc9ed873e7734219c9d91ce2527c9b1e17ba",
+      "response_sha256": "a984aa61afdae0bd670cf121dded2392a7aeb3786f61aaed70019e4a968a88a9",
+      "ok": true,
+      "duration_ms": 174
+    },
+    {
+      "step": "011-doc-LIB_Footprint-getGeometry",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:13.368270+00:00",
+      "command_sha256": "f5d9eadee7a098bb95750f5245ba755e9e07442ccb2977cedcdfcf67056efca0",
+      "response_sha256": "6454c0af9f968a11cb80ca5ca1133a070d24b12904d33572c08f8ad2b595ed18",
+      "ok": true,
+      "duration_ms": 141
+    },
+    {
+      "step": "012-doc-DMT_Project-createProject",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:14.338548+00:00",
+      "command_sha256": "412d0a8590a73ef9b3b193d7ab4ccb9f45d8c307e783d90f221ae286ddb59efd",
+      "response_sha256": "3a94d9625e115813ac90dfb82039ca3312970d81e2ae838e39d5b956af5f7e57",
+      "ok": true,
+      "duration_ms": 138
+    },
+    {
+      "step": "013-doc-DMT_Project-openProject",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:15.201962+00:00",
+      "command_sha256": "77d8c4b78ebd9c80a906f3e3f7208730e43b945ed411de7daeb576488a04bbfb",
+      "response_sha256": "036f5291b1421ec802eed57b05dbaad9106b6704052bfeccb089716697ce1125",
+      "ok": true,
+      "duration_ms": 138
+    },
+    {
+      "step": "014-doc-DMT_Project-waitForReady",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:16.063521+00:00",
+      "command_sha256": "59eb9aeb6aea40fa779d4b2493e008d591f7d82a4ec1270ed3b36f137429e1af",
+      "response_sha256": "9be424fb53f0a1151037f5248a848ee114fc3d1d97761fea3a22c0416f76e31b",
+      "ok": true,
+      "duration_ms": 138
+    },
+    {
+      "step": "015-doc-DMT_Schematic-createSchematic",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:16.911810+00:00",
+      "command_sha256": "a7dad46870874eb5f96afb23c02e21eb0ca0d7cd43a9abdedbc1d728c9ec0884",
+      "response_sha256": "a0669b02f40c607d56471c7fe35e705fb12b29f925abc6214801ae079f88133d",
+      "ok": true,
+      "duration_ms": 141
+    },
+    {
+      "step": "016-doc-DMT_Schematic-getSchematicInfo",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:17.777061+00:00",
+      "command_sha256": "2a46355303f4be0b69d61eb034dd3b371272ad17958dc8f4f86959f8838b0745",
+      "response_sha256": "9bbd828e899b847ca116286795ef1c1b0c62d16d47ec0cd7aee7f0bed93e0b03",
+      "ok": true,
+      "duration_ms": 143
+    },
+    {
+      "step": "017-doc-DMT_EditorControl-openDocument",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:18.671044+00:00",
+      "command_sha256": "e5b1f0c7bb494421e063e4a6b2a3bc1a27b054ed584ed82c37863394a93b7bb7",
+      "response_sha256": "24db5824bcda18bb4ae0174071974d7e9e45618e1aa93c2771386c39c69a50e7",
+      "ok": true,
+      "duration_ms": 141
+    },
+    {
+      "step": "018-doc-DMT_EditorControl-waitForDocumentReady",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:19.533906+00:00",
+      "command_sha256": "498bde26bc1ab1b615f7fc23f13579f6c03b20606f09fbb22e1faae652d0bf8f",
+      "response_sha256": "ca5c7dd34dfb9aab3a92682fed0a61096af80b948829463168239144323cac1d",
+      "ok": true,
+      "duration_ms": 142
+    },
+    {
+      "step": "019-doc-SCH_SourcePrimitiveComponent-add",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:20.404781+00:00",
+      "command_sha256": "978d41e8e9c6f5b7ef9b9734b69e525a2d107e34248b563bf8afb9d1be8b60a8",
+      "response_sha256": "7d3bf03401f4c7df8166f99c853ed079822c03d53fbe2f11ce47ada2f62c6249",
+      "ok": true,
+      "duration_ms": 144
+    },
+    {
+      "step": "020-doc-SCH_SourcePrimitiveComponent-get",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:21.279041+00:00",
+      "command_sha256": "1cb4ea5705ac1bf46b792ce3df5bd2bd1e695bef17f38182a295f4398a3484a5",
+      "response_sha256": "b1f97a99d3c70e4c23a2435d72ec875355c4b315bd8c46aab18bca2bac36eab9",
+      "ok": true,
+      "duration_ms": 140
+    },
+    {
+      "step": "021-doc-SCH_SourcePrimitiveComponent-updateAttribute",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:22.162401+00:00",
+      "command_sha256": "5ea55092a5ea1e5dac288a5a9e7939e57def455dd3aec89e2052dde8045ab44b",
+      "response_sha256": "eb9bcfad1c6a92d863058df61c801a7d997ebbce537947c3fb0e1a909d6cfe4d",
+      "ok": true,
+      "duration_ms": 146
+    },
+    {
+      "step": "022-doc-SCH_SourcePin-getGeometry",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:23.051103+00:00",
+      "command_sha256": "2df4b9732a1ad13e994b555e56de6998133b5ba05aecb3de919026f59e320529",
+      "response_sha256": "b1bba5994aaac5fd1f6fdae7913224f2f9147f018c52bc03d5e342182ce11740",
+      "ok": true,
+      "duration_ms": 142
+    },
+    {
+      "step": "023-doc-SCH_SourcePin-setNoConnect",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:23.932505+00:00",
+      "command_sha256": "585907317d329b0b9c922668ea6748786853cf5779d74dd8c9b4beff9790142b",
+      "response_sha256": "d7a7a4457c4ab6ca80774d426fc4f5a1030c20ec2e59458c1269fbe80ed6f0a5",
+      "ok": true,
+      "duration_ms": 136
+    },
+    {
+      "step": "024-doc-SCH_SourcePrimitiveWire-add",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:24.781547+00:00",
+      "command_sha256": "bb9b4f2dfad5cb5b374c0edff6301e2ceca03bdb8f9e78927403c1ca0f7e4ad6",
+      "response_sha256": "39a0a55d5891ad4f7270da9ac44f9d4419e7dbb597bd80527fd29c9a58cf076e",
+      "ok": true,
+      "duration_ms": 138
+    },
+    {
+      "step": "025-doc-SCH_SourceDocument-waitForPersistReady",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:25.635442+00:00",
+      "command_sha256": "0c45e79240b6f91298c31d0bce30b367ef16285d9f31cbb573627c9f5eb48086",
+      "response_sha256": "21491c892f733278e2ed371fa3fd904313f616739e5bb9256703483414f61154",
+      "ok": true,
+      "duration_ms": 139
+    },
+    {
+      "step": "026-doc-SCH_SourcePrimitiveText-add",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:26.483012+00:00",
+      "command_sha256": "3247b7f69d8dbf760b21af8a479ed513a9b8fce6d9b7ea504ae00ca384e212bb",
+      "response_sha256": "24fe914835e1bedad3888e9983e3dad4d47f407709dd13e83219866b9c9e1143",
+      "ok": true,
+      "duration_ms": 139
+    },
+    {
+      "step": "027-doc-SCH_Document-waitForAllDocsConsistent",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:27.331445+00:00",
+      "command_sha256": "1c8017e09222dc65aaa497867fff0c99f748253d5ade921b95028da7f913edee",
+      "response_sha256": "490629cd818632e08385902cad830a63002b31d0958cdb7196501ce9f092361d",
+      "ok": true,
+      "duration_ms": 140
+    },
+    {
+      "step": "028-doc-SCH_Netlist-getNetlist",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:28.231019+00:00",
+      "command_sha256": "91ae21ad8e9cdf426bd1f4032e2e063083b73c1f4b799cbee9c214aec05e5183",
+      "response_sha256": "dbcf2f3cf2e082ab3cc156c04d340f46d53f3060206922b01d3b5d97db890214",
+      "ok": true,
+      "duration_ms": 141
+    },
+    {
+      "step": "029-doc-SCH_Drc-check",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:29.092098+00:00",
+      "command_sha256": "b555d2ad80cd81656d407d84a0d4174f1d08faf98635e6e0eecffb6db0ea8abf",
+      "response_sha256": "0ea41e0c62c27f8cb61f3c8d8c8d22bc57b235ccc3500746102d606eac358ceb",
+      "ok": true,
+      "duration_ms": 137
+    },
+    {
+      "step": "030-doc-SCH_ManufactureData-getNetlistFile",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:29.953394+00:00",
+      "command_sha256": "550e039428de336bb72b7b19cdaa50ddc9fd3a61f2769dd17ab46b193bfc083b",
+      "response_sha256": "fcd42f47514db1bd76880941fe894dce5a2c779e15429f7734158ad0eb5e8867",
+      "ok": true,
+      "duration_ms": 140
+    },
+    {
+      "step": "031-doc-SCH_ManufactureData-getBomFile",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:30.868653+00:00",
+      "command_sha256": "353f0465cd3598cddd933ffed37464b7419e2bf43ea214de8084d36af066414a",
+      "response_sha256": "d4c1877e0ac460e42cb411dc2cdac0b7ac27fc412bc1735eca8a6c01bf43a75a",
+      "ok": true,
+      "duration_ms": 139
+    },
+    {
+      "step": "032-doc-SCH_ManufactureData-getPngFile",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:31.815946+00:00",
+      "command_sha256": "39ec658ddaad1a0b54d647ee38397b3b6682646ffeeb399e975f2143aacb5bac",
+      "response_sha256": "0fcba4ba306148d34d99d368a7d97c3dde02a2126ebcb3b897cf43a1fe7407f0",
+      "ok": true,
+      "duration_ms": 141
+    },
+    {
+      "step": "033-doc-ILIB_DevicePropertiesForSearch",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:32.858027+00:00",
+      "command_sha256": "2c735607feb612966c9ecfc8fd310e073966dc74f9e2ba05e7fc01b30e516f03",
+      "response_sha256": "38de8f92407bb8da4b142fa2d1621543ef83f80ebad71bfd9fa650a62854f9ab",
+      "ok": true,
+      "duration_ms": 141
+    },
+    {
+      "step": "034-doc-ISCH_SourcePrimitiveComponentAddOptions",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:33.730914+00:00",
+      "command_sha256": "8d70fc1ea0351d39b84f1d9e16109d69cc77b8d8fb5445269b1e96f20d93e523",
+      "response_sha256": "5661ed7ab70e59992cf727f293b9b17707a8bb7e91bc2513d258ff41335ce526",
+      "ok": true,
+      "duration_ms": 140
+    },
+    {
+      "step": "035-doc-ISCH_SourcePrimitiveComponentUpdateAttributeOptions",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:34.699781+00:00",
+      "command_sha256": "c7b8f8da4a00bca544729c171797197ef504b8e78288394d5eebca4414f43163",
+      "response_sha256": "5693633e6c7acabd2f82b010be7762d6ab5231a4ee4d979565ab9248fed7cf9d",
+      "ok": true,
+      "duration_ms": 138
+    },
+    {
+      "step": "036-doc-ISCH_SourcePrimitiveWireAddOptions",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:35.888815+00:00",
+      "command_sha256": "ace1174aa3ae72ceb9390eb6a9d469a4ba53afb3c110a93bb3e3ce3159b60987",
+      "response_sha256": "ce8260570d7ae5b11c6f2ccceff26a584603a6d9873cee81737595319abe4128",
+      "ok": true,
+      "duration_ms": 150
+    },
+    {
+      "step": "037-doc-ISCH_SourcePinNoConnectOptions",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:36.763986+00:00",
+      "command_sha256": "3fa4703507d1b104ef4ecc69e0e05e7ed3e8a1b22c99ff7e027ff8b6f93944c1",
+      "response_sha256": "b79ca813adf005758795cb4eb74fdee0ccc04f4a55f27edbe3ee69134c6fd1a4",
+      "ok": true,
+      "duration_ms": 140
+    },
+    {
+      "step": "038-doc-ISCH_SourcePrimitiveTextAddOptions",
+      "command": "doc",
+      "started_at": "2026-12-13T05:47:37.745159+00:00",
+      "command_sha256": "d7efb904f81fe232d1abc35fb6fa08fa027f75564b3e34b07e2f838ed98058aa",
+      "response_sha256": "11eac35efc976f51b786b6b5ec63bc6557923ec9b17900f7b7c884ead47ecf2e",
+      "ok": true,
+      "duration_ms": 139
+    },
+    {
+      "step": "039-generate",
+      "command": "invoke",
+      "started_at": "2026-12-13T05:47:38.608429+00:00",
+      "command_sha256": "488241bf007f074974b7e052c2c2e243dd36f77d88edb5a41975e7665c29516e",
+      "response_sha256": "fd30e7e1b13a9c3270a44820c4bc167824b03fa6dd69a7251ae4dea2aae59a3c",
+      "ok": true,
+      "duration_ms": 8232
+    },
+    {
+      "step": "040-format",
+      "command": "format",
+      "started_at": "2026-12-13T05:47:47.673147+00:00",
+      "command_sha256": "fbdbf26ba139382d2624607c1510916d398b66ba9c3c3a65002adc7f61d0a1a7",
+      "response_sha256": "7adbb4ae1312f237d9e9129f32bc8d05f210d10fe3a227b8434770ec6e902924",
+      "ok": true,
+      "duration_ms": 127
+    },
+    {
+      "step": "041-close-generated",
+      "command": "session",
+      "started_at": "2026-12-13T05:47:48.540233+00:00",
+      "command_sha256": "1c9b4cee3a1fb9e11542216fccb0196c657bc2755c984e21a9eff95b587f90fd",
+      "response_sha256": "070f7c2663412c2ba28fe46eac877109be161f45b6e8f0d5cdf29670976dab25",
+      "ok": true,
+      "duration_ms": 3
+    },
+    {
+      "step": "042-reopen",
+      "command": "open",
+      "started_at": "2026-12-13T05:47:49.335227+00:00",
+      "command_sha256": "4c0f73f526341eaabdc24988671913d65a0ae2b8ab9e3df4d9c3aedc2963d929",
+      "response_sha256": "807c0510b2fcabdec452a182158e755ed6b5d781644aadb415fe418bd27cb64b",
+      "ok": true,
+      "duration_ms": 407
+    },
+    {
+      "step": "043-wait-project",
+      "command": "invoke",
+      "started_at": "2026-12-13T05:47:50.543362+00:00",
+      "command_sha256": "cba0f8a544eaa93108735c507e03740c08d0c5eacf335674f81f46b973899a48",
+      "response_sha256": "cdf6d060b588ff5f0bfb0ccf7c68f6a1a0627afa8dfe1228e5c55efb4a489f31",
+      "ok": true,
+      "duration_ms": 1402
+    },
+    {
+      "step": "044-wait-project",
+      "command": "invoke",
+      "started_at": "2026-12-13T05:47:53.112688+00:00",
+      "command_sha256": "6dea03085b752fa408b1427c2aae743347e521f6ad5065661cad165d1e654936",
+      "response_sha256": "501cc7516003357076d5c612d44ff200bc89528405527fb110f960aaf5ce32ce",
+      "ok": true,
+      "duration_ms": 298
+    },
+    {
+      "step": "045-verify-reopened",
+      "command": "invoke",
+      "started_at": "2026-12-13T05:47:54.250144+00:00",
+      "command_sha256": "f7f11e45f82290fe268ae18a0fdb53e4865ede553e7ee8807c7a9822494e553a",
+      "response_sha256": "63891b6814b001ef64300965e5030e46eca0b84e4d617a3e7e63a8d2695b2a50",
+      "ok": true,
+      "duration_ms": 763
+    },
+    {
+      "step": "046-close-reopened",
+      "command": "session",
+      "started_at": "2026-12-13T05:47:55.821928+00:00",
+      "command_sha256": "90fa18e478253b5de57f3c3f9a09f52f5eef682ec406cd78f86fe1f6f54710da",
+      "response_sha256": "6f1cc6db251c70e8a7a2b3b5542bbc60d5f79fece7e23923cde71df5aa7b42f4",
+      "ok": true,
+      "duration_ms": 3
+    }
+  ]
+}

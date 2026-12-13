@@ -1,0 +1,644 @@
+{
+  "record_version": "0.1",
+  "candidate": {
+    "simulation_version": "0.2",
+    "project_id": "kit_temp",
+    "revision": "devkitc-lm75b-v1-0x49",
+    "applicability": "interactive",
+    "reason": "嘉立创温度扩展板与采购板的数字接口和固件联调",
+    "target": {
+      "part": "esp",
+      "type": "board-esp32-s3-devkitc-1",
+      "hardware_model": "ESP32-S3-DevKitC-1-N16R8",
+      "revision": "v1.1",
+      "designator": null,
+      "harness": {
+        "1": {
+          "devkit": "J1.1",
+          "net": "VDD33"
+        },
+        "2": {
+          "devkit": "J1.12",
+          "gpio": 8,
+          "net": "SDA"
+        },
+        "3": {
+          "devkit": "J1.15",
+          "gpio": 9,
+          "net": "SCL"
+        },
+        "4": {
+          "devkit": "J1.22",
+          "net": "GND"
+        }
+      },
+      "limitations": "采购板为独立装配件。Wokwi 载体只执行数字部分，不能核实板卡版本、稳压器与布线。"
+    },
+    "mappings": [
+      {
+        "symbol": "I2C_SDA",
+        "eda_pin": "J1.2",
+        "eda_net": "SDA",
+        "endpoint": "esp:8",
+        "devkit_pin": "J1.12",
+        "peers": [
+          "U1:SDA"
+        ]
+      },
+      {
+        "symbol": "I2C_SCL",
+        "eda_pin": "J1.3",
+        "eda_net": "SCL",
+        "endpoint": "esp:9",
+        "devkit_pin": "J1.15",
+        "peers": [
+          "U1:SCL"
+        ]
+      }
+    ],
+    "auxiliary_mappings": [],
+    "coverage": [
+      {
+        "id": "kit",
+        "kind": "native",
+        "designators": [],
+        "parts": [
+          "esp"
+        ],
+        "limitations": "采购板为独立装配件。Wokwi 载体只执行数字部分，不能核实板卡版本、稳压器与布线。"
+      },
+      {
+        "id": "socket",
+        "kind": "behavioral_substitute",
+        "designators": [
+          "J1"
+        ],
+        "parts": [
+          "esp"
+        ],
+        "limitations": "四根虚拟连线代替线束及排针，不能测反插、压降、电容或接触。"
+      },
+      {
+        "id": "sensor",
+        "kind": "custom",
+        "designators": [
+          "U1"
+        ],
+        "parts": [
+          "U1"
+        ],
+        "limitations": "仅 Config/Temp 指针与读取、首读异常和测试故障。OS 空置；无阈值、模拟转换精度和热响应。"
+      },
+      {
+        "id": "pull_sda",
+        "kind": "native",
+        "designators": [
+          "R1"
+        ],
+        "parts": [
+          "R1"
+        ],
+        "limitations": "SDA 外部上拉 4.7 kΩ；需测实际上升沿。"
+      },
+      {
+        "id": "pull_scl",
+        "kind": "native",
+        "designators": [
+          "R2"
+        ],
+        "parts": [
+          "R2"
+        ],
+        "limitations": "SCL 外部上拉 4.7 kΩ；需测高低电平宽度。"
+      },
+      {
+        "id": "bypass",
+        "kind": "uncovered",
+        "designators": [
+          "C1"
+        ],
+        "parts": [],
+        "limitations": "100 nF 去耦与实际供电瞬态需另验。"
+      }
+    ],
+    "models": [
+      {
+        "id": "lm75b",
+        "protocol": "I2C",
+        "role": "device",
+        "parts": [
+          "U1"
+        ],
+        "source": "chip_source",
+        "binary": "chip_binary",
+        "definition": "chip_definition",
+        "contract": "model_contract",
+        "independent_test": "model_test"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "target_pcb",
+        "title": "确认本版嘉立创扩展板",
+        "steps": "在 project 下打开 hardware/project 的完整副本中的 .eprj3，选择 Schematic1 → P1 和 PCB2，对照 hardware/pcb-check/target-pcb.png。开发板 J1.1、12、15、22 依次接扩展板 J1.1、2、3、4。",
+        "expected": "J1.1→4 为 3V3 / SDA / SCL / GND；U1.7 接 VDD33，地址 0x49；U1.3 留空。",
+        "coverage_ids": [
+          "kit",
+          "socket",
+          "sensor",
+          "pull_sda",
+          "pull_scl"
+        ]
+      },
+      {
+        "id": "startup",
+        "title": "从本版镜像启动",
+        "steps": "使用本包 wokwi.toml，或网页新建 S3 项目，重命名模板图后导入 diagram.json、lm75b.chip.c、lm75b.chip.json；编辑区按 F1 选 Upload Firmware and Start Simulation，加载 firmware-merged.bin。每次重启均重载该 BIN。",
+        "expected": "KIT_TEMP SDA=8 SCL=9 ADDR=0x49 HZ=100000 PSRAM=8388608；先 PRIME DISCARD，再约每秒 TEMP 23.625 C。若看到 Hello 模板请停止重载。",
+        "coverage_ids": [
+          "kit",
+          "sensor"
+        ]
+      },
+      {
+        "id": "signed",
+        "title": "负温和边界",
+        "steps": "点 U1，故障保持 0。温度滑块先拖到最左端，再到最右端，各保持至少 3 个模拟秒。",
+        "expected": "依次稳定为 TEMP -55.000 C、TEMP 125.000 C；滑块步进为 0.125 °C。",
+        "coverage_ids": [
+          "sensor"
+        ]
+      },
+      {
+        "id": "disconnect",
+        "title": "设备不应答及恢复",
+        "steps": "将 U1 的故障滑块调至 1，等两个采样周期，再调回 0，保持 3 秒以上。",
+        "expected": "失联期间 ERR IO 或 ERR TIMEOUT，不重复旧值；恢复后先 PRIME DISCARD 再显示当前温度。",
+        "coverage_ids": [
+          "kit",
+          "sensor"
+        ]
+      },
+      {
+        "id": "config",
+        "title": "配置异常",
+        "steps": "将故障滑块调至 2，等两个周期，再回 0。",
+        "expected": "ERR CONFIG，恢复后重新 PRIME DISCARD 再读数。",
+        "coverage_ids": [
+          "sensor"
+        ]
+      },
+      {
+        "id": "range",
+        "title": "非法寄存器值",
+        "steps": "先在正常状态读数，再将故障滑块调至 3，等两个周期，再回 0。",
+        "expected": "注入 127 °C 的非法工作范围帧；ERR RANGE，恢复后先丢弃一次再读数。",
+        "coverage_ids": [
+          "sensor"
+        ]
+      }
+    ],
+    "pcb_test": {
+      "report_file": "pcb_report",
+      "source_files": {
+        "pcb_native": "pcb_native",
+        "pcb_readback": "pcb_readback",
+        "pcb_netlist": "pcb_netlist",
+        "fabrication": "fabrication",
+        "gerber": "gerber"
+      },
+      "terminal_map": {
+        "J1.1": "esp:3V3.1",
+        "J1.2": "esp:8",
+        "J1.3": "esp:9",
+        "J1.4": "esp:GND.1",
+        "U1.1": "U1:SDA",
+        "U1.2": "U1:SCL",
+        "U1.4": "U1:GND",
+        "U1.5": "U1:A2",
+        "U1.6": "U1:A1",
+        "U1.7": "U1:A0",
+        "U1.8": "U1:VCC",
+        "R1.1": "R1:1",
+        "R1.2": "R1:2",
+        "R2.1": "R2:1",
+        "R2.2": "R2:2"
+      },
+      "modeled_resistors": {
+        "R1": 4700,
+        "R2": 4700
+      },
+      "pin_reference": "schematic_netlist"
+    },
+    "files": [
+      {
+        "id": "design",
+        "role": "design",
+        "name": "design.json",
+        "path": "project/design.json",
+        "sha256": "0591757e8c6c1cd86c2e83643c04c7817621ca153563696521afcd056587bdfb"
+      },
+      {
+        "id": "diagram",
+        "role": "diagram",
+        "name": "diagram.json",
+        "path": "project/diagram.json",
+        "sha256": "ace425b18acf6b617dc2a8491d3db9683a26378c12c581da1c1ce62e953607d2"
+      },
+      {
+        "id": "wokwi_config",
+        "role": "wokwi_config",
+        "name": "wokwi.toml",
+        "path": "project/wokwi.toml",
+        "sha256": "c871fc9878e5c10557654e28d7a480a2e74e896798203bb6507901138e5f1860"
+      },
+      {
+        "id": "chip_source",
+        "role": "chip_source",
+        "name": "lm75b.chip.c",
+        "path": "project/lm75b.chip.c",
+        "sha256": "91f702943c80fe47ffec315e0746067bcc02f4f742c8a08a5e5fe0f83d3d6dbc"
+      },
+      {
+        "id": "chip_definition",
+        "role": "chip_definition",
+        "name": "lm75b.chip.json",
+        "path": "project/lm75b.chip.json",
+        "sha256": "6d803bbc5fb094729755069e8119d5532ccad2ce389e11fb6530b4c20e7b59b0"
+      },
+      {
+        "id": "chip_binary",
+        "role": "chip_binary",
+        "name": "lm75b.chip.wasm",
+        "path": "project/lm75b.chip.wasm",
+        "sha256": "dad5766b293796929aa9f9ce35f7206004ddcce682df3169be0679551cdad491"
+      },
+      {
+        "id": "model_test",
+        "role": "model_test",
+        "name": "test-model.cjs",
+        "path": "project/test-model.cjs",
+        "sha256": "54a3de7325e4e5116316a913e936d284255e1ba44b0b0048d77e29614140977f"
+      },
+      {
+        "id": "model_contract",
+        "role": "model_contract",
+        "name": "contract.md",
+        "path": "project/contract.md",
+        "sha256": "1d99c36ea22402efc06eafae966eff00aeac07af4e80e7f80a668a3c0e67ff48"
+      },
+      {
+        "id": "firmware",
+        "role": "firmware",
+        "name": "firmware-merged.bin",
+        "path": "project/firmware-merged.bin",
+        "sha256": "496becfb046fdd54d0c6a28a743ec6e62e00853fc7fcdcbf78692dbd5a03c1f0"
+      },
+      {
+        "id": "firmware_build",
+        "role": "firmware_build",
+        "name": "build-proof/build-environment.json",
+        "path": "project/build-proof/build-environment.json",
+        "sha256": "75f8adf9117f05d9f390ccc366beb0353c71be6b41645d7c24ad7312ca8033a0"
+      },
+      {
+        "id": "schematic_netlist",
+        "role": "schematic_netlist",
+        "name": "hardware/exports/netlist.enet",
+        "path": "project/hardware/exports/netlist.enet",
+        "sha256": "b4390f36cc1901d65509f23c3b9b3be7c5c1165d570fd44df6590adccdc54566"
+      },
+      {
+        "id": "pcb_report",
+        "role": "pcb_report",
+        "name": "hardware/pcb-check/pcb-test-report.json",
+        "path": "project/hardware/pcb-check/pcb-test-report.json",
+        "sha256": "4cad24d7d38bddcc83ec636711176f6a61e735bcb4e9ddbafced120b37263faf"
+      },
+      {
+        "id": "pcb_native",
+        "role": "pcb_native",
+        "name": "hardware/project/pcb/PCB2.epcb2",
+        "path": "project/hardware/project/pcb/PCB2.epcb2",
+        "sha256": "8554eb4a6bf1cb19af7c5c59c925282f25da1dda0950c37b57449d177b8829c9"
+      },
+      {
+        "id": "pcb_readback",
+        "role": "pcb_readback",
+        "name": "hardware/pcb/final-readback.json",
+        "path": "project/hardware/pcb/final-readback.json",
+        "sha256": "58a4fe8d3f778c588a789f1b28ace0f422a8e5c6805ec4127528418d1be83c76"
+      },
+      {
+        "id": "pcb_netlist",
+        "role": "pcb_netlist",
+        "name": "hardware/pcb/release/netlist.enet",
+        "path": "project/hardware/pcb/release/netlist.enet",
+        "sha256": "d8c90d6d6bc134da9daf40d6ef83d510658f646f075e82195667806cecff24ce"
+      },
+      {
+        "id": "fabrication",
+        "role": "fabrication",
+        "name": "hardware/pcb/release/fabrication.zip",
+        "path": "project/hardware/pcb/release/fabrication.zip",
+        "sha256": "85bc3c1f22356f7a4b045c944b604b066ff0f9e7ace3073faf3bdc7a9c9a89b9"
+      },
+      {
+        "id": "gerber",
+        "role": "gerber",
+        "name": "hardware/pcb/release/gerber.zip",
+        "path": "project/hardware/pcb/release/gerber.zip",
+        "sha256": "3fded1a1e3b32ba24078b7753becee4d0452566d124184c44c7d6fcbfcbf02e2"
+      },
+      {
+        "id": "jlc_project",
+        "role": "jlc_project",
+        "name": "hardware/project/Codesign-kit_temp-588b2bcd31.eprj3",
+        "path": "project/hardware/project/Codesign-kit_temp-588b2bcd31.eprj3",
+        "sha256": "7cb53923eb58985cec7a220c841e0c3b60ab3306431b8c4a998487327fabb4aa"
+      },
+      {
+        "id": "native_18",
+        "role": "native_18",
+        "name": "hardware/project/eprj3-intro.md",
+        "path": "project/hardware/project/eprj3-intro.md",
+        "sha256": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f"
+      },
+      {
+        "id": "native_19",
+        "role": "native_19",
+        "name": "hardware/project/panel/Panel1.epan2",
+        "path": "project/hardware/project/panel/Panel1.epan2",
+        "sha256": "f194b9ac9370af6f614e26ce3231a1be0137d5ac22ba19a99d4b7bc3b47d0a66"
+      },
+      {
+        "id": "native_20",
+        "role": "native_20",
+        "name": "hardware/project/pcb/PCB1.epcb2",
+        "path": "project/hardware/project/pcb/PCB1.epcb2",
+        "sha256": "564fc8c98cc8450e816b1a46c2d9f3c6f7a7fc793cffb88973879c5d9946266a"
+      },
+      {
+        "id": "native_21",
+        "role": "native_21",
+        "name": "hardware/project/sch/Schematic1/P1.esch2",
+        "path": "project/hardware/project/sch/Schematic1/P1.esch2",
+        "sha256": "1cd2da68ef2a37162a44e9809587d260fca1912aaec1fcf319c9d5080436a8ef"
+      },
+      {
+        "id": "native_22",
+        "role": "native_22",
+        "name": "hardware/project/sch/Schematic1/Schematic1.ecfg",
+        "path": "project/hardware/project/sch/Schematic1/Schematic1.ecfg",
+        "sha256": "13cec4250ff1651ec5bdf16ac78b3f9bdc97800d0de42f412e57384b7483f70e"
+      },
+      {
+        "id": "native_23",
+        "role": "native_23",
+        "name": "hardware/project/sch/Schematic1_1/P1.esch2",
+        "path": "project/hardware/project/sch/Schematic1_1/P1.esch2",
+        "sha256": "1dc5e2bbfb547440fe620b8db8252df0ca475f39eb193abfad56d83bba693bec"
+      },
+      {
+        "id": "native_24",
+        "role": "native_24",
+        "name": "hardware/project/sch/Schematic1_1/Schematic1_1.ecfg",
+        "path": "project/hardware/project/sch/Schematic1_1/Schematic1_1.ecfg",
+        "sha256": "fb9c2dd0bcd4d0aa613dd7b8c6d851184c0ce30d90a082aef8c71998fa2232fa"
+      },
+      {
+        "id": "hardware_25",
+        "role": "hardware_25",
+        "name": "hardware/exports/bom.csv",
+        "path": "project/hardware/exports/bom.csv",
+        "sha256": "5de5612f70bfa7998f87717d3a6c303e9fb4f12e75cffe29ebc5516beef58ec3"
+      },
+      {
+        "id": "hardware_26",
+        "role": "hardware_26",
+        "name": "hardware/exports/bom-utf8.tsv",
+        "path": "project/hardware/exports/bom-utf8.tsv",
+        "sha256": "2988f492e4478924a5ff518d37a685fbed55831841f425d55bbc2db6928e291d"
+      },
+      {
+        "id": "hardware_27",
+        "role": "hardware_27",
+        "name": "hardware/pcb/release/bom.tsv",
+        "path": "project/hardware/pcb/release/bom.tsv",
+        "sha256": "5de5612f70bfa7998f87717d3a6c303e9fb4f12e75cffe29ebc5516beef58ec3"
+      },
+      {
+        "id": "hardware_28",
+        "role": "hardware_28",
+        "name": "hardware/pcb/release/bom-utf8.tsv",
+        "path": "project/hardware/pcb/release/bom-utf8.tsv",
+        "sha256": "2988f492e4478924a5ff518d37a685fbed55831841f425d55bbc2db6928e291d"
+      },
+      {
+        "id": "hardware_29",
+        "role": "hardware_29",
+        "name": "hardware/pcb/release/placement.tsv",
+        "path": "project/hardware/pcb/release/placement.tsv",
+        "sha256": "e396e478c88b01ebe349a96dd65ffe832b17f202cddc166b2a841a426563050e"
+      },
+      {
+        "id": "hardware_30",
+        "role": "hardware_30",
+        "name": "hardware/pcb/release/placement-utf8.tsv",
+        "path": "project/hardware/pcb/release/placement-utf8.tsv",
+        "sha256": "65471fe577a717255f07f7691753ad73d7770cd7295c86b9414262b2bd776d20"
+      },
+      {
+        "id": "hardware_31",
+        "role": "hardware_31",
+        "name": "hardware/exports/schematic.png",
+        "path": "project/hardware/exports/schematic.png",
+        "sha256": "b01c180d87529fe7160aa04846ccd525659fabc3c6c5ccd467e57637c90aeddf"
+      },
+      {
+        "id": "hardware_32",
+        "role": "hardware_32",
+        "name": "hardware/pcb-check/target-pcb.png",
+        "path": "project/hardware/pcb-check/target-pcb.png",
+        "sha256": "d4529a7b664bc046ce2517065f324be6cbef28d94b2f4458b41f6323b9f6b22d"
+      },
+      {
+        "id": "hardware_33",
+        "role": "hardware_33",
+        "name": "hardware/pcb-test-manifest.json",
+        "path": "project/hardware/pcb-test-manifest.json",
+        "sha256": "dd04c2b085fd10b6d2f192dad2fd98557159fcf01778ae1a35c14d243b29e068"
+      },
+      {
+        "id": "hardware_34",
+        "role": "hardware_34",
+        "name": "hardware/pcb/release/ipc356.ipc",
+        "path": "project/hardware/pcb/release/ipc356.ipc",
+        "sha256": "294d4b2e9fd855dfe827e85ac06fa6453ac745531c623b85d7db308534564fae"
+      },
+      {
+        "id": "hardware_35",
+        "role": "hardware_35",
+        "name": "hardware/input.json",
+        "path": "project/hardware/input.json",
+        "sha256": "695d6163632e58a8f7e2b95074a49add4edb8f01ecee74058f99fe8cf2e09cb9"
+      },
+      {
+        "id": "hardware_36",
+        "role": "hardware_36",
+        "name": "hardware/revision-report.json",
+        "path": "project/hardware/revision-report.json",
+        "sha256": "106c9be47a31aaee3f96a541d68bf53ee05834d66d30273c17e3fef447bd388c"
+      },
+      {
+        "id": "build_37",
+        "role": "build_37",
+        "name": "build-proof/build-source-hashes.json",
+        "path": "project/build-proof/build-source-hashes.json",
+        "sha256": "0679985a80cacda264d126fd0fbf6fb37662c33c36333312001b9fa77e556940"
+      },
+      {
+        "id": "build_38",
+        "role": "build_38",
+        "name": "build-proof/merge-map.json",
+        "path": "project/build-proof/merge-map.json",
+        "sha256": "3e0117e1ddff8948db0827762fae3966c9ed0cc395c4929726fa067f305ef9e8"
+      },
+      {
+        "id": "build_39",
+        "role": "build_39",
+        "name": "build-proof/compiled/firmware.elf",
+        "path": "project/build-proof/compiled/firmware.elf",
+        "sha256": "e94bfd3b9cf65bf871955b7b28bb2650ec3fefa5d171046b9a9ce13fa1f9b4e0"
+      },
+      {
+        "id": "build_40",
+        "role": "build_40",
+        "name": "build-proof/compiled/firmware.bin",
+        "path": "project/build-proof/compiled/firmware.bin",
+        "sha256": "358e0ac3f6993b450aeefe8b255d5c3a5b961362b2199d93f1abdcd7330f92aa"
+      },
+      {
+        "id": "build_41",
+        "role": "build_41",
+        "name": "build-proof/compiled/bootloader.bin",
+        "path": "project/build-proof/compiled/bootloader.bin",
+        "sha256": "d8414686895f4923bd787d6e875726de84c5a86c0a82fc111383cb8f67069792"
+      },
+      {
+        "id": "build_42",
+        "role": "build_42",
+        "name": "build-proof/compiled/partitions.bin",
+        "path": "project/build-proof/compiled/partitions.bin",
+        "sha256": "73c0b5c3e5fcba3a151cc70c453c93dd5f4798899e7f2f8cca76da1f32ffc501"
+      },
+      {
+        "id": "build_43",
+        "role": "build_43",
+        "name": "build-proof/compiled/flasher_args.json",
+        "path": "project/build-proof/compiled/flasher_args.json",
+        "sha256": "a4b6b5c657599a5bbf583c24c73496204211dccdbc405e8fd31ddaad66027817"
+      },
+      {
+        "id": "build_44",
+        "role": "build_44",
+        "name": "build-proof/compiled/project_description.json",
+        "path": "project/build-proof/compiled/project_description.json",
+        "sha256": "ebbbc2ec75e983ef1ad2e4501f5f573a1799210897e7bf925fab2f7fc0a012e6"
+      },
+      {
+        "id": "build_45",
+        "role": "build_45",
+        "name": "build-proof/compiled/sdkconfig.h",
+        "path": "project/build-proof/compiled/sdkconfig.h",
+        "sha256": "082f9f59bc040d9fc4089b61eca0d4097db7b0e34d3e8e3425dbced286bdc007"
+      },
+      {
+        "id": "build_46",
+        "role": "build_46",
+        "name": "build-proof/compiled/sdkconfig.resolved.txt",
+        "path": "project/build-proof/compiled/sdkconfig.resolved.txt",
+        "sha256": "ffa58d86d27aa9bc0047fc3a720c613d0c0223a9e9a68811b747ea6478d8dd22"
+      },
+      {
+        "id": "source_47",
+        "role": "source_47",
+        "name": "firmware-source/.gitignore",
+        "path": "project/firmware-source/.gitignore",
+        "sha256": "182f4130b88842500baa9d0c2cd9c6f29328607d5dd0406105bff9bff29c34ca"
+      },
+      {
+        "id": "source_48",
+        "role": "source_48",
+        "name": "firmware-source/CMakeLists.txt",
+        "path": "project/firmware-source/CMakeLists.txt",
+        "sha256": "aabc24bc0cdd38928e73afcfc4e957a46d79ddcc7d889beef861dae9e180a800"
+      },
+      {
+        "id": "source_49",
+        "role": "source_49",
+        "name": "firmware-source/boards/kit_n16r8.json",
+        "path": "project/firmware-source/boards/kit_n16r8.json",
+        "sha256": "b55e4a864b20ffacacdd62a829e1d1a4f80471161bd04dec73e75e60b000b326"
+      },
+      {
+        "id": "source_50",
+        "role": "source_50",
+        "name": "firmware-source/platformio.ini",
+        "path": "project/firmware-source/platformio.ini",
+        "sha256": "d3877091fa5653bb8828689a56934277708737aaffeb90263799dc166080b8a0"
+      },
+      {
+        "id": "source_51",
+        "role": "source_51",
+        "name": "firmware-source/partitions.csv",
+        "path": "project/firmware-source/partitions.csv",
+        "sha256": "71a3cb900540499c102c022634fd4458ae7fdc8a873f9f1ad87c8b53818fa224"
+      },
+      {
+        "id": "source_52",
+        "role": "source_52",
+        "name": "firmware-source/sdkconfig.defaults",
+        "path": "project/firmware-source/sdkconfig.defaults",
+        "sha256": "014d1802b40a40a83481a205bc8388a0a494e2dbb581042358220415dc15631d"
+      },
+      {
+        "id": "source_53",
+        "role": "source_53",
+        "name": "firmware-source/src/CMakeLists.txt",
+        "path": "project/firmware-source/src/CMakeLists.txt",
+        "sha256": "bed4bd6ba0513a34ce67c0e7f53e990db1483b75ebc30038ad6ebbace60cf427"
+      },
+      {
+        "id": "source_54",
+        "role": "source_54",
+        "name": "firmware-source/src/lm75b.h",
+        "path": "project/firmware-source/src/lm75b.h",
+        "sha256": "37f75fccfd68e746c8d6b0d31ec8cff0d23592676da632866a9536cbcd709884"
+      },
+      {
+        "id": "source_55",
+        "role": "source_55",
+        "name": "firmware-source/src/lm75b.c",
+        "path": "project/firmware-source/src/lm75b.c",
+        "sha256": "975715cd72e2de9a154cb769aaece30427997c7159af89fbfa0355cfda9d9af7"
+      },
+      {
+        "id": "source_56",
+        "role": "source_56",
+        "name": "firmware-source/src/main.c",
+        "path": "project/firmware-source/src/main.c",
+        "sha256": "36b4e629ab8eb02d87b0f2a88f6546f73a5773d5c109b25603435a7af214be65"
+      },
+      {
+        "id": "source_57",
+        "role": "source_57",
+        "name": "firmware-source/src/board_config.h",
+        "path": "project/firmware-source/src/board_config.h",
+        "sha256": "5248761129d4706535c3e68cf8824a3adf6cc3940ec506f67e591b2f3a7cb819"
+      }
+    ]
+  },
+  "candidate_sha256": "a9804317191fdf682d3dbc687e936586f68dc896b5232025124fc15a6c520f05",
+  "observations": []
+}

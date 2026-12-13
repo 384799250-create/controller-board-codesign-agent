@@ -1,0 +1,23 @@
+{
+  "app_sha256": "358e0ac3f6993b450aeefe8b255d5c3a5b961362b2199d93f1abdcd7330f92aa",
+  "elf_sha256": "e94bfd3b9cf65bf871955b7b28bb2650ec3fefa5d171046b9a9ce13fa1f9b4e0",
+  "i2c_table_address": "0x3c025878",
+  "i2c_profile": [
+    8,
+    9,
+    73,
+    100000
+  ],
+  "app_bytes": 209248,
+  "version": "0.1.0",
+  "project": "kit_thermometer",
+  "offsets": {
+    "bootloader.bin": 0,
+    "partitions.bin": 32768,
+    "firmware.bin": 65536
+  },
+  "merged_sha256": "496becfb046fdd54d0c6a28a743ec6e62e00853fc7fcdcbf78692dbd5a03c1f0",
+  "flash_bytes": 16777216,
+  "rom_header": "DIO 80MHz",
+  "runtime": "QIO 80MHz / 8MiB octal PSRAM"
+}

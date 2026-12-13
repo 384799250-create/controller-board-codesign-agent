@@ -1,0 +1,72 @@
+{
+  "mappings": {
+    "V:": "<platformio-core>",
+    "W:": "<app48>"
+  },
+  "created": [
+    "V:",
+    "W:"
+  ],
+  "removed": [
+    "W:",
+    "V:"
+  ],
+  "build_environment": {
+    "PLATFORMIO_CORE_DIR": "V:/",
+    "PLATFORMIO_BUILD_DIR": "W:/firmware/.pio/kit-build",
+    "PLATFORMIO_SETTING_ENABLE_TELEMETRY": "No"
+  },
+  "package_versions": {
+    "framework-espidf": "3.50400.0",
+    "tool-cmake": "3.16.4",
+    "tool-esptoolpy": "1.40501.0",
+    "tool-idf": "1.0.1",
+    "tool-mconf": "1.4060000.20190628",
+    "tool-ninja": "1.9.0",
+    "tool-riscv32-esp-elf-gdb": "11.2.0+20220823",
+    "tool-scons": "4.40801.0",
+    "tool-xtensa-esp-elf-gdb": "11.2.0+20230208",
+    "toolchain-esp32ulp": "1.23800.240113",
+    "toolchain-riscv32-esp": "14.2.0+20241119",
+    "toolchain-xtensa-esp-elf": "14.2.0+20241119"
+  },
+  "sdk_source_hashes": {
+    "components/esp_driver_i2c/i2c_master.c": "faa1ed34c52f4c90dfe1a7f12a98c9d0becab43fd551aa0229dc1e78d2307109",
+    "components/esp_driver_i2c/include/driver/i2c_master.h": "96b17307c005d399971c1bad9d86b1cdfe6a79b5849d55d7cc35bef478b47762",
+    "components/soc/esp32s3/include/soc/uart_pins.h": "9df8b98293d4dab3b3beb491ca9073347947b3d435facc7504b9a1510951c78b"
+  },
+  "command": [
+    "<platformio-python>",
+    "-m",
+    "platformio",
+    "run",
+    "--project-dir",
+    "W:/firmware",
+    "-e",
+    "n16r8"
+  ],
+  "build_exit_code": 0,
+  "build_source_bytes_unchanged": true,
+  "output_files_sha256": {
+    "bootloader.bin": "5ea82bef1f5de4631ecf986d2502ccec1053206866e38d8c6d5e0c2549fba8c2",
+    "firmware.bin": "9adac2e4360000d1b3ed32471406f33bbc0758c828b636f57256af3f048f4f5c",
+    "firmware.elf": "2707c4511607b9ea4b56f05eecc13610a6e950a27073e3d213251792fe2ecebf",
+    "flasher_args.json": "a4b6b5c657599a5bbf583c24c73496204211dccdbc405e8fd31ddaad66027817",
+    "partitions.bin": "73c0b5c3e5fcba3a151cc70c453c93dd5f4798899e7f2f8cca76da1f32ffc501",
+    "project_description.json": "ebbbc2ec75e983ef1ad2e4501f5f573a1799210897e7bf925fab2f7fc0a012e6",
+    "sdkconfig.h": "082f9f59bc040d9fc4089b61eca0d4097db7b0e34d3e8e3425dbced286bdc007",
+    "sdkconfig.resolved.txt": "ffa58d86d27aa9bc0047fc3a720c613d0c0223a9e9a68811b747ea6478d8dd22"
+  },
+  "output_files_bytes": {
+    "bootloader.bin": 15760,
+    "firmware.bin": 209248,
+    "firmware.elf": 3407288,
+    "flasher_args.json": 947,
+    "partitions.bin": 3072,
+    "project_description.json": 103380,
+    "sdkconfig.h": 35778,
+    "sdkconfig.resolved.txt": 46362
+  },
+  "original_report_sha256": "28460dc037d92b14e782a23cbe60708198c7e5c2bd5ff7b8eea9dcf652686d38",
+  "path_note": "Temporary mount targets and host interpreter abbreviated. Compiled outputs are unmodified."
+}

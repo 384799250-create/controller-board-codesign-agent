@@ -1,0 +1,874 @@
+{
+  "spec_version": "0.2",
+  "expansion": "devkitc-lm75b-v1",
+  "project": {
+    "id": "kit_short",
+    "title": "成品板 + 75 mm 温度扩展板，仅硬件",
+    "mode": "hardware_only",
+    "purpose": "design"
+  },
+  "sources": [
+    {
+      "id": "brief",
+      "kind": "requirement",
+      "description": "request.md: 宿主设计基准；限值是验证条件，不是实板测量或用户订单。"
+    },
+    {
+      "id": "kit_docs",
+      "kind": "datasheet",
+      "description": "乐鑫 DevKitC-1 v1.1 user guide, ordering-info, SCH 20221130 p2, DXF 20220429；ESP32-S3 v2.2 表 5-4。"
+    },
+    {
+      "id": "device",
+      "kind": "datasheet",
+      "description": "NXP LM75B Rev 6.1 §§6.2, 7.1–7.4, Fig 11, tables 17–19."
+    },
+    {
+      "id": "bus",
+      "kind": "datasheet",
+      "description": "NXP UM10204 Rev.7 Table 11; TI SLVA689A pullup calculation."
+    },
+    {
+      "id": "library",
+      "kind": "reference",
+      "description": "嘉立创 EDA 4.1.126 系统库 C34565 C492403 C23162 C14663，器件/引脚/焊盘现场核对。"
+    },
+    {
+      "id": "idf",
+      "kind": "datasheet",
+      "description": "ESP-IDF 5.4 esp_driver_i2c, platform-espressif32 6.10.0. SDK only, no reference application."
+    },
+    {
+      "id": "ref_driver",
+      "kind": "reference",
+      "description": "仅供核对寄存器读取顺序与接口约束：examples/behavior/devkit-temperature/firmware/src/lm75b.c，不改此文件，不生成固件。"
+    }
+  ],
+  "facts": [
+    {
+      "id": "flash_mib",
+      "value": 16,
+      "sources": [
+        "kit_docs",
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "psram_mib",
+      "value": 8,
+      "sources": [
+        "kit_docs",
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "memory",
+      "value": "Quad Flash / Octal PSRAM",
+      "sources": [
+        "kit_docs",
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "harness",
+      "value": {
+        "1": {
+          "devkit": "J1.1",
+          "net": "VDD33"
+        },
+        "2": {
+          "devkit": "J1.12",
+          "gpio": 8,
+          "net": "SDA"
+        },
+        "3": {
+          "devkit": "J1.15",
+          "gpio": 9,
+          "net": "SCL"
+        },
+        "4": {
+          "devkit": "J1.22",
+          "net": "GND"
+        }
+      },
+      "sources": [
+        "kit_docs",
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "board_revision",
+      "value": "v1.1",
+      "sources": [
+        "kit_docs",
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "power_input",
+      "value": "usb_uart_only",
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "cable_mm",
+      "value": 75,
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "signalling",
+      "value": "open_drain",
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "internal_pullups",
+      "value": false,
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "external_pullups",
+      "value": [],
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "other_controllers",
+      "value": [],
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "a0",
+      "value": 1,
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "a1",
+      "value": 0,
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "a2",
+      "value": 0,
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "address_7bit",
+      "value": 73,
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "reserved_addresses",
+      "value": [
+        72
+      ],
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "frequency_hz",
+      "value": 100000,
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "line_pf",
+      "value": 150,
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "pullup_ohm",
+      "value": 4700,
+      "sources": [
+        "brief",
+        "library"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "tolerance_pct",
+      "value": 1,
+      "sources": [
+        "brief",
+        "library"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "bypass_nf",
+      "value": 100,
+      "sources": [
+        "brief",
+        "library"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "sample_ms",
+      "value": 1000,
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "settle_ms",
+      "value": 250,
+      "sources": [
+        "brief",
+        "bus",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "rail_voltage",
+      "value": {
+        "min_v": 3.2,
+        "max_v": 3.4
+      },
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "sensor_range",
+      "value": {
+        "min_v": 2.8,
+        "max_v": 5.5
+      },
+      "sources": [
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "rail_range",
+      "value": {
+        "min_v": 3,
+        "max_v": 3.6
+      },
+      "sources": [
+        "brief",
+        "kit_docs"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "bus_voltage",
+      "value": {
+        "min_v": 0,
+        "max_v": 3.4
+      },
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "zero",
+      "value": {
+        "min_v": 0,
+        "max_v": 0
+      },
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "allocation_ma",
+      "value": 3,
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "kit_model",
+      "value": "ESP32-S3-DevKitC-1-N16R8",
+      "sources": [
+        "kit_docs"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "kit_ma",
+      "value": 0,
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "sensor_model",
+      "value": "LM75BD,118",
+      "sources": [
+        "library"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "sensor_ma",
+      "value": 0.3,
+      "sources": [
+        "brief",
+        "device"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "socket_model",
+      "value": "PZ254V-11-04P",
+      "sources": [
+        "library"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "socket_ma",
+      "value": 0,
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "pull_sda_model",
+      "value": "0603WAF4701T5E",
+      "sources": [
+        "library"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "pull_sda_ma",
+      "value": 0.74,
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "pull_scl_model",
+      "value": "0603WAF4701T5E",
+      "sources": [
+        "library"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "pull_scl_ma",
+      "value": 0.74,
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "bypass_model",
+      "value": "CC0603KRX7R9BB104",
+      "sources": [
+        "library"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "bypass_ma",
+      "value": 0,
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "behavior",
+      "value": "Ignore first temperature read; sample signed 11-bit temperature every second over I2C.",
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "failure",
+      "value": "Report errors, never reuse stale temperature; re-prime on recovery.",
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "acceptance",
+      "value": "Check address conflict, config, first read, negative values, hot recovery, PCB and binary identity.",
+      "sources": [
+        "brief"
+      ],
+      "status": "confirmed",
+      "question": null
+    },
+    {
+      "id": "framework",
+      "value": "ESP-IDF 5.4 / PlatformIO espressif32 6.10.0",
+      "sources": [
+        "idf"
+      ],
+      "status": "confirmed",
+      "question": null
+    }
+  ],
+  "components": [
+    {
+      "id": "kit",
+      "role": "controller",
+      "model_fact": "kit_model",
+      "rail": "expansion",
+      "current_ma_fact": "kit_ma",
+      "supply_voltage_fact": "rail_range"
+    },
+    {
+      "id": "sensor",
+      "role": "peripheral",
+      "model_fact": "sensor_model",
+      "rail": "expansion",
+      "current_ma_fact": "sensor_ma",
+      "supply_voltage_fact": "sensor_range"
+    },
+    {
+      "id": "socket",
+      "role": "connector",
+      "model_fact": "socket_model",
+      "rail": "expansion",
+      "current_ma_fact": "socket_ma",
+      "supply_voltage_fact": "rail_range"
+    },
+    {
+      "id": "pull_sda",
+      "role": "peripheral",
+      "model_fact": "pull_sda_model",
+      "rail": "expansion",
+      "current_ma_fact": "pull_sda_ma",
+      "supply_voltage_fact": "rail_range"
+    },
+    {
+      "id": "pull_scl",
+      "role": "peripheral",
+      "model_fact": "pull_scl_model",
+      "rail": "expansion",
+      "current_ma_fact": "pull_scl_ma",
+      "supply_voltage_fact": "rail_range"
+    },
+    {
+      "id": "bypass",
+      "role": "peripheral",
+      "model_fact": "bypass_model",
+      "rail": "expansion",
+      "current_ma_fact": "bypass_ma",
+      "supply_voltage_fact": "rail_range"
+    }
+  ],
+  "rails": [
+    {
+      "id": "expansion",
+      "voltage_fact": "rail_voltage",
+      "capacity_ma_fact": "allocation_ma"
+    }
+  ],
+  "pins": [
+    {
+      "id": "kit_VDD33",
+      "component": "kit",
+      "name": "J1.1",
+      "kind": "power",
+      "direction": "passive",
+      "voltage_fact": "rail_voltage"
+    },
+    {
+      "id": "socket_1",
+      "component": "socket",
+      "name": "1",
+      "kind": "power",
+      "direction": "passive",
+      "voltage_fact": "rail_voltage"
+    },
+    {
+      "id": "sensor_8",
+      "component": "sensor",
+      "name": "8",
+      "kind": "power",
+      "direction": "passive",
+      "voltage_fact": "rail_voltage"
+    },
+    {
+      "id": "pull_sda_1",
+      "component": "pull_sda",
+      "name": "1",
+      "kind": "power",
+      "direction": "passive",
+      "voltage_fact": "rail_voltage"
+    },
+    {
+      "id": "pull_scl_1",
+      "component": "pull_scl",
+      "name": "1",
+      "kind": "power",
+      "direction": "passive",
+      "voltage_fact": "rail_voltage"
+    },
+    {
+      "id": "bypass_1",
+      "component": "bypass",
+      "name": "1",
+      "kind": "power",
+      "direction": "passive",
+      "voltage_fact": "rail_voltage"
+    },
+    {
+      "id": "sensor_7",
+      "component": "sensor",
+      "name": "7",
+      "kind": "power",
+      "direction": "passive",
+      "voltage_fact": "rail_voltage"
+    },
+    {
+      "id": "kit_GND",
+      "component": "kit",
+      "name": "J1.22",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "zero"
+    },
+    {
+      "id": "socket_4",
+      "component": "socket",
+      "name": "4",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "zero"
+    },
+    {
+      "id": "sensor_4",
+      "component": "sensor",
+      "name": "4",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "zero"
+    },
+    {
+      "id": "sensor_5",
+      "component": "sensor",
+      "name": "5",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "zero"
+    },
+    {
+      "id": "sensor_6",
+      "component": "sensor",
+      "name": "6",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "zero"
+    },
+    {
+      "id": "bypass_2",
+      "component": "bypass",
+      "name": "2",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "zero"
+    },
+    {
+      "id": "kit_SDA",
+      "component": "kit",
+      "name": "J1.12",
+      "kind": "gpio",
+      "direction": "inout",
+      "voltage_fact": "bus_voltage"
+    },
+    {
+      "id": "socket_2",
+      "component": "socket",
+      "name": "2",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "bus_voltage"
+    },
+    {
+      "id": "sensor_1",
+      "component": "sensor",
+      "name": "1",
+      "kind": "signal",
+      "direction": "inout",
+      "voltage_fact": "bus_voltage"
+    },
+    {
+      "id": "pull_sda_2",
+      "component": "pull_sda",
+      "name": "2",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "bus_voltage"
+    },
+    {
+      "id": "kit_SCL",
+      "component": "kit",
+      "name": "J1.15",
+      "kind": "gpio",
+      "direction": "inout",
+      "voltage_fact": "bus_voltage"
+    },
+    {
+      "id": "socket_3",
+      "component": "socket",
+      "name": "3",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "bus_voltage"
+    },
+    {
+      "id": "sensor_2",
+      "component": "sensor",
+      "name": "2",
+      "kind": "signal",
+      "direction": "input",
+      "voltage_fact": "bus_voltage"
+    },
+    {
+      "id": "pull_scl_2",
+      "component": "pull_scl",
+      "name": "2",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "bus_voltage"
+    }
+  ],
+  "nets": [
+    {
+      "id": "VDD33",
+      "kind": "power",
+      "pins": [
+        "kit_VDD33",
+        "socket_1",
+        "sensor_8",
+        "pull_sda_1",
+        "pull_scl_1",
+        "bypass_1",
+        "sensor_7"
+      ]
+    },
+    {
+      "id": "GND",
+      "kind": "ground",
+      "pins": [
+        "kit_GND",
+        "socket_4",
+        "sensor_4",
+        "sensor_5",
+        "sensor_6",
+        "bypass_2"
+      ]
+    },
+    {
+      "id": "SDA",
+      "kind": "signal",
+      "pins": [
+        "kit_SDA",
+        "socket_2",
+        "sensor_1",
+        "pull_sda_2"
+      ]
+    },
+    {
+      "id": "SCL",
+      "kind": "signal",
+      "pins": [
+        "kit_SCL",
+        "socket_3",
+        "sensor_2",
+        "pull_scl_2"
+      ]
+    }
+  ],
+  "resources": [],
+  "functions": [
+    {
+      "id": "temperature",
+      "description": "1 Hz signed digital temperature over the USB serial console",
+      "components": [
+        "kit",
+        "sensor",
+        "socket",
+        "pull_sda",
+        "pull_scl",
+        "bypass"
+      ],
+      "nets": [
+        "VDD33",
+        "GND",
+        "SDA",
+        "SCL"
+      ],
+      "behavior_fact": "behavior",
+      "failure_fact": "failure",
+      "acceptance_fact": "acceptance"
+    }
+  ],
+  "constraints": {
+    "mechanical_fact": null,
+    "cost_fact": null
+  },
+  "firmware": null,
+  "workflow": {
+    "entry": "mixed",
+    "locked_components": [
+      "kit",
+      "sensor",
+      "socket"
+    ],
+    "generate_firmware": false,
+    "reference_source": "ref_driver",
+    "reference_modification": "unspecified"
+  },
+  "interface_bindings": [
+    {
+      "symbol": "I2C_SDA",
+      "controller_pin": "kit_SDA",
+      "net": "SDA"
+    },
+    {
+      "symbol": "I2C_SCL",
+      "controller_pin": "kit_SCL",
+      "net": "SCL"
+    }
+  ],
+  "endpoint_locks": [
+    {
+      "component": "kit",
+      "pin": "J1.12",
+      "net": "SDA",
+      "symbol": "I2C_SDA",
+      "direction": "inout",
+      "source": "brief"
+    },
+    {
+      "component": "kit",
+      "pin": "J1.15",
+      "net": "SCL",
+      "symbol": "I2C_SCL",
+      "direction": "inout",
+      "source": "brief"
+    }
+  ]
+}

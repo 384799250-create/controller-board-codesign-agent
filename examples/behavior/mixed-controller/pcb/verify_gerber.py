@@ -1,72 +1,15 @@
 """Bounded independent geometry check for this EDA export dialect (requires shapely)."""
-import argparse,json,math,re,zipfile
+import argparse,json,re,zipfile
 from pathlib import Path
-from collections import Counter
-from shapely.geometry import Point,LineString,Polygon,box,GeometryCollection
-from shapely.ops import unary_union,polygonize
+from shapely.geometry import Point,box
 
 def need(v,msg):
  if not v:raise ValueError(msg)
 
-def copper(text):
- need('%FSLAX45Y45*%' in text and '%MOMM*%' in text,'Unsupported Gerber units/coordinate format')
- aps={};pieces=[];cur=None;ap=None;region=False;rings=[];ring=[]
- for raw in text.splitlines():
-  s=raw.strip()
-  if not s or s.startswith('G04') or s in ['G75*','M02*','%FSLAX45Y45*%','%MOMM*%']:continue
-  m=re.fullmatch(r'%ADD(\d+)([CR]),([0-9.]+)(?:X([0-9.]+))?\*%',s)
-  if m:aps[int(m[1])]=(m[2],float(m[3]),float(m[4]or m[3]));continue
-  m=re.fullmatch(r'(?:G54)?D(\d+)\*',s)
-  if m:ap=aps[int(m[1])];continue
-  if s=='G36*':region=True;rings=[];ring=[];continue
-  if s=='G37*':
-   if ring:rings.append(ring)
-   shape=GeometryCollection()
-   for points in rings:
-    # Gerber contours may touch themselves after 0.00001mm coordinate
-    # rounding. Node the exact edges and apply even-odd fill to each face;
-    # never buffer/repair the copper to create a connection.
-    if points[-1]!=points[0]:points=points+[points[0]]
-    faces=list(polygonize(unary_union(LineString(points))))
-    selected=[]
-    for face in faces:
-     q=face.representative_point();crossings=0
-     for (x1,y1),(x2,y2) in zip(points,points[1:]):
-      if (y1>q.y)!=(y2>q.y) and q.x<(x2-x1)*(q.y-y1)/(y2-y1)+x1:crossings+=1
-     if crossings%2:selected.append(face)
-    shape=shape.symmetric_difference(unary_union(selected))
-   pieces.append(shape);region=False;continue
-  m=re.fullmatch(r'(G0[123])?X(-?\d+)Y(-?\d+)(?:I(-?\d+)J(-?\d+))?D0([123])\*',s)
-  need(m is not None,'Unsupported Gerber operation: '+s)
-  mode,x,y,i,j,d=m.groups();end=(int(x)/1e5,int(y)/1e5);d=int(d)
-  if d==2:
-   if region:
-    if ring:rings.append(ring)
-    ring=[end]
-  elif d==3:
-   need(not region and ap is not None,'Bad flash')
-   shape=Point(end).buffer(ap[1]/2,resolution=32)if ap[0]=='C'else box(end[0]-ap[1]/2,end[1]-ap[2]/2,end[0]+ap[1]/2,end[1]+ap[2]/2);pieces.append(shape)
-  else:
-   need(cur is not None,'Missing start');points=[cur,end]
-   if mode in ['G02','G03']:
-    need(i is not None and j is not None,'Missing arc center');cx,cy=cur[0]+int(i)/1e5,cur[1]+int(j)/1e5;r=math.hypot(cur[0]-cx,cur[1]-cy);a=math.atan2(cur[1]-cy,cur[0]-cx);b=math.atan2(end[1]-cy,end[0]-cx);sweep=(b-a)%(2*math.pi)if mode=='G03'else -((a-b)%(2*math.pi));sweep=sweep or (2*math.pi if mode=='G03'else -2*math.pi);n=max(8,math.ceil(abs(sweep)*r/.005));points=[(cx+r*math.cos(a+sweep*k/n),cy+r*math.sin(a+sweep*k/n))for k in range(n+1)];points[0]=cur;points[-1]=end
-   if region:ring.extend(points[1:])
-   else:
-    need(ap is not None and ap[0]=='C','Unsupported track aperture');pieces.append(LineString(points).buffer(ap[1]/2,resolution=32))
-  cur=end
- need(not region,'Unclosed region')
- return unary_union(pieces)
-
-def drills(text):
- need('METRIC,LZ,0000.00000' in text,'Unsupported drill units');tools={};tool=None;holes=[]
- for line in text.splitlines():
-  m=re.fullmatch(r'T(\d+)C([0-9.]+)',line)
-  if m:tools[int(m[1])]=float(m[2]);continue
-  m=re.fullmatch(r'T(\d+)',line)
-  if m:tool=int(m[1]);continue
-  m=re.fullmatch(r'X(-?[0-9.]+)Y(-?[0-9.]+)',line)
-  if m:holes.append((float(m[1]),float(m[2]),tools[tool]))
- return holes
+import sys
+if str(Path(__file__).resolve().parents[4]) not in sys.path:
+ sys.path.insert(0,str(Path(__file__).resolve().parents[4]))
+from codesign_agent.artwork import copper, drills
 
 def verify(folder,readback):
  with zipfile.ZipFile(folder/'fabrication.zip')as z:

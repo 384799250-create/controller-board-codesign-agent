@@ -203,7 +203,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.14')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.15')
 
     def test_native_revision_replays_from_portable_files(self):
         case = self.bundle / 'runtime/examples/behavior/native-revision'
@@ -215,6 +215,25 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual((summary['j2_lock'],summary['native_tracks'],summary['editor_tracks']), (True,188,184))
         self.assertEqual((summary['agent_record'],summary['user'],summary['production']), ('passed','pending','blocked'))
         self.assertTrue((self.bundle/'runtime/codesign_agent/eda/revise.js').is_file())
+
+    def test_expansion_replay_is_portable_and_private_history_is_excluded(self):
+        arc = self.bundle / "runtime/artifacts/behavior/2026-12-13-devkit-temperature"
+        case = self.bundle / "runtime/examples/behavior/devkit-temperature"
+        files = {f.relative_to(arc).as_posix() for f in arc.rglob("*") if f.is_file()}
+        listed = json.loads((arc / "SHA256.json").read_text(encoding="utf-8"))
+        self.assertEqual(files, set(listed["portable"]) | {"SHA256.json"})
+        self.assertFalse(any(name.startswith(("draft/", "library/")) or ".pio/" in name for name in files))
+        self.assertTrue((case / "ready/project/hardware/pcb/release/ipc356.ipc").is_file())
+        result = subprocess.run([sys.executable, str(case / "verify.py")], cwd=self.caller,
+                                env=self.env, capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        summary = json.loads(result.stdout)
+        self.assertEqual(summary["eco_drc_counts"], [5, 0])
+        self.assertEqual((summary["agent_wokwi"], summary["user"], summary["production"]),
+                         ("not_run", "pending", "blocked"))
+        result = self.run_tool("simulation", "check", case / "ready/session.json", "--output", "kit-check")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(json.loads(result.stdout)["firmware_sha256"], summary["merged_images"]["0x49"])
 
     def test_wokwi_ready_project_keeps_native_jlc_files_and_pending_user(self):
         ready=self.bundle/'runtime/examples/behavior/mixed-controller/simulation/ready'

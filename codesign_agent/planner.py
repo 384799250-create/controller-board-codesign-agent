@@ -24,6 +24,9 @@ def build_plan(data):
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     if data["project"]["purpose"] != "design":
         raise PlanningError("SYNTHETIC_SPEC: real engineering generation rejects synthetic fixtures")
+    if "expansion" in data:
+        from .devkit import expansion
+        return expansion(data)
     if data["project"]["mode"] != "hardware_only":
         raise PlanningError("UNSUPPORTED_MODE: schematic recipe implements hardware_only; firmware generation is not implemented")
     if any(data["constraints"].values()) or data["resources"]:

@@ -86,8 +86,10 @@ def generate(data, executable, output, *, selection=None, cache_dir=None):
     client = None
     js_root = Path(__file__).with_name("eda")
     sessions = []
-    module_request=plan['module_request']
-    cache_path=cache_file(Path(cache_dir) if cache_dir is not None else Path.cwd()/'work/eda-module-cache',module_request,plan['tested_cli'])
+    expansion = plan["recipe"] == "devkitc-lm75b-v1"
+    if not expansion:
+        module_request=plan['module_request']
+        cache_path=cache_file(Path(cache_dir) if cache_dir is not None else Path.cwd()/'work/eda-module-cache',module_request,plan['tested_cli'])
     report = {"status":"running", "recipe":plan["recipe"], "input_sha256":hashlib.sha256(snapshot).hexdigest(), "checks":{
         "spec_consistency":"passed", "part_support":"passed_for_recipe", "library_identity":"not_run",
         "runtime_match":"not_run", "eda":"not_run", "schematic_drc":"not_run", "format":"not_run", "reopen":"not_run",
@@ -125,20 +127,23 @@ def generate(data, executable, output, *, selection=None, cache_dir=None):
                 client.call("doc-"+klass+"-"+method,["doc","api","--class-name",klass,"--method-name",method])
         for klass in ("ILIB_DevicePropertiesForSearch", "ISCH_SourcePrimitiveComponentAddOptions", "ISCH_SourcePrimitiveComponentUpdateAttributeOptions", "ISCH_SourcePrimitiveWireAddOptions", "ISCH_SourcePinNoConnectOptions", "ISCH_SourcePrimitiveTextAddOptions"):
             client.call("doc-"+klass,["doc","api","--class-name",klass])
-        cached,cache_state=load_cache(cache_path,module_request,plan['tested_cli'])
-        report['cache']={'read':cache_state,'write':'not_run','path':str(cache_path)}
-        resolver=output/'evidence/resolve-operation.js'
-        resolver.write_text('const request = '+json.dumps(module_request,ensure_ascii=False)+';\nconst cached = '+json.dumps(cached,ensure_ascii=False)+';\n'
-            +(js_root/'library.js').read_text(encoding='utf-8')+'\n'+(js_root/'resolve.js').read_text(encoding='utf-8'),encoding='utf-8')
-        report['checks']['runtime_match']='failed'
-        match=client.invoke('resolve-module',session,code_file=resolver)
-        (output/'resolution-report.json').write_text(json.dumps(match,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-        plan=resolved_plan(plan,match)
-        report['checks']['runtime_match']='passed'
-        report['module_match']=plan['module_match']
-        report['cache']['live_validation']=match['audit']['cache']
-        (output/'resolved-plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-        (output/'module-configuration.json').write_text(json.dumps(plan['module_configuration'],ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        if not expansion:
+            cached,cache_state=load_cache(cache_path,module_request,plan['tested_cli'])
+            report['cache']={'read':cache_state,'write':'not_run','path':str(cache_path)}
+            resolver=output/'evidence/resolve-operation.js'
+            resolver.write_text('const request = '+json.dumps(module_request,ensure_ascii=False)+';\nconst cached = '+json.dumps(cached,ensure_ascii=False)+';\n'
+                +(js_root/'library.js').read_text(encoding='utf-8')+'\n'+(js_root/'resolve.js').read_text(encoding='utf-8'),encoding='utf-8')
+            report['checks']['runtime_match']='failed'
+            match=client.invoke('resolve-module',session,code_file=resolver)
+            (output/'resolution-report.json').write_text(json.dumps(match,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+            plan=resolved_plan(plan,match)
+            report['checks']['runtime_match']='passed'
+            report['module_match']=plan['module_match']
+            report['cache']['live_validation']=match['audit']['cache']
+            (output/'resolved-plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+            (output/'module-configuration.json').write_text(json.dumps(plan['module_configuration'],ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        else:
+            report["checks"]["runtime_match"] = "pinned_expansion_no_module_search"
         project_name = "Codesign-" + data["project"]["id"][:40] + "-" + uuid.uuid4().hex[:10]
         operation = output / "evidence/operation.js"
         operation.write_text("const plan = " + json.dumps(plan,ensure_ascii=False) + ";\nconst projectName = "
@@ -180,8 +185,16 @@ def generate(data, executable, output, *, selection=None, cache_dir=None):
             suffix = ".csv" if key == "bom" else ".enet" if key == "netlist" else ".zip" if export["name"].endswith(".zip") else ".png"
             (export_dir/(key+suffix)).write_bytes(payload)
         export = json.loads((export_dir / "netlist.enet").read_text(encoding="utf-8-sig"))
-        verify_uart_export(plan["uart"], export)
-        report["checks"]["uart_export"] = "passed"
+        if expansion:
+            from .native_revision import verify_export
+            from .revise import check_tables
+            identities = verify_export(export, plan)
+            (export_dir / "bom-utf8.tsv").write_bytes((export_dir / "bom.csv").read_bytes().decode("utf-16").encode("utf-8-sig"))
+            check_tables(export_dir, identities)
+            report.update(purchased=plan["purchased"], i2c=plan["i2c"], parts=identities)
+        else:
+            verify_uart_export(plan["uart"], export)
+            report["checks"]["uart_export"] = "passed"
         report["output_caption"] = plan["output_caption"]
         client.call("close-generated",["session","close","--session",session,"--destroy","true"])
         sessions.remove(session)
@@ -200,18 +213,24 @@ def generate(data, executable, output, *, selection=None, cache_dir=None):
         client.call("close-reopened",["session","close","--session",session,"--destroy","true"])
         sessions.remove(session)
         if plan["output_caption"] not in source.read_text(encoding="utf-8-sig"):
-            raise EdaError("Saved schematic is missing the planned J2 pin assignment")
+            raise EdaError("Saved schematic is missing the planned interface caption")
+        if expansion:
+            from .native_revision import document
+            from .devkit_board import sheet_identity
+            sheet_identity(document(source, "SCH_PAGE", runtime["pageId"]), plan)
+            report["checks"]["saved_assembly_annotations"] = "passed"
         report["checks"]["saved_output_caption"] = "passed"
         shutil.copytree(project_dir,output/"project")
         report.update(status="schematic_verified",project_path=str(project_dir),manifest=manifests[0].name,
                       page_id=runtime["pageId"],schematic_name=runtime["schematicName"],
                       actual_nets=runtime["actualNets"],unused_pins=runtime["noConnect"],
                       part_count=len(plan["parts"]),cli_version=doctor["bridgeVersion"],mode=mode["mode"])
-        try:
-            store_verified_cache(cache_path,module_request,match['expected'],plan['tested_cli'],report)
-            report['cache']['write']='saved_after_verification'
-        except OSError as error:
-            report['cache'].update(write='failed',error=str(error))
+        if not expansion:
+            try:
+                store_verified_cache(cache_path,module_request,match['expected'],plan['tested_cli'],report)
+                report['cache']['write']='saved_after_verification'
+            except OSError as error:
+                report['cache'].update(write='failed',error=str(error))
         return report
     except Exception as error:
         report.update(status="failed",error=str(error))

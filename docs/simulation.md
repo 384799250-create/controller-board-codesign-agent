@@ -30,7 +30,7 @@ prepare返回0代表可追溯快照准备成功，观察为空，用户仍pendin
 
 宿主先研究准确器件和官方Wokwi支持。确实没有模型时，记录协议来源版本/页码和未覆盖行为，再在本项目创建C/WASM模型，保留锁定器件身份。I2C记录7位地址/ACK-NACK、寄存器指针、读写权限/复位、字节序、repeated START和IRQ；SPI记录模式/位序、CS边界、命令/状态、短帧/中断事务；UART记录波特率/数据位/停止位、帧边界、缓冲溢出、响应/复位/超时。实现范围由真实产品决定，不用虚构寄存器填满模板。
 
-独立测试以手册或已确认接口为oracle，至少覆盖正常、复位、错误输入和关键边界。测试仪器只证明所测行为，不能用固件逻辑直接复制成模型后声称真实兼容。`build-model.py`支持显式WASI SDK路径，编译到新目录并记录命令/版本/源码/二进制哈希；不下载SDK、不上传、不替换已有产物。当前唯一实际自定义案例是UART测试仪器；I2C/SPI为方法和记录能力，尚无本轮真实器件案例。
+独立测试以手册或已确认接口为oracle，至少覆盖正常、复位、错误输入和关键边界。测试仪器只证明所测行为，不能用固件逻辑直接复制成模型后声称真实兼容。`build-model.py`支持显式WASI SDK路径，编译到新目录并记录命令/版本/源码/二进制哈希；不下载SDK、不上传、不替换已有产物。已有 UART 测试仪器及 I²C 温度器件两个项目内模型；SPI 仍是方法与记录能力。
 
 ## 运行、反馈与改版
 
@@ -47,8 +47,14 @@ CLI需用户自己的WOKWI_CLI_TOKEN，VS Code授权按当前官方规则处理�
 
 ## 0.13 的目标与反馈
 
-现有四路 UART 测试台必须保留 manual、timeout 和 vectors，目标板还要有 target_pcb；串口辅助映射要和原生别名、网络和封装脚一致。重新检查旧 session 可生成 v0.2 报告，包含设计、固件、PCB/CAM 五项来源和观察证据哈希，candidate_sha256 同时绑定模型和场景。仅 mixed_ctrl 实际板的 C1/C2 去耦与 C3 复位电容另列为待电路分析及实测。其他未覆盖项继续单列并阻止数字完成。用户数字操作接受也不能关闭瞬态、制造和实板缺口。记录导入见[网页和本地工作流](workflow-web.md)。
+现有四路 UART 测试台必须保留 manual、timeout 和 vectors，目标板还要有 target_pcb；串口辅助映射要和原生别名、网络和封装脚一致。重新检查旧 session 可生成 v0.2 报告，包含设计、固件、PCB/CAM 五项来源和观察证据哈希，candidate_sha256 同时绑定模型和场景。mixed_ctrl 实际板的 C1/C2 去耦与 C3 复位电容、温度板 C1 分别列入物理验证。其他未覆盖项继续单列并阻止数字完成。用户数字操作接受也不能关闭瞬态、制造和实板缺口。记录导入见[网页和本地工作流](workflow-web.md)。
 
 ## 网页重复启动（0.14 实测）
 
 网页临时工程用 F1 → Upload Firmware and Start Simulation，每次重新开始都重新选中本版合并 BIN。绿色重启按钮曾返回示例 sketch 的 Hello, ESP32-S3!，不能计为目标固件。N8R8 例必须先看到 READY 0000 / PSRAM 8388608，并核对实际加载文件。网页按 C 源编译，本地 WASM 另测，不推断二者字节相同。见[新案例](../examples/behavior/native-revision/README.md)。
+
+## 0.15 的 I²C 传感器
+
+[LM75B 验收单](../examples/behavior/devkit-temperature/ready/acceptance.md)包含目标 PCB、启动、带符号边界、断连恢复、错误配置和越界六个场景。载体仅执行 S3 数字行为，扩展板五件中 U1 是自定义芯片、R1/R2 采用原生模型、J1 是接线替代、C1 未覆盖。地址从真实 U1.7 绑带和网表派生。模型只支持本例需要的寄存器子集，见[协议契约](../examples/behavior/devkit-temperature/model/contract.md)。
+
+`expansion-simulation` 打包时重算 CAM，核对镜像和接线。此后 `simulation check` 核对绑定和已有证据，不会重跑仿真。C→WASM、主机和独立配对测试、官方离线 lint 已完成；网页版未确认启动本例 BIN，Agent not_run、用户 pending。不能沿用 UART 样例的网页通过记录。

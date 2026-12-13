@@ -1,5 +1,8 @@
 # 可复现测试案例规划
 
+- [成品 ESP32-S3 开发板与嘉立创温度扩展板](behavior/devkit-temperature/README.md)：采购板准确修订、两个地址的原生 PCB、ESP-IDF 构建、I²C 模型与工程审核提案。
+- [N8R8 原生改版](behavior/native-revision/README.md)：保留批注和锁定排针，在模组底板工程内修改通道并独立验证。
+
 `specs/` 已包含 6 个可运行的规格模块合成案例，运行方式见 [规格说明](../docs/specification.md)。它们使用虚构器件与参数，不涉及机器猫或实际 ESP32-S3 模组，不等于完整 Agent 的三个端到端验收案例。
 
 ```powershell

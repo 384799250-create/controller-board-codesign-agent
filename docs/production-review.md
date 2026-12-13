@@ -43,3 +43,7 @@ prepare生成review.json及必需项：本地检查、工厂DFM、最终生产�
 examples/production/fixture是明确标记的假制造数据，只演示工具。purpose=test_fixture即使记录填齐，也只生成test-fixture-snapshot.zip，清单release_eligible_from_records=false且含NOT FOR PRODUCTION；fixture证据不能用于actual候选。单元测试中的“通过”是软件分支覆盖，不是任何真实工厂批准。
 
 当前mixed-controller实际候选将既有审阅CAM、6种准确料/13件BOM、SMD/THT坐标和载框图绑定；本地名义几何检查可如实引用，D01～D04/工厂DFM/生产稿/分板仍open。因此当前真实freeze必须被阻断，这也是验收的一部分。
+
+## LM75B 扩展板单板提案（0.15）
+
+[当前 0x49 审核记录](../artifacts/behavior/2026-12-13-devkit-temperature/manufacturing/review/production-report.md)与初版 0x48 分别绑定 9 个文件。两版原生 BOM 和坐标字节相同，顶层铜有效变化，旧批准不可继承。每板 4 SMD、1 THT；线束与成品板另行采购。K01～K04 涉及钢网外伸和丝印、孔与加工公差、是否拼板、物料和装配方向。连同 4 项待审和提案阶段共 9 项阻断。未发送工程审核，未生成生产定版。

@@ -1,0 +1,6 @@
+﻿Designator	Device	Footprint	Mid X	Mid Y	Ref X	Ref Y	Pad X	Pad Y	Pins	Layer	Rotation	SMD	Comment	Value	Type	Supplier	Datasheet
+"C1"	"CC0603KRX7R9BB104"	"C0603"	"7.62mm"	"15.532mm"	"7.62mm"	"15.532mm"	"8.32mm"	"15.532mm"	"2"	"T"	"180"	"Yes"	"100nF"	"100nF"	""	"LCSC"	"https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html"
+"J1"	"PZ254V-11-04P_C492403"	"HDR-TH_4P-P2.54-V-M"	"11.43mm"	"3.175mm"	"11.43mm"	"3.175mm"	"7.62mm"	"3.175mm"	"4"	"T"	"0"	"No"	"PZ254V-11-04P"	""	""	"LCSC"	"https://item.szlcsc.com/datasheet/PZ254V-11-04P/502959.html"
+"R1"	"0603WAF4701T5E"	"R0603"	"8.255mm"	"6.477mm"	"8.255mm"	"6.477mm"	"7.502mm"	"6.477mm"	"2"	"T"	"0"	"Yes"	"4.7kΩ"	"4.7kΩ"	"厚膜电阻"	"LCSC"	"https://item.szlcsc.com/datasheet/0603WAF4701T5E/23889.html"
+"R2"	"0603WAF4701T5E"	"R0603"	"15.875mm"	"6.477mm"	"15.875mm"	"6.477mm"	"16.628mm"	"6.477mm"	"2"	"T"	"180"	"Yes"	"4.7kΩ"	"4.7kΩ"	"厚膜电阻"	"LCSC"	"https://item.szlcsc.com/datasheet/0603WAF4701T5E/23889.html"
+"U1"	"LM75BD,118"	"SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL"	"12.7mm"	"12.827mm"	"12.7mm"	"12.827mm"	"10.795mm"	"10.122mm"	"8"	"T"	"0"	"Yes"	"LM75BD,118"	""	""	"LCSC"	"https://www.nxp.com.cn/docs/en/data-sheet/LM75B.pdf"

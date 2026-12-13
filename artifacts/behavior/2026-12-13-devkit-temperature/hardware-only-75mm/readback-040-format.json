@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "summary": {
+    "error": 0,
+    "warning": 1,
+    "info": 1,
+    "byCode": {
+      "COMPANION_MISSING": 1,
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "problems": [
+    {
+      "severity": "warning",
+      "code": "COMPANION_MISSING",
+      "message": "SCH_PAGE 文档段缺少 CANVAS",
+      "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+      "docIndex": 15,
+      "docUuid": "642918959d54bf5d",
+      "docType": "SCH_PAGE"
+    },
+    {
+      "severity": "info",
+      "code": "REF_UNVERIFIABLE",
+      "message": "META.schematic=\"43c07907ae83cabb\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+      "field": "schematic",
+      "value": "43c07907ae83cabb",
+      "docIndex": 15,
+      "docUuid": "642918959d54bf5d",
+      "docType": "SCH_PAGE",
+      "recordIndex": 543,
+      "fileLine": 544,
+      "offset": 195185,
+      "type": "META",
+      "id": "META"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """Tests of the actual JLCEDA PCB and its exported copper, not a dev-board demo.
 
 Native decoder: bounded JLCEDA Pro 4.1.126, top-side components, circular holes,
-rectangular/elliptical pads. The mixed-controller CAM adapter remains case-specific.
+rectangular, oval or elliptical pads. The mixed-controller CAM adapter remains case-specific.
 """
 import importlib.util
 import json
@@ -54,14 +54,14 @@ def decode_native(path):
         need(footprint in footprints, 'Missing embedded native footprint')
         angle = math.radians(v['angle']); pads = []
         for primitive, p in footprints[footprint]:
-            need(not p['specialPad'] and p['defaultPad']['padType'] in ('RECT', 'ELLIPSE'), 'Unsupported native pad geometry')
+            need(not p['specialPad'] and p['defaultPad']['padType'] in ('RECT', 'ELLIPSE', 'OVAL'), 'Unsupported native pad geometry')
             number, net = nets[h['id'], primitive]
             need(str(p['num']) == number, 'Native footprint/pad number mismatch')
             px, py = p['centerX'], p['centerY']
             pads.append({'id': h['id'] + primitive, 'number': number, 'net': net,
                 'x': v['x'] + px * math.cos(angle) - py * math.sin(angle),
                 'y': v['y'] + px * math.sin(angle) + py * math.cos(angle),
-                'width': p['defaultPad']['width'], 'height': p['defaultPad']['height'],
+                'shape': p['defaultPad']['padType'], 'width': p['defaultPad']['width'], 'height': p['defaultPad']['height'],
                 'layer': p['layerId'], 'rotation': (v['angle'] + p['padAngle']) % 360,
                 'hole': p['hole']})
         components.append({'id': h['id'], 'designator': attrs['Designator'],
@@ -105,7 +105,7 @@ def checked_pad_stubs(native, readback):
     return result
 
 
-def native_consistency(native, readback, netlist):
+def native_consistency(native, readback, netlist, *, expansion=False):
     """Reject old/wrong PCB export evidence even if someone refreshes file hashes."""
     physical = {c['designator']: c for c in native['components']}
     exported = {c['designator']: c for c in readback['components']}
@@ -132,7 +132,12 @@ def native_consistency(native, readback, netlist):
             need(all(close(p[k], q[k]) for k in ('x', 'y', 'rotation'))
                  and close(p['width'], q['pad'][1]) and close(p['height'], q['pad'][2])
                  and p['layer'] == q['layer'], 'Native footprint geometry/readback differs: ' + ref + '.' + p['number'])
-            if p['hole'] is None:
+            need(p['shape'] == q['pad'][0], 'Native PCB pad shape differs: ' + ref)
+            # 4.1.126 stores a zero round hole on the eight SO8 SMD pads;
+            # getAllPins reports null. Never normalize a drilled or through pad.
+            zero = (expansion and ref == 'U1' and p['layer'] == 1 and p['shape'] == 'OVAL'
+                    and p['hole'] == {'holeType': 'ROUND', 'width': 0, 'height': 0})
+            if p['hole'] is None or zero:
                 need(q['hole'] is None, 'Native hole/readback differs')
             else:
                 need(q['hole'] is not None and p['hole']['holeType'] == q['hole'][0]
@@ -159,8 +164,8 @@ def native_consistency(native, readback, netlist):
         need(id_ in vias, 'Stale PCB via ID'); q = vias[id_]
         need(v['netName'] == q['net'] and all(close(v[a], q[b]) for a, b in
              [('centerX','x'),('centerY','y'),('holeDiameter','hole'),('viaDiameter','diameter')]), 'Native PCB via differs')
-    need(len(native['outlines']) == 1 and native['outlines'][0]['path'] ==
-         [0,-1100,'L',0,700,2000,700,2000,-1100,0,-1100], 'Unreviewed target PCB outline')
+    outline = [0,0,'L',0,850,900,850,900,0,0,0] if expansion else [0,-1100,'L',0,700,2000,700,2000,-1100,0,-1100]
+    need(len(native['outlines']) == 1 and native['outlines'][0]['path'] == outline, 'Unreviewed target PCB outline')
     pours = [{'net':p['netName'],'layer':p['layerId'],'source':p['path'][0]} for p in native['pours']]
     need(pours == readback['pours'] and len(pours) == 2, 'Native PCB copper pour differs from exported readback')
     drc = readback['drc']
@@ -171,7 +176,7 @@ def native_consistency(native, readback, netlist):
             'connected_contacts': contacts, 'networks': {k: sorted(v) for k,v in sorted(networks.items())},
             'copper_tracks': len(native['lines']), 'vias': len(vias),
             **({'editor_tracks': len(lines), 'native_only_pad_stubs': stubs} if stubs else {}),
-            'outline_mm': [50.8,45.72], 'copper_pour_definitions': len(pours),
+            'outline_mm': [22.86,21.59] if expansion else [50.8,45.72], 'copper_pour_definitions': len(pours),
             'drc': 'existing export evidence rechecked against unchanged native PCB; not a fresh EDA DRC run'}
 
 
@@ -247,7 +252,8 @@ def passive_evaluation(netlist):
 
 def run(manifest, base, output):
     fields(manifest, ['pcb_test_version','profile','files'], 'PCB test manifest')
-    need(manifest['pcb_test_version']=='0.1' and manifest['profile']=='mixed-controller-4.1.126', 'Unsupported PCB test adapter')
+    expansion = manifest['profile'] == 'devkit-lm75b-4.1.126'
+    need(manifest['pcb_test_version']=='0.1' and (expansion or manifest['profile']=='mixed-controller-4.1.126'), 'Unsupported PCB test adapter')
     files = {}; hashes = {}
     for row in manifest['files']:
         fields(row,['role','path','sha256'],'PCB test file')
@@ -257,18 +263,23 @@ def run(manifest, base, output):
     need(set(files)=={'pcb_native','pcb_readback','pcb_netlist','fabrication','gerber'},'Incomplete target PCB inputs')
     need(not output.exists(), 'PCB test output already exists')
     native = decode_native(files['pcb_native']); readback=read_json(files['pcb_readback']); netlist=read_json(files['pcb_netlist'])
-    consistency = native_consistency(native,readback,netlist)
-    # Reuse the actual independently tested CAM algorithm, not its old passed flag.
-    adapter=Path(__file__).resolve().parents[1]/'examples/behavior/mixed-controller/pcb/verify_gerber.py'
-    spec=importlib.util.spec_from_file_location('pcb_cam_check',adapter); module=importlib.util.module_from_spec(spec)
-    try:
-        spec.loader.exec_module(module)
-    except ModuleNotFoundError as error:
-        raise ValueError('Target PCB CAM checks require the optional shapely dependency') from error
-    need(files['fabrication'].parent==files['gerber'].parent
-         and files['fabrication'].name=='fabrication.zip' and files['gerber'].name=='gerber.zip','CAM adapter expects paired archive names')
-    geometry=module.verify(files['fabrication'].parent,files['pcb_readback'])
-    passive=passive_evaluation(netlist)
+    consistency = native_consistency(native,readback,netlist,expansion=expansion)
+    if expansion:
+        from . import devkit_cam
+        geometry=devkit_cam.verify(files,native,readback,netlist)
+        passive={'pullup_ohm_each':4700,'bypass_nf':100,'electrical_acceptance':'pending; verify loaded rail and I2C waveforms'}
+    else:
+        # Reuse the actual independently tested CAM algorithm, not its old passed flag.
+        adapter=Path(__file__).resolve().parents[1]/'examples/behavior/mixed-controller/pcb/verify_gerber.py'
+        spec=importlib.util.spec_from_file_location('pcb_cam_check',adapter); module=importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(module)
+        except ModuleNotFoundError as error:
+            raise ValueError('Target PCB CAM checks require the optional shapely dependency') from error
+        need(files['fabrication'].parent==files['gerber'].parent
+             and files['fabrication'].name=='fabrication.zip' and files['gerber'].name=='gerber.zip','CAM adapter expects paired archive names')
+        geometry=module.verify(files['fabrication'].parent,files['pcb_readback'])
+        passive=passive_evaluation(netlist)
     report={'pcb_test_version':'0.1','status':'pcb_connectivity_checks_passed','profile':manifest['profile'],
         'source_files_sha256':hashes,'pcb_uuid':native['pcb_uuid'],'native_consistency':consistency,
         'cam_connectivity':geometry,'passive_network':passive,
@@ -279,8 +290,12 @@ def run(manifest, base, output):
                   'Nominal passive calculations do not validate power integrity, RF, thermal, transient load or real hardware.']}
     output.mkdir(parents=True,exist_ok=False)
     write_json(output/'pcb-test-report.json',report)
-    (output/'pcb-test-report.md').write_text(markdown(report),encoding='utf-8')
-    render_board(output/'target-pcb.svg',files['fabrication'],readback,module)
+    if expansion:
+        (output/'pcb-test-report.md').write_text(devkit_cam.description(report),encoding='utf-8')
+        devkit_cam.render(output/'target-pcb.svg', files, geometry['address_7bit'])
+    else:
+        (output/'pcb-test-report.md').write_text(markdown(report),encoding='utf-8')
+        render_board(output/'target-pcb.svg',files['fabrication'],readback,module)
     return report
 
 

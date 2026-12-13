@@ -80,3 +80,13 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 0.13：changes v0.2 保护锁定连接器的外部针序；特定引脚约束写入有来源的 endpoint_locks。实际重测后，按 runtime/docs/workflow-web.md 使用 workflow import-simulation <工作流> --session <记录> --actor agent 或 user --base-revision <当前版本号>。源图、网表、PCB、固件、场景和反馈按各自范围核对，不以样例 8/8 代替任何新版本的通过。
 
 0.14：查看 runtime/docs/changes.md 与 runtime/docs/verification/2026-12-13-native-revision.md。运行 `revise <候选> --baseline <前版> --project <前版.eprj3> --cli <嘉立创程序> --output <新目录> [--pcb]`，仅 N8R8 指定布局。便携包中可运行 `python -X utf8 runtime/examples/behavior/native-revision/verify.py` 离线核对原生文件、改版与配套镜像；--full 仅完整仓库。
+
+## 0.15 成品板与嘉立创扩展板
+
+从 `runtime/examples/behavior/devkit-temperature/README.md` 读取适用条件和完整命令，以下入口通过 `scripts/run_tool.py` 调用。各步使用新输出目录，原生工程需完整复制。
+
+1. 只有与已核对的成品板版本、线束和 LM75B 方案一致时，使用 `plan`、`generate`，然后 `expansion-board SPEC --generated DIR --cli EXE --output NEW`。板级操作需 Shapely、Pillow 和指定嘉立创 EDA 专业版。更新地址时使用同一 revise 接口，0x48 → 0x49 之外另作适配。
+2. 仅需源码时用 `expansion-firmware SPEC --hardware DIR --output NEW`；构建则用 `expansion-build SPEC --hardware DIR --pio-python EXE --pio-core DIR --output NEW`。仅硬件或行为不匹配不发示例固件。
+3. `expansion-simulation SPEC --hardware DIR --source DIR --build DIR --output NEW` 绑定当版硬件、生成源码、build-proof 和六个场景。只在得到实际证据后调用 observe。独立复核可运行 `python -X utf8 runtime/examples/behavior/devkit-temperature/verify.py --full`，需要 Shapely 和 Node，无需安装 EDA 或运行 Wokwi。
+
+完整工程、采购件、固件、用户反馈、工艺与实板分别交付和记账。见 runtime/docs/verification/2026-12-13-devkit-temperature.md。

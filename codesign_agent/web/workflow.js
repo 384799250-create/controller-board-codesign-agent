@@ -1,5 +1,5 @@
 'use strict';
-let data, selected='user_test', edited=false, busy=false, zoom=100, drag=null;
+let data, selected, edited=false, busy=false, zoom=100, drag=null, loading=0;
 const $=id=>document.getElementById(id);
 const labels={pending:'待执行',in_progress:'进行中',awaiting_user:'待用户验收',blocked:'待解决',completed:'已有完成记录',not_applicable:'本方案不适用',stale:'变更后待复核'};
 const esc=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -110,6 +110,12 @@ function locateStage(){
   canvas.scrollLeft=(x+88)*scale-canvas.clientWidth/2;
   canvas.scrollTop=(y+40)*scale-canvas.clientHeight/2;
 }
+function evidenceLink(e,i,rev,stage){
+  const suffix=e.path.split('.').pop().toLowerCase();
+  const fileType=new Map(Object.entries({bin:'BIN',elf:'ELF',zip:'ZIP',epcb2:'PCB',tsv:'TSV',eprj3:'EPRJ3',ipc:'IPC'})).get(suffix);
+  const download=fileType?' download="v'+rev+'-'+stage+'-'+e.sha256.slice(0,12)+'.'+suffix+'"':' target="_blank" rel="noopener"';
+  return `<li><a href="/artifact/${rev}/${stage}/${i}"${download}>${esc(e.description)}${fileType?' · 下载 '+fileType:''}</a><small>v${rev} · SHA256 ${esc(e.sha256.slice(0,12))}…</small></li>`;
+}
 function renderDetail(){
   const s=data.stages.find(r=>r.id===selected);const state=data.state;
   let html=`<span class="status-tag ${s.status}">${labels[s.status]}</span><h2>${esc(s.title)}</h2><p class="note">${esc(s.note)}</p>`;
@@ -122,7 +128,7 @@ function renderDetail(){
     html+='<h3>已有 / 采购硬件</h3><ul class="purchased">'+state.delivery.purchased.map(p=>`<li>${esc(p.model)}${p.revision?' · '+esc(p.revision):''}${p.locked?' · 已锁定':''}<br><span class="muted">${esc(p.note)}</span></li>`).join('')+'</ul>';
   }
   html+=s.status==='stale'||s.status==='not_applicable'?'<h3>历史产物与证据（不计入当前通过）</h3>':'<h3>本阶段产物与证据</h3>';
-  html+=s.evidence.length?`<ul class="evidence">${s.evidence.map((e,i)=>`<li><a href="/artifact/${state.revision}/${s.id}/${i}" target="_blank" rel="noopener">${esc(e.description)}</a><small>${esc(e.kind)} · SHA256 ${esc(e.sha256.slice(0,12))}…</small></li>`).join('')}</ul>`:'<p class="muted">尚无已归档产物；完成实际执行后由宿主导入。</p>';
+  html+=s.evidence.length?`<ul class="evidence">${s.evidence.map((e,i)=>evidenceLink(e,i,state.revision,s.id)).join('')}</ul>`:'<p class="muted">尚无已归档产物；完成实际执行后由宿主导入。</p>';
   if(s.dependencies.length)html+=`<p class="muted">关联阶段：${s.dependencies.map(title).map(esc).join('、')}</p>`;
   $('stage-content').innerHTML=html;$('change-note').value=s.note;$('form-error').textContent='';
   $('areas').innerHTML='<legend>这次修改影响什么</legend>'+Object.entries(data.areas).map(([key,value])=>`<label class="check"><input type="checkbox" name="area" value="${key}">${esc(value)}</label>`).join('');
@@ -153,14 +159,24 @@ function render(){
   $('hardware-summary').textContent=state.delivery.custom_pcb?data.forms[state.delivery.form].title:'直接集成成品开发板';
   $('firmware-summary').textContent=`${state.firmware.generate?'生成固件':'不生成固件'} / ${state.firmware.reference?'参考源码':'无参考源码'} / ${{unspecified:'未约定（只读）',forbidden:'只读',allowed:'允许修改',not_applicable:'不适用'}[state.firmware.modification]}`;
   const next=data.stages.find(s=>['awaiting_user','blocked','stale'].includes(s.status))||data.stages.find(s=>s.status==='pending');
+  if(!selected)selected=next?.id||'delivery';
   $('next-action').textContent=next?next.title+' · '+labels[next.status]:'当前记录已完成';
+  $('next-action').disabled=!next;
+  $('next-action').onclick=next?()=>selectStage(next.id):null;
   $('history-list').innerHTML=[...data.history].reverse().map(h=>`<div class="history-row"><button data-revision="${h.revision}" type="button">v${h.revision}</button><p>${esc(h.event.note)}${h.event.affected?.length?'<br><span class="muted">待复核：'+h.event.affected.map(title).map(esc).join('、')+'</span>':''}</p><small>${esc(new Date(h.created_at).toLocaleString('zh-CN',{hour12:false}))}</small></div>`).join('');
   for(const button of document.querySelectorAll('[data-revision]'))button.addEventListener('click',()=>load(Number(button.dataset.revision)));
   renderGraph();renderDetail();
 }
 async function load(revision){
-  try{if(edited){$('revision').value=data.state.revision;notice('请先保存当前草稿，或使用“刷新记录”放弃草稿。');return;}data=await request('/api/state'+(revision?'?revision='+revision:''));render();if(revision&&revision!==data.current_revision)notice('正在查看历史版本，修改请切换到当前版本。');}
-  catch(error){$('connection').textContent='连接中断';notice(error.message,true);}
+  if(edited){$('revision').value=data.state.revision;notice('请先保存当前草稿，或使用“刷新记录”放弃草稿。');return;}
+  const ticket=++loading;
+  try{
+    const snapshot=await request('/api/state'+(revision?'?revision='+revision:''));
+    if(ticket!==loading)return;
+    if(edited){$('revision').value=data.state.revision;return;}
+    data=snapshot;render();
+    notice(revision&&revision!==data.current_revision?'正在查看历史版本，修改请切换到当前版本。':'');
+  }catch(error){if(ticket===loading){$('connection').textContent='连接中断';notice(error.message,true);}}
 }
 $('edit-form').addEventListener('input',()=>{edited=true;$('impact').textContent='草稿已修改，保存前可预览复核影响。';});
 $('hardware-form').addEventListener('change',()=>{
@@ -216,7 +232,8 @@ $('canvas').addEventListener('keydown',event=>{
 });
 setInterval(async()=>{
   if(edited||busy||!data||data.state.revision!==data.current_revision)return;
-  try{const latest=await request('/api/state');if(latest.current_revision!==data.current_revision){data=latest;render();notice('工程记录已更新。');}$('connection').textContent='本地工程 · 已连接';}
+  const ticket=loading;
+  try{const latest=await request('/api/state');if(edited||busy||ticket!==loading||data.state.revision!==data.current_revision)return;if(latest.current_revision!==data.current_revision){data=latest;render();notice('工程记录已更新。');}$('connection').textContent='本地工程 · 已连接';}
   catch{$('connection').textContent='连接中断 · 请启动本地服务';}
 },5000);
 load();

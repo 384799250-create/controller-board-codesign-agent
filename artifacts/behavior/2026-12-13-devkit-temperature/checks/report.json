@@ -1,0 +1,158 @@
+{
+  "sdk": [
+    "25.0",
+    "wasi-libc: 574b88da4815",
+    "llvm: ab4b5a2db582",
+    "llvm-version: 19.1.5",
+    "config: f992bcc08219"
+  ],
+  "header_sha256": "a4031b0f9c6b8b9b57c0a43a6fc661be88794fc40b4ed8f4e6835f1a29564a29",
+  "steps": [
+    {
+      "name": "gcc-version",
+      "command": [
+        "<gcc>",
+        "-dumpfullversion"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "node-version",
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "host-build",
+      "command": [
+        "<gcc>",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "<repo>/examples/behavior/devkit-temperature/firmware/src",
+        "<repo>/examples/behavior/devkit-temperature/firmware/src/lm75b.c",
+        "<repo>/examples/behavior/devkit-temperature/firmware/tests/test_lm75b.c",
+        "-o",
+        "<out>/test-driver.exe"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "host-run",
+      "command": [
+        "<out>/test-driver.exe"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "compile-chip",
+      "command": [
+        "<sdk>/bin/clang.exe",
+        "--target=wasm32-wasi",
+        "--sysroot=<sdk>/share/wasi-sysroot",
+        "-nostartfiles",
+        "-Wl,--no-entry",
+        "-Wl,--import-memory",
+        "-Wl,--export-table",
+        "-I",
+        "<repo>/examples/behavior/mixed-controller/simulation",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-function",
+        "<repo>/examples/behavior/devkit-temperature/model/lm75b.chip.c",
+        "-o",
+        "<out>/lm75b.chip.wasm"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "compile-48",
+      "command": [
+        "<sdk>/bin/clang.exe",
+        "--target=wasm32-wasi",
+        "--sysroot=<sdk>/share/wasi-sysroot",
+        "-nostartfiles",
+        "-Wl,--no-entry",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "<out>/48",
+        "-I",
+        "<repo>/examples/behavior/devkit-temperature/firmware/src",
+        "<repo>/examples/behavior/devkit-temperature/firmware/src/lm75b.c",
+        "<repo>/examples/behavior/devkit-temperature/model/driver-probe.c",
+        "-o",
+        "<out>/driver-48.wasm"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "compile-49",
+      "command": [
+        "<sdk>/bin/clang.exe",
+        "--target=wasm32-wasi",
+        "--sysroot=<sdk>/share/wasi-sysroot",
+        "-nostartfiles",
+        "-Wl,--no-entry",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "<out>/49",
+        "-I",
+        "<repo>/examples/behavior/devkit-temperature/firmware/src",
+        "<repo>/examples/behavior/devkit-temperature/firmware/src/lm75b.c",
+        "<repo>/examples/behavior/devkit-temperature/model/driver-probe.c",
+        "-o",
+        "<out>/driver-49.wasm"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "test-model",
+      "command": [
+        "node",
+        "<out>/test-model.cjs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "test-pair",
+      "command": [
+        "node",
+        "<out>/test-pair.cjs"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Node Chips API stand-in and host driver. No Wokwi, MCU, hardware or user observation.",
+  "outputs": {
+    "lm75b.chip.wasm": "dad5766b293796929aa9f9ce35f7206004ddcce682df3169be0679551cdad491",
+    "driver-48.wasm": "5db639c8d3d04c82129265226eb60d343399b3509053d06868ce63e219a91eeb",
+    "driver-49.wasm": "28b7a787870342d9d8775e85cbf095137d8283dbee1ba0706915c1410d8e34a1"
+  },
+  "inputs": {
+    "firmware/src/lm75b.c": "975715cd72e2de9a154cb769aaece30427997c7159af89fbfa0355cfda9d9af7",
+    "firmware/src/lm75b.h": "37f75fccfd68e746c8d6b0d31ec8cff0d23592676da632866a9536cbcd709884",
+    "firmware/tests/test_lm75b.c": "67318353de9ccef3ece12ce9b442738f411f19da21e3bb466b830473e1422338",
+    "model/lm75b.chip.c": "91f702943c80fe47ffec315e0746067bcc02f4f742c8a08a5e5fe0f83d3d6dbc",
+    "model/driver-probe.c": "cd3856a38e60d1637c49543113ed0ea16967d3a2852cdd9f07a976f945cdda6b",
+    "model/lm75b.chip.json": "6d803bbc5fb094729755069e8119d5532ccad2ce389e11fb6530b4c20e7b59b0",
+    "model/test-model.cjs": "54a3de7325e4e5116316a913e936d284255e1ba44b0b0048d77e29614140977f",
+    "model/test-pair.cjs": "9c9cc7dcc8ba313d67a5e43499c14d701b18ea6193afba068b2b1da123ce658f"
+  },
+  "matches_reviewed_bytes": true
+}

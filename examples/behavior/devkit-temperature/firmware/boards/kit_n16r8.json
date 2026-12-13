@@ -1,0 +1,22 @@
+{
+  "name": "ESP32-S3-DevKitC-1-N16R8 v1.1 (temperature expansion)",
+  "vendor": "Espressif",
+  "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+  "build": {
+    "mcu": "esp32s3",
+    "f_cpu": "240000000L",
+    "f_flash": "80000000L",
+    "flash_mode": "qio",
+    "core": "esp32"
+  },
+  "frameworks": [
+    "espidf"
+  ],
+  "upload": {
+    "flash_size": "16MB",
+    "maximum_size": 16777216,
+    "maximum_ram_size": 327680,
+    "require_upload_port": true,
+    "speed": 460800
+  }
+}

@@ -2,33 +2,15 @@
 import argparse,csv,hashlib,importlib.util,json,math,re,sys,zipfile
 from pathlib import Path
 from itertools import combinations
-from shapely.geometry import Point,Polygon,box,MultiPoint
+from shapely.geometry import Point,box
 from shapely.ops import unary_union
 
 def need(value,message):
  if not value:raise ValueError(message)
 
-def mask_geometry(text):
- """Read only this export's flash-only mask and its exact RoundRect macro."""
- need('%FSLAX45Y45*%' in text and '%MOMM*%' in text,'Unsupported mask coordinates')
- expected='%AMRoundRect*1,1,$1,$2,$3*1,1,$1,$4,$5*1,1,$1,0-$2,0-$3*1,1,$1,0-$4,0-$5*20,1,$1,$2,$3,$4,$5,0*20,1,$1,$4,$5,0-$2,0-$3,0*20,1,$1,0-$2,0-$3,0-$4,0-$5,0*20,1,$1,0-$4,0-$5,$2,$3,0*4,1,4,$2,$3,$4,$5,0-$2,0-$3,0-$4,0-$5,$2,$3,0*%'
- aperture={};current=None;items=[]
- from shapely.affinity import translate
- for line in text.splitlines():
-  s=line.strip()
-  if not s or s.startswith('G04')or s in ['G75*','M02*','%FSLAX45Y45*%','%MOMM*%']:continue
-  if s.startswith('%AM'):need(s==expected,'Unknown aperture macro');continue
-  m=re.fullmatch(r'%ADD(\d+)RoundRect,([0-9.X-]+)\*%',s)
-  if m:
-   d,x1,y1,x2,y2=map(float,m[2].split('X'));aperture[int(m[1])]=MultiPoint([(x1,y1),(x2,y2),(-x1,-y1),(-x2,-y2)]).convex_hull.buffer(d/2,resolution=32);continue
-  m=re.fullmatch(r'%ADD(\d+)C,([0-9.]+)\*%',s)
-  if m:aperture[int(m[1])]=Point(0,0).buffer(float(m[2])/2,resolution=32);continue
-  m=re.fullmatch(r'G54D(\d+)\*',s)
-  if m:current=aperture[int(m[1])];continue
-  m=re.fullmatch(r'G01X(-?\d+)Y(-?\d+)D03\*',s)
-  need(m is not None and current is not None,'Unsupported mask operation: '+s)
-  items.append(translate(current,int(m[1])/1e5,int(m[2])/1e5))
- return unary_union(items),items
+if str(Path(__file__).resolve().parents[4]) not in sys.path:
+ sys.path.insert(0,str(Path(__file__).resolve().parents[4]))
+from codesign_agent.artwork import mask_geometry
 
 def review(source):
  source=source.resolve();case=Path(__file__).resolve().parents[1];spec=importlib.util.spec_from_file_location('case_gerber',case/'pcb/verify_gerber.py');g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
@@ -53,7 +35,7 @@ def review(source):
  need(len(top_items)==79 and len(bottom_items)==12,'Unexpected mask aperture count')
  components={c['designator']:c for c in read['components']};via_results=[]
  for v in read['vias']:
-  x,y=v['x']*.0254,v['y']*.0254;hole=Point(x,y).buffer(v['hole']*.0254/2,resolution=32)
+  x,y=v['x']*.0254,v['y']*.0254;hole=Point(x,y).buffer(v['hole']*.0254/2,quad_segs=32)
   via_results.append(dict(id=v['id'],x_mm=x,y_mm=y,net=v['net'],top_hole_open_area_mm2=hole.intersection(top).area,bottom_hole_open_area_mm2=hole.intersection(bottom).area,paste_on_hole_mm2=hole.intersection(paste).area,top_hole_to_mask_opening_mm=hole.distance(top)))
  epad=components['U1']['pads'];epad=[p for p in epad if p['number']=='41'];rects=[box(p['x']*.0254-p['pad'][1]*.0254/2,p['y']*.0254-p['pad'][2]*.0254/2,p['x']*.0254+p['pad'][1]*.0254/2,p['y']*.0254+p['pad'][2]*.0254/2)for p in epad];epad_copper=unary_union(rects);epad_bounds=epad_copper.bounds;epad_box=box(*epad_bounds)
  epad_paste=paste.intersection(epad_copper);thermal=[v for v in via_results if epad_box.buffer(.71).covers(Point(v['x_mm'],v['y_mm']))and v['net']=='GND'];need(len(thermal)==16,'Thermal via selection mismatch')

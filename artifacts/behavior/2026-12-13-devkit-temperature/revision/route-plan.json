@@ -1,0 +1,29 @@
+{
+  "remove": {
+    "b00617f90ba25c1f": {
+      "partitionId": "",
+      "groupId": 0,
+      "netName": "GND",
+      "layerId": 1,
+      "startX": 475,
+      "startY": 611.5,
+      "endX": 525,
+      "endY": 611.5,
+      "width": 10,
+      "locked": false,
+      "zIndex": -1
+    }
+  },
+  "routes": {
+    "VDD33": [
+      [
+        475,
+        611.5
+      ],
+      [
+        425,
+        611.5
+      ]
+    ]
+  }
+}

@@ -4,13 +4,13 @@
 
 ## 当前实际能力
 
-`pcb-test` 是混合四路逻辑板和嘉立创EDA Pro 4.1.126文件方言的受限适配器。直接解析PCB2.epcb2中嵌入封装、器件、焊盘网络、铜线段、过孔、板框和铺铜定义；与实际回读和PCB导出网表核对，再重新执行独立Gerber铜区/镀铜孔连通检查。不是任意PCB仿真器，也不自动认证外部导出/报告来源。
+`pcb-test` 支持混合四路逻辑板和 LM75B 扩展板，限定嘉立创 EDA Pro 4.1.126 文件方言。直接解析PCB2.epcb2中嵌入封装、器件、焊盘网络、铜线段、过孔、板框和铺铜定义；与实际回读和PCB导出网表核对，再重新执行独立Gerber铜区/镀铜孔连通检查。不是任意PCB仿真器，也不自动认证外部导出/报告来源。
 
 ```text
 python <skill>/scripts/run_tool.py pcb-test <pcb-test-manifest.json> --output <new-report-dir>
 ```
 
-清单由宿主准备，用户不写JSON。`pcb_test_version=0.1`，`profile=mixed-controller-4.1.126`，files逐项为role/path/sha256：pcb_native、pcb_readback、pcb_netlist、fabrication和gerber。后两项为同目录的fabrication.zip/gerber.zip（本例CAM适配约定）。源文件哈希变动先拒绝；即使更新哈希，也会实际核对PCB/回读/网络和制造铜连接，不只读旧passed标志。检查通过exit0只表示这些有限文件/连接检查完成；不等于用户验收、制造放行或可生产。错误返回2。重跑用新输出目录。
+清单由宿主准备，用户不写JSON。`pcb_test_version=0.1`，`profile=mixed-controller-4.1.126` 或 `devkit-lm75b-4.1.126`，files逐项为role/path/sha256：pcb_native、pcb_readback、pcb_netlist、fabrication和gerber。后两项为同目录的fabrication.zip/gerber.zip（本例CAM适配约定）。源文件哈希变动先拒绝；即使更新哈希，也会实际核对PCB/回读/网络和制造铜连接，不只读旧passed标志。检查通过exit0只表示这些有限文件/连接检查完成；不等于用户验收、制造放行或可生产。错误返回2。重跑用新输出目录。
 
 CAM实际运算需要可用shapely；缺依赖明确报错，不假通过。SVG视图从实际铜区、孔和焊盘坐标生成，Pillow可选输出PNG；视图是静态核对资料，不是物理仿真。原生适配目前只处理本例顶面器件、圆孔及矩形/椭圆焊盘和板框；坐标回读0.1mil量化的比较容差不能作为CAM连接或制造公差。未支持的文件/板型应由宿主扩展适配并验证，不能删除器件/强换主控来迎合案例。
 
@@ -45,3 +45,9 @@ Wokwi不能直接导入嘉立创eprj3/epcb2进行整板物理仿真。当前交�
 ## 0.14 的 188 与 184
 
 N8R8 改版仅在明确使用 mixed-4.1.126-pad-stubs 时容许重开 API 少列四条 0.1 mil 焊盘内微线，逐条核对原生 ID、端点、层、宽度、网络、R3～R6 的同网焊盘及相邻实线；原始 editor 回读另存。未指定该规则时仍要求逐段一致。独立 CAM 和实际 DRC 分开，不能用减去固定数目或忽略短线代替。历史原板是 189/185。详见[实测](verification/2026-12-13-native-revision.md)。
+
+## 0.15 的温度扩展板
+
+[实测](verification/2026-12-13-devkit-temperature.md)以 PCB2 为准：4 网、17 个有网焊盘，另有 U1.3 隔离，7 个过孔和 4 个排针孔。检查板框、顶底层铜、不同网络的隔离、未归属铜岛、钻孔注册、阻焊和钢网形状。独立 `pcb-test` 使用五份文件，另在完整硬件核验时对照 IPC-D-356A 与飞针导出；没有对实板做飞针测试。
+
+`verify.py` 基础模式重读实际工程和已有报告；`--full` 重新计算五份 CAM 并核对两版差异。离线运算需要 Shapely 2.x，可选 Pillow 输出 PNG；生成新板或执行改版需要两者。接线、上拉与 C1 需要另行验证，见[实板验收单](../examples/behavior/devkit-temperature/assembly.md)。

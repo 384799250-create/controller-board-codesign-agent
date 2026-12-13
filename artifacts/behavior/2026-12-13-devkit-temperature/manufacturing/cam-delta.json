@@ -1,0 +1,65 @@
+{
+  "files": {
+    "Drill_PTH_Through.DRL": {
+      "before_sha256": "c73c35250cffd842c9e12bd32686333d2f19c1b816239b311f9275d7cf4b9dcb",
+      "after_sha256": "0265e0b7f6acebf3acc287f1b44cf7113d2130411fa99a81fd3150085a45c32e",
+      "identical_holes": 11
+    },
+    "Gerber_BoardOutlineLayer.GKO": {
+      "before_sha256": "b5275770e11e3c02ca243b3296397055d4e0c559ab6c7f10846ef11cd0876f5a",
+      "after_sha256": "90b7c215a5505dca5334b31c8bb4e51a6f1d44ae2b8b6faab6c2aba94132add9",
+      "delta_mm2": 0.0
+    },
+    "Gerber_BottomLayer.GBL": {
+      "before_sha256": "9910b293acdfc97b9d431c2b6615e46465bfa6175f81ac297b01fe9776f08783",
+      "after_sha256": "58d39686c332798370b66ef95d33af181cb197df925e187aa0779d99178e3fdc",
+      "delta_mm2": 0.0
+    },
+    "Gerber_BottomSilkscreenLayer.GBO": {
+      "before_sha256": "83898613d735657f761972bf8b008b33c261bf12a5e623bcb51aba760aa547d7",
+      "after_sha256": "346f3b282a92a7ce94c23e311d48a5a605ccbb354d1e8520b8aad3c849b965ad",
+      "delta_mm2": 0.0
+    },
+    "Gerber_BottomSolderMaskLayer.GBS": {
+      "before_sha256": "6b569035b13ff9e61217519895b39fb3237969a53d6a0d9f0243b63cafda5ad0",
+      "after_sha256": "2780ac621fa1a6dc2600b33616e04c851b0f726bd914140e997844d3ee7dad59",
+      "delta_mm2": 0.0
+    },
+    "Gerber_TopLayer.GTL": {
+      "before_sha256": "b07140c4b4ba13f8d07f26bdd3a618c85c7ca7af62c6e31f4e3c4eed272d4245",
+      "after_sha256": "73402c2e6a0d95a856338e0a7c413bf4de3e5b921ca8af55cc56601c9fdb7062",
+      "delta_mm2": 0.489179597,
+      "bounds_mm": [
+        11.0792,
+        14.300455,
+        13.0508,
+        16.763745
+      ]
+    },
+    "Gerber_TopPasteMaskLayer.GTP": {
+      "before_sha256": "02e39585101b735751892bdb2a8aefda40b77c7cb759f592e3a99d145142843d",
+      "after_sha256": "24de875006a9f56e334bd372bd422f7529950e17b050e7dbab43cbd6f126c262",
+      "delta_mm2": 0.0
+    },
+    "Gerber_TopSilkscreenLayer.GTO": {
+      "before_sha256": "d890cb067dbc7e62ce76b6ea6cce439d53a998dc5859ea3af15c8e4ac956b089",
+      "after_sha256": "50864090b39a411a399d3d8faa065c4d17fd8bd982211928ab6ea81b1c38b3a5",
+      "delta_mm2": 0.0
+    },
+    "Gerber_TopSolderMaskLayer.GTS": {
+      "before_sha256": "aa19e48ac04c26e340ff27b70070c4a490a7909d2ad4ad654882857fd8b19562",
+      "after_sha256": "e97005a7a44258194259b83e7b96d50c5271303cb1d272950047d71c5707763b",
+      "delta_mm2": 0.0
+    }
+  },
+  "changed_layers": [
+    "Gerber_TopLayer.GTL"
+  ],
+  "unchanged_bytes": {
+    "bom.tsv": true,
+    "placement.tsv": true
+  },
+  "threshold_mm2": 1e-07,
+  "approval_reused": false,
+  "scope": "Single-board nominal geometry in mm. Not a factory or physical test."
+}

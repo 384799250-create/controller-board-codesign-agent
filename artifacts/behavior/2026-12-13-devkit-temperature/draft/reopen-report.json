@@ -1,0 +1,61 @@
+{
+  "status": "draft",
+  "sessions": [
+    {
+      "stage": "import",
+      "closed": true
+    },
+    {
+      "stage": "reopen",
+      "closed": true
+    }
+  ],
+  "documents": {
+    "schematicId": "700d66060a445236",
+    "pageId": "a245417ecf21828d",
+    "pcbId": "b66c9b0e11c15c7a"
+  },
+  "cli_version": "4.1.126.e878aa07",
+  "source_sha256": {
+    "Codesign-kit_temp-588b2bcd31.eprj3": "2ed633f301d077eed36cf6e75550e9cef882a0cff04a0aa40c9c4704a4b83f4b",
+    "eprj3-intro.md": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f",
+    "panel/Panel1.epan2": "f194b9ac9370af6f614e26ce3231a1be0137d5ac22ba19a99d4b7bc3b47d0a66",
+    "pcb/PCB1.epcb2": "564fc8c98cc8450e816b1a46c2d9f3c6f7a7fc793cffb88973879c5d9946266a",
+    "sch/Schematic1/P1.esch2": "d15fc67d88135a3116b07b6f3199c0bc524cee0e43c7c82f949b4561c4bf0cab",
+    "sch/Schematic1/Schematic1.ecfg": "9ef6bcab18f429f99df05506853712f26b4b2d011024ed6ce8fa72e25e06613c",
+    "sch/Schematic1_1/P1.esch2": "1dc5e2bbfb547440fe620b8db8252df0ca475f39eb193abfad56d83bba693bec",
+    "sch/Schematic1_1/Schematic1_1.ecfg": "fb9c2dd0bcd4d0aa613dd7b8c6d851184c0ce30d90a082aef8c71998fa2232fa"
+  },
+  "manifest": "Codesign-kit_temp-588b2bcd31.eprj3",
+  "user": "pending",
+  "production": "blocked",
+  "physical": "not_run",
+  "mode": "HALF_OFFLINE",
+  "original_unchanged": true,
+  "raw_format": {
+    "error": 5,
+    "warning": 0,
+    "info": 1,
+    "byCode": {
+      "SCHEMA_REQUIRED": 5,
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "pcb_format": {
+    "error": 0,
+    "warning": 0,
+    "info": 1,
+    "byCode": {
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "schematic_format": {
+    "error": 0,
+    "warning": 1,
+    "info": 1,
+    "byCode": {
+      "COMPANION_MISSING": 1,
+      "REF_UNVERIFIABLE": 1
+    }
+  }
+}

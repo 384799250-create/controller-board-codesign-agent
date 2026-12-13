@@ -1,0 +1,31 @@
+{
+  "pcb_test_version": "0.1",
+  "profile": "devkit-lm75b-4.1.126",
+  "files": [
+    {
+      "role": "pcb_native",
+      "path": "project/pcb/PCB2.epcb2",
+      "sha256": "78b3c2043353ef821973d56b420868c79b884c2cd56a3a93358a2eb015520233"
+    },
+    {
+      "role": "pcb_readback",
+      "path": "pcb/final-readback.json",
+      "sha256": "7c6fb26623e9bcd086a136a252a631f1bccfb1a63e6ee883b57f3c43dedb31a3"
+    },
+    {
+      "role": "pcb_netlist",
+      "path": "pcb/release/netlist.enet",
+      "sha256": "264f11e7fc445342cdc497e7c5133cef374aee44acc447e94fb227b063a721d3"
+    },
+    {
+      "role": "fabrication",
+      "path": "pcb/release/fabrication.zip",
+      "sha256": "7c85cf568b12424f56491f9f7ab49fb78ae6f0d206e2b276345c585125fa1220"
+    },
+    {
+      "role": "gerber",
+      "path": "pcb/release/gerber.zip",
+      "sha256": "966e08f79cf0f4b6645dfedd432ef55bf9e5bc80d5aa32c5fed9cc5cd6d8a60d"
+    }
+  ]
+}

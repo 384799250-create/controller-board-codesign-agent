@@ -6,6 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import subprocess
+from zipfile import BadZipFile
 
 from .spec import design_contract, interface_bindings, validate
 
@@ -99,7 +101,25 @@ def main(argv=None):
     reviser.add_argument("spec", type=Path, help="候选新规格")
     reviser.add_argument("--baseline", type=Path, required=True, help="实际前一版本规格，不能用候选替代")
     reviser.add_argument("--output", type=Path, required=True)
-    editor = commands.add_parser("revise", help="在嘉立创原生工程新副本中改内部输出引脚（受限 N8R8 案例）")
+    for action, title in (("board","在已验证的嘉立创原理图新副本生成 LM75B 扩展板"),
+                          ("firmware","根据实际扩展板准备 ESP-IDF 固件源码"),
+                          ("build","从已验证扩展板编译、合并并核对 ESP-IDF 固件，不烧录"),
+                          ("simulation","以实际扩展板和固件构建准备 Wokwi 配套验收")):
+        command = commands.add_parser("expansion-"+action, help=title)
+        command.add_argument("spec", type=Path)
+        command.add_argument("--output", type=Path, required=True)
+        if action=="board":
+            command.add_argument("--generated", type=Path, required=True)
+            command.add_argument("--cli", type=Path, required=True)
+        else:
+            command.add_argument("--hardware", type=Path, required=True)
+        if action=="build":
+            command.add_argument("--pio-python", type=Path, required=True)
+            command.add_argument("--pio-core", type=Path, required=True)
+        if action=="simulation":
+            command.add_argument("--source", type=Path, required=True)
+            command.add_argument("--build", type=Path, required=True)
+    editor = commands.add_parser("revise", help="在嘉立创原生工程新副本中改 N8R8 内部引脚或 LM75B 扩展板 A0")
     editor.add_argument("spec", type=Path)
     editor.add_argument("--baseline", type=Path, required=True)
     editor.add_argument("--project", type=Path, required=True, help="实际前版 .eprj3 文件")
@@ -169,11 +189,31 @@ def main(argv=None):
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         data, digest = read_spec(args.spec)
+        if args.command.startswith("expansion-"):
+            from .eda_runner import EdaError
+            try:
+                if args.command=="expansion-board":
+                    from .devkit_board import create
+                    result=create(data,args.generated,args.cli,args.output)
+                elif args.command=="expansion-build":
+                    from .devkit_build import build
+                    result=build(data,args.hardware,args.pio_python,args.pio_core,args.output)
+                elif args.command=="expansion-firmware":
+                    from .devkit_firmware import prepare
+                    values=prepare(data,args.hardware,args.output)
+                    result={"status":"firmware_source_prepared","i2c_profile":values,"build":"not_run"}
+                else:
+                    from .devkit_sim import prepare
+                    result=prepare(args.spec,args.hardware,args.source,args.build,args.output)
+            except (EdaError,KeyError,IndexError,TypeError,StopIteration,ImportError,BadZipFile,subprocess.CalledProcessError) as error:
+                raise ValueError("扩展板操作失败："+str(error)) from error
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 0
         if args.command == "pcb-test":
             from .pcb_test import run
             try:
                 report = run(data, args.spec.resolve().parent, args.output)
-            except (KeyError, TypeError, IndexError) as error:
+            except (KeyError, TypeError, IndexError, StopIteration, ImportError, BadZipFile) as error:
                 raise ValueError("Invalid target PCB test structure: " + str(error)) from error
             print(json.dumps(report, ensure_ascii=False, indent=2))
             return 0
@@ -191,7 +231,7 @@ def main(argv=None):
                     args.output.mkdir(parents=True, exist_ok=False)
                     write_json(args.output / "simulation-report.json", report)
                     (args.output / "simulation-report.md").write_text(markdown(report, data['candidate']), encoding="utf-8")
-            except (KeyError, TypeError, StopIteration, IndexError) as error:
+            except (KeyError, TypeError, StopIteration, IndexError, BadZipFile) as error:
                 raise ValueError("Invalid simulation structure: " + str(error)) from error
             print(json.dumps(report, ensure_ascii=False, indent=2))
             return 0 if args.simulation_action == "prepare" or report['ready_for_pcb_finalization_from_simulation_records'] else 1

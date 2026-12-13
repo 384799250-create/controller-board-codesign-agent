@@ -1,0 +1,200 @@
+{
+  "status": "passed",
+  "runtime": "Driver and chip WASM with Node transaction bridge, not Wokwi",
+  "pairs": [
+    {
+      "driver": "0x48",
+      "board": "0x48",
+      "results": [
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          23625
+        ],
+        [
+          "sample",
+          -10125
+        ],
+        [
+          "io",
+          0
+        ],
+        [
+          "io",
+          0
+        ],
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          -10125
+        ],
+        [
+          "config",
+          0
+        ],
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          -10125
+        ],
+        [
+          "range",
+          0
+        ],
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          125000
+        ],
+        [
+          "timeout",
+          0
+        ],
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          -55000
+        ],
+        [
+          "io",
+          0
+        ],
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          -125
+        ]
+      ]
+    },
+    {
+      "driver": "0x48",
+      "board": "0x49",
+      "results": [
+        [
+          "io",
+          0
+        ],
+        [
+          "io",
+          0
+        ]
+      ]
+    },
+    {
+      "driver": "0x49",
+      "board": "0x48",
+      "results": [
+        [
+          "io",
+          0
+        ],
+        [
+          "io",
+          0
+        ]
+      ]
+    },
+    {
+      "driver": "0x49",
+      "board": "0x49",
+      "results": [
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          23625
+        ],
+        [
+          "sample",
+          -10125
+        ],
+        [
+          "io",
+          0
+        ],
+        [
+          "io",
+          0
+        ],
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          -10125
+        ],
+        [
+          "config",
+          0
+        ],
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          -10125
+        ],
+        [
+          "range",
+          0
+        ],
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          125000
+        ],
+        [
+          "timeout",
+          0
+        ],
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          -55000
+        ],
+        [
+          "io",
+          0
+        ],
+        [
+          "prime",
+          0
+        ],
+        [
+          "sample",
+          -125
+        ]
+      ]
+    }
+  ],
+  "physical": "not_run",
+  "user": "pending"
+}

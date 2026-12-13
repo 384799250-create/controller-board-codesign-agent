@@ -27,7 +27,7 @@ FINISH: Desktop/mobile interaction and screenshot review, then record the implem
     <section class="configuration-summary" aria-label="硬件交付与固件选项">
       <div><span class="label">硬件组合</span><strong id="hardware-summary">读取中</strong><button id="configure" class="text-button" type="button">查看与调整</button></div>
       <div><span class="label">固件约定</span><span id="firmware-summary">读取中</span></div>
-      <div><span class="label">当前待办</span><span id="next-action">读取中</span></div>
+      <div><span class="label">当前待办</span><button class="text-button" type="button" id="next-action" disabled>读取中</button></div>
     </section>
     <div class="workspace">
       <section class="flow-section" aria-labelledby="flow-title">
@@ -40,7 +40,7 @@ FINISH: Desktop/mobile interaction and screenshot review, then record the implem
           <div id="graph-size" class="graph-size zoom-100"><div class="graph" id="graph"><svg id="edges" viewBox="0 0 2240 480" aria-hidden="true"></svg><div id="nodes"></div></div></div>
         </div>
         <div id="inactive" hidden></div>
-        <div class="legend"><span><i class="dot completed"></i>已有完成记录</span><span><i class="dot awaiting_user"></i>待用户/审核</span><span><i class="dot stale"></i>变更后待复核</span><span><i class="dot pending"></i>待执行</span></div>
+        <div class="legend"><span><i class="dot completed"></i>已有完成记录</span><span><i class="dot awaiting_user"></i>待用户/审核</span><span><i class="dot blocked"></i>待解决</span><span><i class="dot stale"></i>变更后待复核</span><span><i class="dot pending"></i>待执行</span></div>
         <p class="flow-note" id="flow-note">电路与程序可并行；PCB设计可先推进，定稿仍需验收与制造审核。各项通过状态分别保留。</p>
         <section class="history" aria-labelledby="history-title"><h2 id="history-title">版本记录</h2><div id="history-list"></div></section>
       </section>

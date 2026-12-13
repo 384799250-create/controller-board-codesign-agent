@@ -1,0 +1,627 @@
+{
+  "recipe": "devkitc-lm75b-v1",
+  "tested_cli": "4.1.126.e878aa07",
+  "parts": [
+    {
+      "designator": "U1",
+      "x": 675,
+      "y": 485,
+      "lcsc_id": "C34565",
+      "expected": {
+        "lcsc_id": "C34565",
+        "name": "LM75BD,118",
+        "manufacturer": "NXP(恩智浦)",
+        "manufacturer_part": "LM75BD,118",
+        "symbol_uuid": "27e26f20c7bb4d77ae808cf7e339a346",
+        "footprint_uuid": "f7d15c2fdb6442c7924d73bb1cadcb47",
+        "device_uuid": "16898f8cfee9460099b731d841af8f30",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87",
+        "pins": {
+          "1": "SDA",
+          "2": "SCL",
+          "3": "OS",
+          "4": "GND",
+          "5": "A2",
+          "6": "A1",
+          "7": "A0",
+          "8": "VCC"
+        },
+        "properties": {
+          "Tolerance": "±2℃"
+        },
+        "pads": [
+          {
+            "padNumber": "1",
+            "shape": "OVAL",
+            "plated": true,
+            "x": -75,
+            "y": -106.5,
+            "rotation": 0,
+            "width": 22.378,
+            "height": 76.78,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "2",
+            "shape": "OVAL",
+            "plated": true,
+            "x": -25,
+            "y": -106.5,
+            "rotation": 0,
+            "width": 22.378,
+            "height": 76.78,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "3",
+            "shape": "OVAL",
+            "plated": true,
+            "x": 25,
+            "y": -106.5,
+            "rotation": 0,
+            "width": 22.378,
+            "height": 76.78,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "4",
+            "shape": "OVAL",
+            "plated": true,
+            "x": 75,
+            "y": -106.5,
+            "rotation": 0,
+            "width": 22.378,
+            "height": 76.78,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "5",
+            "shape": "OVAL",
+            "plated": true,
+            "x": 75,
+            "y": 106.5,
+            "rotation": 0,
+            "width": 22.378,
+            "height": 76.78,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "6",
+            "shape": "OVAL",
+            "plated": true,
+            "x": 25,
+            "y": 106.5,
+            "rotation": 0,
+            "width": 22.378,
+            "height": 76.78,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "7",
+            "shape": "OVAL",
+            "plated": true,
+            "x": -25,
+            "y": 106.5,
+            "rotation": 0,
+            "width": 22.378,
+            "height": 76.78,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "8",
+            "shape": "OVAL",
+            "plated": true,
+            "x": -75,
+            "y": 106.5,
+            "rotation": 0,
+            "width": 22.378,
+            "height": 76.78,
+            "layerIds": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "designator": "J1",
+      "x": 315,
+      "y": 485,
+      "lcsc_id": "C492403",
+      "expected": {
+        "lcsc_id": "C492403",
+        "name": "PZ254V-11-04P_C492403",
+        "manufacturer": "XFCN(兴飞)",
+        "manufacturer_part": "PZ254V-11-04P",
+        "symbol_uuid": "9ec93f639a874ee58b76ff14fa75d4ac",
+        "footprint_uuid": "55a1ecf332f24bc1b8208f936e198213",
+        "device_uuid": "a8ab073886ea4fd18b9f67493056e243",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87",
+        "pins": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "properties": {},
+        "pads": [
+          {
+            "padNumber": "1",
+            "shape": "RECT",
+            "plated": true,
+            "x": -150,
+            "y": 0,
+            "rotation": 0,
+            "width": 66.929,
+            "height": 66.929,
+            "layerIds": [
+              1,
+              2,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ],
+            "holeType": "ROUND",
+            "holeDiameter": 43.308
+          },
+          {
+            "padNumber": "2",
+            "shape": "ELLIPSE",
+            "plated": true,
+            "x": -50,
+            "y": 0,
+            "rotation": 0,
+            "width": 66.929,
+            "height": 66.929,
+            "layerIds": [
+              1,
+              2,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ],
+            "holeType": "ROUND",
+            "holeDiameter": 43.308
+          },
+          {
+            "padNumber": "3",
+            "shape": "ELLIPSE",
+            "plated": true,
+            "x": 50,
+            "y": 0,
+            "rotation": 0,
+            "width": 66.929,
+            "height": 66.929,
+            "layerIds": [
+              1,
+              2,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ],
+            "holeType": "ROUND",
+            "holeDiameter": 43.308
+          },
+          {
+            "padNumber": "4",
+            "shape": "ELLIPSE",
+            "plated": true,
+            "x": 150,
+            "y": 0,
+            "rotation": 0,
+            "width": 66.929,
+            "height": 66.929,
+            "layerIds": [
+              1,
+              2,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ],
+            "holeType": "ROUND",
+            "holeDiameter": 43.308
+          }
+        ]
+      }
+    },
+    {
+      "designator": "R1",
+      "x": 470,
+      "y": 640,
+      "lcsc_id": "C23162",
+      "expected": {
+        "lcsc_id": "C23162",
+        "name": "0603WAF4701T5E",
+        "manufacturer": "UNI-ROYAL(厚声)",
+        "manufacturer_part": "0603WAF4701T5E",
+        "symbol_uuid": "f0d0fbaf53fd47efac1bc2b7375ab3ea",
+        "footprint_uuid": "50b4943912284dab97752312e589e9e2",
+        "device_uuid": "0f0661658cdd4f45888ea39caf7e9650",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87",
+        "pins": {
+          "2": "2",
+          "1": "1"
+        },
+        "properties": {
+          "Value": "4.7kΩ",
+          "Tolerance": "±1%",
+          "Power(Watts)": "100mW"
+        },
+        "pads": [
+          {
+            "padNumber": "1",
+            "shape": "RECT",
+            "plated": true,
+            "x": -29.66,
+            "y": 0,
+            "rotation": 0,
+            "width": 31.751,
+            "height": 34.016,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "2",
+            "shape": "RECT",
+            "plated": true,
+            "x": 29.66,
+            "y": 0,
+            "rotation": 0,
+            "width": 31.751,
+            "height": 34.016,
+            "layerIds": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "designator": "R2",
+      "x": 720,
+      "y": 640,
+      "lcsc_id": "C23162",
+      "expected": {
+        "lcsc_id": "C23162",
+        "name": "0603WAF4701T5E",
+        "manufacturer": "UNI-ROYAL(厚声)",
+        "manufacturer_part": "0603WAF4701T5E",
+        "symbol_uuid": "f0d0fbaf53fd47efac1bc2b7375ab3ea",
+        "footprint_uuid": "50b4943912284dab97752312e589e9e2",
+        "device_uuid": "0f0661658cdd4f45888ea39caf7e9650",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87",
+        "pins": {
+          "2": "2",
+          "1": "1"
+        },
+        "properties": {
+          "Value": "4.7kΩ",
+          "Tolerance": "±1%",
+          "Power(Watts)": "100mW"
+        },
+        "pads": [
+          {
+            "padNumber": "1",
+            "shape": "RECT",
+            "plated": true,
+            "x": -29.66,
+            "y": 0,
+            "rotation": 0,
+            "width": 31.751,
+            "height": 34.016,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "2",
+            "shape": "RECT",
+            "plated": true,
+            "x": 29.66,
+            "y": 0,
+            "rotation": 0,
+            "width": 31.751,
+            "height": 34.016,
+            "layerIds": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "designator": "C1",
+      "x": 955,
+      "y": 485,
+      "lcsc_id": "C14663",
+      "expected": {
+        "lcsc_id": "C14663",
+        "name": "CC0603KRX7R9BB104",
+        "manufacturer": "YAGEO(国巨)",
+        "manufacturer_part": "CC0603KRX7R9BB104",
+        "symbol_uuid": "061a2c804ac94030b09af596bddca03c",
+        "footprint_uuid": "76d6c29a47804db487f8a92b2621751b",
+        "device_uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "library_uuid": "0819f05c4eef4c71ace90d822a990e87",
+        "pins": {
+          "1": "1",
+          "2": "2"
+        },
+        "properties": {
+          "Value": "100nF",
+          "Tolerance": "±10%"
+        },
+        "pads": [
+          {
+            "padNumber": "1",
+            "shape": "RECT",
+            "plated": true,
+            "x": -27.56,
+            "y": 0,
+            "rotation": 0,
+            "width": 31.496,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          },
+          {
+            "padNumber": "2",
+            "shape": "RECT",
+            "plated": true,
+            "x": 27.56,
+            "y": 0,
+            "rotation": 0,
+            "width": 31.496,
+            "height": 35.433,
+            "layerIds": [
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "nets": {
+    "VDD33": [
+      "J1.1",
+      "U1.8",
+      "R1.1",
+      "R2.1",
+      "C1.1",
+      "U1.7"
+    ],
+    "GND": [
+      "J1.4",
+      "U1.4",
+      "U1.5",
+      "U1.6",
+      "C1.2"
+    ],
+    "SDA": [
+      "J1.2",
+      "U1.1",
+      "R1.2"
+    ],
+    "SCL": [
+      "J1.3",
+      "U1.2",
+      "R2.2"
+    ]
+  },
+  "purchased": {
+    "controller": "ESP32-S3-DevKitC-1-N16R8",
+    "revision": "v1.1",
+    "module": "ESP32-S3-WROOM-1-N16R8",
+    "flash_mib": 16,
+    "psram_mib": 8,
+    "memory": "Quad Flash / Octal PSRAM",
+    "reserved": {
+      "octal": [
+        35,
+        36,
+        37
+      ],
+      "rgb": [
+        38
+      ],
+      "usb": [
+        19,
+        20
+      ],
+      "uart0": [
+        43,
+        44
+      ],
+      "strapping": [
+        0,
+        3,
+        45,
+        46
+      ]
+    },
+    "harness": {
+      "1": {
+        "devkit": "J1.1",
+        "net": "VDD33"
+      },
+      "2": {
+        "devkit": "J1.12",
+        "gpio": 8,
+        "net": "SDA"
+      },
+      "3": {
+        "devkit": "J1.15",
+        "gpio": 9,
+        "net": "SCL"
+      },
+      "4": {
+        "devkit": "J1.22",
+        "net": "GND"
+      }
+    }
+  },
+  "pin_nets": {
+    "7": "VDD33"
+  },
+  "i2c": {
+    "sda": 8,
+    "scl": 9,
+    "address": 73,
+    "frequency_hz": 100000,
+    "line_pf": 150,
+    "sample_ms": 1000,
+    "settle_ms": 250,
+    "pull_ohm": 4700,
+    "internal_pullups": false,
+    "budget": {
+      "r_min_ohm": 4653.0,
+      "r_max_ohm": 4747.0,
+      "rise_30_70_ns": 603.32,
+      "sink_at_vol_0_4_ma": 0.644745,
+      "both_low_plus_sensor_ma": 1.761423,
+      "high_margin_v": 0.593036,
+      "sensor_low_margin_v": 0.4,
+      "limits": [
+        "Declared pF, rail, leakage and load envelope; not an LDO or transient measurement.",
+        "Measure rise/fall, LOW/HIGH widths, setup/hold, sink VOL, cable and loaded 3V3 on hardware."
+      ]
+    }
+  },
+  "output_caption": "U1: LM75BD,118 / 7-bit 0x49 / A2:A1:A0 = 001",
+  "limits": [
+    "Expansion only; purchased board, cable and loaded 3V3 require inspection.",
+    "Prototype, not approval for manufacture, user acceptance or hardware qualification."
+  ]
+}

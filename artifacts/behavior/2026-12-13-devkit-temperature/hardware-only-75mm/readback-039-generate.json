@@ -1,0 +1,81 @@
+{
+  "projectId": "cd554db3af4481f745545f0fa57e46a9c69684a0473be1626abd54735a096343",
+  "projectName": "Codesign-kit_short-a4dccbef39",
+  "schematicId": "43c07907ae83cabb",
+  "schematicName": "Schematic1",
+  "pageId": "642918959d54bf5d",
+  "pageName": "P1",
+  "placed": {
+    "U1": {
+      "primitiveId": "645cf91e107cd8f8",
+      "uniqueId": "gge1",
+      "lcsc_id": "C34565"
+    },
+    "J1": {
+      "primitiveId": "bd7f95573440b4a1",
+      "uniqueId": "gge2",
+      "lcsc_id": "C492403"
+    },
+    "R1": {
+      "primitiveId": "92f129096b9df523",
+      "uniqueId": "gge3",
+      "lcsc_id": "C23162"
+    },
+    "R2": {
+      "primitiveId": "af335ade58be7656",
+      "uniqueId": "gge4",
+      "lcsc_id": "C23162"
+    },
+    "C1": {
+      "primitiveId": "a2cbb5f88132ba6d",
+      "uniqueId": "gge5",
+      "lcsc_id": "C14663"
+    }
+  },
+  "noConnect": [
+    {
+      "endpoint": "U1.3",
+      "pinName": "OS",
+      "reason": "not used by this limited interface recipe"
+    }
+  ],
+  "actualNets": {
+    "SDA": [
+      "U1.1",
+      "J1.2",
+      "R1.2"
+    ],
+    "SCL": [
+      "U1.2",
+      "J1.3",
+      "R2.2"
+    ],
+    "GND": [
+      "U1.4",
+      "U1.5",
+      "U1.6",
+      "J1.4",
+      "C1.2"
+    ],
+    "VDD33": [
+      "U1.7",
+      "U1.8",
+      "J1.1",
+      "R1.1",
+      "R2.1",
+      "C1.1"
+    ]
+  },
+  "persistence": {
+    "waitedMs": 1063,
+    "pendingDocs": []
+  },
+  "consistency": {
+    "ok": true,
+    "timeout": false,
+    "startTime": 1797140866069,
+    "endTime": 1797140866272
+  },
+  "drc": [],
+  "strictGate": true
+}

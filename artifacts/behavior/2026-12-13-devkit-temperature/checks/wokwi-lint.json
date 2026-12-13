@@ -1,0 +1,18 @@
+{
+  "command": [
+    "work\\wokwi-tooling\\wokwi-cli.exe",
+    "lint",
+    "--offline",
+    "--warnings-as-errors",
+    "examples/behavior/devkit-temperature/ready/project"
+  ],
+  "command_sha256": "66132cf53798add22837695b48d41a2213de7e1d70a68a5eba62dbc224462bd8",
+  "version": "0.29.1 (0aa185144b92)",
+  "cli_sha256": "45292e3c4f32ba4cfbcc7a457a6df48aad95fdb3269a218cb83423da9dc483b2",
+  "diagram_sha256": "ace425b18acf6b617dc2a8491d3db9683a26378c12c581da1c1ce62e953607d2",
+  "candidate_sha256": "a9804317191fdf682d3dbc687e936586f68dc896b5232025124fc15a6c520f05",
+  "exit_code": 0,
+  "stdout": "Wokwi CLI v0.29.1 (0aa185144b92)\n\nFound 1 info\n",
+  "stderr": "ℹ [unsupported-part] Part \"esp\" uses undocumented type \"board-esp32-s3-devkitc-1\". This part may change or be removed in future versions. (esp)\n",
+  "scope": "Offline Wokwi diagram lint only. No ESP32 execution."
+}

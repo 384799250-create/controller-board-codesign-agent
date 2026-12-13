@@ -1,0 +1,8 @@
+[wokwi]
+version = 1
+firmware = "firmware-merged.bin"
+elf = "build-proof/compiled/firmware.elf"
+
+[[chip]]
+name = "lm75b"
+binary = "lm75b.chip.wasm"

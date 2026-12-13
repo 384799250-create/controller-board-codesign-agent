@@ -31,6 +31,9 @@ def revision_plans(baseline, candidate, *, pcb=False):
     changes = compare_specs(baseline, candidate)
     need(changes["status"] == "change_ready", "Baseline rejected: " +
          (", ".join(f["code"] for f in changes["findings"]) or changes["status"]))
+    if "expansion" in baseline:
+        from .devkit_board import address_plans
+        return address_plans(baseline, candidate, changes)
     need({c["collection"] for c in changes["changes"]} == {"nets", "interface_bindings"},
          "Only controller pin reassignment within existing nets is supported")
     plans = []
@@ -147,7 +150,7 @@ def document(path, kind, expected_id):
 
 def verify_export(data, plan, *, pcb=False):
     """Check all pins, even unconnected ones; match MPN+C, unique identity and footprint."""
-    if not pcb:
+    if not pcb and plan["recipe"] != "devkitc-lm75b-v1":
         verify_uart_export(plan["uart"], data)
     expected = {p["designator"]: p for p in plan["parts"]}
     result, actual = {}, {}
@@ -201,10 +204,11 @@ def schematic_edits(records, geometry, before, after):
              "Cannot change locked or grouped wire: " + wire)
         edits.append({"pin": pin, "wire": wire, "attribute": attrs[0][0], "from": old, "to": new,
                       "line": [s[k] for k in ("startX", "startY", "endX", "endY")]})
-    texts = [(key, v) for (k, key), v in records.items() if k == "TEXT" and v and v["value"].startswith("J2:")]
-    need(len(texts) == 1 and texts[0][1]["value"] in (LEGACY_CAPTION, before["output_caption"])
+    prefix = "U1:" if before.get("recipe") == "devkitc-lm75b-v1" else "J2:"
+    texts = [(key, v) for (k, key), v in records.items() if k == "TEXT" and v and v["value"].startswith(prefix)]
+    need(len(texts) == 1 and texts[0][1]["value"] in ((LEGACY_CAPTION,) if prefix == "J2:" else ()) + (before["output_caption"],)
          and not texts[0][1].get("locked") and not texts[0][1].get("groupId"),
-         "Missing, custom, locked or ambiguous J2 caption; manual review required")
+         f"Missing, custom, locked or ambiguous {prefix[:2]} caption; manual review required")
     return {"wires": edits, "caption": {"id": texts[0][0], "from": texts[0][1]["value"],
                                         "to": after["output_caption"]}}
 
@@ -256,22 +260,23 @@ def route_plan(records):
     return {"remove": remove, "routes": NEW}
 
 
-def check_pcb(original, revised, patch, u1):
+def check_pcb(original, revised, patch, u1, *, expansion=False):
     """Only selected U1 pads, local tracks and recalculated fill polygons may change."""
     expected = deepcopy(original)
+    changes = {"7": ("GND", "VDD33")} if expansion else {"4": ("OUT_1", "OUT_3"), "6": ("OUT_3", "OUT_1")}
     changed_pads = {}
     for (kind, key), v in original.items():
         if kind == "PAD_NET":
             _, ref, number, _ = json.loads(key)
-            if ref == u1 and number in ("4", "6"):
-                old, new = ("OUT_1", "OUT_3") if number == "4" else ("OUT_3", "OUT_1")
+            if ref == u1 and number in changes:
+                old, new = changes[number]
                 need(v["padNet"] == old, "Source pad assignment differs")
                 expected[kind, key]["padNet"] = new
                 changed_pads[number] = new
         elif kind == "POURED":
             need(set(revised[kind, key]) == {"pourFill"} and revised[kind, key]["pourFill"], "Missing rebuilt copper")
             expected[kind, key] = revised[kind, key]
-    need(len(changed_pads) == 2, "Two U1 pad changes required")
+    need(changed_pads.keys() == changes.keys(), "Missing required U1 pad changes")
     for key in patch["remove"]:
         expected["LINE", key] = None  # native deletion tombstone
     added = {}
@@ -282,7 +287,7 @@ def check_pcb(original, revised, patch, u1):
              and not v["groupId"] and not v["partitionId"], "Wrong copper layer, width, group or lock")
         added[key] = v
         expected[kind, key] = v
-    need(paths(NEW) == Counter(map(segment, added.values())), "Saved copper paths differ from reviewed patch")
+    need(paths(patch["routes"] if expansion else NEW) == Counter(map(segment, added.values())), "Saved copper paths differ from reviewed patch")
     need(expected == revised, "Unplanned PCB mutation (including placement, lock, other route, rule or library)")
     return {"pads": changed_pads, "removed": sorted(patch["remove"]), "added": sorted(added),
             "retained_tracks": sum(1 for (k, key), v in original.items()

@@ -1,0 +1,84 @@
+{
+  "checked": "2026-12-13",
+  "note": "Local file hashes at time of review, not vendor signatures. No copies of datasheets, guide text or SDK included.",
+  "items": [
+    {
+      "source": "lm75b.pdf",
+      "url": "https://www.nxp.com/docs/en/data-sheet/LM75B.pdf",
+      "scope": "NXP LM75B Rev 6.1 (2015-02-06), pp.3,5–10,13–15,19–22; LM75BD,118, SO8, §§7.3/7.4/7.10, tables 17–19.",
+      "sha256": "b0a93950c14a02d1849f7aa37d0a795be01bb44fb8f54af99925b06af39cdde3"
+    },
+    {
+      "source": "kit-sch.pdf",
+      "url": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf",
+      "scope": "Espressif DevKitC-1 v1.1 2022-11-30, sheet 2. Headers, supply path, USB-UART.",
+      "sha256": "f116b5d9f1fdce126e9a63d8450388eb11295d8322d831502fbc9729442b72e4"
+    },
+    {
+      "source": "kit-size.pdf",
+      "url": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+      "scope": "Espressif v1.1 2022-04-29, sheet 1. Independent mounting; not a stacking footprint.",
+      "sha256": "9d092400db6f677b491926a07455bec7874054ec65ef6ccbddb6aa7ed3892a17"
+    },
+    {
+      "source": "s3.pdf",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+      "scope": "Espressif ESP32-S3 series v2.2 pp.64–65, table 5-4, 3.3 V / 25 °C.",
+      "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f"
+    },
+    {
+      "source": "i2c.pdf",
+      "url": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf",
+      "scope": "NXP UM10204 Rev. 7.0 (2021-10-01), table 11 p.44, RC estimate p.50.",
+      "sha256": "dc91f00f65584e06ef36e26c93bf9d91a95fb3c8a1830a9223e53caf678b36af"
+    },
+    {
+      "source": "i2c-ti.pdf",
+      "url": "https://www.ti.com/lit/an/slva689/slva689.pdf",
+      "scope": "TI SLVA689A, pp.3–4. 30–70% rise and pull-up resistance.",
+      "sha256": "84da7d3745364e881a72914ca609e93132c356dcc0a0461de483fa27a8669e7b"
+    },
+    {
+      "source": "wki2c.html",
+      "url": "https://docs.wokwi.com/chips-api/i2c",
+      "scope": "I2C slave callbacks, connect, disconnect and address 0.",
+      "sha256": "75256aafedfade0c2c586370c50a0ccb938120e52382625e184de2cf6dabe4f7"
+    },
+    {
+      "source": "wkjson.html",
+      "url": "https://docs.wokwi.com/chips-api/chip-json",
+      "scope": "Custom chip pins and range controls.",
+      "sha256": "481dae713aecc9cbc084c85215bc0e2793fb93c8c5c557e197093dc649ee8404"
+    },
+    {
+      "source": "wkdiagram.html",
+      "url": "https://docs.wokwi.com/diagram-format",
+      "scope": "Parts, connections and routes.",
+      "sha256": "fce00575d48e01ba41ac789225616acbff743f7e122755b6cc9eec5a272d3470"
+    },
+    {
+      "source": "wks3.html",
+      "url": "https://docs.wokwi.com/guides/esp32",
+      "scope": "S3 carrier, custom firmware and PSRAM/flash configuration.",
+      "sha256": "671236ea41eaa5bc58c0dcf3d7b73d61f74b336e177b1083d5182e03d645019e"
+    },
+    {
+      "source": "user_guide_v1.1.rst",
+      "url": "https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst",
+      "scope": "Espressif: power options, J1.1/12/15/22, memory use, revision-specific LED.",
+      "sha256": "ee0b339051b013bdccbed9134335ee5d78e6564072d636c7127c3495936b116d"
+    },
+    {
+      "source": "ordering-info.inc",
+      "url": "https://github.com/espressif/esp-dev-kits/blob/d9298299d2b666eea5f289dc397ee132b81fa8be/docs/en/esp32-s3-devkitc-1/ordering-info.inc",
+      "scope": "Espressif: exact SKU, WROOM-1-N16R8, flash and PSRAM.",
+      "sha256": "962e485a50b17e9665660345b0f0cae8d111f1b3350ab0b645dbc2772f5100f4"
+    },
+    {
+      "source": "wokwi-api.h",
+      "url": "https://wokwi.com/api/chips/wokwi-api.h",
+      "scope": "Wokwi Chips API, same header as existing in-repository UART exercise.",
+      "sha256": "a4031b0f9c6b8b9b57c0a43a6fc661be88794fc40b4ed8f4e6835f1a29564a29"
+    }
+  ]
+}

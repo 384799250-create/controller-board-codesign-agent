@@ -8,6 +8,7 @@ if (runtime !== '4.1.126') throw new Error('Unsupported editor runtime: ' + runt
 const roots = await eda.sys_FileSystem.getProjectsPaths();
 if (!roots.length) throw new Error('No writable local project roots');
 const devices = {}, geometries = {};
+const expansion = plan.recipe === 'devkitc-lm75b-v1';
 // Read-only preflight before creating a project. Never fuzzy-match a replacement.
 for (const part of plan.parts) {
   if (devices[part.lcsc_id]) continue;
@@ -17,6 +18,16 @@ for (const part of plan.parts) {
   if (!geometry || geometry.pins.length !== Object.keys(expected.pins).length) throw new Error('Symbol pin count changed');
   for (const pin of geometry.pins) {
     if (expected.pins[pin.pinNumber] !== pin.pinName) throw new Error('Symbol pin mapping changed');
+  }
+  if (expansion) {
+    const pads = (await eda.lib_Footprint.getGeometry(device.footprint.uuid, device.footprint.libraryUuid)).pads;
+    if (device.property.manufacturer !== expected.manufacturer || device.property.supplier !== 'LCSC' ||
+        [device.symbol, device.footprint].some(d => d.libraryUuid !== expected.library_uuid) ||
+        Object.entries(expected.properties).some(([k,v]) => device.property.otherProperty[k] !== v) ||
+        pads.length !== expected.pads.length || expected.pads.some(p => {
+          const pad = pads.find(row => row.padNumber === p.padNumber);
+          return !pad || Object.keys(p).some(k => JSON.stringify(pad[k]) !== JSON.stringify(p[k]));
+        })) throw new Error('Unreviewed part or land pattern: ' + part.lcsc_id);
   }
   devices[part.lcsc_id] = device;
   geometries[part.lcsc_id] = geometry;
@@ -44,7 +55,7 @@ for (const part of plan.parts) {
       || read.properties.Value !== device.property.otherProperty.Value)
     throw new Error('Placed component attributes differ from pinned device');
   // This library capacitor hides Name by default; expose its actual value below it.
-  if (part.designator === 'C2') checked(await eda.sch_SourcePrimitiveComponent.updateAttribute({...identity,
+  if (part.designator === (expansion ? 'C1' : 'C2')) checked(await eda.sch_SourcePrimitiveComponent.updateAttribute({...identity,
     primitiveId:added.primitiveId,key:'Name',valueVisible:true,keyVisible:false,x:part.x-10,y:part.y-12}));
   if (pins.length !== Object.keys(part.expected.pins).length) throw new Error('Placed pin count mismatch');
   placed[part.designator] = {primitiveId:added.primitiveId,uniqueId:read.properties['Unique ID'],lcsc_id:part.lcsc_id};
@@ -68,16 +79,17 @@ for (const [net, endpoints] of Object.entries(plan.nets)) {
 for (const [endpoint,pin] of Object.entries(allPins)) {
   if (used.has(endpoint)) continue;
   // All connected power/reset/boot/UART endpoints are fixed by the recipe.
-  if (!endpoint.startsWith('U1.') && !endpoint.startsWith('J2.')) throw new Error('Unexpected unconnected support circuit pin');
+  if (expansion ? endpoint !== 'U1.3' : !endpoint.startsWith('U1.') && !endpoint.startsWith('J2.')) throw new Error('Unexpected unconnected support circuit pin');
   checked(await eda.sch_SourcePin.setNoConnect({...identity,primitiveId:pin.primitiveId,pinId:pin.pinId,noConnect:true}));
   noConnect.push({endpoint,pinName:pin.pinName,reason:'not used by this limited interface recipe'});
 }
-for (const [text,x,y] of [
+const captions = expansion ? plan.annotations : [
   [`SCHEMATIC PROTOTYPE - EXTERNAL ${plan.supply.min_v}..${plan.supply.max_v}V >=${plan.supply.capacity_ma}mA`,140,750],
   ['U1: '+plan.parts[0].expected.manufacturer_part,260,Math.max(580,plan.parts[0].y+geometries[plan.parts[0].lcsc_id].fullBBox.maxY+80)],
   ['J1: 3V3 / GND / EN / BOOT (1..4)',700,380],
   [plan.output_caption,700,530],
-  ['J3: 3V3 / GND / UART TX / RX (1..4)',700,680]])
+  ['J3: 3V3 / GND / UART TX / RX (1..4)',700,680]];
+for (const [text,x,y] of captions)
   checked(await eda.sch_SourcePrimitiveText.add({...identity,text,x,y}));
 if (plan.pulldowns?.length)
   checked(await eda.sch_SourcePrimitiveText.add({...identity,text:`R3..R${2+plan.pulldowns.length}: 10k pulldowns`,x:970,y:750}));

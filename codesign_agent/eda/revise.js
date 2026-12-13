@@ -31,7 +31,7 @@ if (!a.board) {
                 JSON.stringify(w.getState_Line()) === JSON.stringify(edit.line), 'Wire identity/geometry changed');
     }
     const label = await eda.sch_PrimitiveText.get(caption.id);
-    requireOK(label?.getState_Content() === caption.from, 'J2 text changed');
+    requireOK(label?.getState_Content() === caption.from, 'Interface caption changed');
     for (const edit of wires) {
       requireOK(await eda.sch_PrimitiveWire.modify(edit.wire, {net: edit.to}), 'Net edit rejected');
       const w = await eda.sch_PrimitiveWire.get(edit.wire);

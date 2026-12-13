@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "runtime": "Node WebAssembly with simulated Chips API, not Wokwi",
+  "address_probes": 2048,
+  "data_vectors": 8,
+  "timer_us": 100000,
+  "checks": [
+    "repeated START",
+    "pointer retention",
+    "bad initial read",
+    "power loss",
+    "atomic byte pair",
+    "unsupported writes",
+    "NACK",
+    "configuration",
+    "out of range",
+    "recovery"
+  ],
+  "user_acceptance": "pending"
+}

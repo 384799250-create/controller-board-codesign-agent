@@ -1,0 +1,104 @@
+{
+  "ok": false,
+  "summary": {
+    "error": 5,
+    "warning": 0,
+    "info": 1,
+    "byCode": {
+      "SCHEMA_REQUIRED": 5,
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "problems": [
+    {
+      "severity": "error",
+      "code": "SCHEMA_REQUIRED",
+      "message": "缺少必填字段 \"preferenceConfig\"",
+      "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+      "field": "preferenceConfig",
+      "docIndex": 12,
+      "docUuid": "db4572c840d5a419",
+      "docType": "PCB",
+      "recordIndex": 620,
+      "fileLine": 621,
+      "offset": 157846,
+      "type": "PREFERENCE",
+      "id": "PREFERENCE"
+    },
+    {
+      "severity": "error",
+      "code": "SCHEMA_REQUIRED",
+      "message": "缺少必填字段 \"display\"",
+      "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+      "field": "display",
+      "docIndex": 12,
+      "docUuid": "db4572c840d5a419",
+      "docType": "PCB",
+      "recordIndex": 625,
+      "fileLine": 626,
+      "offset": 159817,
+      "type": "PRIMITIVE",
+      "id": "[\"PRIMITIVE\",\"DRC\",0]"
+    },
+    {
+      "severity": "error",
+      "code": "SCHEMA_REQUIRED",
+      "message": "缺少必填字段 \"display\"",
+      "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+      "field": "display",
+      "docIndex": 12,
+      "docUuid": "db4572c840d5a419",
+      "docType": "PCB",
+      "recordIndex": 626,
+      "fileLine": 627,
+      "offset": 159906,
+      "type": "PRIMITIVE",
+      "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+    },
+    {
+      "severity": "error",
+      "code": "SCHEMA_REQUIRED",
+      "message": "缺少必填字段 \"display\"",
+      "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+      "field": "display",
+      "docIndex": 12,
+      "docUuid": "db4572c840d5a419",
+      "docType": "PCB",
+      "recordIndex": 627,
+      "fileLine": 628,
+      "offset": 160008,
+      "type": "PRIMITIVE",
+      "id": "[\"PRIMITIVE\",\"BOARDSHAPE\",0]"
+    },
+    {
+      "severity": "error",
+      "code": "SCHEMA_REQUIRED",
+      "message": "缺少必填字段 \"display\"",
+      "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+      "field": "display",
+      "docIndex": 12,
+      "docUuid": "db4572c840d5a419",
+      "docType": "PCB",
+      "recordIndex": 628,
+      "fileLine": 629,
+      "offset": 160104,
+      "type": "PRIMITIVE",
+      "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+    },
+    {
+      "severity": "info",
+      "code": "REF_UNVERIFIABLE",
+      "message": "META.board=\"f8cba382fbced2a4\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+      "field": "board",
+      "value": "f8cba382fbced2a4",
+      "docIndex": 12,
+      "docUuid": "db4572c840d5a419",
+      "docType": "PCB",
+      "recordIndex": 488,
+      "fileLine": 489,
+      "offset": 129571,
+      "type": "META",
+      "id": "META"
+    }
+  ]
+}

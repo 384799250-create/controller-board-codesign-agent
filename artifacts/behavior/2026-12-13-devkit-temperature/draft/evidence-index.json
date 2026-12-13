@@ -1,0 +1,77 @@
+{
+  "note": "Command type, time, hashes of original local CLI files, outcome. Selected values only; no full payloads or session IDs.",
+  "steps": [
+    {
+      "step": "001-open-import",
+      "command": "open",
+      "started_at": "2026-12-13T04:40:59.498022+00:00",
+      "command_sha256": "f842c8ee0ca45292412ccbcc864d1c81e7a7eeb7b12e9c381c0e48946583ab9d",
+      "response_sha256": "ed2f6bda0c44880cc28552e7792c8b613d2830837db25e1ef84c5d5298a1478e",
+      "ok": true,
+      "duration_ms": 492
+    },
+    {
+      "step": "002-wait-project",
+      "command": "invoke",
+      "started_at": "2026-12-13T04:41:00.791454+00:00",
+      "command_sha256": "7d34d48462058769d046a1f4c289d3ee7081149704ee9df6432245f846fed790",
+      "response_sha256": "03dac3fc9cb05ead5f368ea519bae2d0a09bf53c2eaf659eb295f183827953cb",
+      "ok": true,
+      "duration_ms": 1349
+    },
+    {
+      "step": "003-wait-project",
+      "command": "invoke",
+      "started_at": "2026-12-13T04:41:03.323578+00:00",
+      "command_sha256": "e9901386a324f0c3376b8705458d10933a2f96fd9ab2fc63cae9c050b7764ec6",
+      "response_sha256": "f0544bb556377be1a0b7d9216b5165c004933b7e88b9ecf197a0d452cd267a17",
+      "ok": true,
+      "duration_ms": 283
+    },
+    {
+      "step": "004-doctor",
+      "command": "doctor",
+      "started_at": "2026-12-13T04:41:04.436298+00:00",
+      "command_sha256": "4ec19cdb2ee12d5746ef8ee9cd6ae7ceaa3ed675d12b1c39494648d5568fb55a",
+      "response_sha256": "c7272f68d60bc5f382e9e50f85eff17466cab8ce92b76474d4c7992b3ff39511",
+      "ok": true,
+      "duration_ms": 4
+    },
+    {
+      "step": "005-mode",
+      "command": "mode",
+      "started_at": "2026-12-13T04:41:05.160043+00:00",
+      "command_sha256": "6e23125263f941f7095c8e82b6ce02a60287c8c04df621d3979e32de1bc17cb2",
+      "response_sha256": "56ff34b17e8177beace535512d2ec9805f69a1753b92181574feea51167c2068",
+      "ok": true,
+      "duration_ms": 0
+    },
+    {
+      "step": "006-confirm-source",
+      "command": "invoke",
+      "started_at": "2026-12-13T04:41:05.959986+00:00",
+      "command_sha256": "bb39250aa101ec18268427ac0a89a4beb98524ffe7ee480ba7554a61808a43c8",
+      "response_sha256": "1e94b4371c3f9201b11f9fd8deed433eada30a78152b035f97e2a2e5dd7d46b0",
+      "ok": true,
+      "duration_ms": 807
+    },
+    {
+      "step": "007-layout",
+      "command": "invoke",
+      "started_at": "2026-12-13T04:41:07.592242+00:00",
+      "command_sha256": "b5fb7741bf906ed2f7067d58abd238c02d4d11a8dd0e59cfa28c2705f5239563",
+      "response_sha256": "058de5a26c3a1b8a42e47b3a9148bcbc27f4473b472afad866fbec6f46e8094b",
+      "ok": true,
+      "duration_ms": 7490
+    },
+    {
+      "step": "008-close-import",
+      "command": "session",
+      "started_at": "2026-12-13T04:41:15.917300+00:00",
+      "command_sha256": "81e34d8ab9ee7a83905976d2978652e64916d7eb69160077e7b2a3d18f8d2553",
+      "response_sha256": "e51f3467a792268b6246d34b3eadbf83f9476d97f844365d2d18bcd038506650",
+      "ok": true,
+      "duration_ms": 3
+    }
+  ]
+}

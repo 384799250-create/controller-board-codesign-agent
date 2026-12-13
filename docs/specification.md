@@ -2,7 +2,7 @@
 
 本模块接收显式 JSON 规格，用确定性程序检查结构与声明之间的一致性。Python 3.10+，只依赖标准库，不需要模型、网络、EDA 客户端或固件源码。
 
-机器猫仅在后续验证阶段使用；本规格设计不依赖任何具体改造案例。示例全部为合成数据，不描述真实可用的 ESP32-S3 模组。
+机器猫仅在后续验证阶段使用；本规格设计不依赖任何具体改造案例。早期 specs 示例为合成数据；behavior 下另有基于真实器件和工程的宿主基准。
 
 ## 输入组织
 
@@ -27,7 +27,7 @@
 
 对象 ID 在所属集合内唯一，以字母开头，仅接受字母、数字、`_`、`-`；引用不存在、重复 ID、重复列表引用都会报错。物理引脚按 `(component, name)` 唯一，调用方必须使用一致的硬件引脚名；具体模组的别名归一化属于后续器件支持库的责任。
 
-`pins.kind` 为 gpio / signal / power / ground；`direction` 为 input / output / passive；`nets.kind` 为 signal / power / ground。当前不支持开漏、三态或差分拓扑的专用语义，不应将未知拓扑声明成被动端点以绕过检查。
+`pins.kind` 为 gpio / signal / power / ground；`direction` 为 input / output / passive；`nets.kind` 为 signal / power / ground。仅下述 v0.2 扩展允许指定开漏端点使用 inout。其他拓扑不应把未知连接声明成被动端点以绕过检查。
 
 ## 事实、证据与未知项
 
@@ -159,3 +159,9 @@ python tools/run-spec-examples.py
 ## 显式端点锁（可选）
 
 在 v0.2 规格中，宿主可以添加 `"endpoint_locks": [{"component":"output_header","pin":"1","net":"out_1","symbol":"OUTPUT_1","direction":"output","source":"benchmark_request"}]`。pin 是组件物理名称而非数组索引，direction 为主控信号方向，source 必须引用实际来源。契约和改版比较保留这些约束；未添加时仍保护已锁定连接器的外部接线。此处由宿主整理，不让用户编写 JSON。
+
+## 0.15：受限的双向总线
+
+[0x49 规格](../examples/behavior/devkit-temperature/design.json)由宿主整理。`expansion=devkitc-lm75b-v1` 仅对应一款开发板、一个 LM75B、单控制器、3V3、100 kHz 和一组 4.7 kΩ ±1% 上拉。两条主控信号及传感器 SDA 使用 inout；传感器 SCL 为输入。采购板排针名 J1.12 / J1.15 对应 GPIO8 / GPIO9，扩展板 J1.2 / J1.3 是另一对端点。A2、A1 固定接地，A0 实际网决定 0x48 或 0x49，不能填写 8 位线上地址。型号、版本、内存、保留脚、针序、其他上拉、预留地址、电压、容量与上升沿预算都要复核。
+
+`kit_ma=0` 仅表示开发板是该扩展供电轨的源端。3 mA 是分配给扩展板的设计预算。100 mm 是本例线长上限，150 pF 是每条总线的假设；不能据此推断 LDO 余量或实物电容。无固件交付时仍核对共享网络和接线。

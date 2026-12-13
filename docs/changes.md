@@ -32,3 +32,7 @@ python -m codesign_agent generate hardware-new.json --baseline hardware-previous
 `revise <候选> --baseline <前版> --project <前版.eprj3> --cli <嘉立创程序> --output <新目录> [--pcb]`。宿主提供前后真实规格，用户不用编写 JSON。适用范围、脚本和可离线重放的 N8R8 例子见[报告](verification/2026-12-13-native-revision.md)。原工程须关闭，输出在原工程之外。保留未知批注；歧义、锁定待改线、自定义 J2 标注和额外文件需先由宿主复核，不能自行删除用户文件。
 
 不加 --pcb 时状态为 schematic_revised_pcb_stale，旧板、旧固件、仿真和制造记录不能作为新结果。加 --pcb 时仅接受指纹匹配的原版布局和 GPIO4/6 互换；拒绝未验证局部路径。board_revised 仅表示工程和局部 CAM 检查完成，固件、仿真与制造须后续独立执行。
+
+## 0.15：成品板不变，扩展板改地址
+
+[案例和复现命令](../examples/behavior/devkit-temperature/README.md)。系统预留 0x48，LM75B 的 A0 需改接 VDD33。保持开发板 SKU 和修订、J1 方向和位置锁、已有批注及未变走线。先检查地址、绑带和预留清单，再执行 `revise --pcb` 并核对来源工程和 ECO 结果。两次真实操作均在换线前出现 5 项 DRC，清除旧线、补 1 段新线并重铺后为 0。仅允许该配方的 0x48 → 0x49 变更；更换线束或行为不得套用本次编辑。固件必须重编译，新的用户验收、制造和实板按对应版本记录。

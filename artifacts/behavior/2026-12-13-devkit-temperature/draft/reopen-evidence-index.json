@@ -1,0 +1,104 @@
+{
+  "note": "Command type, time, hashes of original local CLI files, outcome. Selected values only; no full payloads or session IDs.",
+  "steps": [
+    {
+      "step": "001-first-format",
+      "command": "format",
+      "started_at": "2026-12-13T04:43:11.304620+00:00",
+      "command_sha256": "03cb3915cab4d7be0ce10d1e5939caa4cd1152ee741d4a467d172882adec0db3",
+      "response_sha256": "2384ab9f56e172e30709a57e600eeb8e5470f1e8510972e75f9b4fe0186e4c41",
+      "ok": true,
+      "duration_ms": 124
+    },
+    {
+      "step": "002-pcb_format",
+      "command": "format",
+      "started_at": "2026-12-13T04:43:12.227014+00:00",
+      "command_sha256": "2a4715d3343c4921af6287fc29b4e6b3484274ec1046cee82a05ca94ba11efd4",
+      "response_sha256": "229a2b92bd1bf41886d085a4b674497224394b29c7e22c59bb2eafa17286eb1b",
+      "ok": true,
+      "duration_ms": 124
+    },
+    {
+      "step": "003-schematic_format",
+      "command": "format",
+      "started_at": "2026-12-13T04:43:13.058488+00:00",
+      "command_sha256": "06ffd7b3df5e7d01821b8855fbbd43fdfe04e2f2bb08b1f9e5e9e62f433adadc",
+      "response_sha256": "950da9e2551bc1bab9fa3e33c4bdcdc610b353dee6019e610fd6ad8b8c5f8ef0",
+      "ok": true,
+      "duration_ms": 127
+    },
+    {
+      "step": "004-open-reopen",
+      "command": "open",
+      "started_at": "2026-12-13T04:43:13.896936+00:00",
+      "command_sha256": "95ec0ca3d781a1308e5be5193885809105774f204cddb53c64b5e4bb3e14c656",
+      "response_sha256": "f1f644a4d1d1966f67efa3ec1bacd7a4a318cc3e2078e5155e53f8b91ad270c2",
+      "ok": true,
+      "duration_ms": 489
+    },
+    {
+      "step": "005-wait-project",
+      "command": "invoke",
+      "started_at": "2026-12-13T04:43:15.184536+00:00",
+      "command_sha256": "7f449f28b85a8c14a28b26a2c22f4e267b31ca828a8678e1f4ab4c99d5f8d27e",
+      "response_sha256": "cdf6d060b588ff5f0bfb0ccf7c68f6a1a0627afa8dfe1228e5c55efb4a489f31",
+      "ok": true,
+      "duration_ms": 1402
+    },
+    {
+      "step": "006-wait-project",
+      "command": "invoke",
+      "started_at": "2026-12-13T04:43:17.722205+00:00",
+      "command_sha256": "9d41060a230ee9ccaeeb00dfd02dd70df8238e4d83ca26c444c111d658e9f480",
+      "response_sha256": "501cc7516003357076d5c612d44ff200bc89528405527fb110f960aaf5ce32ce",
+      "ok": true,
+      "duration_ms": 298
+    },
+    {
+      "step": "007-doctor",
+      "command": "doctor",
+      "started_at": "2026-12-13T04:43:18.855408+00:00",
+      "command_sha256": "34b2a615b9b48083bd0365fa560322b1d3ce7300ace2dc8da11b15df519abd13",
+      "response_sha256": "e9ea209d84af282a7510796db896be09030c58607a8b25f385e724824d868b5a",
+      "ok": true,
+      "duration_ms": 3
+    },
+    {
+      "step": "008-mode",
+      "command": "mode",
+      "started_at": "2026-12-13T04:43:19.597916+00:00",
+      "command_sha256": "af7e8183e499cbbaeb45d531d13cebab502ca46cddb42e99f3bb532fd5ee1447",
+      "response_sha256": "56ff34b17e8177beace535512d2ec9805f69a1753b92181574feea51167c2068",
+      "ok": true,
+      "duration_ms": 0
+    },
+    {
+      "step": "009-reopened-sheet",
+      "command": "invoke",
+      "started_at": "2026-12-13T04:43:20.418936+00:00",
+      "command_sha256": "3e0dc84fba3b41570df67fbc2f4a78fdbdd48150e8019d20b714b2ead21473dc",
+      "response_sha256": "04f29037f10d8d767dc3e25d7afe30f0cdace7ab6ebf16ebc212c68171180baf",
+      "ok": true,
+      "duration_ms": 1997
+    },
+    {
+      "step": "010-reopened-pcb",
+      "command": "invoke",
+      "started_at": "2026-12-13T04:43:23.282977+00:00",
+      "command_sha256": "0a11d14f2feb66b83ca43971a6f840d9fca27da31494ed7f2c5f554370bff14c",
+      "response_sha256": "7db5fbb2ad9ba624395bad39e5811e6bf25b6b9ae9efccd3df01f05191bbe289",
+      "ok": true,
+      "duration_ms": 5087
+    },
+    {
+      "step": "011-close-reopen",
+      "command": "session",
+      "started_at": "2026-12-13T04:43:29.222593+00:00",
+      "command_sha256": "611ad98161613fd5af228e6e60e139a765209f992958e5b67b19e6ef632939e6",
+      "response_sha256": "c2dc60d21c17c81c262f7fc4347b55aa0edf1d00cff8c67c101bf27844b2dfe2",
+      "ok": true,
+      "duration_ms": 3
+    }
+  ]
+}

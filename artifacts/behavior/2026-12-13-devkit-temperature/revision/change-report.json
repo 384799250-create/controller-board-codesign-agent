@@ -1,0 +1,240 @@
+{
+  "change_report_version": "0.2",
+  "status": "change_ready",
+  "findings": [],
+  "changes": [
+    {
+      "collection": "facts",
+      "id": "a0",
+      "before": {
+        "id": "a0",
+        "value": 0,
+        "sources": [
+          "brief",
+          "bus",
+          "device"
+        ],
+        "status": "confirmed",
+        "question": null
+      },
+      "after": {
+        "id": "a0",
+        "value": 1,
+        "sources": [
+          "brief",
+          "bus",
+          "device"
+        ],
+        "status": "confirmed",
+        "question": null
+      }
+    },
+    {
+      "collection": "facts",
+      "id": "address_7bit",
+      "before": {
+        "id": "address_7bit",
+        "value": 72,
+        "sources": [
+          "brief",
+          "bus",
+          "device"
+        ],
+        "status": "confirmed",
+        "question": null
+      },
+      "after": {
+        "id": "address_7bit",
+        "value": 73,
+        "sources": [
+          "brief",
+          "bus",
+          "device"
+        ],
+        "status": "confirmed",
+        "question": null
+      }
+    },
+    {
+      "collection": "facts",
+      "id": "reserved_addresses",
+      "before": {
+        "id": "reserved_addresses",
+        "value": [],
+        "sources": [
+          "brief",
+          "bus",
+          "device"
+        ],
+        "status": "confirmed",
+        "question": null
+      },
+      "after": {
+        "id": "reserved_addresses",
+        "value": [
+          72
+        ],
+        "sources": [
+          "brief",
+          "bus",
+          "device"
+        ],
+        "status": "confirmed",
+        "question": null
+      }
+    },
+    {
+      "collection": "pins",
+      "id": "sensor_7",
+      "before": {
+        "id": "sensor_7",
+        "component": "sensor",
+        "name": "7",
+        "kind": "ground",
+        "direction": "passive",
+        "voltage_fact": "zero"
+      },
+      "after": {
+        "id": "sensor_7",
+        "component": "sensor",
+        "name": "7",
+        "kind": "power",
+        "direction": "passive",
+        "voltage_fact": "rail_voltage"
+      }
+    },
+    {
+      "collection": "nets",
+      "id": "GND",
+      "before": {
+        "id": "GND",
+        "kind": "ground",
+        "pins": [
+          "bypass_2",
+          "kit_GND",
+          "sensor_4",
+          "sensor_5",
+          "sensor_6",
+          "sensor_7",
+          "socket_4"
+        ]
+      },
+      "after": {
+        "id": "GND",
+        "kind": "ground",
+        "pins": [
+          "bypass_2",
+          "kit_GND",
+          "sensor_4",
+          "sensor_5",
+          "sensor_6",
+          "socket_4"
+        ]
+      }
+    },
+    {
+      "collection": "nets",
+      "id": "VDD33",
+      "before": {
+        "id": "VDD33",
+        "kind": "power",
+        "pins": [
+          "bypass_1",
+          "kit_VDD33",
+          "pull_scl_1",
+          "pull_sda_1",
+          "sensor_8",
+          "socket_1"
+        ]
+      },
+      "after": {
+        "id": "VDD33",
+        "kind": "power",
+        "pins": [
+          "bypass_1",
+          "kit_VDD33",
+          "pull_scl_1",
+          "pull_sda_1",
+          "sensor_7",
+          "sensor_8",
+          "socket_1"
+        ]
+      }
+    }
+  ],
+  "binding_changes": [],
+  "locked_components": [
+    {
+      "id": "kit",
+      "before": {
+        "role": "controller",
+        "model": "ESP32-S3-DevKitC-1-N16R8"
+      },
+      "after": {
+        "role": "controller",
+        "model": "ESP32-S3-DevKitC-1-N16R8"
+      },
+      "retained": true
+    },
+    {
+      "id": "sensor",
+      "before": {
+        "role": "peripheral",
+        "model": "LM75BD,118"
+      },
+      "after": {
+        "role": "peripheral",
+        "model": "LM75BD,118"
+      },
+      "retained": true
+    },
+    {
+      "id": "socket",
+      "before": {
+        "role": "connector",
+        "model": "PZ254V-11-04P"
+      },
+      "after": {
+        "role": "connector",
+        "model": "PZ254V-11-04P"
+      },
+      "retained": true
+    }
+  ],
+  "affected_functions": [
+    "temperature"
+  ],
+  "required_actions": [
+    "review_requirement_sources_and_scope",
+    "validate_candidate_and_export_interfaces",
+    "plan_and_regenerate_hardware",
+    "live_library_and_netlist_check",
+    "schematic_drc_format_and_reopen",
+    "sync_firmware_interfaces",
+    "test_affected_firmware_behavior",
+    "build_target_firmware",
+    "cross_check_actual_eda_sdk_and_image"
+  ],
+  "checks": {
+    "baseline_spec": "spec_checks_passed",
+    "candidate_spec": "spec_checks_passed",
+    "baseline_locks": "passed"
+  },
+  "limits": [
+    "Only the supplied baseline is protected; omitting/replacing it is not history enforcement.",
+    "Locked connectors include external contact assignments. Other parts require explicit endpoint locks to freeze routing.",
+    "Required actions describe invalidated evidence, not completed implementation or granted source permissions.",
+    "EDA regeneration creates a new project; arbitrary in-place schematic/PCB/firmware editing is not implemented."
+  ],
+  "baseline_document_sha256": "7cdef6aa37c98c45a33aecd89d3b5b2c840a69982dcf25daeda53c9a29ebf0d1",
+  "candidate_document_sha256": "b0e12b1a479e8923676b85d97a77b0510a72d32b003c639d5b6546e111043337",
+  "contact_changes": [],
+  "checks_not_run": {
+    "eda": "not_run",
+    "schematic_drc": "not_run",
+    "format": "not_run",
+    "firmware_build": "not_run",
+    "pcb": "not_run",
+    "hardware_test": "not_run"
+  }
+}

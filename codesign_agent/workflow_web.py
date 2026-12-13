@@ -1,7 +1,6 @@
 """Optional loopback-only workflow UI; no model service or tool execution."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
-import mimetypes
 from pathlib import Path
 import secrets
 from urllib.parse import urlsplit, parse_qs
@@ -32,6 +31,7 @@ def server(project,port=8765):
             if not self.host_ok(): return self.respond({'error':'Use the local 127.0.0.1 address'},status=403)
             route=urlsplit(self.path)
             try:
+                if route.path=='/favicon.ico': return self.respond(b'',status=204)
                 if route.path=='/api/state':
                     revision=parse_qs(route.query).get('revision',[None])[0]
                     return self.respond(store.view(int(revision) if revision else None))

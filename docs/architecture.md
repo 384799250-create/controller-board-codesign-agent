@@ -86,7 +86,7 @@ simulation 0.2绑定目标PCB报告及源文件、原理图脚别名、物理端
 
 `workflow_web.py`是标准库的可选回环服务，无独立模型和执行命令接口。页面显示有向流程/阶段证据/历史，保存修改请求并等待宿主落实；宿主CLI导入新证据后页面5秒同步，草稿/历史不被覆盖。自设计工程与采购硬件边界见[硬件交付](hardware-delivery.md)，启动/状态/权限边界见[网页流程](workflow-web.md)。
 
-本轮仅对三种形式及分支/锁定/影响/验收证据进行工具验证，真实展示是已有模组底板案例；没有新增裸芯片最小系统或开发板扩展板的通用EDA适配。
+0.11 仅对三种形式及分支/锁定/影响/验收证据进行工具验证，真实展示是已有模组底板案例；没有新增裸芯片最小系统或开发板扩展板的通用EDA适配。
 
 ## 0.13 接口与版本边界
 
@@ -99,3 +99,9 @@ workflow.dependency_graph 同时驱动保存、结果替换、复核预览与横
 revise.py 只在新的本地副本运行受限编辑。native_revision.py 从实际文件读取文档身份、图元、焊盘与铜线，按计划对比所有记录和工程文件；eda/revise.js 通过嘉立创 API 修改、保存和重开。只改原理图时 PCB 原字节保留且失效。指定已验证的 PCB 改版时，独立考虑 ECO、重新布线、重铺、DRC、导出和 CAM。
 
 logic_image.py 从本案例 Xtensa ELF 符号表提取 output_pins，核对应用 BIN 段、ELF 摘要、启动区、分区与合并间隙。测试台用 J2 实际接点派生，用户与实板门禁仍独立。详见[实测](verification/2026-12-13-native-revision.md)。
+
+## 0.15 采购板和自设计 PCB
+
+[温度探头](verification/2026-12-13-devkit-temperature.md)使用同一份 v0.2 规格。devkit.py 把采购板版本、占用、线束和总线约束映射到购买件及扩展板四网。生成器只画自设计的五个器件。devkit_board.py 结合嘉立创 API 执行实际布局和地址改版；重开后用原生文件、导出网表、BOM、坐标与编辑器读回交叉检查。artwork.py 提供两条板级路径共用的受限图形解析，devkit_cam.py 与 devkit_probe.py 分别核对铜连接和测试点文件。
+
+devkit_firmware.py 从实际两份网表读回接口，devkit_build.py 在独立工作区构建，logic_image.py 查找目标 ELF 的 i2c_profile 和应用段。devkit_sim.py 用同一接线和镜像生成验收资料，另从虚拟连线推导连通分组，与实际 PCB 端点比对。工作流每次读历史重新核对文件与镜像，只在单次读取内复用结果。修改采购板、PCB 或镜像后，旧文件不能直接标成新版通过。

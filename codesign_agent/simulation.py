@@ -100,6 +100,10 @@ def inspect(candidate, base, external=False):
     need(validate(design)['status'] == 'spec_checks_passed', 'Design specification is not valid')
     need(design['project']['id'] == candidate['project_id'], 'Design project ID differs')
     _rows(candidate['scenarios'], 'scenario'); _rows(candidate['models'], 'model')
+    if "expansion" in design and candidate['applicability'] == "interactive":
+        from .devkit_sim import inspect as inspect_expansion
+        need(version=="0.2", "Expansion simulation requires its actual PCB")
+        return inspect_expansion(candidate,design,paths,snapshot=None if external else base)
     if candidate['applicability'] == 'not_applicable':
         need(not candidate['scenarios'] and not candidate['mappings'] and not candidate['auxiliary_mappings'] and not candidate['models'],
              'Non-applicable package cannot claim interactive results')
@@ -418,12 +422,16 @@ def check(record, base):
             'failed' if 'failed' in results.values() else 'blocked' if 'blocked' in results.values() else 'pending')
     need(not proof_hashes['agent'].intersection(proof_hashes['user']), 'Agent log reused as user feedback')
     gaps = [r['id'] for r in candidate['coverage'] if r['kind'] == 'uncovered']
-    # Only the reviewed mixed-board capacitors have an explicit separate transient test.
+    # Each reviewed adapter identifies capacitors needing a separate physical test.
     # Other gaps stay unclassified and cannot silently become physical-only omissions.
     physical = [row['id'] for row in candidate['coverage'] if row['kind'] == 'uncovered'
                 and candidate['simulation_version'] == '0.2' and candidate['project_id'] == 'mixed_ctrl'
                 and row['id'] in ('support_C1', 'support_C2', 'support_C3')
                 and row['designators'] == [row['id'].removeprefix('support_')]]
+    if (candidate['applicability']=='interactive' and candidate['simulation_version']=='0.2'
+            and candidate['target'].get('hardware_model')=='ESP32-S3-DevKitC-1-N16R8'):
+        physical += [row['id'] for row in candidate['coverage'] if row['kind']=='uncovered'
+                     and row['id']=='bypass' and row['designators']==['C1']]
     unassigned = sorted(set(gaps) - set(physical))
     by_role = {f['role']: f['sha256'] for f in candidate['files']}
     applicable = candidate['applicability'] == 'interactive'
@@ -487,13 +495,19 @@ def markdown(report, candidate):
              f"Agent：{report['agent']}；用户：{report['user']}。无真实用户反馈保持 pending。", '']
     lines += ['测试对象：' + report['acceptance_target'] + '。', '',
               '开发板模型只承担MCU执行；只有PCB原生/焊盘/CAM绑定检查才属于目标板验证。Wokwi不提供整板物理仿真。', '']
+    if 'bypass' in report['unverified_physical_scope']:
+        target = candidate['target']
+        lines += [f"采购板：{target['hardware_model']} {target['revision']}。自设计部分：嘉立创 EDA 温度扩展板。", '',
+                  f"合并 BIN SHA256：`{report['firmware_sha256']}`。以下均为操作步骤与预期，实际运行另见记录。", '']
     for scenario in candidate['scenarios']:
         lines += [f"## {scenario['id']} · {scenario['title']}", '', scenario['steps'], '',
                   '预期：' + scenario['expected'], '']
     lines += ['## 模型覆盖', '', '| 器件/位号 | 类别 | 限制 |', '| --- | --- | --- |']
     for row in candidate['coverage']:
-        lines.append(f"| {row['id']} / {', '.join(row['designators'])} | {row['kind']} | {row['limitations']} |")
-    if report['unverified_physical_scope']:
+        lines.append(f"| {row['id']} / {', '.join(row['designators']) or '独立采购板'} | {row['kind']} | {row['limitations']} |")
+    if 'bypass' in report['unverified_physical_scope']:
+        lines += ['', '待单独验证：C1 去耦、开发板带载供电、线束与 I²C 波形、热响应和标定。数字场景不包含这些结果。']
+    elif report['unverified_physical_scope']:
         lines += ['', '待单独验证：C1/C2 供电去耦、C3 与 EN 复位瞬态。需电路分析和实板测量，不能以数字操作代替。']
     if report['unassigned_coverage_gaps']:
         lines += ['', '未覆盖、需明确验证方式：' + '、'.join(report['unassigned_coverage_gaps']) + '。']

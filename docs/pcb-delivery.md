@@ -22,3 +22,7 @@
 ## 对生成PCB执行测试
 
 用户要求测试生成的嘉立创PCB时，以实际原生板、物料、物理焊盘与铜连接及固件版本开始。按[目标PCB测试](pcb-testing.md)分别执行文件/导通检查、适用电路分析、PCB派生数字行为和实板测试。当前mixed-controller的`pcb-test`受限适配器可以重算CAM；静态PCB图用于核对目标，不是整板模拟。Wokwi开发板模型只能承载MCU执行，无法直接导入eprj3/epcb2完成物理仿真。不能因数字接口通过关闭电气、RF/热、工厂和实板门禁。
+
+## 独立小板交付
+
+[成品板 + 温度扩展板](../examples/behavior/devkit-temperature/README.md)走 `generate → expansion-board → revise --pcb`。首次生成布局与改版均保留输入原件，单板导出目录含原生 BOM、坐标、板级网表、IPC-D-356A 和原始 Gerber。制造检查集去掉重复的 Via 钻孔子集，不能把两个包叠加加工。与 N8R8 不同，采购板没有出现在这块小板的贴片清单内，载框是否需要也要单独判断。打开嘉立创原生工程时复制完整目录。

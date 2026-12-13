@@ -72,6 +72,8 @@ def compare_specs(baseline, candidate):
     if report["findings"]:
         return report
     report.update(baseline_document_sha256=_digest(baseline), candidate_document_sha256=_digest(candidate))
+    if baseline.get("expansion") != candidate.get("expansion"):
+        finding("TOPOLOGY_CHANGED", "/expansion", "Changing purchased-board topology requires a new reviewed plan")
     old_parts, new_parts = _index(baseline, "components"), _index(candidate, "components")
     new_locks = set(candidate["workflow"]["locked_components"])
     for key in sorted(baseline["workflow"]["locked_components"]):
@@ -172,6 +174,11 @@ def compare_specs(baseline, candidate):
         actions.extend(["plan_and_regenerate_hardware", "live_library_and_netlist_check", "schematic_drc_format_and_reopen"])
     if candidate["workflow"]["generate_firmware"] and (electrical or behavior or baseline["firmware"] != candidate["firmware"] or workflow_changed):
         actions.extend(["sync_firmware_interfaces", "test_affected_firmware_behavior", "build_target_firmware", "cross_check_actual_eda_sdk_and_image"])
+    if candidate.get("expansion") and electrical:
+        actions.extend(["verify_harness_and_address_straps","pcb_drc_cam_and_probe_check",
+                        "repeat_manufacturing_review","repeat_physical_tests"])
+        if candidate["workflow"]["generate_firmware"]:
+            actions.append("rebuild_simulation_and_repeat_acceptance")
     if workflow_changed:
         actions.append("review_independent_firmware_reference_and_permission_choices")
     report["status"] = "blocked" if report["findings"] else "change_ready" if report["changes"] else "unchanged"

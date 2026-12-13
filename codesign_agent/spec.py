@@ -90,6 +90,8 @@ def validate_shape(data):
         if type(value) is not bool:
             error(path, "需要布尔值。")
 
+    bus = isinstance(data, dict) and data.get("spec_version") == "0.2" and "expansion" in data
+    bidirectional = ("inout",) if bus else ()
     fact_ref = identifier
     binding = record({"symbol": string, "net": identifier, "controller_pin": identifier})
     fields = {
@@ -105,7 +107,7 @@ def validate_shape(data):
         "rails": array(record({"id": identifier, "voltage_fact": fact_ref, "capacity_ma_fact": fact_ref})),
         "pins": array(record({"id": identifier, "component": identifier, "name": string,
                               "kind": enum("gpio", "signal", "power", "ground"),
-                              "direction": enum("input", "output", "passive"), "voltage_fact": fact_ref})),
+                              "direction": enum("input", "output", "passive", *bidirectional), "voltage_fact": fact_ref})),
         "nets": array(record({"id": identifier, "kind": enum("signal", "power", "ground"), "pins": array(identifier)})),
         "resources": array(record({"id": identifier, "capacity_fact": fact_ref,
                                    "claims": array(record({"component": identifier, "units_fact": fact_ref}))})),
@@ -126,10 +128,12 @@ def validate_shape(data):
             "reference_modification": nullable(enum("allowed", "forbidden", "unspecified")),
         })
         fields["interface_bindings"] = array(binding)
+        if bus:
+            fields["expansion"] = enum("devkitc-lm75b-v1")
         if "endpoint_locks" in data:
             fields["endpoint_locks"] = array(record({
                 "component": identifier, "pin": string, "net": identifier, "symbol": identifier,
-                "direction": enum("input", "output"), "source": identifier,
+                "direction": enum("input", "output", *bidirectional), "source": identifier,
             }))
         fields["firmware"] = nullable(record({"framework_fact": fact_ref}))
     obj(data, "", fields)
@@ -272,7 +276,8 @@ def validate(data):
         drivers = [p for p in pins if p["direction"] == "output"]
         if len(drivers) > 1:
             add("MULTIPLE_DRIVERS", path, "多个声明为 output 的引脚直接相连。", "检查驱动冲突；开漏/三态等特殊拓扑尚不支持，不能忽略此错误。")
-        if net["kind"] == "signal" and not drivers:
+        reviewed_bus = "expansion" in data and net["id"] in ("SDA", "SCL")
+        if net["kind"] == "signal" and not drivers and not reviewed_bus:
             add("NO_DRIVER", path, "信号网未声明驱动源。", "补充驱动或经验证的偏置电路；不猜测上拉和按钮电路。", "blocker")
         for driver in drivers:
             output = pin_voltages.get(driver["id"])
@@ -393,6 +398,12 @@ def validate(data):
                                 for pin_id in indexes["nets"].get(net_id, {}).get("pins", []))}
         for net_id in sorted(required_nets - bound_nets):
             add("MISSING_BINDING", binding_path, "功能信号网缺少共享接口绑定：" + net_id, "补充与电路一致的接口符号。", "blocker")
+    if not findings and "expansion" in data:
+        from .devkit import expansion
+        try:
+            expansion(data)
+        except ValueError as error:
+            add("EXPANSION_CONTRACT", "/expansion", str(error), "核对开发板版本、线束与实际 I²C 电路。")
     if not findings and data.get("endpoint_locks"):
         from .interfaces import matches_lock, resolved_bindings
         bindings = resolved_bindings(data)
@@ -434,4 +445,6 @@ def design_contract(data):
         contract.update(workflow=data["workflow"], interface_bindings=data["interface_bindings"])
     if "endpoint_locks" in data:
         contract["endpoint_locks"] = data["endpoint_locks"]
+    if "expansion" in data:
+        contract["expansion"] = data["expansion"]
     return contract

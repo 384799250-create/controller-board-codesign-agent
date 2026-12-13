@@ -1,0 +1,1458 @@
+{
+  "readback": {
+    "components": [
+      {
+        "id": "6b241fbf74bafbba",
+        "designator": "C1",
+        "unique": "gge5",
+        "locked": false,
+        "x": 300,
+        "y": 611.5,
+        "rotation": 180,
+        "pads": [
+          {
+            "id": "6b241fbf74bafbbae14",
+            "number": "2",
+            "net": "GND",
+            "x": 272.4,
+            "y": 611.5,
+            "rotation": 180,
+            "layer": 1,
+            "pad": [
+              "RECT",
+              31.5,
+              35.4,
+              0
+            ],
+            "hole": null
+          },
+          {
+            "id": "6b241fbf74bafbbae15",
+            "number": "1",
+            "net": "VDD33",
+            "x": 327.6,
+            "y": 611.5,
+            "rotation": 180,
+            "layer": 1,
+            "pad": [
+              "RECT",
+              31.5,
+              35.4,
+              0
+            ],
+            "hole": null
+          }
+        ]
+      },
+      {
+        "id": "08d6924d75c12dfc",
+        "designator": "J1",
+        "unique": "gge2",
+        "locked": true,
+        "x": 450,
+        "y": 125,
+        "rotation": 0,
+        "pads": [
+          {
+            "id": "08d6924d75c12dfce11",
+            "number": "1",
+            "net": "VDD33",
+            "x": 300,
+            "y": 125,
+            "rotation": 0,
+            "layer": 12,
+            "pad": [
+              "RECT",
+              66.9,
+              66.9,
+              0
+            ],
+            "hole": [
+              "ROUND",
+              43.308
+            ]
+          },
+          {
+            "id": "08d6924d75c12dfce12",
+            "number": "2",
+            "net": "SDA",
+            "x": 400,
+            "y": 125,
+            "rotation": 0,
+            "layer": 12,
+            "pad": [
+              "ELLIPSE",
+              66.9,
+              66.9
+            ],
+            "hole": [
+              "ROUND",
+              43.308
+            ]
+          },
+          {
+            "id": "08d6924d75c12dfce13",
+            "number": "3",
+            "net": "SCL",
+            "x": 500,
+            "y": 125,
+            "rotation": 0,
+            "layer": 12,
+            "pad": [
+              "ELLIPSE",
+              66.9,
+              66.9
+            ],
+            "hole": [
+              "ROUND",
+              43.308
+            ]
+          },
+          {
+            "id": "08d6924d75c12dfce14",
+            "number": "4",
+            "net": "GND",
+            "x": 600,
+            "y": 125,
+            "rotation": 0,
+            "layer": 12,
+            "pad": [
+              "ELLIPSE",
+              66.9,
+              66.9
+            ],
+            "hole": [
+              "ROUND",
+              43.308
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2f03a597d7ee9ef9",
+        "designator": "R1",
+        "unique": "gge3",
+        "locked": false,
+        "x": 325,
+        "y": 255,
+        "rotation": 0,
+        "pads": [
+          {
+            "id": "2f03a597d7ee9ef9e7",
+            "number": "2",
+            "net": "SDA",
+            "x": 354.7,
+            "y": 255,
+            "rotation": 0,
+            "layer": 1,
+            "pad": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "hole": null
+          },
+          {
+            "id": "2f03a597d7ee9ef9e8",
+            "number": "1",
+            "net": "VDD33",
+            "x": 295.3,
+            "y": 255,
+            "rotation": 0,
+            "layer": 1,
+            "pad": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "hole": null
+          }
+        ]
+      },
+      {
+        "id": "c6491925448bf54e",
+        "designator": "R2",
+        "unique": "gge4",
+        "locked": false,
+        "x": 625,
+        "y": 255,
+        "rotation": 180,
+        "pads": [
+          {
+            "id": "c6491925448bf54ee7",
+            "number": "2",
+            "net": "SCL",
+            "x": 595.3,
+            "y": 255,
+            "rotation": 180,
+            "layer": 1,
+            "pad": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "hole": null
+          },
+          {
+            "id": "c6491925448bf54ee8",
+            "number": "1",
+            "net": "VDD33",
+            "x": 654.7,
+            "y": 255,
+            "rotation": 180,
+            "layer": 1,
+            "pad": [
+              "RECT",
+              31.8,
+              34,
+              0
+            ],
+            "hole": null
+          }
+        ]
+      },
+      {
+        "id": "679301d945e1a93b",
+        "designator": "U1",
+        "unique": "gge1",
+        "locked": false,
+        "x": 500,
+        "y": 505,
+        "rotation": 0,
+        "pads": [
+          {
+            "id": "679301d945e1a93be22",
+            "number": "1",
+            "net": "SDA",
+            "x": 425,
+            "y": 398.5,
+            "rotation": 0,
+            "layer": 1,
+            "pad": [
+              "OVAL",
+              22.4,
+              76.8
+            ],
+            "hole": null
+          },
+          {
+            "id": "679301d945e1a93be23",
+            "number": "2",
+            "net": "SCL",
+            "x": 475,
+            "y": 398.5,
+            "rotation": 0,
+            "layer": 1,
+            "pad": [
+              "OVAL",
+              22.4,
+              76.8
+            ],
+            "hole": null
+          },
+          {
+            "id": "679301d945e1a93be24",
+            "number": "3",
+            "net": "",
+            "x": 525,
+            "y": 398.5,
+            "rotation": 0,
+            "layer": 1,
+            "pad": [
+              "OVAL",
+              22.4,
+              76.8
+            ],
+            "hole": null
+          },
+          {
+            "id": "679301d945e1a93be25",
+            "number": "4",
+            "net": "GND",
+            "x": 575,
+            "y": 398.5,
+            "rotation": 0,
+            "layer": 1,
+            "pad": [
+              "OVAL",
+              22.4,
+              76.8
+            ],
+            "hole": null
+          },
+          {
+            "id": "679301d945e1a93be26",
+            "number": "8",
+            "net": "VDD33",
+            "x": 425,
+            "y": 611.5,
+            "rotation": 0,
+            "layer": 1,
+            "pad": [
+              "OVAL",
+              22.4,
+              76.8
+            ],
+            "hole": null
+          },
+          {
+            "id": "679301d945e1a93be27",
+            "number": "7",
+            "net": "VDD33",
+            "x": 475,
+            "y": 611.5,
+            "rotation": 0,
+            "layer": 1,
+            "pad": [
+              "OVAL",
+              22.4,
+              76.8
+            ],
+            "hole": null
+          },
+          {
+            "id": "679301d945e1a93be28",
+            "number": "6",
+            "net": "GND",
+            "x": 525,
+            "y": 611.5,
+            "rotation": 0,
+            "layer": 1,
+            "pad": [
+              "OVAL",
+              22.4,
+              76.8
+            ],
+            "hole": null
+          },
+          {
+            "id": "679301d945e1a93be29",
+            "number": "5",
+            "net": "GND",
+            "x": 575,
+            "y": 611.5,
+            "rotation": 0,
+            "layer": 1,
+            "pad": [
+              "OVAL",
+              22.4,
+              76.8
+            ],
+            "hole": null
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "id": "121817439fef3a2c",
+        "net": "SDA",
+        "layer": 1,
+        "x": 400,
+        "y": 285,
+        "ex": 425,
+        "ey": 310,
+        "width": 10
+      },
+      {
+        "id": "efdb160fb9a65faa",
+        "net": "SDA",
+        "layer": 1,
+        "x": 425,
+        "y": 310,
+        "ex": 425,
+        "ey": 398.5,
+        "width": 10
+      },
+      {
+        "id": "48fbdd7dd6de9077",
+        "net": "SDA",
+        "layer": 1,
+        "x": 354.7,
+        "y": 255,
+        "ex": 400,
+        "ey": 255,
+        "width": 10
+      },
+      {
+        "id": "3028eca258f5670b",
+        "net": "SDA",
+        "layer": 1,
+        "x": 400,
+        "y": 125,
+        "ex": 400,
+        "ey": 255,
+        "width": 10
+      },
+      {
+        "id": "1859d75229361df5",
+        "net": "SDA",
+        "layer": 1,
+        "x": 400,
+        "y": 255,
+        "ex": 400,
+        "ey": 285,
+        "width": 10
+      },
+      {
+        "id": "27ef887043151fb7",
+        "net": "SCL",
+        "layer": 1,
+        "x": 500,
+        "y": 285,
+        "ex": 475,
+        "ey": 310,
+        "width": 10
+      },
+      {
+        "id": "d8ce0dbef29bb25b",
+        "net": "SCL",
+        "layer": 1,
+        "x": 475,
+        "y": 310,
+        "ex": 475,
+        "ey": 398.5,
+        "width": 10
+      },
+      {
+        "id": "c6c8c88bd0efa975",
+        "net": "SCL",
+        "layer": 1,
+        "x": 595.3,
+        "y": 255,
+        "ex": 500,
+        "ey": 255,
+        "width": 10
+      },
+      {
+        "id": "a29f6c81fe16e720",
+        "net": "SCL",
+        "layer": 1,
+        "x": 500,
+        "y": 125,
+        "ex": 500,
+        "ey": 255,
+        "width": 10
+      },
+      {
+        "id": "849682b861fa78ca",
+        "net": "SCL",
+        "layer": 1,
+        "x": 500,
+        "y": 255,
+        "ex": 500,
+        "ey": 285,
+        "width": 10
+      },
+      {
+        "id": "d6ae5239be108dc5",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 300,
+        "y": 125,
+        "ex": 295.3,
+        "ey": 129.7,
+        "width": 16
+      },
+      {
+        "id": "430d05e048f8e74e",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 295.3,
+        "y": 129.7,
+        "ex": 295.3,
+        "ey": 255,
+        "width": 16
+      },
+      {
+        "id": "28890dc513e606e0",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 295.3,
+        "y": 255,
+        "ex": 295.3,
+        "ey": 499.20000000000005,
+        "width": 16
+      },
+      {
+        "id": "d5b436981f6bd63e",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 295.3,
+        "y": 499.20000000000005,
+        "ex": 327.6,
+        "ey": 531.5,
+        "width": 16
+      },
+      {
+        "id": "f621a96d2e55e534",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 327.6,
+        "y": 531.5,
+        "ex": 327.6,
+        "ey": 611.5,
+        "width": 16
+      },
+      {
+        "id": "768d5f8d0d53068f",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 327.6,
+        "y": 611.5,
+        "ex": 425,
+        "ey": 611.5,
+        "width": 16
+      },
+      {
+        "id": "64108e1a9d3bc990",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 300,
+        "y": 125,
+        "ex": 300,
+        "ey": 85,
+        "width": 16
+      },
+      {
+        "id": "bdbe865e7bd4a6a8",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 300,
+        "y": 85,
+        "ex": 331,
+        "ey": 54,
+        "width": 16
+      },
+      {
+        "id": "c42cdb45ae5ec355",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 331,
+        "y": 54,
+        "ex": 690,
+        "ey": 54,
+        "width": 16
+      },
+      {
+        "id": "5016aa09907dea9f",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 690,
+        "y": 54,
+        "ex": 715,
+        "ey": 79,
+        "width": 16
+      },
+      {
+        "id": "847200dd2ac5e6d9",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 715,
+        "y": 79,
+        "ex": 715,
+        "ey": 220,
+        "width": 16
+      },
+      {
+        "id": "0d58d5d90e149ca5",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 715,
+        "y": 220,
+        "ex": 680,
+        "ey": 255,
+        "width": 16
+      },
+      {
+        "id": "820081474cef546c",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 680,
+        "y": 255,
+        "ex": 654.7,
+        "ey": 255,
+        "width": 16
+      },
+      {
+        "id": "11f8b3d767144ed8",
+        "net": "GND",
+        "layer": 1,
+        "x": 525,
+        "y": 611.5,
+        "ex": 575,
+        "ey": 611.5,
+        "width": 14
+      },
+      {
+        "id": "b49969daf0cbed64",
+        "net": "GND",
+        "layer": 1,
+        "x": 575,
+        "y": 611.5,
+        "ex": 630,
+        "ey": 611.5,
+        "width": 14
+      },
+      {
+        "id": "fa3ee50b380e6e87",
+        "net": "GND",
+        "layer": 1,
+        "x": 575,
+        "y": 398.5,
+        "ex": 630,
+        "ey": 398.5,
+        "width": 14
+      },
+      {
+        "id": "c44f06f504b46301",
+        "net": "GND",
+        "layer": 1,
+        "x": 272.4,
+        "y": 611.5,
+        "ex": 220,
+        "ey": 611.5,
+        "width": 14
+      },
+      {
+        "id": "8977e8c9a482a424",
+        "net": "VDD33",
+        "layer": 1,
+        "x": 475,
+        "y": 611.5,
+        "ex": 425,
+        "ey": 611.5,
+        "width": 10
+      }
+    ],
+    "vias": [
+      {
+        "id": "28e1bd887ed6af0c",
+        "x": 630,
+        "y": 611.5,
+        "net": "GND",
+        "hole": 12,
+        "diameter": 26
+      },
+      {
+        "id": "e972c754d46b3705",
+        "x": 630,
+        "y": 398.5,
+        "net": "GND",
+        "hole": 12,
+        "diameter": 26
+      },
+      {
+        "id": "f87fadf1661edcd7",
+        "x": 220,
+        "y": 611.5,
+        "net": "GND",
+        "hole": 12,
+        "diameter": 26
+      },
+      {
+        "id": "41eb594ad6c8859f",
+        "x": 65,
+        "y": 200,
+        "net": "GND",
+        "hole": 12,
+        "diameter": 26
+      },
+      {
+        "id": "2cd44ecdacca3e11",
+        "x": 835,
+        "y": 200,
+        "net": "GND",
+        "hole": 12,
+        "diameter": 26
+      },
+      {
+        "id": "9bd3fe9b8bb6736e",
+        "x": 65,
+        "y": 690,
+        "net": "GND",
+        "hole": 12,
+        "diameter": 26
+      },
+      {
+        "id": "12baa974abd69490",
+        "x": 835,
+        "y": 690,
+        "net": "GND",
+        "hole": 12,
+        "diameter": 26
+      }
+    ],
+    "pours": [
+      {
+        "net": "GND",
+        "layer": 1,
+        "source": [
+          16,
+          16,
+          "L",
+          16,
+          834,
+          884,
+          834,
+          884,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "source": [
+          16,
+          16,
+          "L",
+          16,
+          834,
+          884,
+          834,
+          884,
+          16,
+          16,
+          16
+        ]
+      }
+    ],
+    "stackup": {
+      "layers": [
+        {
+          "layerId": 3,
+          "layerName": "Top Silkscreen Layer",
+          "layerType": "TOP_SILK",
+          "kind": "other",
+          "material": null,
+          "thickness": 0,
+          "permittivity": 0,
+          "lossTangent": 0,
+          "isKeepIsland": true,
+          "zIndex": 1
+        },
+        {
+          "layerId": 7,
+          "layerName": "Top Paste Mask Layer",
+          "layerType": "TOP_PASTE_MASK",
+          "kind": "other",
+          "material": null,
+          "thickness": 0,
+          "permittivity": 0,
+          "lossTangent": 0,
+          "isKeepIsland": true,
+          "zIndex": 2
+        },
+        {
+          "layerId": 5,
+          "layerName": "Top Solder Mask Layer",
+          "layerType": "TOP_SOLDER_MASK",
+          "kind": "other",
+          "material": "",
+          "thickness": 0.394,
+          "permittivity": 3.3,
+          "lossTangent": 0.02,
+          "isKeepIsland": true,
+          "zIndex": 3
+        },
+        {
+          "layerId": 1,
+          "layerName": "Top Layer",
+          "layerType": "TOP",
+          "kind": "copper",
+          "material": null,
+          "thickness": 1.379,
+          "permittivity": 0,
+          "lossTangent": 0,
+          "isKeepIsland": true,
+          "zIndex": 1000
+        },
+        {
+          "layerId": 361,
+          "layerName": "Dielectric1",
+          "layerType": "SUBSTRATE",
+          "kind": "dielectric",
+          "material": "FR4",
+          "thickness": 59.449,
+          "permittivity": 4.5,
+          "lossTangent": 0,
+          "isKeepIsland": true,
+          "zIndex": 1001
+        },
+        {
+          "layerId": 2,
+          "layerName": "Bottom Layer",
+          "layerType": "BOTTOM",
+          "kind": "copper",
+          "material": null,
+          "thickness": 1.3779999999999997,
+          "permittivity": 0,
+          "lossTangent": 0,
+          "isKeepIsland": true,
+          "zIndex": 9000
+        },
+        {
+          "layerId": 6,
+          "layerName": "Bottom Solder Mask Layer",
+          "layerType": "BOT_SOLDER_MASK",
+          "kind": "other",
+          "material": "",
+          "thickness": 0.394,
+          "permittivity": 3.3,
+          "lossTangent": 0.02,
+          "isKeepIsland": true,
+          "zIndex": 10000
+        },
+        {
+          "layerId": 8,
+          "layerName": "Bottom Paste Mask Layer",
+          "layerType": "BOT_PASTE_MASK",
+          "kind": "other",
+          "material": null,
+          "thickness": 0,
+          "permittivity": 0,
+          "lossTangent": 0,
+          "isKeepIsland": true,
+          "zIndex": 10001
+        },
+        {
+          "layerId": 4,
+          "layerName": "Bottom Silkscreen Layer",
+          "layerType": "BOT_SILK",
+          "kind": "other",
+          "material": null,
+          "thickness": 0,
+          "permittivity": 0,
+          "lossTangent": 0,
+          "isKeepIsland": true,
+          "zIndex": 10002
+        }
+      ],
+      "totalThickness": 62.994,
+      "unit": "mil"
+    },
+    "rules": {
+      "config": {
+        "Spacing": {
+          "Safe Spacing": {
+            "copperThickness1oz": {
+              "editName": "copperThickness1oz",
+              "unit": "mm",
+              "isSetDefault": true,
+              "column": [
+                "Track",
+                "SMD Pad",
+                "TH Pad",
+                "SMD Test Point",
+                "TH Test Point",
+                "Via",
+                "Fill Region/Teardrop",
+                "Copper/Plane Zone",
+                "Slot Region",
+                "Line",
+                "Text/Image",
+                "Board Outline"
+              ],
+              "row": [
+                "Track",
+                "SMD Pad",
+                "TH Pad",
+                "SMD Test Point",
+                "TH Test Point",
+                "Via",
+                "Fill Region/Teardrop",
+                "Copper/Plane Zone",
+                "Slot Region",
+                "Line",
+                "Text/Image",
+                "Board Outline",
+                "Hole"
+              ],
+              "status": 0,
+              "tables": {
+                "1": {
+                  "status": 1,
+                  "content": [
+                    [
+                      0.10199878
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.254,
+                      0.254,
+                      0.254,
+                      0.254,
+                      0.254,
+                      0.254,
+                      0.254,
+                      0.254
+                    ],
+                    [
+                      0.29999939999999997,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.254,
+                      0.15239999999999998
+                    ],
+                    [
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.254,
+                      0.29999939999999997,
+                      0.15239999999999998
+                    ],
+                    [
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.254,
+                      0.15239999999999998,
+                      0.15239999999999998,
+                      0.15239999999999998
+                    ],
+                    [
+                      0.29972,
+                      0.29972,
+                      0.29972,
+                      0.29972,
+                      0.29972,
+                      0.29972,
+                      0.29972,
+                      0.254,
+                      0.29972,
+                      0.29972,
+                      0.29972
+                    ],
+                    [
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.254,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966
+                    ]
+                  ]
+                }
+              }
+            },
+            "copperThickness2oz": {
+              "editName": "copperThickness2oz",
+              "unit": "mm",
+              "isSetDefault": false,
+              "column": [
+                "Track",
+                "SMD Pad",
+                "TH Pad",
+                "SMD Test Point",
+                "TH Test Point",
+                "Via",
+                "Fill Region/Teardrop",
+                "Copper/Plane Zone",
+                "Slot Region",
+                "Line",
+                "Text/Image",
+                "Board Outline"
+              ],
+              "row": [
+                "Track",
+                "SMD Pad",
+                "TH Pad",
+                "SMD Test Point",
+                "TH Test Point",
+                "Via",
+                "Fill Region/Teardrop",
+                "Copper/Plane Zone",
+                "Slot Region",
+                "Line",
+                "Text/Image",
+                "Board Outline",
+                "Hole"
+              ],
+              "status": 0,
+              "tables": {
+                "1": {
+                  "status": 1,
+                  "content": [
+                    [
+                      0.20299933999999997
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.254,
+                      0.254,
+                      0.254,
+                      0.254,
+                      0.254,
+                      0.254,
+                      0.254,
+                      0.254
+                    ],
+                    [
+                      0.29999939999999997,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.254,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.254,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122,
+                      0.254,
+                      0.15200122,
+                      0.15200122,
+                      0.15200122
+                    ],
+                    [
+                      0.29999939999999997,
+                      0.29999939999999997,
+                      0.29999939999999997,
+                      0.29999939999999997,
+                      0.29999939999999997,
+                      0.29999939999999997,
+                      0.29999939999999997,
+                      0.254,
+                      0.29999939999999997,
+                      0.29999939999999997,
+                      0.29999939999999997
+                    ],
+                    [
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.254,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966,
+                      0.1759966
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "Other Spacing": {
+            "otherClearance": {
+              "editName": "otherClearance",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "device2device": 0,
+                "thru2Smd": 0,
+                "hole2Hole": 0.29999939999999997
+              }
+            }
+          },
+          "Creepage Distance": {
+            "creepage": {
+              "editName": "creepage",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "creepageDistance": 0,
+                "ignoreLayer": true
+              }
+            }
+          }
+        },
+        "Physics": {
+          "Track": {
+            "copperThickness1oz": {
+              "editName": "copperThickness1oz",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.127,
+                    "defaultValue": 0.254,
+                    "maxValue": 2.54
+                  }
+                }
+              }
+            },
+            "copperThickness2oz": {
+              "editName": "copperThickness2oz",
+              "unit": "mm",
+              "isSetDefault": false,
+              "form": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.20299933999999997,
+                    "defaultValue": 0.254,
+                    "maxValue": 2.54
+                  }
+                }
+              }
+            }
+          },
+          "Net Length Range": {
+            "netLength": {
+              "editName": "netLength",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "netLengthMin": 0,
+                "netLengthMax": 0
+              }
+            }
+          },
+          "Net Length Tolerance": {
+            "netLengthTolerance": {
+              "editName": "netLengthTolerance",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "netLengthTolerance": 25.4
+              }
+            }
+          },
+          "Differential Pair": {
+            "differentialPair": {
+              "editName": "differentialPair",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "strokeWidthTables": {
+                  "status": 1,
+                  "data": {
+                    "1": {
+                      "minValue": 0.127,
+                      "defaultValue": 0.254,
+                      "maxValue": 2.54
+                    }
+                  }
+                },
+                "diffPairSpacingTables": {
+                  "status": 1,
+                  "data": {
+                    "1": {
+                      "minValue": 0.15239999999999998,
+                      "defaultValue": 0.15239999999999998,
+                      "maxValue": null
+                    }
+                  }
+                },
+                "toleranceUnit": "mm",
+                "differentailPairLenTolerMax": 0.254
+              }
+            }
+          },
+          "Blind/Buried Via": {
+            "blindVia": {
+              "editName": "blindVia",
+              "isSetDefault": true,
+              "table": []
+            }
+          },
+          "Via Size": {
+            "viaSize": {
+              "editName": "viaSize",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "viaOuterdiameterMin": 0.49999899999999997,
+                "viaOuterdiameterMax": 10.00000032,
+                "viaOuterdiameterDefault": 0.61000132,
+                "viaInnerdiameterMin": 0.29999939999999997,
+                "viaInnerdiameterMax": 6.2999975599999996,
+                "viaInnerdiameterDefault": 0.30499812
+              }
+            }
+          },
+          "Height": {
+            "height": {
+              "editName": "height",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "maxHeight": 0
+              }
+            }
+          }
+        },
+        "Plane": {
+          "Plane Zone": {
+            "innerPlane": {
+              "editName": "innerPlane",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "connectMode": 0,
+                    "lineClearance": 0.254,
+                    "lineWidth": 0.254,
+                    "lineAngle": 90
+                  }
+                }
+              }
+            }
+          },
+          "Copper Zone": {
+            "copperRegion": {
+              "editName": "copperRegion",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "singleLayerPadModel": {
+                  "status": 1,
+                  "data": {
+                    "1": {
+                      "connectMode": 0,
+                      "lineClearance": 0.254,
+                      "lineWidth": 0.254,
+                      "lineAngle": 90
+                    }
+                  }
+                },
+                "multiLayerPadModel": {
+                  "status": 1,
+                  "data": {
+                    "1": {
+                      "connectMode": 0,
+                      "lineClearance": 0.254,
+                      "lineWidth": 0.254,
+                      "lineAngle": 90
+                    }
+                  }
+                },
+                "trackConnectModel": {
+                  "status": 1,
+                  "data": {
+                    "1": {
+                      "trackConnectMode": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Expansion": {
+          "Solder Mask Expansion": {
+            "solderMaskExpansion": {
+              "editName": "solderMaskExpansion",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "padToplayerExpansion": 0.0508,
+                "padBottomlayerExpansion": 0.0508,
+                "viaToplayerExpansion": -25.4,
+                "viaBottomlayerExpansion": -25.4,
+                "testPointToplayerExpansion": 0.0508,
+                "testPointBottomlayerExpansion": 0.0508
+              }
+            }
+          },
+          "Paste Mask Expansion": {
+            "pasteMaskExpansion": {
+              "editName": "pasteMaskExpansion",
+              "unit": "mm",
+              "isSetDefault": true,
+              "form": {
+                "padToplayerExpansion": 0,
+                "padBottomlayerExpansion": 0,
+                "testPointToplayerExpansion": -25.4,
+                "testPointBottomlayerExpansion": -25.4
+              }
+            }
+          }
+        },
+        "Copper Analysis": {
+          "Acute Angle": [],
+          "Hole Falls on Pad": [],
+          "Bare Track Ends": [],
+          "Pad Hole Ring": [],
+          "Track Neckdown": [],
+          "Short Circuit Prompt": [],
+          "Minimum Copper Width": []
+        },
+        "Drill Hole Analysis": {
+          "No Connected Vias": [],
+          "Hole Size": [],
+          "NPTH to Copper": []
+        },
+        "Silkscreen Analysis": {
+          "Silkscreen to Pad": [],
+          "Silkscreen to Hole": [],
+          "Silkscreen Line Width": []
+        },
+        "Solder Mask Analysis": {
+          "Solder Mask Bridge": [],
+          "SMask Opening Copper": [],
+          "Pad Negative Opening": []
+        }
+      },
+      "name": "JLCPCB Capability(Two Layers Board)"
+    },
+    "drc": {
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0,
+      "violations": [],
+      "checkedAt": 1797137581209,
+      "groups": [
+        {
+          "name": "Clearance Error",
+          "count": 0
+        },
+        {
+          "name": "Clearance Error in the same footprint",
+          "count": 0
+        },
+        {
+          "name": "Physical Error",
+          "count": 0
+        },
+        {
+          "name": "Differential Pair Error",
+          "count": 0
+        },
+        {
+          "name": "Connection Error",
+          "count": 0
+        },
+        {
+          "name": "Netlist Error",
+          "count": 0
+        },
+        {
+          "name": "Panel Interference",
+          "count": 0
+        },
+        {
+          "name": "Creepage Error",
+          "count": 0
+        }
+      ]
+    }
+  }
+}

@@ -25,6 +25,31 @@ def copy_tree(source, destination, suffixes):
             shutil.copyfile(path, target)
 
 
+def copy_temperature(runtime):
+    """Ship only hash-listed replay evidence, never the surrounding work or toolchains."""
+    folder = Path("artifacts/behavior/2026-12-13-devkit-temperature")
+    source = ROOT / folder
+    manifest = source / "SHA256.json"
+    hashes = json.loads(manifest.read_text(encoding="utf-8"))
+    target = runtime / folder
+    target.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(manifest, target / manifest.name)
+    allowed = {"schematic", "hardware-only-75mm", "initial", "revision", "app48", "app49",
+               "checks", "manufacturing", "reproduction"}
+    for name in hashes["portable"]:
+        rel = Path(name)
+        if (rel.is_absolute() or ".." in rel.parts or not rel.parts or rel.as_posix() != name
+                or (rel.parts[0] not in allowed and name not in ("sources.json", "README.md"))
+                or {".pio", "__pycache__", "build", "evidence", "work"}.intersection(rel.parts)):
+            raise ValueError(f"Unexpected temperature replay entry: {name}")
+        src = source / rel
+        if not src.resolve().is_relative_to(source) or sha256(src) != hashes["files_sha256"].get(name):
+            raise ValueError(f"Temperature replay input changed: {name}")
+        dest = target / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
+
+
 def package(output, archive=None):
     output = output.resolve()
     archive = archive.resolve() if archive else None
@@ -45,7 +70,7 @@ def package(output, archive=None):
     runtime = output / "runtime"
     copy_tree(ROOT / "codesign_agent", runtime / "codesign_agent", {".py", ".json", ".js", ".html", ".css"})
     (runtime / "docs").mkdir(parents=True)
-    for name in ("specification.md", "module-selection.md", "runtime-matching.md", "schematic-generation.md", "changes.md", "pcb-delivery.md", "production-review.md", "simulation.md", "pcb-testing.md", "workflow-web.md", "hardware-delivery.md"):
+    for name in ("specification.md", "jlc-delivery.md", "architecture.md", "scope.md", "acceptance.md", "module-selection.md", "runtime-matching.md", "schematic-generation.md", "changes.md", "pcb-delivery.md", "production-review.md", "simulation.md", "pcb-testing.md", "workflow-web.md", "hardware-delivery.md"):
         shutil.copyfile(ROOT / "docs" / name, runtime / "docs" / name)
     copy_tree(ROOT / "docs/verification", runtime / "docs/verification", {".md"})
     copy_tree(ROOT / "examples", runtime / "examples", {".md", ".json", ".py", ".c", ".h", ".ini", ".defaults", ".csv", ".txt", ".projbuild", ".patch", ".gitignore", ".js", ".cjs", ".wasm", ".toml"})
@@ -57,6 +82,10 @@ def package(output, archive=None):
                  Path("examples/behavior/native-revision/ready"),
                  Path("examples/workflow-project/ready")):
         copy_tree(ROOT / case, runtime / case, {".bin", ".elf", ".eprj3", ".esch2", ".ecfg", ".epcb2", ".epan2", ".enet", ".tsv", ".zip", ".svg", ".png"})
+    expansion = Path("examples/behavior/devkit-temperature/ready")
+    copy_tree(ROOT / expansion, runtime / expansion, {".bin", ".elf", ".eprj3", ".esch2", ".ecfg",
+                                                       ".epcb2", ".epan2", ".enet", ".tsv", ".zip", ".png", ".ipc"})
+    copy_temperature(runtime)
     revision = Path("artifacts/behavior/2026-12-13-native-revision")
     for item in ("readback-006-before-sch.json", "readback-026-reopened-sch.json",
                  "readback-027-reopened-pcb.json"):
@@ -73,7 +102,7 @@ def package(output, archive=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / case["report"], target)
     files = {p.relative_to(output).as_posix(): sha256(p) for p in sorted(output.rglob("*")) if p.is_file()}
-    manifest = {"skill": "controller-board-codesign", "package_version": "0.14",
+    manifest = {"skill": "controller-board-codesign", "package_version": "0.15",
                 "core_base_commit": base_commit, "source_worktree_modified": dirty,
                 "identity_note": "Base commit identifies source history; file hashes identify actual packaged bytes, including uncommitted changes. Manifest excludes itself.",
                 "historical_evidence": "Referenced generation reports and bounded replay inputs included; full logs and manufacturing history remain in repository.",

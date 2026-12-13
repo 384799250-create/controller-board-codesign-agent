@@ -1,0 +1,42 @@
+{
+  "status": "pending_or_blocked",
+  "report_version": "0.2",
+  "project_id": "kit_temp",
+  "design_sha256": "0591757e8c6c1cd86c2e83643c04c7817621ca153563696521afcd056587bdfb",
+  "firmware_sha256": "496becfb046fdd54d0c6a28a743ec6e62e00853fc7fcdcbf78692dbd5a03c1f0",
+  "observation_sha256": {
+    "agent": [],
+    "user": []
+  },
+  "candidate_sha256": "a9804317191fdf682d3dbc687e936586f68dc896b5232025124fc15a6c520f05",
+  "applicability": "interactive",
+  "agent": "not_run",
+  "user": "pending",
+  "uncovered_components": [
+    "bypass"
+  ],
+  "acceptance_target": "jlc_generated_pcb_with_separate_checks",
+  "pcb_source_sha256": {
+    "pcb_native": "8554eb4a6bf1cb19af7c5c59c925282f25da1dda0950c37b57449d177b8829c9",
+    "pcb_readback": "58a4fe8d3f778c588a789f1b28ace0f422a8e5c6805ec4127528418d1be83c76",
+    "pcb_netlist": "d8c90d6d6bc134da9daf40d6ef83d510658f646f075e82195667806cecff24ce",
+    "fabrication": "85bc3c1f22356f7a4b045c944b604b066ff0f9e7ace3073faf3bdc7a9c9a89b9",
+    "gerber": "3fded1a1e3b32ba24078b7753becee4d0452566d124184c44c7d6fcbfcbf02e2"
+  },
+  "digital_scenarios_complete": false,
+  "unverified_physical_scope": [
+    "bypass"
+  ],
+  "unassigned_coverage_gaps": [],
+  "target_pcb_checks_bound": true,
+  "whole_board_physical_simulation": "not_performed",
+  "ready_for_pcb_finalization_from_simulation_records": false,
+  "factory_approval": "not_evaluated",
+  "physical_board": "not_evaluated",
+  "limits": [
+    "Hardware delivery remains a native editable JLCEDA project for the JLC competition; Wokwi is supplementary acceptance.",
+    "Checks declared mappings, hashes and observations, not source authenticity or arbitrary device compatibility.",
+    "Simulation does not approve electrical, thermal, RF, PCB, factory or physical-board results.",
+    "Only the supplied revision is checked; changed design, firmware, model or scenarios require a new package and observations."
+  ]
+}

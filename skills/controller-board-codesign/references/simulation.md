@@ -24,3 +24,5 @@ Agent 提供已连接工程、对应固件、模型覆盖、可操作步骤、�
 Wokwi CLI 需要用户自己的 `WOKWI_CLI_TOKEN`，不在仓库或日志中保存。网页工程上传/公开分享/社区提交不是默认授权；不为验证绕过登录、付费或公开发布。CLI、VS Code 或网页实际运行均单独记账，未运行就写 `not_run`。仿真通过不等于嘉立创 EDA DRC/格式、PCB、BOM/CPL、工厂工程审核、热/RF/供电、下单、烧录或实板通过。
 
 0.14 N8R8 案例在 runtime/examples/behavior/native-revision/ready。网页普通重启可能运行模板，须每次用 F1 → Upload Firmware and Start Simulation 重载当前合并 BIN，看到 READY 0000、PSRAM 8388608 再测。Hello, ESP32-S3! 是误载反例。用户只需用文字描述操作和实际现象，宿主按对应版本记录。
+
+0.15 的 `runtime/examples/behavior/devkit-temperature/ready` 对应嘉立创 LM75B 0x49 扩展板。必须核对 J1 四线与 U1.7，再加载同包 BIN。观察启动配置、首读丢弃、正负温度、故障和恢复。预期日志在 acceptance.md。当前仅本地 WASM/驱动和官方离线 lint 通过，网页未确认运行，真实反馈仍待收集。不要将前例的串口记录用于本例。

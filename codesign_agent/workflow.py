@@ -6,7 +6,6 @@ The web interface can request changes; execution evidence is imported by the hos
 from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
-import hashlib
 import os
 import threading
 
@@ -116,17 +115,145 @@ def affected_stages(state, roots):
     return result
 
 
-def _stage_documents(row, base):
+def _document_pairs(row, base):
     for proof in row["evidence"]:
         path = base / proof["path"]
         if path.suffix.lower() == ".json" and path.stat().st_size <= 2_000_000:
             data = read_json(path)
             if isinstance(data, dict):
-                yield data
+                yield proof, data
 
 
-def _check_design(state, by_id, base):
+def _stage_documents(row, base):
+    for _, data in _document_pairs(row, base):
+        yield data
+
+
+def _check_expansion_board(plan, board, sources, row, base, checked):
+    """Match actual JLCEDA records independently of the workflow's displayed summary."""
+    from .devkit_board import layout_identity
+    from .devkit_probe import check_points
+    from .native_revision import document, verify_export
+    from .pcb_test import decode_native, native_consistency
+    files = {p["sha256"]: base / p["path"] for p in row["evidence"]}
+    paths = {k: files[v] for k, v in sources.items()}
+    key = ("expansion", tuple(sorted(sources.items())), plan["i2c"]["address"])
+    if key not in checked:
+        raw = decode_native(paths["pcb_native"])
+        netlist = read_json(paths["pcb_netlist"])
+        rb = read_json(paths["pcb_readback"])
+        verify_export(netlist, plan, pcb=True)
+        layout_identity(document(paths["pcb_native"], "PCB", raw["pcb_uuid"]), plan)
+        check_points(raw, paths["gerber"])
+        checked[key] = raw["pcb_uuid"], native_consistency(raw, rb, netlist, expansion=True)
+    need(checked[key] == (board["pcb_uuid"], board["native_consistency"]),
+         "Expansion board does not match the actual PCB, readback or netlist")
+
+
+def _check_expansion_review(stage, base, project, sources, report_hash):
+    """A factory document alone cannot stand in for the review of this exact PCB."""
+    if stage["status"] not in ("completed", "blocked", "in_progress"):
+        return
+    proposals = [p for p in _stage_documents(stage, base) if "release_eligible_from_records" in p]
+    completed = stage["status"] == "completed"
+    need(len(proposals) <= 1 and (not completed or proposals), "Expected one current manufacturing review")
+    for proposal in proposals:
+        inputs = {f["id"]: f["sha256"] for f in proposal["files"]}
+        need(proposal["project_id"] == project and proposal["purpose"] == "actual"
+             and len(inputs) == len(proposal["files"])
+             and inputs.get("fab") == sources["fabrication"] and inputs.get("board") == sources["pcb_native"]
+             and inputs.get("validation") == report_hash
+             and proposal["parts"] == proposal["placements"] == 5,
+             "Manufacturing review is blocked or belongs to another PCB revision")
+        if completed:
+            need(proposal["release_eligible_from_records"] is True and proposal["recorded_checks_complete"] is True
+                 and proposal["status"] == "review_records_complete" and not proposal["blockers"]
+                 and {"local_verification", "factory_dfm", "materials_placement", "final_production_review",
+                      "issue_K01", "issue_K02", "issue_K03", "issue_K04"} <= set(proposal["accepted_checks"]),
+                 "Incomplete expansion manufacturing review")
+
+
+def _check_expansion(state, by_id, base, spec, checked):
+    """Tie a completed kit solution, each board and each built image to its active spec."""
+    from .devkit import expansion
+    plan = expansion(spec)
+    kit, bus = plan["purchased"], plan["i2c"]
+    delivery = state["delivery"]
+    controller = [p for p in delivery["purchased"] if p["id"] == "controller"]
+    need(delivery["form"] == "development_board" and delivery["custom_pcb"] and
+         test_scope(state) == "target_pcb" and len(controller) == 1 and
+         controller[0]["model"] == kit["controller"] and controller[0].get("revision") == kit["revision"]
+         and controller[0]["locked"] is True, "Expansion workflow requires the locked purchased board and revision")
+    log = None
+    if by_id["circuit"]["status"] == "completed":
+        native = [d for d in _stage_documents(by_id["circuit"], base)
+                  if "project_sha256" in d or d.get("status") == "schematic_verified"]
+        need(len(native) == 1, "Missing current expansion project report")
+        log = native[0]
+        expected = {k: sorted(v) for k, v in plan["nets"].items()}
+        if log["status"] == "schematic_verified":
+            need(log["input_sha256"] in {p["sha256"] for p, d in _document_pairs(by_id["solution"], base) if d == spec}
+                 and log["checks"]["schematic_drc"] == log["checks"]["reopen"] == "passed"
+                 and log["format_summary"]["error"] == 0 and log["i2c"] == bus
+                 and {k: sorted(v) for k, v in log["actual_nets"].items()} == expected,
+                 "Expansion schematic differs from the active design")
+        else:
+            verified = log.get("checks", log)
+            need(log["status"] in ("board_verified", "board_revised") and verified["original_unchanged"] is True
+                 and verified["reopened_pcb"]["networks"] == expected
+                 and verified["schematic_format"]["error"] == 0,
+                 "Expansion circuit evidence belongs to a different design")
+    if by_id["firmware"]["status"] == "completed":
+        maps = [d for d in _stage_documents(by_id["firmware"], base) if "i2c_profile" in d]
+        images = [p for p in by_id["firmware"]["evidence"] if p["kind"] == "firmware_image"]
+        wanted = [bus["sda"], bus["scl"], bus["address"], bus["frequency_hz"]]
+        need(len(maps) == len(images) == 1 and maps[0]["i2c_profile"] == wanted and
+             maps[0]["merged_sha256"] == images[0]["sha256"], "Firmware address or image does not match the expansion")
+        from .logic_image import verify_merged
+        elfs = [p for p in by_id["firmware"]["evidence"] if p["path"].endswith(".elf")]
+        need(len(elfs)==1 and elfs[0]["sha256"] == maps[0]["elf_sha256"], "Missing current expansion ELF")
+        key = (elfs[0]["sha256"], images[0]["sha256"], tuple(wanted))
+        if key not in checked:
+            checked[key] = verify_merged((base / elfs[0]["path"]).read_bytes(),
+                                         (base / images[0]["path"]).read_bytes(), wanted, expansion=True)
+        compiled = checked[key]
+        need(all(maps[0].get(k)==v for k,v in compiled.items()), "Wrong expansion image metadata")
+    if by_id["pcb"]["status"] == "completed":
+        from .devkit_firmware import PROFILE, PCB_INPUTS
+        proofs = [(p, d) for p, d in _document_pairs(by_id["pcb"], base) if "pcb_test_version" in d]
+        need(len(proofs)==1, "Expected one expansion PCB proof")
+        proof, board = proofs[0]
+        sources=board.get("source_files_sha256",{})
+        hashes={r["sha256"] for r in by_id["pcb"]["evidence"]}
+        need(board.get("profile")==PROFILE and board["status"]=="pcb_connectivity_checks_passed" and
+             board["cam_connectivity"]["status"]=="passed" and
+             board["cam_connectivity"]["address_7bit"]==bus["address"] and
+             board["native_consistency"]["networks"]=={k:sorted(v) for k,v in plan["nets"].items()}
+             and set(sources)==set(PCB_INPUTS) and set(sources.values())<=hashes,
+             "Expansion workflow PCB address, networks or five source files differ")
+        _check_expansion_board(plan, board, sources, by_id["pcb"], base, checked)
+        from .native_revision import PCB
+        if log and log["status"] == "schematic_verified":
+            builds = [d for d in _stage_documents(by_id["pcb"], base) if d.get("status") == "board_verified"]
+            need(len(builds) == 1 and builds[0]["documents"]["pageId"] == log["page_id"],
+                 "Expansion PCB was not produced from the current sheet")
+            log = builds[0]
+        need(log and log["project_sha256"][PCB] == sources["pcb_native"] and log["documents"]["pcbId"] == board["pcb_uuid"],
+             "Expansion PCB differs from the verified native project")
+        _check_expansion_review(by_id["manufacturing"], base, state["project"]["id"], sources, proof["sha256"])
+        if by_id["agent_test"]["status"] in ("blocked","in_progress"):
+            reports = [d for d in _stage_documents(by_id["agent_test"],base) if "acceptance_target" in d]
+            if reports:
+                need(len(reports)==1 and reports[0].get("pcb_source_sha256")==sources and
+                     reports[0].get("design_sha256") in {r["sha256"] for r in by_id["solution"]["evidence"]}
+                     and reports[0].get("firmware_sha256") in {r["sha256"] for r in by_id["firmware"]["evidence"]
+                                                          if r["kind"]=="firmware_image"},
+                     "Pending test evidence is for a different expansion, design or firmware")
+
+
+def _check_design(state, by_id, base, checked):
     from .spec import validate as validate_spec
+    active = []
     for stage in ("requirements", "solution"):
         row = by_id[stage]
         if row["status"] != "completed":
@@ -136,6 +263,7 @@ def _check_design(state, by_id, base):
                 continue
             need(validate_spec(data)["status"] == "spec_checks_passed", "Invalid workflow design evidence")
             need(data["project"]["id"] == state["project"]["id"], "Workflow design project differs")
+            active.append((stage,data))
             if data["spec_version"] == "0.2":
                 options = data["workflow"]
                 actual = state["firmware"]
@@ -143,6 +271,10 @@ def _check_design(state, by_id, base):
                       options["reference_modification"] or "not_applicable") ==
                      (actual["generate"], actual["reference"], actual["modification"]),
                      "Firmware options differ from active design evidence")
+    if by_id["solution"]["status"]=="completed" and any("expansion" in d for _,d in active):
+        need(any(stage=="solution" for stage,_ in active) and all(d==active[0][1] for _,d in active),
+             "Expansion requirements and solution must use one design")
+        _check_expansion(state, by_id, base, active[0][1], checked)
 
 
 def _check_target(state, by_id, base):
@@ -203,7 +335,8 @@ def _check_target(state, by_id, base):
                  report.get("uncovered_components") == [], "Unresolved PCB simulation coverage")
 
 
-def validate(state, base):
+def validate(state, base, *, _checked=None):
+    checked = {} if _checked is None else _checked
     need(state['workflow_version'] in ('0.1', '0.2'), 'Unsupported workflow version')
     fields(state['project'], ['id', 'title'], 'project')
     identifier(state['project']['id'], 'project ID'); string(state['project']['title'], 'project title')
@@ -220,8 +353,12 @@ def validate(state, base):
             fields(proof, ['path', 'sha256', 'kind', 'description'], 'workflow evidence')
             string(proof['description'], 'evidence description'); need(proof['kind'] in KINDS, 'Invalid evidence kind')
             relative=Path(proof['path']); need(not relative.is_absolute() and relative.parts and relative.parts[0]=='evidence', 'Evidence must be inside snapshot evidence/')
-            path=(base/relative).resolve(); need(path.is_relative_to((base/'evidence').resolve()) and path.is_file(), 'Evidence path escapes snapshot or is missing')
-            need(sha(path)==proof['sha256'], 'Workflow evidence changed: '+proof['path'])
+            if relative not in checked:
+                path = (base / relative).resolve()
+                need(path.is_relative_to((base/'evidence').resolve()) and path.is_file(),
+                     'Evidence path escapes snapshot or is missing')
+                checked[relative] = sha(path)
+            need(checked[relative] == proof['sha256'], 'Workflow evidence changed: '+proof['path'])
         if not applicable(row['id'], state):
             need(row['status']=='not_applicable', 'Non-applicable stage must be explicit')
         else: need(row['status']!='not_applicable', 'Applicable stage cannot be skipped')
@@ -231,7 +368,7 @@ def validate(state, base):
             need(not required or any(e['kind']==required for e in row['evidence']), 'Agent/other evidence cannot replace '+str(required))
             need(all(by_id[d]['status'] == 'completed' for d in graph[row['id']]),
                  'Completed stage has unresolved upstream dependencies')
-    _check_design(state, by_id, base)
+    _check_design(state, by_id, base, checked)
     _check_target(state, by_id, base)
     if state['delivery']['form'] == 'development_board' and by_id['solution']['status'] == 'completed':
         need(any(p.get('revision') and p['id'] == 'controller' for p in state['delivery']['purchased']),
@@ -284,13 +421,16 @@ class Store:
 
     def load(self, revision=None):
         head=read_json(self.root/'HEAD.json')
+        return self._load(revision, head, {})
+
+    def _load(self, revision, head, checked):
         revision=head['revision'] if revision is None else revision
         need(type(revision) is int and 1<=revision<=head['revision'], 'Unknown revision')
         path=self.root/'revisions'/f'{revision:06d}.json'
         state=read_json(path)
         need(state['revision']==revision, 'Revision identity differs')
         if revision==head['revision']: need(sha(path)==head['sha256'], 'HEAD revision bytes changed')
-        return validate(state,self.root)
+        return validate(state, self.root, _checked=checked)
 
     def _save(self,state):
         validate(state,self.root)
@@ -304,7 +444,15 @@ class Store:
         return state
 
     def view(self,revision=None):
-        state=self.load(revision)
+        # Recheck all historical records, but hash identical files only once per
+        # response. Never reuse results after a reload or between requests.
+        head = read_json(self.root / "HEAD.json")
+        checked = {}
+        state = self._load(revision, head, checked)
+        history = []
+        for i in range(1, head["revision"] + 1):
+            item = state if i == state["revision"] else self._load(i, head, checked)
+            history.append({k: item[k] for k in ("revision", "created_at", "event")})
         stages=[]
         graph = dependency_graph(state)
         for key,title,deps in STAGES:
@@ -313,8 +461,7 @@ class Store:
             stages.append(row)
         return dict(state=state, stages=stages, forms=FORMS,
             areas={k:v[0] for k,v in AREAS.items()},
-            history=[{'revision':s['revision'],'created_at':s['created_at'],'event':s['event']} for s in (self.load(i) for i in range(1,self.load()['revision']+1))],
-            current_revision=self.load()['revision'])
+            history=history, current_revision=head["revision"])
 
     def change(self, change):
         with self.lock:

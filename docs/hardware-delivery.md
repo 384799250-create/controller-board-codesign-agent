@@ -14,8 +14,8 @@
 
 ## 记录与实现范围
 
-工作流目录中的delivery记录form=`development_board/module/chip`、custom_pcb、rationale、purchased（id/model/locked/source/note）。宿主从对话和资料整理，用户不手写JSON。修改组合保存新版本，实际重新选型、连接、工程和验证由宿主继续执行；锁定采购器件不能静默删除或换型号。无PCB时PCB/制造阶段标不适用，实板集成验证仍保留。
+工作流目录中的delivery记录form=`development_board/module/chip`、custom_pcb、rationale、purchased（id/model/revision/locked/source/note）。宿主从对话和资料整理，用户不手写JSON。修改组合保存新版本，实际重新选型、连接、工程和验证由宿主继续执行；锁定采购器件不能静默删除或换型号。无PCB时PCB/制造阶段标不适用，实板集成验证仍保留。
 
-现有原理图/选型工具已验证的是ESP32模组受限路径，**新增组合表达与工作流不等于已实现开发板/裸芯片的通用EDA生成器**。本轮真实展示用已完成N8R8模组底板案例；另外两种配置通过状态/分支测试，没有编造新硬件工程或量产结果。遇到新板卡/芯片宿主按资料研究并补适配及实际验证，不能用模组模板冒充裸芯片最小系统。长期跨主控目标保持，STM32等按实际扩展。
+目前两类组合已有实际工程：[N8R8 模组底板](../examples/behavior/native-revision/README.md)与[成品板 + LM75B 温度扩展板](../examples/behavior/devkit-temperature/README.md)。温度案例锁定 ESP32-S3-DevKitC-1-N16R8 v1.1、USB 转串口供电和四根短线，自己画的是扩展板 PCB2。开发板的型号、版本、Flash、PSRAM 和占用引脚须单独验证，不能直接使用模组的 C 编号。裸芯片主板还只有流程分支，未实现该类实际工程。遇到新板卡/芯片宿主按资料研究并补适配及实际验证，不能用模组模板冒充裸芯片最小系统。长期跨主控目标保持，STM32等按实际扩展。
 
 项目用于嘉立创比赛，保留嘉立创EDA原生BOM、准确立创C编号、PCB/制造和工程审核主链，未声明赛事报名或审核通过。

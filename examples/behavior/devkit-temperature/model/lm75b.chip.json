@@ -1,0 +1,9 @@
+{
+  "name": "U1 LM75B",
+  "author": "Controller Board Codesign",
+  "pins": ["SDA", "SCL", "OS", "GND", "A2", "A1", "A0", "VCC"],
+  "controls": [
+    {"id": "temperature", "label": "Temperature (°C)", "type": "range", "min": -55, "max": 125, "step": 0.125},
+    {"id": "fault", "label": "0 OK / 1 NACK / 2 config / 3 range", "type": "range", "min": 0, "max": 3, "step": 1}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "note": "Command type, time, hashes of original local CLI files, outcome. Selected values only; no full payloads or session IDs.",
+  "steps": [
+    {
+      "step": "001-open",
+      "command": "open",
+      "started_at": "2026-12-13T04:29:47.620482+00:00",
+      "command_sha256": "914eafd84c17e2b684ffc1db196742b0a962e7317ce6a2b373734f3b757e9010",
+      "response_sha256": "4a3693ae87220bb669e8e4378dfafce8a061821ebf6ce7a48dbb6fdfd842f7a7",
+      "ok": true,
+      "duration_ms": 406
+    },
+    {
+      "step": "002-doctor",
+      "command": "doctor",
+      "started_at": "2026-12-13T04:29:48.857334+00:00",
+      "command_sha256": "a3f4ffedddb473bc1b7c6923be88ffbe7ddd415c2b689cfddc81c62ab04cb08b",
+      "response_sha256": "e9ea209d84af282a7510796db896be09030c58607a8b25f385e724824d868b5a",
+      "ok": true,
+      "duration_ms": 3
+    },
+    {
+      "step": "003-inspect",
+      "command": "invoke",
+      "started_at": "2026-12-13T04:29:49.616553+00:00",
+      "command_sha256": "8ea627d0fe52f7184fa31649cfe9f4a95220781e70918f53ff9cde23f2b81b5d",
+      "response_sha256": "d07f9be62b006f145fec0e805c647fba483a7c1d1966cc994dcd93b91ea2b4bf",
+      "ok": true,
+      "duration_ms": 3518
+    },
+    {
+      "step": "004-close",
+      "command": "session",
+      "started_at": "2026-12-13T04:29:54.036946+00:00",
+      "command_sha256": "27f5ea91048e428fe1c9e32aa4bd0216a6a7e02cd00c453c4df2a68a1eb149c5",
+      "response_sha256": "8ed4fee142a8c8efe23257db075583f42ae40dc80f61455d9044977a53630461",
+      "ok": true,
+      "duration_ms": 2
+    }
+  ]
+}

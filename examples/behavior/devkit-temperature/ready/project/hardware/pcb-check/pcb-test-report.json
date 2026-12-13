@@ -1,0 +1,99 @@
+{
+  "pcb_test_version": "0.1",
+  "status": "pcb_connectivity_checks_passed",
+  "profile": "devkit-lm75b-4.1.126",
+  "source_files_sha256": {
+    "pcb_native": "8554eb4a6bf1cb19af7c5c59c925282f25da1dda0950c37b57449d177b8829c9",
+    "pcb_readback": "58a4fe8d3f778c588a789f1b28ace0f422a8e5c6805ec4127528418d1be83c76",
+    "pcb_netlist": "d8c90d6d6bc134da9daf40d6ef83d510658f646f075e82195667806cecff24ce",
+    "fabrication": "85bc3c1f22356f7a4b045c944b604b066ff0f9e7ace3073faf3bdc7a9c9a89b9",
+    "gerber": "3fded1a1e3b32ba24078b7753becee4d0452566d124184c44c7d6fcbfcbf02e2"
+  },
+  "pcb_uuid": "db4572c840d5a419",
+  "native_consistency": {
+    "parts": 5,
+    "physical_pads": 18,
+    "connected_contacts": 17,
+    "networks": {
+      "GND": [
+        "C1.2",
+        "J1.4",
+        "U1.4",
+        "U1.5",
+        "U1.6"
+      ],
+      "SCL": [
+        "J1.3",
+        "R2.2",
+        "U1.2"
+      ],
+      "SDA": [
+        "J1.2",
+        "R1.2",
+        "U1.1"
+      ],
+      "VDD33": [
+        "C1.1",
+        "J1.1",
+        "R1.1",
+        "R2.1",
+        "U1.7",
+        "U1.8"
+      ]
+    },
+    "copper_tracks": 28,
+    "vias": 7,
+    "outline_mm": [
+      22.86,
+      21.59
+    ],
+    "copper_pour_definitions": 2,
+    "drc": "existing export evidence rechecked against unchanged native PCB; not a fresh EDA DRC run"
+  },
+  "cam_connectivity": {
+    "status": "passed",
+    "method": "Gerber plated-hole graph, pad/track/NC and aperture registration",
+    "parts": 5,
+    "connected_contacts": 17,
+    "nets": 4,
+    "plated_holes": 11,
+    "vias": 7,
+    "header_holes": 4,
+    "outline_mm": [
+      22.86,
+      21.59
+    ],
+    "isolated": [
+      "U1.3"
+    ],
+    "address_7bit": 73,
+    "copper_outside_outline": false,
+    "duplicate_drilling": false,
+    "silk_mask_gap_mm": 0.052195,
+    "paste_apertures": 14,
+    "paste_beyond_mask_mm2": 0.126016,
+    "paste_beyond_copper_mm2": 0.333452,
+    "review_stencil": [
+      "R1.1",
+      "R1.2",
+      "R2.1",
+      "R2.2"
+    ],
+    "manufacturing": "blocked",
+    "physical_test": "not_run"
+  },
+  "passive_network": {
+    "pullup_ohm_each": 4700,
+    "bypass_nf": 100,
+    "electrical_acceptance": "pending; verify loaded rail and I2C waveforms"
+  },
+  "firmware_on_target_pcb": "not_run",
+  "user_pcb_acceptance": "pending",
+  "physical_board": "not_run",
+  "whole_board_simulation": "not_available_in_wokwi",
+  "limits": [
+    "Checks this actual native PCB and CAM copper, not a generic development board.",
+    "Wokwi executes MCU digital behavior through an explicit simulation carrier; it cannot import epcb2 or simulate PCB parasitics.",
+    "Nominal passive calculations do not validate power integrity, RF, thermal, transient load or real hardware."
+  ]
+}

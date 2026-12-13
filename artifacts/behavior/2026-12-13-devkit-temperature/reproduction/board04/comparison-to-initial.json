@@ -1,0 +1,29 @@
+{
+  "Gerber_TopLayer.GTL": {
+    "difference_mm2": 0.0
+  },
+  "Gerber_BottomLayer.GBL": {
+    "difference_mm2": 0.0
+  },
+  "Gerber_TopSilkscreenLayer.GTO": {
+    "difference_mm2": 0.0
+  },
+  "Gerber_BottomSilkscreenLayer.GBO": {
+    "difference_mm2": 0.0
+  },
+  "Gerber_TopSolderMaskLayer.GTS": {
+    "difference_mm2": 0.0
+  },
+  "Gerber_BottomSolderMaskLayer.GBS": {
+    "difference_mm2": 0.0
+  },
+  "Gerber_TopPasteMaskLayer.GTP": {
+    "difference_mm2": 0.0
+  },
+  "Gerber_BoardOutlineLayer.GKO": {
+    "difference_mm2": 0.0
+  },
+  "Drill_PTH_Through.DRL": {
+    "same_holes": 11
+  }
+}
