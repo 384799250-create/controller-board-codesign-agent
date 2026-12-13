@@ -7,6 +7,7 @@ import re
 
 from .spec import design_contract, validate
 from .family import family_profile
+from .interfaces import module_pin, output_caption, s3_uart, uart_nets
 
 
 CATALOG = Path(__file__).with_name("catalog") / "esp32s3-n8r8.json"
@@ -39,6 +40,10 @@ def build_plan(data):
     family=family_profile(model)
     if family is None or facts[header["model_fact"]] != catalog["connector_model"]:
         raise PlanningError("UNSUPPORTED_MODEL: a reviewed PCB-antenna S3-WROOM-1 variant and pinned header are required")
+    try:
+        uart = s3_uart(data)
+    except ValueError as exc:
+        raise PlanningError(str(exc)) from exc
     if len(data["rails"]) != 1 or main["rail"] != data["rails"][0]["id"] or header["rail"] != main["rail"]:
         raise PlanningError("UNSUPPORTED_SUPPLY: one external regulated supply is supported")
     rail = data["rails"][0]
@@ -95,8 +100,7 @@ def build_plan(data):
         selected_headers.add(contact["name"])
         selected_pins.update(net["pins"])
         assignments.append({"spec_net": net["id"], "net": canonical_net, "gpio": gpio,
-                            "module_pin": next(number for number, name in family['pin_map'].items()
-                                               if name == "IO" + str(gpio)), "header_pin": contact["name"]})
+                            "module_pin": module_pin(family, "IO" + str(gpio)), "header_pin": contact["name"]})
     if selected_pins != set(pins):
         raise PlanningError("UNMAPPED_PINS: recipe cannot silently ignore extra declared pins")
     if {net for function in data["functions"] for net in function["nets"]} != {net["id"] for net in data["nets"]}:
@@ -118,7 +122,7 @@ def build_plan(data):
         "GND": ["U1.1", "U1.40", "U1.41", "J1.2", "J3.2", "C1.2", "C2.2", "C3.2"],
         "EN": ["U1.3", "J1.3", "R1.2", "C3.1"],
         "BOOT": ["U1.27", "J1.4", "R2.2"],
-        "UART_TX": ["U1.37", "J3.3"], "UART_RX": ["U1.36", "J3.4"],
+        **uart_nets(uart),
     }
     for assignment in assignments:
         nets[assignment["net"]] = ["U1." + assignment["module_pin"], "J2." + assignment["header_pin"]]
@@ -128,6 +132,7 @@ def build_plan(data):
                 'psram_kib':family['variant']['psram_kib'],'psram_bus':family['variant']['psram_bus'],
                 'firmware_status':'not_generated'},
             "project": data["project"], "parts": parts, "nets": nets, "assignments": assignments,
+            "uart": uart, "output_caption": output_caption(assignments),
             "supply": {"min_v": voltage["min_v"], "max_v": voltage["max_v"],
                        "capacity_ma": facts[rail["capacity_ma_fact"]]},
             "contract": design_contract(data), "sources": catalog["sources"],
@@ -200,6 +205,8 @@ def _pulldown_plan(data, catalog):
     base["workflow"]["locked_components"] = [c for c in base["workflow"]["locked_components"] if c not in extra_ids]
     if not base["workflow"]["locked_components"]:
         base["workflow"]["entry"] = "product_goal"  # Internal projection only; full contract remains unchanged.
+    # The complete spec (including lock sources) was checked before this projection.
+    base.pop("endpoint_locks", None)
     plan = build_plan(base)
     plan["contract"] = design_contract(data)
     plan["recipe"] += "+10k-pulldowns-v0.1"

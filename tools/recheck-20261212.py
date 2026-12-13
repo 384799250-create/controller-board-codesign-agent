@@ -33,9 +33,8 @@ def check(ok, label):
         raise ValueError(label)
 
 
-def verify_schematic():
+def verify_schematic(case=REVIEW / "n8r2", *, corrected=False):
     """Compare archived CLI data with a fresh selection, plan and the authored pin requirements."""
-    case = REVIEW / "n8r2"
     manifest = read(case / "sha256.json")
     files = {p.relative_to(case).as_posix(): p for p in case.rglob("*")
              if p.is_file() and p != case / "sha256.json"}
@@ -123,6 +122,12 @@ def verify_schematic():
         check({("controller", "GPIO" + gpio, "PROBE_" + channel),
                ("output_header", contact, "")} <= rows, "Interface " + channel)
     sheet = (case / "project/sch/Schematic1/P1.esch2").read_text(encoding="utf-8")
+    if corrected:
+        caption = "J2: 1=NC / 2=IO7 / 3=NC / 4=IO5"
+        check(generation["output_caption"] == plan["output_caption"] == caption and caption in sheet and
+              "J2: digital outputs (1..4)" not in sheet, "Incorrect J2 annotation")
+        check(all(generation["checks"][k] == "passed" for k in ("uart_export", "saved_output_caption")),
+              "Missing saved document or UART checks")
     return {"offline_evidence": "consistent", "files": len(files), "model": MODEL,
             "parts": len(parts), "nets": len(nets), "format": run["format"]["summary"],
             "misleading_four_output_caption": "J2: digital outputs (1..4)" in sheet,
@@ -151,10 +156,12 @@ def uart_probe(root):
     (fw / "src").mkdir(parents=True)
     for name in ("sync_contract.py", "src/logic_control.h", "src/board_config.h"):
         shutil.copyfile(MIXED / "firmware" / name, fw / name)
+    # Use the same shared checker as a complete Skill/repository checkout.
+    import os
     proc = subprocess.run([sys.executable, "-X", "utf8", str(fw / "sync_contract.py"), "--write",
                            "--hardware-output", str(ARCHIVE / "generated"), "--sdkconfig",
                            str(ARCHIVE / "compiled/sdkconfig.resolved.txt")],
-                          cwd=root, capture_output=True, encoding="utf-8", timeout=30)
+                          cwd=root, env={**os.environ, "PYTHONPATH": str(ROOT)}, capture_output=True, encoding="utf-8", timeout=30)
     header = (fw / "src/board_config.h").read_text(encoding="utf-8")
     components = read(ARCHIVE / "generated/exports/netlist.enet")["components"].values()
     module = next(c for c in components if c["props"]["Designator"] == "U1")
@@ -193,8 +200,7 @@ def workflow_probes(root):
         "mechanical_rechecks": wf.preview(state, change("pcb", "mechanical"))[1],
         "firmware_rechecks": wf.preview(state, change("firmware", "firmware"))[1],
         "direct_board_empty_inventory": observe(wf.configuration, direct, options),
-        "direct_board_physical_deps": [d for key, _, deps in wf.STAGES if key == "physical"
-                                       for d in deps if wf.applicable(d, config)],
+        "direct_board_physical_deps": wf.dependency_graph(config)["physical"],
         "different_firmware_same_design_evidence": observe(lambda: bool(wf.validate(changed, seed))),
     }
     for policy in ("unspecified", "not_applicable"):
@@ -206,14 +212,47 @@ def workflow_probes(root):
     marker.write_text("Synthetic fixture only; no user, hardware or factory action.", encoding="utf-8")
     kinds = {"agent_test": "agent_execution", "user_test": "user_feedback",
              "physical": "physical_measurement", "manufacturing": "factory_reply"}
+    def proof(path, kind):
+        return dict(kind=kind, description="Synthetic state only", path=path.name,
+                    sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+
+    sources = {key: hashlib.sha256(("synthetic:" + key).encode()).hexdigest()
+               for key in ("pcb_native", "pcb_readback", "pcb_netlist", "fabrication", "gerber")}
+    fixture = read(MIXED / "design.json")
+    fixture["project"]["id"] = "fixture_only"
+    fixture["project"]["title"] = "Synthetic state-machine fixture"
+    design_path = root / "synthetic-design.json"
+    design_path.write_text(json.dumps(fixture), encoding="utf-8")
+    feedback = root / "synthetic-feedback.txt"
+    feedback.write_text("Synthetic feedback; no actual user action", encoding="utf-8")
+    sim = dict(project_id="fixture_only", candidate_sha256=proof(marker, "design_record")["sha256"],
+               report_version="0.2", design_sha256=proof(design_path, "design_record")["sha256"],
+               observation_sha256={"agent": [proof(marker, "agent_execution")["sha256"]],
+                                   "user": [proof(feedback, "user_feedback")["sha256"]]},
+               acceptance_target="jlc_generated_pcb_with_separate_checks", target_pcb_checks_bound=True,
+               agent="passed", pcb_source_sha256=sources, firmware_sha256=proof(marker, "tool_execution")["sha256"],
+               uncovered_components=[], unverified_digital_scope=[], applicability="interactive")
+    payloads = {"pcb": dict(pcb_test_version="0.1", status="pcb_connectivity_checks_passed", source_files_sha256=sources),
+                "agent_test": dict(sim, user="pending"),
+                "user_test": dict(sim, user="accepted", digital_scenarios_complete=True,
+                                  ready_for_pcb_finalization_from_simulation_records=True)}
     stages = []
     for key, _, _ in wf.STAGES:
-        proof = dict(kind=kinds.get(key, "design_record"), description="Synthetic state only",
-                     path=marker.name, sha256=hashlib.sha256(marker.read_bytes()).hexdigest())
-        stages.append(dict(id=key, status="completed", note="Synthetic", blockers=[], evidence=[proof]))
+        evidence = [proof(marker, kinds.get(key, "design_record"))]
+        if key == "requirements":
+            evidence = [proof(design_path, "design_record")]
+        if key == "firmware":
+            evidence.append(proof(marker, "firmware_image"))
+        if key == "user_test":
+            evidence = [proof(feedback, "user_feedback")]
+        if key in payloads:
+            report = root / ("synthetic-" + key + ".json")
+            report.write_text(json.dumps(dict(payloads[key], synthetic=True)), encoding="utf-8")
+            evidence.append(proof(report, "tool_execution"))
+        stages.append(dict(id=key, status="completed", note="Synthetic", blockers=[], evidence=evidence))
     manifest = dict(workflow_version="0.1", project=dict(id="fixture_only", title="Synthetic"),
                     delivery=dict(form="module", custom_pcb=True, rationale="Synthetic", purchased=[]),
-                    firmware=dict(reference=False, generate=True, runnable=True, modification="not_applicable"),
+                    firmware=dict(reference=True, generate=True, runnable=True, modification="allowed"),
                     stages=stages)
     for action in ("firmware", "pcb"):
         store = wf.Store(root / ("synthetic-" + action))
@@ -284,7 +323,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--probe", action="store_true", help="Also print live, isolated observations")
     args = parser.parse_args()
-    output = {"schematic": verify_schematic()}
+    output = {"schematic": verify_schematic(),
+              "corrected": verify_schematic(REVIEW.parent / "2026-12-13-consistency/n8r2", corrected=True)}
     if args.probe:
         output["observations"] = probe_variants()
     print(json.dumps(output, ensure_ascii=False, indent=2))

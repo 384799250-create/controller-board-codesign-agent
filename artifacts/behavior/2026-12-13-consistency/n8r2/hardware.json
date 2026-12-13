@@ -1,0 +1,376 @@
+{
+  "spec_version": "0.2",
+  "project": {
+    "id": "review_two",
+    "title": "Two-channel J2 measurement breakout",
+    "mode": "hardware_only",
+    "purpose": "design"
+  },
+  "sources": [
+    {
+      "id": "review_input",
+      "kind": "requirement",
+      "description": "request.txt: Independent review design, authored by the evaluating host, not a customer order. Design a JLCEDA editable schematic for two high impedance measurement outputs. Lock PZ254V-11-04P / C492403 J2: pin 2 is channel A (GPIO7); pin 4 is channel B (GPIO5). Pins 1/3 NC. Provide a separate 10k pull-down per output, a reset/boot header and 3.3V UART header. External regulated 3.2-3.4V with >=600mA, reserve 500mA for the module. No external load. ESP32 family, dual core, 2.4GHz Wi-Fi, PCB antenna, -10 to 50 deg C, minimum 8MiB flash / 128KiB SRAM / 2MiB PSRAM. Minimize memory surplus. No firmware or application source reference. No PCB/production release."
+    },
+    {
+      "id": "module_data",
+      "kind": "datasheet",
+      "description": "Espressif ESP32-S3-WROOM-1 v1.8 pp 2-3, 11-13; archived module-page-03.txt and module-page-11.txt, 8MB flash, 2MB quad PSRAM."
+    },
+    {
+      "id": "parts",
+      "kind": "reference",
+      "description": "Reviewed parts catalog esp32s3-n8r8.json for connector and support passives only, actual identity subject to live verification."
+    },
+    {
+      "id": "selection_result",
+      "kind": "reference",
+      "description": "selection.json: unique recommendation from select_modules for this specific design."
+    }
+  ],
+  "facts": [
+    {
+      "id": "selected_model",
+      "status": "confirmed",
+      "value": "ESP32-S3-WROOM-1-N8R2",
+      "sources": [
+        "module_data",
+        "selection_result"
+      ],
+      "question": null
+    },
+    {
+      "id": "header_model",
+      "status": "confirmed",
+      "value": "PZ254V-11-04P_C492403",
+      "sources": [
+        "parts",
+        "review_input"
+      ],
+      "question": null
+    },
+    {
+      "id": "supply_range",
+      "status": "confirmed",
+      "value": {
+        "min_v": 3.2,
+        "max_v": 3.4
+      },
+      "sources": [
+        "review_input"
+      ],
+      "question": null
+    },
+    {
+      "id": "allowed_supply",
+      "status": "confirmed",
+      "value": {
+        "min_v": 3.0,
+        "max_v": 3.6
+      },
+      "sources": [
+        "module_data"
+      ],
+      "question": null
+    },
+    {
+      "id": "signal_range",
+      "status": "confirmed",
+      "value": {
+        "min_v": 0,
+        "max_v": 3.4
+      },
+      "sources": [
+        "review_input"
+      ],
+      "question": null
+    },
+    {
+      "id": "contact_envelope",
+      "status": "confirmed",
+      "value": {
+        "min_v": 0,
+        "max_v": 3.6
+      },
+      "sources": [
+        "review_input"
+      ],
+      "question": null
+    },
+    {
+      "id": "controller_ma",
+      "status": "confirmed",
+      "value": 500,
+      "sources": [
+        "review_input"
+      ],
+      "question": null
+    },
+    {
+      "id": "header_ma",
+      "status": "confirmed",
+      "value": 0,
+      "sources": [
+        "review_input"
+      ],
+      "question": null
+    },
+    {
+      "id": "capacity_ma",
+      "status": "confirmed",
+      "value": 600,
+      "sources": [
+        "review_input"
+      ],
+      "question": null
+    },
+    {
+      "id": "behavior",
+      "status": "confirmed",
+      "value": "A to GPIO7 at J2.2, B to GPIO5 at J2.4; NC J2.1 and J2.3. High impedance measurement only.",
+      "sources": [
+        "review_input"
+      ],
+      "question": null
+    },
+    {
+      "id": "failure",
+      "status": "confirmed",
+      "value": "Bias each output low with a separate 10k pulldown while GPIO is high impedance. Reject wrong mapping or substituted parts.",
+      "sources": [
+        "review_input"
+      ],
+      "question": null
+    },
+    {
+      "id": "acceptance",
+      "status": "confirmed",
+      "value": "Read actual netlist and BOM and check DRC, format, save/reopen, both output pulldowns, and NC pins. No test of electrical timing or loading.",
+      "sources": [
+        "review_input"
+      ],
+      "question": null
+    },
+    {
+      "id": "pd_model",
+      "status": "confirmed",
+      "value": "0603WAF1002T5E_C25804",
+      "sources": [
+        "parts"
+      ],
+      "question": null
+    },
+    {
+      "id": "pd_budget_ma",
+      "status": "confirmed",
+      "value": 0.34,
+      "sources": [
+        "review_input"
+      ],
+      "question": null
+    },
+    {
+      "id": "ground_voltage",
+      "status": "confirmed",
+      "value": {
+        "min_v": 0,
+        "max_v": 0
+      },
+      "sources": [
+        "review_input"
+      ],
+      "question": null
+    }
+  ],
+  "components": [
+    {
+      "id": "controller",
+      "role": "controller",
+      "model_fact": "selected_model",
+      "rail": "logic",
+      "current_ma_fact": "controller_ma",
+      "supply_voltage_fact": "allowed_supply"
+    },
+    {
+      "id": "output_header",
+      "role": "connector",
+      "model_fact": "header_model",
+      "rail": "logic",
+      "current_ma_fact": "header_ma",
+      "supply_voltage_fact": "allowed_supply"
+    },
+    {
+      "id": "pulldown_1",
+      "role": "peripheral",
+      "model_fact": "pd_model",
+      "rail": "logic",
+      "current_ma_fact": "pd_budget_ma",
+      "supply_voltage_fact": "allowed_supply"
+    },
+    {
+      "id": "pulldown_2",
+      "role": "peripheral",
+      "model_fact": "pd_model",
+      "rail": "logic",
+      "current_ma_fact": "pd_budget_ma",
+      "supply_voltage_fact": "allowed_supply"
+    }
+  ],
+  "rails": [
+    {
+      "id": "logic",
+      "voltage_fact": "supply_range",
+      "capacity_ma_fact": "capacity_ma"
+    }
+  ],
+  "pins": [
+    {
+      "id": "gpio_5",
+      "component": "controller",
+      "name": "GPIO5",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "contact_2",
+      "component": "output_header",
+      "name": "2",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "gpio_7",
+      "component": "controller",
+      "name": "GPIO7",
+      "kind": "gpio",
+      "direction": "output",
+      "voltage_fact": "signal_range"
+    },
+    {
+      "id": "contact_4",
+      "component": "output_header",
+      "name": "4",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "controller_gnd",
+      "component": "controller",
+      "name": "40",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "ground_voltage"
+    },
+    {
+      "id": "pulldown_1_sig",
+      "component": "pulldown_1",
+      "name": "1",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "pulldown_1_gnd",
+      "component": "pulldown_1",
+      "name": "2",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "ground_voltage"
+    },
+    {
+      "id": "pulldown_2_sig",
+      "component": "pulldown_2",
+      "name": "1",
+      "kind": "signal",
+      "direction": "passive",
+      "voltage_fact": "contact_envelope"
+    },
+    {
+      "id": "pulldown_2_gnd",
+      "component": "pulldown_2",
+      "name": "2",
+      "kind": "ground",
+      "direction": "passive",
+      "voltage_fact": "ground_voltage"
+    }
+  ],
+  "nets": [
+    {
+      "id": "test_a",
+      "kind": "signal",
+      "pins": [
+        "gpio_7",
+        "contact_2",
+        "pulldown_1_sig"
+      ]
+    },
+    {
+      "id": "test_b",
+      "kind": "signal",
+      "pins": [
+        "gpio_5",
+        "contact_4",
+        "pulldown_2_sig"
+      ]
+    },
+    {
+      "id": "output_ground",
+      "kind": "ground",
+      "pins": [
+        "controller_gnd",
+        "pulldown_1_gnd",
+        "pulldown_2_gnd"
+      ]
+    }
+  ],
+  "resources": [],
+  "functions": [
+    {
+      "id": "logic_outputs",
+      "description": "Two measurement channels",
+      "components": [
+        "controller",
+        "output_header",
+        "pulldown_1",
+        "pulldown_2"
+      ],
+      "nets": [
+        "test_a",
+        "test_b",
+        "output_ground"
+      ],
+      "behavior_fact": "behavior",
+      "failure_fact": "failure",
+      "acceptance_fact": "acceptance"
+    }
+  ],
+  "constraints": {
+    "mechanical_fact": null,
+    "cost_fact": null
+  },
+  "firmware": null,
+  "workflow": {
+    "entry": "mixed",
+    "locked_components": [
+      "output_header"
+    ],
+    "generate_firmware": false,
+    "reference_source": null,
+    "reference_modification": null
+  },
+  "interface_bindings": [
+    {
+      "symbol": "PROBE_A",
+      "net": "test_a",
+      "controller_pin": "gpio_7"
+    },
+    {
+      "symbol": "PROBE_B",
+      "net": "test_b",
+      "controller_pin": "gpio_5"
+    }
+  ]
+}

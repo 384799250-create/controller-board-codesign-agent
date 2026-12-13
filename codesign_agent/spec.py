@@ -126,6 +126,11 @@ def validate_shape(data):
             "reference_modification": nullable(enum("allowed", "forbidden", "unspecified")),
         })
         fields["interface_bindings"] = array(binding)
+        if "endpoint_locks" in data:
+            fields["endpoint_locks"] = array(record({
+                "component": identifier, "pin": string, "net": identifier, "symbol": identifier,
+                "direction": enum("input", "output"), "source": identifier,
+            }))
         fields["firmware"] = nullable(record({"framework_fact": fact_ref}))
     obj(data, "", fields)
     return errors
@@ -388,6 +393,22 @@ def validate(data):
                                 for pin_id in indexes["nets"].get(net_id, {}).get("pins", []))}
         for net_id in sorted(required_nets - bound_nets):
             add("MISSING_BINDING", binding_path, "功能信号网缺少共享接口绑定：" + net_id, "补充与电路一致的接口符号。", "blocker")
+    if not findings and data.get("endpoint_locks"):
+        from .interfaces import matches_lock, resolved_bindings
+        bindings = resolved_bindings(data)
+        seen = set()
+        for index, lock in enumerate(data["endpoint_locks"]):
+            at = f"/endpoint_locks/{index}"
+            key = (lock["component"], lock["pin"], lock["symbol"])
+            if key in seen:
+                add("DUPLICATE_ENDPOINT_LOCK", at, "物理端点与信号重复锁定。", "只保留一份有来源的约束。")
+            seen.add(key)
+            source = ref("sources", lock["source"], at + "/source")
+            if source and source["kind"] == "test_fixture" and data["project"]["purpose"] == "design":
+                add("FIXTURE_IN_DESIGN", at, "真实端点不能引用合成来源。", "核实锁定依据。")
+            if not matches_lock(lock, bindings):
+                add("LOCKED_ENDPOINT_MISMATCH", at, "物理端点与约定网络、信号或主控方向不一致：" +
+                    lock["component"] + "." + lock["pin"], "保持约定外部连接并检查内部映射。")
     return result()
 
 
@@ -411,4 +432,6 @@ def design_contract(data):
             "checks_not_run": {key: value for key, value in report["checks"].items() if value == "not_run"}}
     if data["spec_version"] == "0.2":
         contract.update(workflow=data["workflow"], interface_bindings=data["interface_bindings"])
+    if "endpoint_locks" in data:
+        contract["endpoint_locks"] = data["endpoint_locks"]
     return contract

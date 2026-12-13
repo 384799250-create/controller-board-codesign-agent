@@ -1,0 +1,291 @@
+{
+  "schematic": {
+    "offline_evidence": "consistent",
+    "files": 20,
+    "model": "ESP32-S3-WROOM-1-N8R2",
+    "parts": 11,
+    "nets": 8,
+    "format": {
+      "error": 0,
+      "warning": 1,
+      "info": 1,
+      "byCode": {
+        "COMPANION_MISSING": 1,
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "misleading_four_output_caption": true,
+    "new_eda_run": false,
+    "pcb_or_firmware_generated": false
+  },
+  "corrected": {
+    "offline_evidence": "consistent",
+    "files": 20,
+    "model": "ESP32-S3-WROOM-1-N8R2",
+    "parts": 11,
+    "nets": 8,
+    "format": {
+      "error": 0,
+      "warning": 1,
+      "info": 1,
+      "byCode": {
+        "COMPANION_MISSING": 1,
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "misleading_four_output_caption": false,
+    "new_eda_run": false,
+    "pcb_or_firmware_generated": false
+  },
+  "observations": {
+    "purpose": "Observations only. A successful probe run is NOT a passed engineering gate.",
+    "swap": {
+      "locked": {
+        "1": "OUTPUT_1",
+        "2": "OUTPUT_2",
+        "3": "OUTPUT_3",
+        "4": "OUTPUT_4"
+      },
+      "status": "blocked",
+      "checks": {
+        "baseline_spec": "spec_checks_passed",
+        "candidate_spec": "spec_checks_passed",
+        "baseline_locks": "blocked"
+      },
+      "binding_changes": [
+        {
+          "symbol": "OUTPUT_1",
+          "before": {
+            "net": "out_1",
+            "controller_pin": "gpio_4",
+            "component": "controller",
+            "physical_pin": "GPIO4",
+            "direction": "output",
+            "contacts": [
+              {
+                "component": "controller",
+                "pin": "GPIO4",
+                "direction": "output",
+                "kind": "gpio"
+              },
+              {
+                "component": "output_header",
+                "pin": "1",
+                "direction": "passive",
+                "kind": "signal"
+              },
+              {
+                "component": "pulldown_1",
+                "pin": "1",
+                "direction": "passive",
+                "kind": "signal"
+              }
+            ]
+          },
+          "after": {
+            "net": "out_1",
+            "controller_pin": "gpio_4",
+            "component": "controller",
+            "physical_pin": "GPIO4",
+            "direction": "output",
+            "contacts": [
+              {
+                "component": "controller",
+                "pin": "GPIO4",
+                "direction": "output",
+                "kind": "gpio"
+              },
+              {
+                "component": "output_header",
+                "pin": "2",
+                "direction": "passive",
+                "kind": "signal"
+              },
+              {
+                "component": "pulldown_1",
+                "pin": "1",
+                "direction": "passive",
+                "kind": "signal"
+              }
+            ]
+          }
+        },
+        {
+          "symbol": "OUTPUT_2",
+          "before": {
+            "net": "out_2",
+            "controller_pin": "gpio_5",
+            "component": "controller",
+            "physical_pin": "GPIO5",
+            "direction": "output",
+            "contacts": [
+              {
+                "component": "controller",
+                "pin": "GPIO5",
+                "direction": "output",
+                "kind": "gpio"
+              },
+              {
+                "component": "output_header",
+                "pin": "2",
+                "direction": "passive",
+                "kind": "signal"
+              },
+              {
+                "component": "pulldown_2",
+                "pin": "1",
+                "direction": "passive",
+                "kind": "signal"
+              }
+            ]
+          },
+          "after": {
+            "net": "out_2",
+            "controller_pin": "gpio_5",
+            "component": "controller",
+            "physical_pin": "GPIO5",
+            "direction": "output",
+            "contacts": [
+              {
+                "component": "controller",
+                "pin": "GPIO5",
+                "direction": "output",
+                "kind": "gpio"
+              },
+              {
+                "component": "output_header",
+                "pin": "1",
+                "direction": "passive",
+                "kind": "signal"
+              },
+              {
+                "component": "pulldown_2",
+                "pin": "1",
+                "direction": "passive",
+                "kind": "signal"
+              }
+            ]
+          }
+        }
+      ],
+      "OUT_1": [
+        "U1.4",
+        "J2.2",
+        "R3.1"
+      ]
+    },
+    "uart": {
+      "requested_gpio": 17,
+      "planned": {
+        "rejected": "UART_PIN_MISMATCH: uart_tx_gpio=17, fixed J3.3 requires TXD0/GPIO43"
+      },
+      "header": [
+        "#define BOARD_UART_TX_GPIO 43"
+      ],
+      "board": {
+        "10": [
+          "IO17",
+          ""
+        ],
+        "37": [
+          "TXD0",
+          "UART_TX"
+        ]
+      },
+      "sync_exit": 1,
+      "sync": [
+        "Interface sync blocked: UART_PIN_MISMATCH: uart_tx_gpio=17, fixed J3.3 requires TXD0/GPIO43"
+      ]
+    },
+    "workflow": {
+      "seed_copy_after_pcb_block": {
+        "inventory": "completed",
+        "requirements": "completed",
+        "solution": "completed",
+        "circuit": "completed",
+        "firmware": "completed",
+        "agent_test": "stale",
+        "user_test": "stale",
+        "pcb": "blocked",
+        "manufacturing": "stale",
+        "physical": "pending",
+        "delivery": "stale"
+      },
+      "mechanical_rechecks": [
+        "agent_test",
+        "user_test",
+        "pcb",
+        "manufacturing",
+        "physical",
+        "delivery"
+      ],
+      "firmware_rechecks": [
+        "firmware",
+        "agent_test",
+        "user_test",
+        "manufacturing",
+        "physical",
+        "delivery"
+      ],
+      "direct_board_empty_inventory": {
+        "rejected": "Purchased board identity required"
+      },
+      "direct_board_physical_deps": [
+        "user_test"
+      ],
+      "different_firmware_same_design_evidence": {
+        "rejected": "Firmware options differ from active design evidence"
+      },
+      "reference_unspecified": "accepted",
+      "reference_not_applicable": {
+        "rejected": "Invalid reference modification permission"
+      },
+      "synthetic_firmware_edit": 2,
+      "synthetic_after_edit_revision": 2,
+      "synthetic_after_pcb_block": {
+        "inventory": "completed",
+        "requirements": "completed",
+        "solution": "completed",
+        "circuit": "completed",
+        "firmware": "completed",
+        "agent_test": "stale",
+        "user_test": "stale",
+        "pcb": "blocked",
+        "manufacturing": "stale",
+        "physical": "stale",
+        "delivery": "stale"
+      }
+    },
+    "only_vectors_inspect": {
+      "rejected": "Missing required scenarios: manual, target_pcb, timeout"
+    },
+    "readbacks": {
+      "reopened": {
+        "segments": 185,
+        "matched_parts": {
+          "rejected": "Native PCB track count differs from exported readback"
+        }
+      },
+      "final": {
+        "segments": 189,
+        "matched_parts": 13
+      }
+    },
+    "40mm": [
+      "spec_checks_passed",
+      {
+        "rejected": "UNSUPPORTED_CONSTRAINT: this recipe cannot satisfy mechanical/cost/resource requests"
+      }
+    ],
+    "board_as_module": "no_match",
+    "inout": [
+      {
+        "code": "STRUCTURE",
+        "path": "/pins/0/direction",
+        "message": "允许值：input, output, passive",
+        "severity": "error",
+        "action": "修正规格格式后重新校验。"
+      }
+    ]
+  }
+}

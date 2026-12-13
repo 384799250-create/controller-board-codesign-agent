@@ -155,3 +155,7 @@ python tools/run-spec-examples.py
 ## 可选的跨版本比较
 
 数据格式仍为v0.2。`changes new.json --baseline previous.json --output new-dir`比较真实前版；validate/plan/generate可提供同一--baseline，在其他副作用前阻断基线锁定冲突。锁定保护组件ID、角色、解析model_fact后的准确型号，允许任务约定的接线变化；不能删锁来解锁。未提供基线的旧调用保持原行为，v0.1不会自动迁移。比较报告保留两份输入SHA256、变化与待复验任务，不将它们记为已执行。细节见[版本比较](changes.md)。
+
+## 显式端点锁（可选）
+
+在 v0.2 规格中，宿主可以添加 `"endpoint_locks": [{"component":"output_header","pin":"1","net":"out_1","symbol":"OUTPUT_1","direction":"output","source":"benchmark_request"}]`。pin 是组件物理名称而非数组索引，direction 为主控信号方向，source 必须引用实际来源。契约和改版比较保留这些约束；未添加时仍保护已锁定连接器的外部接线。此处由宿主整理，不让用户编写 JSON。

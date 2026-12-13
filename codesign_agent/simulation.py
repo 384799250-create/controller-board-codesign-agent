@@ -11,6 +11,7 @@ import shutil
 
 from .production import dump, fields, file_path, identifier, need, read_json, sha, string, write_json
 from .spec import interface_bindings, validate
+from .interfaces import s3_uart, verify_uart_export
 
 LIMITS = [
     'Hardware delivery remains a native editable JLCEDA project for the JLC competition; Wokwi is supplementary acceptance.',
@@ -208,6 +209,19 @@ def inspect(candidate, base, external=False):
         for peer in row['peers']:
             need(peer.split(':')[0] in parts and root(endpoint) == root(peer), 'Diagram is disconnected: ' + symbol)
     need(isinstance(candidate['auxiliary_mappings'], list), 'Auxiliary mappings must be a list')
+    four_outputs = set(expected) == {'OUTPUT_1', 'OUTPUT_2', 'OUTPUT_3', 'OUTPUT_4'}
+    has_uart = bool({'uart_tx_gpio', 'uart_rx_gpio', 'uart_baud'} & facts.keys()) or (
+        four_outputs and any(m['protocol'] == 'UART' for m in candidate['models']))
+    if has_uart and target['hardware_model'].startswith('ESP32-S3-WROOM-1-'):
+        uart = s3_uart(design, required=True)
+        verify_uart_export(uart, pin_reference if version == '0.2' else netlist)
+        auxiliary = {r['gpio_fact']: r for r in candidate['auxiliary_mappings']}
+        need(len(auxiliary) == len(candidate['auxiliary_mappings']), 'Duplicate auxiliary signal')
+        for s in uart['signals']:
+            mapped = auxiliary.get(s['gpio_fact'])
+            need(mapped and mapped['eda_pin'] == s['module_pin'] and mapped['eda_net'] == s['net']
+                 and target['eda_pin_names'].get('GPIO' + str(s['gpio'])) == s['alias'],
+                 'Auxiliary JLCEDA/firmware UART mapping is missing or inconsistent')
     for row in candidate['auxiliary_mappings']:
         fields(row, ['gpio_fact', 'eda_pin', 'eda_net', 'endpoint', 'peers'], 'auxiliary mapping')
         need(row['gpio_fact'] in facts and type(facts[row['gpio_fact']]) is int, 'Missing GPIO fact')
@@ -268,6 +282,13 @@ def inspect(candidate, base, external=False):
     need(len(config['chips']) == len(models), 'Untracked Wokwi custom chip config')
     scenarios = _rows(candidate['scenarios'], 'scenario')
     need(scenarios, 'Interactive acceptance needs scenarios')
+    required = {'target_pcb'} if version == '0.2' else set()
+    # Existing UART/GPIO test instrument contract; other hardware must declare its own scenarios.
+    if has_uart and four_outputs:
+        required.update(('manual', 'vectors'))
+        if 'timeout_ms' in facts:
+            required.add('timeout')
+    need(required <= scenarios.keys(), 'Missing required scenarios: ' + ', '.join(sorted(required - scenarios.keys())))
     for row in scenarios.values():
         fields(row, ['id', 'title', 'steps', 'expected', 'coverage_ids'], 'scenario')
         for key in ('title', 'steps', 'expected'): string(row[key], 'scenario ' + key)
@@ -331,14 +352,32 @@ def check(record, base):
             'failed' if 'failed' in results.values() else 'blocked' if 'blocked' in results.values() else 'pending')
     need(not proof_hashes['agent'].intersection(proof_hashes['user']), 'Agent log reused as user feedback')
     gaps = [r['id'] for r in candidate['coverage'] if r['kind'] == 'uncovered']
+    # Only the reviewed mixed-board capacitors have an explicit separate transient test.
+    # Other gaps stay unclassified and cannot silently become physical-only omissions.
+    physical = [row['id'] for row in candidate['coverage'] if row['kind'] == 'uncovered'
+                and candidate['simulation_version'] == '0.2' and candidate['project_id'] == 'mixed_ctrl'
+                and row['id'] in ('support_C1', 'support_C2', 'support_C3')
+                and row['designators'] == [row['id'].removeprefix('support_')]]
+    unassigned = sorted(set(gaps) - set(physical))
+    by_role = {f['role']: f['sha256'] for f in candidate['files']}
     applicable = candidate['applicability'] == 'interactive'
     records_complete = applicable and states == {'agent': 'passed', 'user': 'accepted'} and not gaps
     pcb_bound = candidate['simulation_version'] == '0.2' and applicable
     ready = records_complete and pcb_bound
+    pcb_sources = {}
+    if pcb_bound:
+        hashes = {f['id']: f['sha256'] for f in candidate['files']}
+        pcb_sources = {k: hashes[v] for k, v in candidate['pcb_test']['source_files'].items()}
     return {'status': 'simulation_records_complete' if records_complete else 'not_applicable' if not applicable else 'pending_or_blocked',
+            'report_version': '0.2', 'project_id': candidate['project_id'],
+            'design_sha256': by_role['design'], 'firmware_sha256': by_role.get('firmware'),
+            'observation_sha256': {a: sorted(hashes) for a, hashes in proof_hashes.items()},
             'candidate_sha256': digest, 'applicability': candidate['applicability'],
             'agent': states['agent'], 'user': states['user'], 'uncovered_components': gaps,
             'acceptance_target': 'jlc_generated_pcb_with_separate_checks' if pcb_bound else 'firmware_interface_only',
+            'pcb_source_sha256': pcb_sources,
+            'digital_scenarios_complete': applicable and not unassigned and states == {'agent': 'passed', 'user': 'accepted'},
+            'unverified_physical_scope': physical, 'unassigned_coverage_gaps': unassigned,
             'target_pcb_checks_bound': pcb_bound, 'whole_board_physical_simulation': 'not_performed',
             'ready_for_pcb_finalization_from_simulation_records': ready,
             'factory_approval': 'not_evaluated', 'physical_board': 'not_evaluated', 'limits': LIMITS}
@@ -388,5 +427,9 @@ def markdown(report, candidate):
     lines += ['## 模型覆盖', '', '| 器件/位号 | 类别 | 限制 |', '| --- | --- | --- |']
     for row in candidate['coverage']:
         lines.append(f"| {row['id']} / {', '.join(row['designators'])} | {row['kind']} | {row['limitations']} |")
+    if report['unverified_physical_scope']:
+        lines += ['', '待单独验证：C1/C2 供电去耦、C3 与 EN 复位瞬态。需电路分析和实板测量，不能以数字操作代替。']
+    if report['unassigned_coverage_gaps']:
+        lines += ['', '未覆盖、需明确验证方式：' + '、'.join(report['unassigned_coverage_gaps']) + '。']
     lines += ['', '用户可用文字反馈场景、实际现象、问题及接受/拒绝；由宿主保存原反馈并导入版本记录，无需手写 JSON。', '']
     return '\n'.join(lines)

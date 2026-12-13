@@ -53,7 +53,17 @@ def verify(evidence, case=None):
     require({b["symbol"] for b in change["binding_changes"]} == {"OUTPUT_1", "OUTPUT_3"}, "Unexpected interface change scope")
     recorded = load(evidence / "changes-total/change-report.json")
     require(recorded["baseline_input_sha256"] == sha(case / "baseline.json") and recorded["candidate_input_sha256"] == sha(case / "design.json"), "Change evidence points to different inputs")
-    require(recorded["binding_changes"] == change["binding_changes"] and recorded["required_actions"] == change["required_actions"], "Change evidence is stale")
+    # Retain exact v0.1 archived comparisons. v0.2 also reports direction
+    # and physical contacts; current locks and actual EDA nets are checked independently.
+    bindings = change["binding_changes"]
+    if recorded["change_report_version"] == "0.1":
+        keys = ("net", "controller_pin", "component", "physical_pin")
+        bindings = [{"symbol": row["symbol"],
+                     **{side: {key: row[side][key] for key in keys} for side in ("before", "after")}}
+                    for row in bindings]
+    else:
+        require(recorded["change_report_version"] == change["change_report_version"], "Unknown change report version")
+    require(recorded["binding_changes"] == bindings and recorded["required_actions"] == change["required_actions"], "Change evidence is stale")
     workflow = total["workflow"]
     require(total["project"]["mode"] == "adapt_firmware" and workflow["generate_firmware"] is True,
             "Adaptation must deliver firmware")

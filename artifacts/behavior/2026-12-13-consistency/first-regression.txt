@@ -1,0 +1,12 @@
+ERROR: test_current_revision_matches_fresh_hardware_and_build (test_change_sync_case.ChangeCaseTests.test_current_revision_matches_fresh_hardware_and_build)
+ValueError: Change evidence is stale
+FAIL: test_previous_binary_cannot_inherit_new_build_success (test_change_sync_case.ChangeCaseTests.test_previous_binary_cannot_inherit_new_build_success)
+ValueError: Change evidence is stale
+FAIL: test_previous_header_in_new_source_copy_is_rejected (test_change_sync_case.ChangeCaseTests.test_previous_header_in_new_source_copy_is_rejected)
+ValueError: Change evidence is stale
+FAIL: test_previous_interface_csv_is_rejected (test_change_sync_case.ChangeCaseTests.test_previous_interface_csv_is_rejected)
+ValueError: Change evidence is stale
+FAIL: test_previous_netlist_in_new_evidence_copy_is_rejected (test_change_sync_case.ChangeCaseTests.test_previous_netlist_in_new_evidence_copy_is_rejected)
+ValueError: Change evidence is stale
+Ran 257 tests in 107.789s
+FAILED (failures=4, errors=1)

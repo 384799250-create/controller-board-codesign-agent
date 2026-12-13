@@ -7,6 +7,8 @@ import hashlib
 import json
 
 from .spec import validate
+from .family import family_profile
+from .interfaces import external_connections, resolved_bindings, s3_uart
 
 COLLECTIONS = ("sources", "facts", "components", "rails", "pins", "nets", "resources", "functions")
 
@@ -35,27 +37,23 @@ def _identity(data, component):
     return {"role": component["role"], "model": facts[component["model_fact"]]["value"]}
 
 
-def _bindings(data):
-    pins = {pin["id"]: pin for pin in data["pins"]}
-    return {item["symbol"]: {"net": item["net"], "controller_pin": item["controller_pin"],
-                            "component": pins[item["controller_pin"]]["component"],
-                            "physical_pin": pins[item["controller_pin"]]["name"]}
-            for item in data["interface_bindings"]}
+def _locks(data):
+    return sorted(data.get("endpoint_locks", []), key=lambda x: (x["component"], x["pin"], x["symbol"]))
 
 
 def compare_specs(baseline, candidate):
     """Return a new report without modifying either input.
 
-    A locked component preserves its ID, role and resolved exact model. Connections
-    may change with the task; ordinary voltage/resource/recipe gates still apply.
+    Lock part identity and the external interface of locked connectors. Internal
+    controller routing can change unless explicitly pinned by an endpoint lock.
     The candidate cannot remove baseline locks. No implicit v0.1 migration/unlock.
     """
-    report = {"change_report_version": "0.1", "status": "blocked", "findings": [],
+    report = {"change_report_version": "0.2", "status": "blocked", "findings": [],
               "changes": [], "binding_changes": [], "locked_components": [],
               "affected_functions": [], "required_actions": [],
               "checks": {"baseline_spec": "not_run", "candidate_spec": "not_run", "baseline_locks": "not_run"},
               "limits": ["Only the supplied baseline is protected; omitting/replacing it is not history enforcement.",
-                         "Part locks cover component ID, role and resolved model; they do not freeze every net or prove external facts.",
+                         "Locked connectors include external contact assignments. Other parts require explicit endpoint locks to freeze routing.",
                          "Required actions describe invalidated evidence, not completed implementation or granted source permissions.",
                          "EDA regeneration creates a new project; arbitrary in-place schematic/PCB/firmware editing is not implemented."]}
 
@@ -87,8 +85,40 @@ def compare_specs(baseline, candidate):
             finding("LOCKED_IDENTITY_CHANGED", "/components/" + key, "Locked role/exact model changed, including through an indirect model fact: " + key)
         if key not in new_locks:
             finding("BASELINE_LOCK_REMOVED", "/workflow/locked_components", "Candidate cannot drop the baseline lock: " + key)
+    old_contacts = external_connections(baseline)
+    new_contacts = external_connections(candidate)
+    report["contact_changes"] = []
+    for key in sorted(old_contacts.keys() | new_contacts.keys()):
+        if key[0] not in baseline["workflow"]["locked_components"]:
+            continue
+        if old_contacts.get(key) != new_contacts.get(key):
+            component, number = key
+            report["contact_changes"].append({"component": component, "pin": number,
+                "before": old_contacts.get(key), "after": new_contacts.get(key)})
+            finding("LOCKED_CONTACT_CHANGED", "/pins", f"Locked connector assignment changed: {component}.{number}")
+    old_locks, new_locks = _locks(baseline), _locks(candidate)
+    if old_locks != new_locks:
+        report["changes"].append({"collection": "endpoint_locks", "id": None,
+                                  "before": old_locks, "after": new_locks})
+    for lock in old_locks:
+        if lock not in new_locks:
+            finding("ENDPOINT_LOCK_REMOVED", "/endpoint_locks", "Cannot drop or replace lock: " + lock["symbol"])
     report["checks"]["baseline_locks"] = "blocked" if report["findings"] else "passed"
 
+    # Other MCUs may have completely different UART routes. This constraint
+    # applies only to the reviewed WROOM-1/J3 recipe, not to the generic schema.
+    declared = {"uart_tx_gpio", "uart_rx_gpio", "uart_baud"}
+    if any(f["id"] in declared for d in (baseline, candidate) for f in d["facts"]):
+        report["uart"] = {}
+        for name, data in (("baseline", baseline), ("candidate", candidate)):
+            controller = next(c for c in data["components"] if c["role"] == "controller")
+            if family_profile(_identity(data, controller)["model"]):
+                try:
+                    report["uart"][name] = s3_uart(data, required=True)
+                except ValueError as error:
+                    finding("UART_CONTRACT", "/" + name + "/facts", str(error))
+            else:
+                report["uart"][name] = "not_adapted"
     changed = {}
     for field in COLLECTIONS:
         old, new = _index(baseline, field), _index(candidate, field)
@@ -103,7 +133,7 @@ def compare_specs(baseline, candidate):
             old["locked_components"], new["locked_components"] = sorted(old["locked_components"]), sorted(new["locked_components"])
         if old != new:
             report["changes"].append({"collection": field, "id": None, "before": old, "after": new})
-    old_bindings, new_bindings = _bindings(baseline), _bindings(candidate)
+    old_bindings, new_bindings = resolved_bindings(baseline), resolved_bindings(candidate)
     for key in sorted(old_bindings.keys() | new_bindings.keys()):
         if old_bindings.get(key) != new_bindings.get(key):
             item = {"symbol": key, "before": old_bindings.get(key), "after": new_bindings.get(key)}

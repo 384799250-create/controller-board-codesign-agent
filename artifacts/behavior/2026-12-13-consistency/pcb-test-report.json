@@ -1,0 +1,165 @@
+{
+  "pcb_test_version": "0.1",
+  "status": "pcb_connectivity_checks_passed",
+  "profile": "mixed-controller-4.1.126",
+  "source_files_sha256": {
+    "pcb_native": "2f4adc7a674a94bd20fefbdf79c7f7b05f3ab72ed4c71451a4c1a0ea95cad7f2",
+    "pcb_readback": "e16e41115344023b03a5c5e994abb472c6e1656dccd7ba4ba48121c28e0206d8",
+    "pcb_netlist": "677626a5b585211b45dd495c91fc8df2a57b8b9acfd3ed082e37f9a986cb27eb",
+    "fabrication": "d03260ce6c8e5278da7c937b33f55f6f663fc2f841a8fb31da8aef517ae48be0",
+    "gerber": "2e6af47a1107744ef1eee8830a660ed7e27f86719464414cd5d00cfc714d3651"
+  },
+  "pcb_uuid": "fc726fcad029e211",
+  "native_consistency": {
+    "parts": 13,
+    "physical_pads": 79,
+    "connected_contacts": 50,
+    "networks": {
+      "BOOT": [
+        "J1.4",
+        "R2.2",
+        "U1.27"
+      ],
+      "EN": [
+        "C3.1",
+        "J1.3",
+        "R1.2",
+        "U1.3"
+      ],
+      "GND": [
+        "C1.2",
+        "C2.2",
+        "C3.2",
+        "J1.2",
+        "J3.2",
+        "R3.2",
+        "R4.2",
+        "R5.2",
+        "R6.2",
+        "U1.1",
+        "U1.40",
+        "U1.41"
+      ],
+      "OUT_1": [
+        "J2.1",
+        "R3.1",
+        "U1.4"
+      ],
+      "OUT_2": [
+        "J2.2",
+        "R4.1",
+        "U1.5"
+      ],
+      "OUT_3": [
+        "J2.3",
+        "R5.1",
+        "U1.6"
+      ],
+      "OUT_4": [
+        "J2.4",
+        "R6.1",
+        "U1.7"
+      ],
+      "UART_RX": [
+        "J3.4",
+        "U1.36"
+      ],
+      "UART_TX": [
+        "J3.3",
+        "U1.37"
+      ],
+      "VDD33": [
+        "C1.1",
+        "C2.1",
+        "J1.1",
+        "J3.1",
+        "R1.1",
+        "R2.1",
+        "U1.2"
+      ]
+    },
+    "copper_tracks": 189,
+    "vias": 58,
+    "outline_mm": [
+      50.8,
+      45.72
+    ],
+    "copper_pour_definitions": 2,
+    "drc": "existing export evidence rechecked against unchanged native PCB; not a fresh EDA DRC run"
+  },
+  "cam_connectivity": {
+    "status": "passed",
+    "method": "independent Gerber copper union + plated-hole graph + native pad registration",
+    "parts": 13,
+    "connected_contacts": 50,
+    "nets": 10,
+    "plated_holes": 70,
+    "vias": 58,
+    "header_holes": 12,
+    "outline_mm": [
+      50.8,
+      45.72
+    ],
+    "copper_outside_outline": false,
+    "duplicate_drilling": false,
+    "physical_test": "not_run"
+  },
+  "passive_network": {
+    "method": "nominal ideal passive-network calculation from PCB export; NOT MCU mixed-signal simulation",
+    "assumptions": [
+      "ideal 3.3V step and ideal GPIO sources",
+      "initially discharged C3",
+      "no leakage/ESR/driver impedance or parasitics",
+      "component tolerances and real EN thresholds are not modeled"
+    ],
+    "en_rc": {
+      "r_ohm": 10000,
+      "c_farad": 1e-06,
+      "tau_ms": 10.0,
+      "t90_ms": 23.025850929940454,
+      "samples": [
+        {
+          "time_ms": 0,
+          "voltage_v": 0.0
+        },
+        {
+          "time_ms": 1,
+          "voltage_v": 0.31403652048133357
+        },
+        {
+          "time_ms": 5,
+          "voltage_v": 1.2984488229483095
+        },
+        {
+          "time_ms": 10,
+          "voltage_v": 2.08599784413424
+        },
+        {
+          "time_ms": 20,
+          "voltage_v": 2.8533935653191778
+        },
+        {
+          "time_ms": 50,
+          "voltage_v": 3.2777647749030177
+        }
+      ]
+    },
+    "output_pulldown": {
+      "r_ohm_each": 10000,
+      "ideal_high_v": 3.3,
+      "current_ma_each": 0.33,
+      "four_high_total_ma": 1.32
+    },
+    "decoupling_nominal_uf": 10.1,
+    "electrical_acceptance": "pending; no supply, EN timing or GPIO drive capability qualification"
+  },
+  "firmware_on_target_pcb": "not_run",
+  "user_pcb_acceptance": "pending",
+  "physical_board": "not_run",
+  "whole_board_simulation": "not_available_in_wokwi",
+  "limits": [
+    "Checks this actual native PCB and CAM copper, not a generic development board.",
+    "Wokwi executes MCU digital behavior through an explicit simulation carrier; it cannot import epcb2 or simulate PCB parasitics.",
+    "Nominal passive calculations do not validate power integrity, RF, thermal, transient load or real hardware."
+  ]
+}

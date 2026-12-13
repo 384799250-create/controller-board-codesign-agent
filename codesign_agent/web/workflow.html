@@ -39,8 +39,9 @@ FINISH: Desktop/mobile interaction and screenshot review, then record the implem
         <div class="graph-scroll" id="canvas" tabindex="0" aria-label="开发流程横向画布，可拖动或使用方向键滚动">
           <div id="graph-size" class="graph-size zoom-100"><div class="graph" id="graph"><svg id="edges" viewBox="0 0 2240 480" aria-hidden="true"></svg><div id="nodes"></div></div></div>
         </div>
+        <div id="inactive" hidden></div>
         <div class="legend"><span><i class="dot completed"></i>已有完成记录</span><span><i class="dot awaiting_user"></i>待用户/审核</span><span><i class="dot stale"></i>变更后待复核</span><span><i class="dot pending"></i>待执行</span></div>
-        <p class="flow-note">电路与程序可并行；PCB设计可先推进，定稿仍需验收与制造审核。各项通过状态分别保留。</p>
+        <p class="flow-note" id="flow-note">电路与程序可并行；PCB设计可先推进，定稿仍需验收与制造审核。各项通过状态分别保留。</p>
         <section class="history" aria-labelledby="history-title"><h2 id="history-title">版本记录</h2><div id="history-list"></div></section>
       </section>
       <aside id="detail" class="detail" aria-label="阶段详情" tabindex="-1" hidden>
@@ -55,11 +56,19 @@ FINISH: Desktop/mobile interaction and screenshot review, then record the implem
             <h3>硬件组合与交付</h3>
             <label for="hardware-form">组合形式</label><select id="hardware-form"></select>
             <label class="check"><input id="custom-pcb" type="checkbox">需要自设计PCB</label>
+            <fieldset id="board-fields" hidden>
+              <legend>采购主控板</legend>
+              <label for="board-model">完整订货型号</label><input id="board-model" type="text" maxlength="160">
+              <label for="board-revision">硬件版本</label><input id="board-revision" type="text" maxlength="100">
+              <label for="board-source">版本与引脚资料来源</label><input id="board-source" type="text" maxlength="500">
+              <label for="board-notes">连接、供电与装配约束</label><textarea id="board-notes" rows="3"></textarea>
+            </fieldset>
+            <label for="scope">验收对象</label><select id="scope"><option value="target_pcb">嘉立创 EDA 目标 PCB</option><option value="interface_only">仅接口行为（不放行定制 PCB）</option></select>
             <label for="rationale">选择依据</label><textarea id="rationale" rows="3" required></textarea>
             <fieldset><legend>三个独立固件选项</legend>
               <label class="check"><input id="generate" type="checkbox">生成或适配固件</label>
               <label class="check"><input id="reference" type="checkbox">参考已有源码</label>
-              <label for="modification">参考源码修改许可</label><select id="modification"><option value="forbidden">只读参考</option><option value="allowed">允许修改副本</option><option value="not_applicable">无参考源码</option></select>
+              <label for="modification">参考源码修改许可</label><select id="modification"><option value="unspecified">未约定（只读）</option><option value="forbidden">只读参考</option><option value="allowed">允许修改副本</option><option value="not_applicable">无参考源码</option></select>
             </fieldset>
             <label class="check"><input id="runnable" type="checkbox">当前有可运行固件，可进入用户仿真</label>
           </section>

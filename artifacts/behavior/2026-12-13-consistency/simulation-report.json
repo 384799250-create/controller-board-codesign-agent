@@ -1,0 +1,49 @@
+{
+  "status": "pending_or_blocked",
+  "report_version": "0.2",
+  "project_id": "mixed_ctrl",
+  "design_sha256": "79154aaca4474ee4e1af059566c2d93fc2ffd34ea193e80e8f190c83327f4698",
+  "firmware_sha256": "9e91f7e89011c69a7b83dfca6913411b7b34728560d1a3e5caf35e8f39155ea9",
+  "observation_sha256": {
+    "agent": [
+      "2d1062120b169ea5acaafe84d38b882ae1e114afb3228469f666b80f16ec89a9",
+      "76d84f44780db36258a68ccd5b5f64bb7aa255b1fe5cfbb96b5d4e0337aed897"
+    ],
+    "user": []
+  },
+  "candidate_sha256": "aea2068eb052c4e85185d8df817289af552eadad24463cafa2d6443ca14f40f4",
+  "applicability": "interactive",
+  "agent": "passed",
+  "user": "pending",
+  "uncovered_components": [
+    "support_C1",
+    "support_C2",
+    "support_C3"
+  ],
+  "acceptance_target": "jlc_generated_pcb_with_separate_checks",
+  "pcb_source_sha256": {
+    "pcb_native": "2f4adc7a674a94bd20fefbdf79c7f7b05f3ab72ed4c71451a4c1a0ea95cad7f2",
+    "pcb_readback": "e16e41115344023b03a5c5e994abb472c6e1656dccd7ba4ba48121c28e0206d8",
+    "pcb_netlist": "677626a5b585211b45dd495c91fc8df2a57b8b9acfd3ed082e37f9a986cb27eb",
+    "fabrication": "d03260ce6c8e5278da7c937b33f55f6f663fc2f841a8fb31da8aef517ae48be0",
+    "gerber": "2e6af47a1107744ef1eee8830a660ed7e27f86719464414cd5d00cfc714d3651"
+  },
+  "digital_scenarios_complete": false,
+  "unverified_physical_scope": [
+    "support_C1",
+    "support_C2",
+    "support_C3"
+  ],
+  "unassigned_coverage_gaps": [],
+  "target_pcb_checks_bound": true,
+  "whole_board_physical_simulation": "not_performed",
+  "ready_for_pcb_finalization_from_simulation_records": false,
+  "factory_approval": "not_evaluated",
+  "physical_board": "not_evaluated",
+  "limits": [
+    "Hardware delivery remains a native editable JLCEDA project for the JLC competition; Wokwi is supplementary acceptance.",
+    "Checks declared mappings, hashes and observations, not source authenticity or arbitrary device compatibility.",
+    "Simulation does not approve electrical, thermal, RF, PCB, factory or physical-board results.",
+    "Only the supplied revision is checked; changed design, firmware, model or scenarios require a new package and observations."
+  ]
+}

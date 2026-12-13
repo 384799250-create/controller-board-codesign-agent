@@ -6,6 +6,7 @@ import re
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from codesign_agent.changes import compare_specs
+from codesign_agent.interfaces import s3_uart
 
 
 def expected_header(baseline, spec):
@@ -13,7 +14,7 @@ def expected_header(baseline, spec):
     if report["status"] == "blocked":
         raise ValueError("Baseline gate blocked interface sync: " + ",".join(f["code"] for f in report["findings"]))
     pins = {p["id"]: p for p in spec["pins"]}
-    facts = {f["id"]: f["value"] for f in spec["facts"]}
+    uart = s3_uart(spec, required=True)
     text = "/* Generated from design.json interface bindings. SPDX-License-Identifier: CC0-1.0 */\n#ifndef BOARD_CONFIG_H\n#define BOARD_CONFIG_H\n"
     for binding in sorted(spec["interface_bindings"], key=lambda b: b["symbol"]):
         name = pins[binding["controller_pin"]]["name"]
@@ -21,8 +22,9 @@ def expected_header(baseline, spec):
         if not match:
             raise ValueError("Case supports explicit GPIO bindings only")
         text += f"#define BOARD_{binding['symbol']}_GPIO {int(match[1])}\n"
-    for name in ("tx_gpio", "rx_gpio", "baud"):
-        text += f"#define BOARD_UART_{name.upper()} {facts['uart_'+name]}\n"
+    for signal in uart["signals"]:
+        text += f"#define BOARD_{signal['gpio_fact'].upper()} {signal['gpio']}\n"
+    text += f"#define BOARD_UART_BAUD {uart['baud']}\n"
     return text + "#endif\n"
 
 

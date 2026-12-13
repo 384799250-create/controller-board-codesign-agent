@@ -122,12 +122,16 @@ def main(argv=None):
         command.add_argument("--baseline", type=Path, help="先比较实际基线并阻断锁定冲突，再执行本命令")
     flow = commands.add_parser('workflow', help='硬件组合、工程阶段/产物/版本及可选本地网页流程图')
     actions = flow.add_subparsers(dest='workflow_action', required=True)
-    for action in ('prepare', 'check', 'record', 'serve'):
+    for action in ('prepare', 'check', 'record', 'serve', 'import-simulation'):
         command = actions.add_parser(action)
         command.add_argument('spec', type=Path, help='prepare用宿主清单，其余用工作流目录')
         if action == 'prepare': command.add_argument('--output', type=Path, required=True)
         if action == 'record': command.add_argument('--observation', type=Path, required=True)
         if action == 'serve': command.add_argument('--port', type=int, default=8765)
+        if action == 'import-simulation':
+            command.add_argument('--session', type=Path, required=True)
+            command.add_argument('--actor', choices=['agent', 'user'], required=True)
+            command.add_argument('--base-revision', type=int, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == 'workflow':
@@ -139,6 +143,13 @@ def main(argv=None):
             if args.workflow_action == 'prepare':
                 data, _ = read_spec(args.spec)
                 result = prepare(data, args.spec.resolve().parent, args.output)
+            elif args.workflow_action == 'import-simulation':
+                from .workflow import import_simulation
+                try:
+                    state = import_simulation(Store(args.spec), args.session, args.actor, args.base_revision)
+                except (KeyError, TypeError, IndexError, StopIteration) as error:
+                    raise ValueError("Invalid simulation record: " + str(error)) from error
+                result = {'status':'simulation_record_saved', 'actor':args.actor, 'revision':state['revision']}
             elif args.workflow_action == 'record':
                 observation, _ = read_spec(args.observation)
                 state = Store(args.spec).record(observation, args.observation.resolve().parent)

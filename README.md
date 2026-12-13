@@ -10,23 +10,23 @@
 
 ## 当前状态
 
-**2026-12-12 复评基线：源便携包 0.12，本机安装 0.7。** [整体验证报告与待修问题](docs/verification/2026-12-12-reassessment.md) · [目标验收表](docs/acceptance.md) · [横向工作流](docs/workflow-web.md)。以下使用仓库源码。用户只需描述目标、已有硬件或两者，示例中的结构化输入由宿主整理。
+**2026-12-13：源便携包 0.13，本机安装 0.7。** [改版一致性与真实验证](docs/verification/2026-12-13-consistency.md) · [0.12 复评基线](docs/verification/2026-12-12-reassessment.md) · [目标验收表](docs/acceptance.md) · [横向工作流](docs/workflow-web.md)。以下使用仓库源码。用户只需描述目标、已有硬件或两者，示例中的结构化输入由宿主整理。
 
-- **可重复验证**：34 个 ESP32 模组可参与目录选型；S3-WROOM-1 的 N8R8、N16R8、N8R2 有真实原理图生成记录。现有配方集中在外供电、GPIO4～7、1～4 路逻辑输出。下方两路案例另发现图面沿用四路说明。
+- **可重复验证**：34 个 ESP32 模组可参与目录选型；S3-WROOM-1 的 N8R8、N16R8、N8R2 有真实原理图生成记录。现有配方集中在外供电、GPIO4～7、1～4 路逻辑输出。两路案例已在嘉立创 EDA 重新生成并核对图面说明。
 - **已有一块完整走到制造文件的主控板样例**：[mixed-controller](examples/behavior/mixed-controller/README.md) 包含嘉立创 EDA 原生可编辑原理图与 PCB、原生 BOM、立创 C 编号、贴片坐标、制造文件及配套固件。目标 PCB 文件和铜连接可重算。Wokwi 只验证配套数字行为，用户反馈仍待收集，制造审核未通过，实板未测。
-- **边界**：三种硬件组合均可规划，成品板和裸芯片尚无相同深度的工程实证。改版时有 UART 引脚错配、外接排针换序及旧证据沿用风险。横向画布记录与预览变更，后续工程操作由宿主执行。
+- **边界**：三种硬件组合均可规划，成品板和裸芯片尚无相同深度的工程实证。现有配方可拦截 UART 引脚错配、锁定排针换序和旧验收沿用；改版须提供真实基线。横向画布按依赖预览变更，工程操作由宿主执行。
 
 ## 三个可运行案例
 
 在完整仓库根目录执行，Python 3.10+，本轮用 3.12.10。案例 2 需要 Shapely（本轮 2.1.2，可用 `python -m pip install shapely==2.1.2` 安装）。命令均离线运行；带 `--output` 的路径每次换用新目录。它们演示三种不同能力，不能据此认定已验收三个整机产品。
 
-**1．双路测量接口：从未指定模组的需求选型，并复核已生成的[原生原理图](artifacts/behavior/2026-12-12-reassessment/n8r2/project)及 BOM。**
+**1．双路测量接口：从未指定模组的需求选型，并复核已生成的[嘉立创 EDA 原生原理图](artifacts/behavior/2026-12-13-consistency/n8r2/project)及 BOM。**
 
 ```powershell
 python -X utf8 tools/recheck-20261212.py
 ```
 
-预期退出 0：`offline_evidence=consistent`，N8R2（C2913204）、11 器件、8 网络。会重新选型、规划并核对 20 份归档文件。原始图面四路说明有误，`misleading_four_output_caption=true`；实际 A 接 J2.2、B 接 J2.4，J2.1/3 未连接。[重新调用嘉立创 EDA 的条件及命令](docs/verification/2026-12-12-reassessment.md#regenerate)。
+预期退出 0：`offline_evidence=consistent`，N8R2（C2913204）、11 器件、8 网络。会重新选型、规划并核对新旧两组各 20 份文件。原始图面误标四路，修正版本 `corrected.misleading_four_output_caption=false`；实际 A 接 J2.2、B 接 J2.4，J2.1/3 未连接。[重新调用嘉立创 EDA 的条件及命令](docs/verification/2026-12-12-reassessment.md#regenerate)。
 
 **2．四路控制板：从原生 PCB 和制造文件重算导通、隔离与孔注册。**
 

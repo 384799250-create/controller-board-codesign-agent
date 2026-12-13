@@ -1,0 +1,8 @@
+{
+  "model": "ESP32-S3-WROOM-1-N8R2",
+  "target": "esp32s3",
+  "flash_kib": 8192,
+  "psram_kib": 2048,
+  "psram_bus": "quad",
+  "firmware_status": "not_generated"
+}

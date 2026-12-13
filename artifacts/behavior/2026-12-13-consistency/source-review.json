@@ -1,0 +1,165 @@
+{
+  "atopile/atopile": {
+    "commit": "619eda7f777558a3e500dbad9cc2941712881495",
+    "files": {
+      "LICENSE": {
+        "blob": "83a6d8495200e79f6f0f1eff096b01d55dcc79ae",
+        "sha256": "1e7c9c30fabbd1429890d78d4bda8fd261a80052fa0855198e6451d74f9ceefd"
+      },
+      "src/faebryk/core/zig/src/faebryk/interface.zig": {
+        "blob": "32ac57f2daad78253655a6496ddf1ca0b94f8d23",
+        "sha256": "c5c33b43f363d48e3ebcc30c7f2dddac2003252920d33ffe9ad42900bff0c4d0"
+      },
+      "src/faebryk/library/Electrical.py": {
+        "blob": "3f2d59f6008ee189cd0a7fb1fd7be07347b26b3d",
+        "sha256": "754d6042ec832d4f024e17aec5cbac6c576bcea4eea9523664493b42bea63824"
+      },
+      "src/faebryk/library/I2C.py": {
+        "blob": "42966e0e45645f8695ad055dd2884cb78ab13d3c",
+        "sha256": "0a72fdd7c61e13f4ebdb47a70fc05d52d70ba56b810d895234119fdf2bda0a9c"
+      },
+      "src/faebryk/library/UART.py": {
+        "blob": "a02ee6515571dc2cd371bc9a016e6c4c83753761",
+        "sha256": "ab4326153c0def6fd3a87d92c97f70298122c2570532324852446fe445e3866d"
+      },
+      "src/faebryk/library/UART_Base.py": {
+        "blob": "a14a44ad7b6187a4c810edd0da5ff3ef172f1d7a",
+        "sha256": "fd6908a2f153b4726151e180d41c0ca8669d4f87ee80c1613eb92add21af06ba"
+      }
+    }
+  },
+  "tscircuit/tscircuit": {
+    "commit": "d8ebd0bde4b2c068ae37e55b24ddc13616368b06",
+    "files": {
+      "index.ts": {
+        "blob": "1d2e631ae160124c05110aa5963bad3f8e41e3d6",
+        "sha256": "ac3ee68ea7f60e277e86a821a0387f1cfa6f2cb219670627265aff316a208fe3"
+      },
+      "LICENSE": {
+        "blob": "705942dcfd1d15aa7ff584589d86f7f519aab3d5",
+        "sha256": "a5f5fb24026081322e48c6de970de4300dbc516fcddf02468d74b3978909f156"
+      }
+    }
+  },
+  "tscircuit/core": {
+    "commit": "78e95866a6209b8734617783403873c69158496b",
+    "files": {
+      "lib/components/primitive-components/Port/assertUnambiguousPhysicalPortSelection.ts": {
+        "blob": "b4cb1c19de610170fd45b3e4a95e171d399cddb2",
+        "sha256": "f02625226b56cb4d3b6c2ad3f897ef141d5e0dc45f4cbf307c921eb375b6476d"
+      },
+      "lib/components/primitive-components/Port/get-pin-attribute-mismatches.ts": {
+        "blob": "25465d2f17980736a60c546b8ec7cada9d0dbbd1",
+        "sha256": "30bbbbfce6812a0d8b700af6425f9f3c91c3f1431b2dd67e0ba6e79c2d58d973"
+      },
+      "lib/components/primitive-components/Port/Port.ts": {
+        "blob": "e24527b9ee1de4dc81fbac2fd1fd38e397f7e455",
+        "sha256": "6d9f1b995da306b6b4adf866762df391a2303f7fdb3dce98ca5cf5f4cae1252e"
+      },
+      "lib/components/primitive-components/Port/selectPortForPcbPrimitive.ts": {
+        "blob": "dfcd8ca768d80d63ac7a91179c29fac69ab6303e",
+        "sha256": "af311953ed1e72c84835cc853024d2eeeefa922870a9555da04a8d74dd04cf23"
+      },
+      "LICENSE": {
+        "blob": "705942dcfd1d15aa7ff584589d86f7f519aab3d5",
+        "sha256": "a5f5fb24026081322e48c6de970de4300dbc516fcddf02468d74b3978909f156"
+      }
+    }
+  },
+  "easyeda/easyeda-cli-skill": {
+    "commit": "0bbcd31e0903db6b4ca2db35129d8a68fea27bb0",
+    "files": {
+      "LICENSE": {
+        "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "scripts/detect-easyeda-cli.ps1": {
+        "blob": "d2d92c75659fc420fb24364c3382dbca7fc8b53a",
+        "sha256": "07b6adef510c677bc4cb5d8cfce0142e8ec1b93c9134b533821c2a9b99873ec3"
+      },
+      "SKILL.md": {
+        "blob": "c6c791b4c3787a583b7f9e849aac0264cd3107c0",
+        "sha256": "74bb67442476ca3e0928eb4f4d6f6c262dd04db2ea1378bae2706ea2428a37fa"
+      }
+    }
+  },
+  "easyeda/easyeda-format-skill": {
+    "commit": "dd668f5ba5148365c89df0b45d5afc5e60ce8404",
+    "files": {
+      "LICENSE": {
+        "blob": "8dae8c39a1af7c78c4563cfc61910ac4362ebe1a",
+        "sha256": "d6df5ad2481c946cf8c10d53182dc8fadb817c4ec07a188b34179f8629838ab8"
+      },
+      "skill_zh-cn/primitives/PCB/pad_net.md": {
+        "blob": "3d64b65f0627d2ee3e47dcf3ee6117231f31fb98",
+        "sha256": "6bd766b3d1e0c929f24a0ba148534461375719f2ba55b330f6c417ed29df8387"
+      },
+      "skill_zh-cn/primitives/SCH_PAGE/pin.md": {
+        "blob": "3bb009ecb338f353f7155e22f162b11178dbe996",
+        "sha256": "1ce0d618e1da0e6d11a6f3a00c56f9e245c605e81d53f22076ab8299eeb60f28"
+      },
+      "skill_zh-cn/primitives/SCH_PAGE/wire.md": {
+        "blob": "1dfcde4ed4fcec5f17050ac84133b89004360d41",
+        "sha256": "c473b797e9173999a0f1ecf1d79eb339bade50138cca0d54f33313eebad78a7d"
+      },
+      "skill_zh-cn/SKILL.md": {
+        "blob": "fa47b1643491e88afab76e3d68b1a95bdd4b45c1",
+        "sha256": "3402bd7b13edcab52562a8a19ccb2d44cf19f166ed1619fddc11347c40997b4e"
+      }
+    }
+  },
+  "easyeda/easyeda-api-skill": {
+    "commit": "ea284cae493470591cff6fa8b4887b3f14cc8d76",
+    "files": {
+      "package.json": {
+        "blob": "af170c6f8d66341b6c5d96f72135706c043be7cb",
+        "sha256": "2ff424f6fa97b439554993ff57da0bf3b2e372631186aac7f91bfbc65718bc9f"
+      },
+      "references/classes/DMT_Schematic.md": {
+        "blob": "062fe6aa86b90e5694ccac5d1889ae1fe2212af4",
+        "sha256": "cc217ea3a6bb2cfa77595ba5470c72ca578ff87d87ea7d66af58aebb9764ccf6"
+      },
+      "references/classes/SCH_SourceNetlist.md": {
+        "blob": "61efa7b8fe0c81fcd049fe30e22a35a9c484a782",
+        "sha256": "f41e1a30e69ff47e95a93fab4485c604ada20f33946f9f0d3432cc1609f4e2a4"
+      },
+      "references/classes/SCH_SourcePin.md": {
+        "blob": "1696848e677603c7f45515ce0aa28e3f4e1bd0c1",
+        "sha256": "0fdc89b803b8939c757db7b058c90520d366419b2a755bb69f033200e26f6f6f"
+      },
+      "references/classes/SCH_SourcePrimitiveComponent.md": {
+        "blob": "626b8a1a4b66c8f235f7b83454423f9644a573ae",
+        "sha256": "fe2b923fcf7497f89c2848dc6da78a4603ab1b153ffe47a2812feeba5bf587af"
+      },
+      "SKILL.md": {
+        "blob": "a43555469e0742c29edfb76b5b2ca8e8ac66660b",
+        "sha256": "66aeaa7e3e38e3d912eede3c23d800eeb6056227c5301a52d8e83c361f64966f"
+      }
+    }
+  },
+  "espressif/esp-dev-kits": {
+    "commit": "d9298299d2b666eea5f289dc397ee132b81fa8be",
+    "files": {
+      "docs/en/esp32-s3-devkitc-1/user_guide_v1.0.rst": {
+        "blob": "7516d0d3b3df2a0a36c82a2048a1098e935beac6",
+        "sha256": "fcaa31281b74a27abdd25cde9c85a6b3a7f7e5d6faec138fe32cd8da2f7aa102"
+      },
+      "docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst": {
+        "blob": "f08a623263043f660cb8887498ef451966fbba8b",
+        "sha256": "ee0b339051b013bdccbed9134335ee5d78e6564072d636c7127c3495936b116d"
+      },
+      "LICENSE-APACHE": {
+        "blob": "e1ad66d93e2a2113bde9839366fd6a6077a9ca62",
+        "sha256": "bfa1dfacfe9a6e2d15d07cb061433f24c1125204fa8f8046cbf538ce9c3c80c2"
+      },
+      "LICENSE-CC-BY-SA": {
+        "blob": "795087c264ddd3059b2ab3945a74d11930e7c10e",
+        "sha256": "2003829cf643d61b00a76088dd31bb11b8029546f24c56b39fd492adb9281483"
+      },
+      "README.md": {
+        "blob": "20fef51f391605aee5d0567150257981b16c8e40",
+        "sha256": "e7bbfd8b1066fcf2b018da3c50f47dd75a9893ecf0b73ca3056c81d3f5de4e9a"
+      }
+    }
+  }
+}

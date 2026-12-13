@@ -11,6 +11,7 @@ import time
 import uuid
 
 from .planner import build_plan
+from .interfaces import verify_uart_export
 from .runtime_match import cache_file, load_cache, resolved_plan, store_verified_cache
 
 
@@ -178,6 +179,10 @@ def generate(data, executable, output, *, selection=None, cache_dir=None):
                 raise EdaError("Returned export size mismatch")
             suffix = ".csv" if key == "bom" else ".enet" if key == "netlist" else ".zip" if export["name"].endswith(".zip") else ".png"
             (export_dir/(key+suffix)).write_bytes(payload)
+        export = json.loads((export_dir / "netlist.enet").read_text(encoding="utf-8-sig"))
+        verify_uart_export(plan["uart"], export)
+        report["checks"]["uart_export"] = "passed"
+        report["output_caption"] = plan["output_caption"]
         client.call("close-generated",["session","close","--session",session,"--destroy","true"])
         sessions.remove(session)
         report["checks"]["reopen"] = "failed"
@@ -194,6 +199,9 @@ def generate(data, executable, output, *, selection=None, cache_dir=None):
         report["checks"]["reopen"] = "passed"
         client.call("close-reopened",["session","close","--session",session,"--destroy","true"])
         sessions.remove(session)
+        if plan["output_caption"] not in source.read_text(encoding="utf-8-sig"):
+            raise EdaError("Saved schematic is missing the planned J2 pin assignment")
+        report["checks"]["saved_output_caption"] = "passed"
         shutil.copytree(project_dir,output/"project")
         report.update(status="schematic_verified",project_path=str(project_dir),manifest=manifests[0].name,
                       page_id=runtime["pageId"],schematic_name=runtime["schematicName"],

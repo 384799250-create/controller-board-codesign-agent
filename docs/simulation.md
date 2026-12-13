@@ -44,3 +44,7 @@ CLI需用户自己的WOKWI_CLI_TOKEN，VS Code授权按当前官方规则处理�
 ## 目标PCB数字测试台（0.10）
 
 用户要测嘉立创生成的PCB时，优先使用`runtime/examples/behavior/mixed-controller/pcb-test/ready/session.json`。0.2须有pcb_test报告/源文件、真实端点映射、电阻值和原理图脚别名来源；运行前按[目标PCB测试](pcb-testing.md)重核实际板/CAM。新目标接线已实际8/8及手动/超时通过，用户pending，C1～C3瞬态未覆盖。旧`simulation/ready`保留0.9历史，只算固件接口；它的观察不能继承为目标PCB接受。静态CAM图不是仿真，Wokwi未实现整板物理模拟。
+
+## 0.13 的目标与反馈
+
+现有四路 UART 测试台必须保留 manual、timeout 和 vectors，目标板还要有 target_pcb；串口辅助映射要和原生别名、网络和封装脚一致。重新检查旧 session 可生成 v0.2 报告，包含设计、固件、PCB/CAM 五项来源和观察证据哈希，candidate_sha256 同时绑定模型和场景。仅 mixed_ctrl 实际板的 C1/C2 去耦与 C3 复位电容另列为待电路分析及实测。其他未覆盖项继续单列并阻止数字完成。用户数字操作接受也不能关闭瞬态、制造和实板缺口。记录导入见[网页和本地工作流](workflow-web.md)。

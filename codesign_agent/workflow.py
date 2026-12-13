@@ -10,7 +10,7 @@ import hashlib
 import os
 import threading
 
-from .production import fields, identifier, need, read_json, sha, string, write_json
+from .production import SHA, fields, identifier, need, read_json, sha, string, write_json
 
 STAGES = [
     ('inventory', '硬件盘点', []), ('requirements', '需求确认', ['inventory']),
@@ -33,36 +33,48 @@ FORMS = {
         'deliverables': ['准确主控/最小系统与电气依据', '主板嘉立创EDA原生工程', '原生BOM/准确C编号、制造文件与审核资料']},
 }
 AREAS = {
-    'requirements': ('产品行为/主控方案', STAGE_IDS - {'inventory'}),
-    'pins': ('引脚/通信接口', {'circuit', 'firmware', 'agent_test', 'user_test', 'pcb', 'manufacturing', 'physical', 'delivery'}),
-    'power': ('供电/器件', {'solution', 'circuit', 'firmware', 'agent_test', 'user_test', 'pcb', 'manufacturing', 'physical', 'delivery'}),
-    'mechanical': ('尺寸/外壳/安装', {'pcb', 'manufacturing', 'physical', 'delivery'}),
-    'firmware': ('程序行为', {'firmware', 'agent_test', 'user_test', 'physical', 'delivery'}),
+    'requirements': ('产品行为/主控方案', {'requirements'}),
+    'pins': ('引脚/通信接口', {'circuit', 'firmware'}),
+    'power': ('供电/器件', {'solution'}),
+    'mechanical': ('尺寸/外壳/安装', {'pcb', 'physical'}),
+    'firmware': ('程序行为', {'firmware', 'agent_test'}),
+    'models': ('仿真模型/验收场景', {'agent_test'}),
     'documentation': ('仅说明文字', set()),
 }
 STATUSES = {'pending', 'in_progress', 'awaiting_user', 'blocked', 'completed', 'not_applicable', 'stale'}
-KINDS = {'design_record', 'tool_execution', 'agent_execution', 'user_feedback', 'factory_reply', 'physical_measurement'}
+KINDS = {'design_record', 'tool_execution', 'agent_execution', 'user_feedback', 'factory_reply', 'physical_measurement', 'firmware_image'}
 
 
 def now(): return datetime.now(timezone.utc).isoformat()
 
 
 def configuration(delivery, firmware):
-    fields(delivery, ['form', 'custom_pcb', 'rationale', 'purchased'], 'hardware delivery')
+    fields(delivery, ['form', 'custom_pcb', 'rationale', 'purchased'] +
+           (['test_scope'] if 'test_scope' in delivery else []), 'hardware delivery')
+    if 'test_scope' in delivery:
+        need(delivery['test_scope'] in ('interface_only', 'target_pcb') and
+             (delivery['custom_pcb'] or delivery['test_scope'] == 'interface_only'), 'Invalid verification scope')
     need(delivery['form'] in FORMS and type(delivery['custom_pcb']) is bool, 'Invalid hardware form/custom_pcb')
     need(delivery['custom_pcb'] or delivery['form'] == 'development_board', 'Module/chip forms require a custom PCB')
     string(delivery['rationale'], 'hardware rationale')
     need(isinstance(delivery['purchased'], list), 'Purchased hardware must be a list')
     seen = set()
     for item in delivery['purchased']:
-        fields(item, ['id', 'model', 'locked', 'source', 'note'], 'purchased hardware')
+        fields(item, ['id', 'model', 'locked', 'source', 'note'] +
+               (['revision'] if 'revision' in item else []), 'purchased hardware')
+        if 'revision' in item:
+            string(item['revision'], 'hardware revision')
         identifier(item['id'], 'purchased ID'); need(item['id'] not in seen, 'Duplicate purchased hardware'); seen.add(item['id'])
         for key in ['model', 'source', 'note']: string(item[key], key)
         need(type(item['locked']) is bool, 'Hardware lock must be boolean')
     fields(firmware, ['generate', 'reference', 'modification', 'runnable'], 'firmware options')
     need(all(type(firmware[key]) is bool for key in ('generate','reference','runnable')), 'Firmware options must be independent booleans')
-    need(firmware['modification'] in ('forbidden', 'allowed', 'not_applicable'), 'Invalid reference modification permission')
-    need(firmware['reference'] or firmware['modification'] == 'not_applicable', 'No reference source: modification must be not_applicable')
+    if firmware['reference']:
+        need(firmware['modification'] in ('forbidden', 'allowed', 'unspecified'), 'Invalid reference modification permission')
+    else:
+        need(firmware['modification'] == 'not_applicable', 'No reference source: modification must be not_applicable')
+    if delivery['form'] == 'development_board':
+        need(delivery['purchased'], 'Purchased board identity required')
 
 
 def applicable(stage, state):
@@ -72,12 +84,133 @@ def applicable(stage, state):
     return True
 
 
+def test_scope(state):
+    delivery = state["delivery"]
+    return delivery.get("test_scope", "target_pcb" if delivery["custom_pcb"] else "interface_only")
+
+
+def dependency_graph(state):
+    """Single source for validation, visual edges, preview and record replacement."""
+    graph = {key: [k for k in deps if applicable(k, state)]
+             for key, _, deps in STAGES if applicable(key, state)}
+    if test_scope(state) == "target_pcb":
+        graph["agent_test"].append("pcb")
+    prerequisite = "user_test" if "user_test" in graph else "agent_test"
+    if "manufacturing" in graph:
+        graph["manufacturing"] = ["pcb", prerequisite]
+    else:
+        graph["physical"] = [prerequisite]
+    return graph
+
+
+def affected_stages(state, roots):
+    graph = dependency_graph(state)
+    result = set(roots) & graph.keys()
+    frontier = list(result)
+    while frontier:
+        parent = frontier.pop()
+        for key, deps in graph.items():
+            if parent in deps and key not in result:
+                result.add(key)
+                frontier.append(key)
+    return result
+
+
+def _stage_documents(row, base):
+    for proof in row["evidence"]:
+        path = base / proof["path"]
+        if path.suffix.lower() == ".json" and path.stat().st_size <= 2_000_000:
+            data = read_json(path)
+            if isinstance(data, dict):
+                yield data
+
+
+def _check_design(state, by_id, base):
+    from .spec import validate as validate_spec
+    for stage in ("requirements", "solution"):
+        row = by_id[stage]
+        if row["status"] != "completed":
+            continue
+        for data in _stage_documents(row, base):
+            if "spec_version" not in data:
+                continue
+            need(validate_spec(data)["status"] == "spec_checks_passed", "Invalid workflow design evidence")
+            need(data["project"]["id"] == state["project"]["id"], "Workflow design project differs")
+            if data["spec_version"] == "0.2":
+                options = data["workflow"]
+                actual = state["firmware"]
+                need((options["generate_firmware"], options["reference_source"] is not None,
+                      options["reference_modification"] or "not_applicable") ==
+                     (actual["generate"], actual["reference"], actual["modification"]),
+                     "Firmware options differ from active design evidence")
+
+
+def _check_target(state, by_id, base):
+    """Match the active design, PCB/CAM, firmware and original observation bytes."""
+    if test_scope(state) != "target_pcb":
+        return
+    board, agent, user = (by_id[key] for key in ("pcb", "agent_test", "user_test"))
+    if agent["status"] != "completed":
+        return
+    sources = [d.get("source_files_sha256") for d in _stage_documents(board, base)
+               if d.get("pcb_test_version") == "0.1" and d.get("status") == "pcb_connectivity_checks_passed"]
+    reports = [d for d in _stage_documents(agent, base) if "acceptance_target" in d]
+    needs_report = state["firmware"]["runnable"] and (
+        state["workflow_version"] == "0.2" or user["status"] == "completed")
+    if needs_report or reports:
+        need(len(reports) == 1, "Target feedback needs a bound agent simulation report")
+        need(len(sources) == 1 and isinstance(sources[0], dict) and
+             set(sources[0]) == {"pcb_native", "pcb_readback", "pcb_netlist", "fabrication", "gerber"}
+             and all(isinstance(v, str) and SHA.fullmatch(v) for v in sources[0].values()),
+             "Target requires one complete PCB source identity")
+    for d in _stage_documents(agent, base):
+        if "pcb_test_version" in d:
+            need(d.get("source_files_sha256") in sources, "Agent test refers to a different PCB")
+    if not reports:
+        return  # Already archived 0.1 observations can be viewed but never approve a new release.
+    design = {e["sha256"] for key in ("requirements", "solution") for e in by_id[key]["evidence"]
+              if e["path"].endswith(".json") and (base / e["path"]).stat().st_size <= 2_000_000
+              and "spec_version" in read_json(base / e["path"])}
+    image_stage = "firmware" if state["firmware"]["generate"] else "solution"
+    images = {e["sha256"] for e in by_id[image_stage]["evidence"] if e["kind"] == "firmware_image"}
+    def verify(report, row, actor, kind):
+        need(report.get("report_version") == "0.2" and report.get("project_id") == state["project"]["id"]
+             and report.get("acceptance_target") == "jlc_generated_pcb_with_separate_checks"
+             and report.get("applicability") == "interactive" and report.get("agent") == "passed"
+             and report.get("target_pcb_checks_bound") is True and report.get("pcb_source_sha256") == sources[0]
+             and isinstance(report.get("candidate_sha256"), str) and SHA.fullmatch(report["candidate_sha256"]),
+             "Simulation report not bound to current project and PCB")
+        need(len(design) == 1 and report.get("design_sha256") in design, "Simulation design evidence differs")
+        need(len(images) == 1 and report.get("firmware_sha256") in images, "Simulation firmware image differs")
+        hashes = report.get("observation_sha256", {}).get(actor, [])
+        need(isinstance(hashes, list) and hashes and
+             any(e["sha256"] in hashes and e["kind"] == kind for e in row["evidence"]),
+             "Missing original " + actor + " evidence for current simulation")
+    active = reports[0]
+    verify(active, agent, "agent", "agent_execution")
+    if user["status"] == "completed":
+        feedback = [d for d in _stage_documents(user, base) if "acceptance_target" in d]
+        need(len(feedback) == 1, "Target feedback needs one bound user simulation report")
+        report = feedback[0]
+        verify(report, user, "user", "user_feedback")
+        need(report["candidate_sha256"] == active["candidate_sha256"] and report.get("user") == "accepted"
+             and report.get("digital_scenarios_complete") is True
+             and report["observation_sha256"].get("agent") == active["observation_sha256"]["agent"]
+             and not set(report["observation_sha256"]["user"]) & set(active["observation_sha256"]["agent"]),
+             "Stale or incomplete user feedback for current PCB")
+        if by_id["manufacturing"]["status"] == "completed":
+            need(report.get("ready_for_pcb_finalization_from_simulation_records") is True and
+                 report.get("uncovered_components") == [], "Unresolved PCB simulation coverage")
+
+
 def validate(state, base):
-    need(state['workflow_version'] == '0.1', 'Unsupported workflow version')
+    need(state['workflow_version'] in ('0.1', '0.2'), 'Unsupported workflow version')
     fields(state['project'], ['id', 'title'], 'project')
     identifier(state['project']['id'], 'project ID'); string(state['project']['title'], 'project title')
     configuration(state['delivery'], state['firmware'])
     need({r['id'] for r in state['stages']} == STAGE_IDS and len(state['stages']) == len(STAGES), 'Incomplete/duplicate workflow stages')
+    graph = dependency_graph(state)
+    by_id = {s['id']: s for s in state['stages']}
     for row in state['stages']:
         fields(row, ['id', 'status', 'note', 'blockers', 'evidence', 'stale_reason'], 'stage')
         need(row['status'] in STATUSES, 'Invalid stage state')
@@ -96,10 +229,15 @@ def validate(state, base):
             need(row['evidence'] and not row['blockers'], 'Completed stage needs evidence and no unresolved blockers')
             required={'user_test':'user_feedback','manufacturing':'factory_reply','physical':'physical_measurement'}.get(row['id'])
             need(not required or any(e['kind']==required for e in row['evidence']), 'Agent/other evidence cannot replace '+str(required))
-            deps=next(deps for key,_,deps in STAGES if key==row['id'])
-            by_id={s['id']:s for s in state['stages']}
-            need(all(by_id[d]['status'] in ('completed','not_applicable') for d in deps if applicable(d,state)),
+            need(all(by_id[d]['status'] == 'completed' for d in graph[row['id']]),
                  'Completed stage has unresolved upstream dependencies')
+    _check_design(state, by_id, base)
+    _check_target(state, by_id, base)
+    if state['delivery']['form'] == 'development_board' and by_id['solution']['status'] == 'completed':
+        need(any(p.get('revision') and p['id'] == 'controller' for p in state['delivery']['purchased']),
+             'Completed development board solution requires controller model and hardware revision')
+    if by_id['manufacturing']['status'] == 'completed' and state['firmware']['runnable']:
+        need(test_scope(state) == 'target_pcb', 'Interface-only tests cannot release a custom PCB')
     delivery=next(r for r in state['stages'] if r['id']=='delivery')
     if delivery['status']=='completed':
         need(all(r['status'] in ('completed','not_applicable') for r in state['stages']), 'Delivery still has open stage gates')
@@ -128,12 +266,15 @@ def preview(state, change):
         d=change['configuration']['delivery']; f=change['configuration']['firmware']; configuration(d,f)
         before={p['id']:p for p in state['delivery']['purchased'] if p['locked']}
         after={p['id']:p for p in d['purchased']}
-        need(all(key in after and after[key]['model']==p['model'] and after[key]['locked'] for key,p in before.items()), 'Locked purchased hardware cannot be silently replaced')
-        if d!=state['delivery']: affected |= STAGE_IDS-{'inventory','requirements'}
-        if f!=state['firmware']: affected |= AREAS['firmware'][1]
+        need(all(key in after and after[key]['model']==p['model'] and after[key].get('revision')==p.get('revision') and after[key]['locked'] for key,p in before.items()), 'Locked purchased hardware cannot be silently replaced')
+        if d!=state['delivery']: affected.add('solution')
+        if f!=state['firmware']:
+            affected |= AREAS['firmware'][1]
+            if any(f[k] != state['firmware'][k] for k in ('generate', 'reference', 'modification')):
+                affected.add('requirements')
         result.update(delivery=deepcopy(d), firmware=deepcopy(f))
     normalize(result)
-    affected={s for s in affected if applicable(s,result)}
+    affected=affected_stages(result, affected)
     return result, [key for key,_,_ in STAGES if key in affected]
 
 
@@ -165,9 +306,10 @@ class Store:
     def view(self,revision=None):
         state=self.load(revision)
         stages=[]
+        graph = dependency_graph(state)
         for key,title,deps in STAGES:
             row=deepcopy(next(s for s in state['stages'] if s['id']==key))
-            row.update(title=title, dependencies=[d for d in deps if applicable(d,state)])
+            row.update(title=title, dependencies=graph.get(key, []))
             stages.append(row)
         return dict(state=state, stages=stages, forms=FORMS,
             areas={k:v[0] for k,v in AREAS.items()},
@@ -192,20 +334,25 @@ class Store:
             old=self.load(); need(observation['base_revision']==old['revision'],'Revision conflict: reload before recording')
             need(observation['stage'] in STAGE_IDS and observation['status'] in STATUSES-{'stale','not_applicable'}, 'Invalid host result')
             state=deepcopy(old); row=next(s for s in state['stages'] if s['id']==observation['stage'])
+            need(applicable(row['id'], state), 'Cannot record a non-applicable stage')
+            old_agent = deepcopy(row) if row['id'] == 'agent_test' and row['status'] == 'stale' else None
+            if row['id'] in ('agent_test', 'user_test'):
+                state['workflow_version'] = '0.2'
             row.update(status=observation['status'], note=observation['note'], blockers=observation['blockers'],
                        evidence=self._copy_evidence(observation['evidence'],base), stale_reason='')
+            if old_agent and row["status"] == "completed" and state["firmware"]["runnable"]:
+                def run_evidence(stage):
+                    return {v for d in _stage_documents(stage, self.root) if "acceptance_target" in d
+                            for v in d.get("observation_sha256", {}).get("agent", [])}
+                previous, current = run_evidence(old_agent), run_evidence(row)
+                need(not previous or current - previous, 'Stale agent evidence requires a fresh run')
             # A newly replaced result invalidates dependent results even when the
             # host did not first submit a UI request. Old proof remains visible.
-            affected=set(); frontier=[row['id']]
-            while frontier:
-                dependency=frontier.pop()
-                for key,_,deps in STAGES:
-                    if dependency in deps and key not in affected:
-                        affected.add(key);frontier.append(key)
+            affected=affected_stages(state, {row['id']}) - {row['id']}
             for child in state['stages']:
                 if child['id'] in affected and applicable(child['id'],state) and child['status']!='pending':
                     child.update(status='stale',stale_reason='上游阶段导入了新结果，需要复核此阶段。')
-            state.update(revision=old['revision']+1,created_at=now(),event={'kind':'host_record','stage':row['id'],'note':row['note']})
+            state.update(revision=old['revision']+1,created_at=now(),event={'kind':'host_record','stage':row['id'],'note':row['note'],'affected':sorted(affected)})
             return self._save(state)
 
     def _copy_evidence(self,rows,base):
@@ -221,13 +368,52 @@ class Store:
         return result
 
 
+def import_simulation(store, session_path, actor, base_revision):
+    """Import one actor's actual log(s) from a checked snapshot, without editing the session."""
+    import tempfile
+    from .simulation import check
+    state = store.load()
+    need(state["revision"] == base_revision, "Revision conflict: reload before recording")
+    need(actor in ("agent", "user") and state["firmware"]["runnable"], "No applicable simulation actor")
+    session = read_json(session_path)
+    base = session_path.resolve().parent
+    report = check(session, base)
+    need(report["project_id"] == state["project"]["id"] and
+         report["target_pcb_checks_bound"] == (test_scope(state) == "target_pcb"),
+         "Simulation project or test scope differs")
+    rows = [r for r in session["observations"] if r["actor"] == actor]
+    need(rows, "No actual " + actor + " observation in this session")
+    stage = "agent_test" if actor == "agent" else "user_test"
+    by_id = {row["id"]: row for row in state["stages"]}
+    if actor == "user":
+        active = [d for d in _stage_documents(by_id["agent_test"], store.root) if "acceptance_target" in d]
+        need(by_id["agent_test"]["status"] == "completed" and len(active) == 1
+             and active[0].get("candidate_sha256") == report["candidate_sha256"]
+             and active[0].get("observation_sha256", {}).get("agent") == report["observation_sha256"]["agent"],
+             "Feedback does not match the active agent run")
+    passed = report[actor] == ("accepted" if actor == "user" else "passed")
+    if actor == "user":
+        passed = passed and report["digital_scenarios_complete"]
+    kind = "agent_execution" if actor == "agent" else "user_feedback"
+    proofs = [dict(p, kind=kind) for row in rows for p in row["evidence"]]
+    blockers = [] if passed else ["场景未完成或存在尚未划分验证范围的模型缺口。"]
+    with tempfile.TemporaryDirectory(prefix="workflow-simulation-") as tmp:
+        path = Path(tmp) / "simulation-report.json"
+        write_json(path, report)
+        proofs.append(dict(kind="tool_execution", path=str(path), sha256=sha(path), description="版本与原始证据复核报告"))
+        return store.record(dict(base_revision=base_revision, stage=stage,
+                                 status="completed" if passed else "blocked",
+                                 note=rows[-1]["note"], blockers=blockers, evidence=proofs), base)
+
+
 def prepare(manifest,base,output):
     fields(manifest,['workflow_version','project','delivery','firmware','stages'],'workflow manifest')
     output=output.resolve(); need(not output.exists(),'Workflow output already exists')
-    need(manifest['workflow_version']=='0.1','Unsupported workflow version')
+    need(manifest['workflow_version'] in ('0.1', '0.2'),'Unsupported workflow version')
     configuration(manifest['delivery'],manifest['firmware'])
     output.mkdir(parents=True); (output/'revisions').mkdir(); (output/'evidence').mkdir()
     store=Store(output); state=deepcopy(manifest)
+    state['workflow_version'] = '0.2'
     for row in state['stages']:
         row['evidence']=store._copy_evidence(row['evidence'],base)
         row['stale_reason']=''

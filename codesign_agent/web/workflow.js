@@ -2,7 +2,6 @@
 let data, selected='user_test', edited=false, busy=false, zoom=100, drag=null;
 const $=id=>document.getElementById(id);
 const labels={pending:'待执行',in_progress:'进行中',awaiting_user:'待用户验收',blocked:'待解决',completed:'已有完成记录',not_applicable:'本方案不适用',stale:'变更后待复核'};
-const positions={inventory:[40,120],requirements:[280,120],solution:[520,120],circuit:[760,120],firmware:[760,300],agent_test:[1000,120],user_test:[1240,120],pcb:[1240,300],manufacturing:[1480,210],physical:[1720,210],delivery:[1960,210]};
 const esc=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function notice(text,error=false){$('notice').hidden=!text;$('notice').className='notice'+(error?' error':'');$('notice').textContent=text;}
 async function request(path,body){
@@ -10,30 +9,81 @@ async function request(path,body){
   const response=await fetch(path,options);const result=await response.json();if(!response.ok)throw new Error(result.error||'读取失败，请刷新重试');return result;
 }
 function title(id){return data.stages.find(s=>s.id===id)?.title||id;}
+function boardFields(){
+  const controller=data.state.delivery.purchased.find(p=>p.id==='controller');
+  const show=$('hardware-form').value==='development_board'&&selected==='solution';
+  $('board-fields').hidden=!show;
+  for(const id of ['board-model','board-revision','board-source','board-notes']){
+    const field=$(id);
+    field.required=show;
+    field.readOnly=!!controller?.locked&&['board-model','board-revision'].includes(id);
+  }
+  $('custom-pcb').disabled=data.state.revision!==data.current_revision||!show;
+  if(!show)$('custom-pcb').checked=true;
+  $('scope').disabled=data.state.revision!==data.current_revision||!$('custom-pcb').checked;
+  if(!$('custom-pcb').checked)$('scope').value='interface_only';
+}
+function deliveryDraft(){
+  const old=data.state.delivery, form=$('hardware-form').value;
+  const delivery={...old,form,custom_pcb:$('custom-pcb').checked,rationale:$('rationale').value.trim()};
+  const scope=$('scope').value;
+  if(old.test_scope||scope!==(delivery.custom_pcb?'target_pcb':'interface_only'))delivery.test_scope=scope;
+  if(form==='development_board'){
+    const controller=old.purchased.find(p=>p.id==='controller');
+    const board={id:'controller',locked:false,...controller,model:$('board-model').value.trim(),
+      revision:$('board-revision').value.trim(),source:$('board-source').value.trim(),note:$('board-notes').value.trim()};
+    delivery.purchased=controller?old.purchased.map(p=>p.id==='controller'?board:p):[...old.purchased,board];
+  }else if(old.form==='development_board'){
+    delivery.purchased=old.purchased.filter(p=>p.id!=='controller');
+  }
+  return delivery;
+}
 function formValue(){
   return {base_revision:data.state.revision,stage:selected,areas:[...document.querySelectorAll('#areas input:checked')].map(e=>e.value),note:$('change-note').value.trim(),configuration:selected==='solution'?{
-    delivery:{...data.state.delivery,form:$('hardware-form').value,custom_pcb:$('custom-pcb').checked,rationale:$('rationale').value.trim()},
+    delivery:deliveryDraft(),
     firmware:{generate:$('generate').checked,reference:$('reference').checked,modification:$('modification').value,runnable:$('runnable').checked}
   }:null};
 }
 function renderGraph(){
-  $('stage-jump').innerHTML=data.stages.map(s=>`<option value="${s.id}">${esc(s.title)} · ${labels[s.status]}</option>`).join('');$('stage-jump').value=selected;
-  let edges='<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="currentColor"/></marker></defs>';
-  for(const stage of data.stages){for(const dep of stage.dependencies){
-    const a=positions[dep],b=positions[stage.id];let path;
-    const ax=a[0]+176,ay=a[1]+40,bx=b[0]-8,by=b[1]+40,mx=(ax+bx)/2;
-    if(dep==='circuit'&&stage.id==='pcb')path=`M${ax} ${ay+16} H964 V420 H1216 V${by} H${bx}`;
-    else if(dep==='user_test'&&stage.id==='delivery')path=`M${a[0]+88} ${a[1]} V58 H${b[0]+88} V${b[1]-8}`;
-    else if(a[1]===b[1])path=`M${ax} ${ay} H${bx}`;
-    else path=`M${ax} ${ay} H${mx} V${by} H${bx}`;
-    edges+=`<path d="${path}" marker-end="url(#arrow)"/>`;
-  }}
-  $('edges').innerHTML=edges;
-  $('nodes').innerHTML=data.stages.map(s=>`<button type="button" class="node ${s.status}${s.id===selected?' selected':''}" data-stage="${s.id}" aria-pressed="${s.id===selected}"><span>${esc(s.title)}</span><span class="state">${labels[s.status]}</span></button>`).join('');
-  // Position nodes without inline styles so the document can keep a strict CSP.
+  const stages=data.stages, active=stages.filter(s=>s.status!=='not_applicable');
+  const inactive=stages.filter(s=>s.status==='not_applicable');
+  const levels=new Map(), ancestors=new Map(), columns=[];
+  function level(stage){
+    if(levels.has(stage.id))return levels.get(stage.id);
+    const parents=stage.dependencies.map(key=>active.find(s=>s.id===key));
+    const col=parents.length?1+Math.max(...parents.map(level)):0;
+    ancestors.set(stage.id,new Set(parents.flatMap(p=>[p.id,...ancestors.get(p.id)])));
+    levels.set(stage.id,col);
+    (columns[col]??=[]).push(stage);
+    return col;
+  }
+  active.forEach(level);
+  const ordered=[...columns.flat(),...inactive];
+  $('stage-jump').innerHTML=ordered.map(s=>`<option value="${s.id}">${esc(s.title)} · ${labels[s.status]}</option>`).join('');
+  $('stage-jump').value=selected;
+  const button=s=>`<button type="button" class="node ${s.status}${s.id===selected?' selected':''}" data-stage="${s.id}" aria-pressed="${s.id===selected}"><span>${esc(s.title)}</span><span class="state">${labels[s.status]}</span></button>`;
+  $('nodes').innerHTML=columns.map(col=>`<div class="flow-column">${col.map(button).join('')}</div>`).join('');
+  $('inactive').hidden=!inactive.length;
+  $('inactive').innerHTML=inactive.length?'<strong>本方案不适用</strong>'+inactive.map(button).join(''):'';
   for(const node of document.querySelectorAll('.node')){
     node.addEventListener('click',()=>selectStage(node.dataset.stage));
   }
+  // Draw only direct prerequisites; transitive dependencies remain in the inspector.
+  const node=id=>document.querySelector(`#nodes [data-stage="${id}"]`);
+  let edges='<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="currentColor"/></marker></defs>';
+  for(const stage of active){
+    const parents=stage.dependencies.filter(dep=>!stage.dependencies.some(other=>ancestors.get(other).has(dep)));
+    for(const dep of parents){
+      const a=node(dep),b=node(stage.id);
+      const ax=a.offsetLeft+a.offsetWidth,ay=a.offsetTop+a.offsetHeight/2,bx=b.offsetLeft-8,by=b.offsetTop+b.offsetHeight/2;
+      const columnGap=levels.get(stage.id)-levels.get(dep);
+      const long=columnGap>1;
+      const path=long?`M${ax} ${ay} h14 V${ay>=240?409:71} H${bx-14} V${by} H${bx}`:
+          `M${ax} ${ay} H${(ax+bx)/2} V${by} H${bx}`;
+      edges+=`<path data-from="${dep}" data-to="${stage.id}" d="${path}" marker-end="url(#arrow)"/>`;
+    }
+  }
+  $('edges').innerHTML=edges;
 }
 function selectStage(id){
   if(edited){$('stage-jump').value=selected;notice('当前修改尚未保存，请先保存，或使用“刷新记录”放弃草稿。');return;}
@@ -54,7 +104,9 @@ function setZoom(value){
   canvas.scrollLeft=center*zoom-canvas.clientWidth/2;
 }
 function locateStage(){
-  const [x,y]=positions[selected],canvas=$('canvas'),scale=zoom/100;
+  const node=document.querySelector(`#nodes [data-stage="${selected}"]`);
+  if(!node){$('inactive').scrollIntoView({block:'nearest'});return;}
+  const x=node.offsetLeft,y=node.offsetTop,canvas=$('canvas'),scale=zoom/100;
   canvas.scrollLeft=(x+88)*scale-canvas.clientWidth/2;
   canvas.scrollTop=(y+40)*scale-canvas.clientHeight/2;
 }
@@ -64,11 +116,12 @@ function renderDetail(){
   if(s.stale_reason)html+=`<p class="error">${esc(s.stale_reason)}</p>`;
   if(s.blockers.length)html+=`<h3>待解决事项</h3><ul class="blockers">${s.blockers.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;
   if(selected==='solution'){
-    html+=`<h3>交付范围</h3><ul class="purchased">${data.forms[state.delivery.form].deliverables.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-    if(!state.delivery.custom_pcb)html+='<p class="muted">本方案直接集成成品板，不交付不存在的自设计PCB；仍需连接、装配及实板验证。</p>';
-    html+='<h3>已有 / 采购硬件</h3><ul class="purchased">'+state.delivery.purchased.map(p=>`<li>${esc(p.model)}${p.locked?' · 已锁定':''}<br><span class="muted">${esc(p.note)}</span></li>`).join('')+'</ul>';
+    const items=data.forms[state.delivery.form].deliverables;
+    html+=`<h3>交付范围</h3><ul class="purchased">${(state.delivery.custom_pcb?items:items.slice(0,2)).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    if(!state.delivery.custom_pcb)html+='<p class="muted">直接集成采购板，需验证连接、装配及实板功能。</p>';
+    html+='<h3>已有 / 采购硬件</h3><ul class="purchased">'+state.delivery.purchased.map(p=>`<li>${esc(p.model)}${p.revision?' · '+esc(p.revision):''}${p.locked?' · 已锁定':''}<br><span class="muted">${esc(p.note)}</span></li>`).join('')+'</ul>';
   }
-  html+='<h3>本阶段产物与证据</h3>';
+  html+=s.status==='stale'||s.status==='not_applicable'?'<h3>历史产物与证据（不计入当前通过）</h3>':'<h3>本阶段产物与证据</h3>';
   html+=s.evidence.length?`<ul class="evidence">${s.evidence.map((e,i)=>`<li><a href="/artifact/${state.revision}/${s.id}/${i}" target="_blank" rel="noopener">${esc(e.description)}</a><small>${esc(e.kind)} · SHA256 ${esc(e.sha256.slice(0,12))}…</small></li>`).join('')}</ul>`:'<p class="muted">尚无已归档产物；完成实际执行后由宿主导入。</p>';
   if(s.dependencies.length)html+=`<p class="muted">关联阶段：${s.dependencies.map(title).map(esc).join('、')}</p>`;
   $('stage-content').innerHTML=html;$('change-note').value=s.note;$('form-error').textContent='';
@@ -83,13 +136,22 @@ function renderDetail(){
   for(const input of $('edit-form').querySelectorAll('input,textarea,select,button'))input.disabled=historical;
   if(historical)$('impact').textContent='正在查看历史版本，修改请先切换到当前版本。';
   $('rationale').required=selected==='solution';
+  const board=state.delivery.form==='development_board'?state.delivery.purchased.find(p=>p.id==='controller'):null;
+  $('board-model').value=board?.model||'';$('board-revision').value=board?.revision||'';
+  $('board-source').value=board?.source||'';$('board-notes').value=board?.note||'';
+  $('scope').value=state.delivery.test_scope||(state.delivery.custom_pcb?'target_pcb':'interface_only');
+  boardFields();
+  $('detail').scrollTop=0;
 }
 function render(){
   const state=data.state;$('project-title').textContent=state.project.title;
   $('connection').textContent='本地工程 · 已连接';
+  $('flow-note').textContent=data.stages.find(s=>s.id==='agent_test').dependencies.includes('pcb')?
+    '测试对象：嘉立创 EDA 目标 PCB。先检查候选板，再进行自测与适用的用户验收；制造和实板另行审核。':
+    (state.delivery.custom_pcb?'测试对象：仅接口行为。定制板定稿前还需核对目标 PCB。':'直接集成采购板：核对版本、连接与供电，完成适用的接口和实板验证。');
   $('revision').innerHTML=[...data.history].reverse().map(h=>`<option value="${h.revision}">版本 ${h.revision}${h.revision===data.current_revision?' · 当前':''}</option>`).join('');$('revision').value=state.revision;
-  $('hardware-summary').textContent=data.forms[state.delivery.form].title+(!state.delivery.custom_pcb?'（直接集成）':'');
-  $('firmware-summary').textContent=`${state.firmware.generate?'生成固件':'不生成固件'} / ${state.firmware.reference?'参考源码':'无参考源码'} / ${{forbidden:'只读',allowed:'允许修改',not_applicable:'不适用'}[state.firmware.modification]}`;
+  $('hardware-summary').textContent=state.delivery.custom_pcb?data.forms[state.delivery.form].title:'直接集成成品开发板';
+  $('firmware-summary').textContent=`${state.firmware.generate?'生成固件':'不生成固件'} / ${state.firmware.reference?'参考源码':'无参考源码'} / ${{unspecified:'未约定（只读）',forbidden:'只读',allowed:'允许修改',not_applicable:'不适用'}[state.firmware.modification]}`;
   const next=data.stages.find(s=>['awaiting_user','blocked','stale'].includes(s.status))||data.stages.find(s=>s.status==='pending');
   $('next-action').textContent=next?next.title+' · '+labels[next.status]:'当前记录已完成';
   $('history-list').innerHTML=[...data.history].reverse().map(h=>`<div class="history-row"><button data-revision="${h.revision}" type="button">v${h.revision}</button><p>${esc(h.event.note)}${h.event.affected?.length?'<br><span class="muted">待复核：'+h.event.affected.map(title).map(esc).join('、')+'</span>':''}</p><small>${esc(new Date(h.created_at).toLocaleString('zh-CN',{hour12:false}))}</small></div>`).join('');
@@ -101,8 +163,14 @@ async function load(revision){
   catch(error){$('connection').textContent='连接中断';notice(error.message,true);}
 }
 $('edit-form').addEventListener('input',()=>{edited=true;$('impact').textContent='草稿已修改，保存前可预览复核影响。';});
-$('hardware-form').addEventListener('change',()=>{if($('hardware-form').value!=='development_board')$('custom-pcb').checked=true;});
-$('reference').addEventListener('change',()=>{$('modification').value=$('reference').checked?'forbidden':'not_applicable';});
+$('hardware-form').addEventListener('change',()=>{
+  if($('hardware-form').value!=='development_board')$('scope').value='target_pcb';
+  boardFields();
+});
+$('custom-pcb').addEventListener('change',()=>{
+  $('scope').value=$('custom-pcb').checked?'target_pcb':'interface_only';boardFields();
+});
+$('reference').addEventListener('change',()=>{$('modification').value=$('reference').checked?'unspecified':'not_applicable';});
 $('preview').addEventListener('click',async()=>{
   try{const result=await request('/api/preview',formValue());$('impact').textContent=result.affected.length?'需复核：'+result.affected.map(title).join('、')+'。现有文件保留，尚未执行修改。':'仅记录说明，不使现有技术证据失效。';$('form-error').textContent='';}
   catch(error){$('form-error').textContent=error.message;}

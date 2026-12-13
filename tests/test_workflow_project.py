@@ -34,11 +34,13 @@ class WorkflowTests(unittest.TestCase):
                 d=deepcopy(self.state['delivery']);d['form']=form
                 configuration(d,dict(generate=generate,reference=reference,modification=mod,runnable=reference))
 
-    def test_mechanical_change_preserves_firmware_and_user_results(self):
+    def test_mechanical_change_preserves_firmware_but_invalidates_target_pcb_tests(self):
         original=(self.root/'revisions/000001.json').read_bytes()
         changed=self.store.change(self.change(['mechanical'],stage='requirements'))
         statuses={r['id']:r['status'] for r in changed['stages']}
-        self.assertEqual(statuses['firmware'],'completed');self.assertEqual(statuses['user_test'],'awaiting_user')
+        self.assertEqual(statuses['firmware'],'completed');self.assertEqual(statuses['user_test'],'stale')
+        self.assertEqual(statuses['agent_test'],'stale')
+        self.assertEqual(next(s for s in self.store.load(1)['stages'] if s['id']=='user_test')['status'],'awaiting_user')
         self.assertEqual(statuses['pcb'],'stale');self.assertEqual(statuses['manufacturing'],'stale')
         self.assertEqual(original,(self.root/'revisions/000001.json').read_bytes())
         self.assertEqual(self.store.load(1)['revision'],1)
