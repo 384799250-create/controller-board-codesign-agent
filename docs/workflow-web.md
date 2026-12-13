@@ -9,7 +9,7 @@ python <skill>/scripts/run_tool.py workflow check <工作流目录>
 python <skill>/scripts/run_tool.py workflow serve <工作流目录> --port 8765
 ```
 
-打开输出的`http://127.0.0.1:8765`。服务只绑定本机回环，不对局域网开放，不是云端发布。关闭终端或Ctrl+C停止。网页需此本地服务，不能双击HTML代替；保留原CLI无界面使用方式。本机安装版仍0.7，使用0.17便携包时传其明确路径。
+打开输出的`http://127.0.0.1:8765`。服务只绑定本机回环，不对局域网开放，不是云端发布。关闭终端或Ctrl+C停止。网页需此本地服务，不能双击HTML代替；保留原CLI无界面使用方式。本机安装版仍0.7，使用0.18便携包时传其明确路径。
 
 真实案例只读种子位于`runtime/examples/workflow-project/ready`；先整体复制到自己的项目目录再运行，避免更改样例。其状态来自实际mixed-controller记录，未重新执行EDA/构建：用户pending、工厂D01～D04 open、实板未做、完整整板物理仿真未实现。历史日期为本地初始化时间，原工程日期/范围见证据。
 
@@ -113,3 +113,19 @@ python -X utf8 -m codesign_agent workflow check-circuit work/kit-flow-01 --revis
 ### 变更如何传播
 
 当前支持的两类分析固定使用[已核实的电路条件](pcb-testing.md)，未展开到任意电路。电路结果是制造审核的独立前置项，数字自测和用户反馈另行处理。实际引脚、供电、器件和机械变更会使目标 PCB 及其电路证据过期。纯程序行为、数字模型变化保留局部 RC 记录；若涉及总线时钟、负载、供电、上拉等，必须同时选择相关硬件或电路范围。单选“电路工况/边界条件”只影响局部分析、制造、实板和交付。预览和保存只记录请求，不解析文本生成任意求解条件。若改了条件，宿主须核实并适配新模型，原条件复跑不能代表新条件已测。
+
+## 0.18 从测点查看原始位置与对应工况
+
+接续上面的四路 v13 示例，先用 Ctrl+C 退出查看服务。在仓库根或便携包 runtime 执行：
+
+```powershell
+python -X utf8 examples/behavior/pcb-bench/prepare.py en --output work/en-plan-b01 --workflow work/en-flow-01 --base-revision 13
+python -X utf8 -m codesign_agent workflow check-bench work/en-flow-01 --revision 14
+python -X utf8 -m codesign_agent workflow serve work/en-flow-01 --port 8765
+```
+
+[定位测点节点](http://127.0.0.1:8765/?stage=bench) → 查看板面测点与验收单 → 选 J2.3，核实 U1.4 / GPIO4 与 D03。选 J1.3 → P04 可跳到短时断电的局部波形。温度板使用 `kit` 和另一组目录；选 J1.3 → K04 对照总线高脉宽。另有[完整命令](../examples/behavior/pcb-bench/README.md)和[验证记录](verification/2026-12-13-pcb-bench.md)。
+
+- 独立准备后用 `workflow import-bench PROJECT --plan DIR --base-revision N`。首次导入启用流程格式 0.4；此前未导入电路时，局部分析保留待办，不代填结论。新计划可在制造未放行时准备。手工 record 不能直接完成计划。
+- 工作流导入时完整重算并比较独立输出。流程仅保存计划、清单、CSV 和输入归档，使用工具自带模板显示。普通打开不重新运行几何求解；`check-bench` 才从归档重算 PCB/CAM。`matched` 表示与审核文件所列 IPC 字节一致，`not_listed` 表示载框清单未单列，`no_current_review` 表示无当前审核可对照。这些值不表示厂审通过。
+- 实板阶段要求适用的制造和测点前置条件。替换 PCB、固件或送审 IPC 后核对新计划；仅更新模型或局部工况不使物理接线失效。只改测点/验收方法影响计划、实板与交付。历史可查但不可用旧版批准新版。待测步骤不接受勾选代签，应用实际记录并复核。

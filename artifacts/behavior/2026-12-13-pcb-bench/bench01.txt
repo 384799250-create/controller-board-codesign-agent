@@ -1,0 +1,18 @@
+...F........
+======================================================================
+FAIL: test_exports_and_archive_are_rederived_not_trusted (test_bench.BenchWorkflow.test_exports_and_archive_are_rederived_not_trusted)
+----------------------------------------------------------------------
+ValueError: Unexpected bench snapshot contents
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<repo>\tests\test_bench.py", line 298, in test_exports_and_archive_are_rederived_not_trusted
+    with self.assertRaisesRegex(ValueError, "unexpected bench files"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "unexpected bench files" does not match "Unexpected bench snapshot contents"
+
+----------------------------------------------------------------------
+Ran 12 tests in 23.108s
+
+FAILED (failures=1)

@@ -1,5 +1,5 @@
 'use strict';
-let data, selected, edited=false, busy=false, zoom=100, drag=null, loading=0;
+let data, selected, originalDraft, edited=false, busy=false, zoom=100, drag=null, loading=0;
 const $=id=>document.getElementById(id);
 const labels={pending:'待执行',in_progress:'进行中',awaiting_user:'待用户验收',blocked:'待解决',completed:'已有完成记录',not_applicable:'本方案不适用',stale:'变更后待复核'};
 const esc=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -66,7 +66,7 @@ function renderGraph(){
   const ordered=[...columns.flat(),...inactive];
   $('stage-jump').innerHTML=ordered.map(s=>`<option value="${s.id}">${esc(s.title)} · ${labels[s.status]}</option>`).join('');
   $('stage-jump').value=selected;
-  const badge=s=>s.study?`${s.study.cases} 个工况 · ${s.study.review.length} 个待复核`:labels[s.status];
+  const badge=s=>s.plan?`${s.plan.pads} 个焊盘 · ${s.plan.steps} 项待测`:s.study?`${s.study.cases} 个工况 · ${s.study.review.length} 个待复核`:labels[s.status];
   const button=s=>`<button type="button" class="node ${s.status}${s.id===selected?' selected':''}" data-stage="${s.id}" aria-pressed="${s.id===selected}"><span>${esc(s.title)}</span><span class="state">${badge(s)}</span></button>`;
   $('nodes').innerHTML=columns.map(col=>`<div class="flow-column">${col.map(button).join('')}</div>`).join('');
   $('inactive').hidden=!inactive.length;
@@ -85,7 +85,7 @@ function renderGraph(){
       const long=levels.get(stage.id)-levels.get(dep)>1;
       const port=parents.length===1?0:(parents.indexOf(dep)===0?-14:14);
       const by=b.offsetTop+b.offsetHeight/2+port;
-      const lane=ay>=240?409:71;
+      const lane=ay>=240?447:33;
       const clear=long&&columns.slice(levels.get(dep)+1,levels.get(stage.id)).flat().every(r=>{
         const obstacle=node(r.id);
         return ay<obstacle.offsetTop-12||ay>obstacle.offsetTop+obstacle.offsetHeight+12;
@@ -105,7 +105,7 @@ function syncLocation(){
   const url=new URL(location.href);
   if(data.state.revision===data.current_revision)url.searchParams.delete('revision');
   else url.searchParams.set('revision',String(data.state.revision));
-  if(selected==='electrical'&&!$('detail').hidden)url.searchParams.set('stage',selected);
+  if(['electrical','bench','physical','pcb'].includes(selected)&&!$('detail').hidden)url.searchParams.set('stage',selected);
   else url.searchParams.delete('stage');
   if(url.href!==location.href)history.replaceState(null,'',url);
 }
@@ -142,6 +142,12 @@ function renderDetail(){
   const s=data.stages.find(r=>r.id===selected);const state=data.state;
   let html=`<span class="status-tag ${s.status}">${labels[s.status]}</span><h2>${esc(s.title)}</h2><p class="note">${esc(s.note)}</p>`;
   if(s.stale_reason)html+=`<p class="error">${esc(s.stale_reason)}</p>`;
+  const plan=data.stages.find(r=>r.id==='bench')?.plan;
+  if(plan&&['pcb','bench','electrical','physical'].includes(selected)){
+    const label=state.revision===data.current_revision?'查看板面测点与验收单':'查看历史测点与验收单';
+    html+=`<div class="study-link"><a href="/bench/${state.revision}/">${label} <span aria-hidden="true">→</span></a>
+      <small>${plan.pads} 个焊盘 · ${plan.vias} 个过孔 · ${plan.steps} 项计划，非实测记录</small></div>`;
+  }
   if(s.study){
     const href='/circuit/'+state.revision+'/';
     const where=state.revision===data.current_revision?'查看交互波形':'查看历史波形';
@@ -178,6 +184,7 @@ function renderDetail(){
   $('board-source').value=board?.source||'';$('board-notes').value=board?.note||'';
   $('scope').value=state.delivery.test_scope||(state.delivery.custom_pcb?'target_pcb':'interface_only');
   boardFields();
+  originalDraft=JSON.stringify(formValue());
   $('detail').scrollTop=0;
 }
 function render(){
@@ -192,7 +199,7 @@ function render(){
   $('hardware-summary').textContent=state.delivery.custom_pcb?data.forms[state.delivery.form].title:'直接集成成品开发板';
   $('firmware-summary').textContent=`${state.firmware.generate?'生成固件':'不生成固件'} / ${state.firmware.reference?'参考源码':'无参考源码'} / ${{unspecified:'未约定（只读）',forbidden:'只读',allowed:'允许修改',not_applicable:'不适用'}[state.firmware.modification]}`;
   const next=data.stages.find(s=>['awaiting_user','blocked','stale'].includes(s.status))||data.stages.find(s=>s.status==='pending');
-  if(selected==='electrical'&&!data.stages.some(s=>s.id===selected))selected='pcb';
+  if(['electrical','bench'].includes(selected)&&!data.stages.some(s=>s.id===selected))selected='pcb';
   if(!data.stages.some(s=>s.id===selected))selected=next?.id||'delivery';
   $('next-action').textContent=next?next.title+' · '+labels[next.status]:'当前记录已完成';
   $('next-action').disabled=!next;
@@ -208,13 +215,20 @@ async function load(revision){
     const snapshot=await request('/api/state'+(revision?'?revision='+revision:''));
     if(ticket!==loading)return;
     if(edited){$('revision').value=data.state.revision;return;}
-    const returning=!data&&selected==='electrical';
+    const returning=!data&&['electrical','bench','pcb','physical'].includes(selected);
     data=snapshot;render();
     if(returning){showDetail();locateStage();}
     notice(revision&&revision!==data.current_revision?'正在查看历史版本，修改请切换到当前版本。':'');
   }catch(error){if(ticket===loading){$('connection').textContent='连接中断';notice(error.message,true);}}
 }
-$('edit-form').addEventListener('input',()=>{edited=true;$('impact').textContent='草稿已修改，保存前可预览复核影响。';});
+function draftChanged(){
+  edited=JSON.stringify(formValue())!==originalDraft;
+  $('form-error').textContent='';
+  $('impact').textContent=edited?'草稿已修改，保存前可预览复核影响。':'先选择影响范围，可预览哪些阶段需要复核。';
+  if(!edited)notice('');
+}
+$('edit-form').addEventListener('input',draftChanged);
+$('edit-form').addEventListener('change',draftChanged);
 $('hardware-form').addEventListener('change',()=>{
   if($('hardware-form').value!=='development_board')$('scope').value='target_pcb';
   boardFields();
@@ -224,7 +238,10 @@ $('custom-pcb').addEventListener('change',()=>{
 });
 $('reference').addEventListener('change',()=>{$('modification').value=$('reference').checked?'unspecified':'not_applicable';});
 $('preview').addEventListener('click',async()=>{
-  try{const result=await request('/api/preview',formValue());$('impact').textContent=result.affected.length?'需复核：'+result.affected.map(title).join('、')+'。现有文件保留，尚未执行修改。':'仅记录说明，不使现有技术证据失效。';$('form-error').textContent='';}
+  const draft=formValue();
+  try{const result=await request('/api/preview',draft);
+    if(JSON.stringify(formValue())!==JSON.stringify(draft))return;
+    $('impact').textContent=result.affected.length?'需复核：'+result.affected.map(title).join('、')+'。现有文件保留，尚未执行修改。':'仅记录说明，不使现有技术证据失效。';$('form-error').textContent='';}
   catch(error){$('form-error').textContent=error.message;}
 });
 $('edit-form').addEventListener('submit',async event=>{
@@ -273,10 +290,10 @@ setInterval(async()=>{
   catch{$('connection').textContent='连接中断 · 请启动本地服务';}
 },5000);
 $('stage-content').addEventListener('click',event=>{
-  if(edited&&event.target.closest('a[href^="/circuit/"]')){
+  if(edited&&event.target.closest('a[href^="/circuit/"],a[href^="/bench/"]')){
     event.preventDefault();notice('有未保存的修改。请先保存，或刷新记录放弃草稿。');$('form-error').textContent='有未保存的修改，请先保存或放弃草稿。';
   }
 });
 const route=new URLSearchParams(location.search);
-if(route.get('stage')==='electrical')selected='electrical';
+if(['electrical','bench','physical','pcb'].includes(route.get('stage')))selected=route.get('stage');
 load(Number(route.get('revision'))||undefined);

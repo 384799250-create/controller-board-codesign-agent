@@ -154,6 +154,13 @@ def main(argv=None):
         else:
             task.add_argument("--study", type=Path, required=True)
 
+    bench = commands.add_parser("bench", help="从实际嘉立创 PCB、飞针导出、IPC 及适用固件准备实板验收单")
+    plans = bench.add_subparsers(dest="bench_action", required=True)
+    plan = plans.add_parser("prepare", help="核验后创建新测点资料包")
+    plan.add_argument("manifest", type=Path)
+    for name in ("design","ipc","output","image","elf"):
+        plan.add_argument("--"+name, type=Path, required=name not in ("image","elf"))
+    plans.add_parser("verify", help="从包内原始文件重算并比较测点图和验收单").add_argument("folder", type=Path)
     pcb_tester = commands.add_parser("pcb-test", help="从嘉立创原生PCB、焊盘回读与CAM实际检查目标板（受限适配器）")
     pcb_tester.add_argument("spec", type=Path)
     pcb_tester.add_argument("--output", type=Path, required=True)
@@ -161,7 +168,7 @@ def main(argv=None):
         command.add_argument("--baseline", type=Path, help="先比较实际基线并阻断锁定冲突，再执行本命令")
     flow = commands.add_parser('workflow', help='硬件组合、工程阶段/产物/版本及可选本地网页流程图')
     actions = flow.add_subparsers(dest='workflow_action', required=True)
-    for action in ('prepare', 'check', 'record', 'serve', 'import-simulation', 'import-circuit', 'run-circuit', 'check-circuit'):
+    for action in ('prepare', 'check', 'record', 'serve', 'import-simulation', 'import-circuit', 'run-circuit', 'check-circuit', 'import-bench', 'check-bench'):
         command = actions.add_parser(action)
         command.add_argument('spec', type=Path, help='prepare用宿主清单，其余用工作流目录')
         if action == 'prepare': command.add_argument('--output', type=Path, required=True)
@@ -176,7 +183,10 @@ def main(argv=None):
                 command.add_argument('--ngspice',type=Path,required=True)
                 command.add_argument('--output',type=Path,required=True)
             command.add_argument('--base-revision',type=int,required=True)
-        if action == 'check-circuit':
+        if action == 'import-bench':
+            command.add_argument('--plan',type=Path,required=True)
+            command.add_argument('--base-revision',type=int,required=True)
+        if action in ('check-circuit','check-bench'):
             command.add_argument('--revision',type=int)
         if action == 'import-simulation':
             command.add_argument('--session', type=Path, required=True)
@@ -184,6 +194,26 @@ def main(argv=None):
             command.add_argument('--base-revision', type=int, required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "bench" or (args.command == "workflow" and args.workflow_action in ("import-bench","check-bench")):
+            from . import bench_archive, workflow_bench
+            from .workflow import Store
+            try:
+                if args.command == "bench":
+                    verified = args.bench_action == "verify"
+                    report = bench_archive.verify(args.folder) if verified else bench_archive.prepare(
+                        args.manifest,args.design,args.ipc,args.image,args.elf,args.output)
+                    result = bench_archive.receipt(report,verified=verified)
+                elif args.workflow_action == "import-bench":
+                    state = workflow_bench.import_plan(Store(args.spec),args.plan,args.base_revision)
+                    result = dict(status="plan_saved",revision=state["revision"],event=state["event"],
+                                  stages={s["id"]:s["status"] for s in state["stages"]})
+                else:
+                    result = workflow_bench.check_stored(Store(args.spec),args.revision)
+            except (KeyError,TypeError,IndexError,StopIteration,ImportError,BadZipFile,EOFError,
+                    AttributeError,ArithmeticError) as error:
+                raise ValueError(f"测点资料复核失败：{error}") from error
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 0
         if args.command == 'workflow':
             from .workflow import Store, prepare
             if args.workflow_action == 'serve':

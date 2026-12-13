@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实板验收计划 · 嘉立创 EDA</title>
+<!--style-->
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="4"/><circle cx="11" cy="11" r="3"/><circle cx="21" cy="21" r="3"/><path d="M11 14v7h7M21 18V8M7 25h5"/></svg>主控板协同设计</div>
+  <span id="origin">嘉立创 EDA · PCB2</span>
+  <nav><a id="back" hidden>← 返回开发流程</a><button type="button" id="print" disabled>打印验收单</button></nav>
+</div></header>
+<div id="folio"></div>
+<main class="wrap">
+<p id="load" role="status">正在核对本版测点…</p>
+<div id="app" hidden>
+  <div class="intro"><div><h1 id="name"></h1><p id="subtitle"></p></div><div class="state"><i></i>待实测<span id="count"></span></div></div>
+  <div class="workspace">
+    <section class="drawing" aria-labelledby="drawing-title">
+      <div class="toolbar">
+        <h2 id="drawing-title">板面定位</h2>
+        <span class="view-label">元件面俯视</span>
+        <div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="reset" title="恢复全板" aria-label="恢复全板">100%</button><button id="plus" aria-label="放大">+</button></div>
+      </div>
+      <div id="viewport" tabindex="0" aria-label="板面图。放大后拖动，或用方向键移动。可用位置列表选点。"><svg id="map" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="drawing-title"></svg></div>
+      <div class="caption"><div class="legend"><span>选中网络</span><span>其他焊盘</span><span>过孔</span></div><span id="dims"></span></div>
+      <p class="hint">排针方焊盘、U1 圆点标示 1 脚。位号为定位标注。显示原生走线，底层用虚线；未绘铺铜与阻焊，不能据此判断开路或探针可达性。</p>
+    </section>
+    <aside aria-label="测点详情">
+      <div class="quick"><h2>排针速查</h2><div id="quick"></div></div>
+      <div class="search"><label for="point">全部位置</label><select id="point"></select></div>
+      <div id="info" aria-live="polite"></div>
+      <div id="related"></div>
+    </aside>
+  </div>
+  <div id="paper"></div>
+  <section class="procedure" aria-labelledby="procedure-title">
+    <div class="section"><h2 id="procedure-title">实板验收单</h2><button id="all">展开全部步骤</button></div>
+    <p>计划仅供核对。取得实物并确认测试条件后执行，保留原始读数和异常。文件核验不表示飞针、上电、用户或制造验收通过。</p>
+    <div id="steps"></div>
+  </section>
+  <section class="sources">
+    <div class="section"><h2>工程与数据来源</h2><div id="downloads"></div></div>
+    <p id="stats"></p><dl id="hashes"></dl>
+  </section>
+  <section class="notes">
+    <h2>异常与复测记录</h2>
+    <p>板号 / 批次　　　　　　　　　步骤编号　　　　　　　　　时间 / 执行人</p>
+    <p>测量条件与仪器设置</p><p>实测值、单位及不确定度</p><p>异常现象与影响</p>
+    <p>原始记录编号及存放位置</p><p>返修或更改内容</p><p>复测条件及新证据编号</p>
+    <p>复测结论与待办</p>
+  </section>
+</div>
+</main>
+<!--script-->
+</body>
+</html>

@@ -43,3 +43,5 @@
 .study-items{padding-left:22px;font-size:13px;color:var(--amber);margin:8px 0 24px}
 .study-items li{margin-bottom:12px}
 .study-items a{display:inline-block;font-size:14px;font-weight:600;margin-bottom:3px}
+
+.flow-column:has(> :nth-child(3)){gap:64px}

@@ -100,3 +100,9 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 先读取 runtime/docs/workflow-web.md。用 `workflow check PROJECT` 确认当前版本。由宿主执行 `workflow import-circuit PROJECT --manifest MANIFEST --design SPEC --study DIR --base-revision N` 核对和导入；实际新求解用 `workflow run-circuit PROJECT --manifest MANIFEST --design SPEC --ngspice EXE --output NEW --base-revision N`，退出 1 说明已存档仍有工程待办。用 `workflow check-circuit PROJECT [--revision N]` 从存档重算，不能把退出 0 当用户验收或整板通过。
 
 在独立新目录以 `python -X utf8 runtime/examples/behavior/pcb-electrical/workflow.py kit --output NEW` 重建 13 版温度案例，en 为四路底板，配合 `workflow serve NEW` 查看。主交付请保留完整嘉立创 EDA 原生可编辑工程、原生 BOM、立创准确 C 编号、坐标、制造文件和审核状态。
+
+## 0.18 板面位置与验收单
+
+先读 runtime/examples/behavior/pcb-bench/README.md。宿主用 `bench prepare MANIFEST --design SPEC --ipc IPC [--image MERGED --elf ELF] --output NEW`，再用 `bench verify NEW` 从输入复算。限指定嘉立创 PCB 导出和已核实行为；有运行镜像时核对实际编译表与版本，仅硬件无适用镜像时不附加程序验收。
+
+`workflow import-bench PROJECT --plan NEW --base-revision N` 成功后用 `workflow check-bench PROJECT [--revision N]` 核对所选版。查看 review_ipc 和实板状态，不能用 plan_verified 代替实测。独立图、坐标、清单和复核输入一起交付，完整嘉立创 EDA 原生工程另存。

@@ -94,7 +94,8 @@ def copy_revision_flow(runtime, revision):
     entries = json.loads((source / review / "review.json").read_text(encoding="utf-8"))
     for candidate in (entries, entries["baseline"]):
         names.update(review + item["path"] for item in candidate["candidate"]["files"])
-    if len(names) != 37:
+    names.add("pcb/release/ipc356.ipc")
+    if len(names) != 38:
         raise ValueError("Unexpected engineering review inputs")
     for name in sorted(names):
         src = source / name
@@ -159,7 +160,7 @@ def package(output, archive=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / case["report"], target)
     files = {p.relative_to(output).as_posix(): sha256(p) for p in sorted(output.rglob("*")) if p.is_file()}
-    manifest = {"skill": "controller-board-codesign", "package_version": "0.17",
+    manifest = {"skill": "controller-board-codesign", "package_version": "0.18",
                 "core_base_commit": base_commit, "source_worktree_modified": dirty,
                 "identity_note": "Base commit identifies source history; file hashes identify actual packaged bytes, including uncommitted changes. Manifest excludes itself.",
                 "historical_evidence": "Referenced generation reports and bounded replay inputs included; full logs and manufacturing history remain in repository.",

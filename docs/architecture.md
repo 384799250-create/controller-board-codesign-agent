@@ -115,3 +115,9 @@ circuit_basis.py 先校验 v0.2 规格，复用受限硬件规划、verify_expor
 workflow_circuit.py 从指定输入构造封闭的本地分析包。导入和完整复核从包内重算 PCB/CAM 与所有工况，依设计、原生 PCB、编辑器回读、网表、两份 CAM 的摘要及网络和板 UUID 对齐活跃设计。workflow_version 0.3 在原 11 阶段外按需加入 electrical，依赖 PCB，参与制造门禁。共享设计规格仍为 v0.2。
 
 workflow_study.py 只提供对应版本的数据和三种逐工况原始文件。工作流页与独立查看器复用本地静态资源；离线 0.16 报告仍可按原字节复算。浏览器回看时从原始波形重新计算读数，不直接执行归档的脚本和图形。旧版本、电路失效及直接采购分支见[工作流使用说明](workflow-web.md)。
+
+## 0.18 测点、待测步骤与实板分开
+
+devkit_probe.audit 从两套已知的嘉立创 4.1.126 导出匹配原生图元、飞针行、IPC 接触记录。bench 用同一份 circuit_basis 约束规格和实际物料，以物理端点连接排针、主控和编译表。bench_steps 只对支持的条件生成待测步骤。bench_archive 只打包 8 或 10 个明确输入，从临时目录重算；bench_report 输出独立 HTML、CSV、JSON 和 Markdown。
+
+workflow_bench 首次成功导入才启用 workflow_version 0.4。计划依赖 PCB 及适用构建，实板依赖制造和计划。工作流只读检查复用已记录的 CAM 结果，重读并验证原生板、网表、回读、源文件身份与逐点输出；完整 check-bench 再计算 CAM。服务端从本地模板提供界面，不执行归档 HTML。制造审核中单列的 IPC 另核摘要，记录的真伪仍需实际参与方确认。[验证记录](verification/2026-12-13-pcb-bench.md)。

@@ -49,6 +49,12 @@ def population(export, plan):
 
 def inputs(manifest_path, design_path, destination):
     """Always re-run the independent PCB/CAM checks; never rely on a previous report."""
+    return derive_basis(manifest_path, design_path, destination=destination)
+
+
+def derive_basis(manifest_path, design_path, *, destination=None, recorded=None):
+    """Use a prior board result only for a read-only view, never for a new study."""
+    need((recorded is None) != (destination is None), "Choose a fresh CAM run or a stored PCB record")
     manifest_path, design_path = Path(manifest_path).resolve(), Path(design_path).resolve()
     identity = {"design_sha256": sha(design_path), "manifest_sha256": sha(manifest_path)}
     spec, manifest = read_json(design_path), read_json(manifest_path)
@@ -59,8 +65,24 @@ def inputs(manifest_path, design_path, destination):
     kit = manifest["profile"] == EXPANSION
     need(kit == ("expansion" in spec), "Different design and PCB profiles")
     plan = build_plan(spec) if kit else reviewed_controller_plan(spec)
-    board = pcb_test.run(manifest, manifest_path.parent, destination)
     paths = {f["role"]: (manifest_path.parent / f["path"]).resolve() for f in manifest["files"]}
+    if recorded is None:
+        board = pcb_test.run(manifest, manifest_path.parent, destination)
+    else:
+        board = recorded
+        native = pcb_test.decode_native(paths["pcb_native"])
+        current = pcb_test.native_consistency(
+            native, read_json(paths["pcb_readback"]), read_json(paths["pcb_netlist"]), expansion=kit
+        )
+        need(
+            manifest["pcb_test_version"] == "0.1" and manifest["profile"] == board["profile"]
+            and board["pcb_uuid"] == native["pcb_uuid"]
+            and board["native_consistency"] == current
+            and board["status"] == "pcb_connectivity_checks_passed"
+            and board["cam_connectivity"]["status"] == "passed"
+            and board["source_files_sha256"] == {f["role"]: f["sha256"] for f in manifest["files"]},
+            "Stored PCB differs from actual bench inputs",
+        )
     parts = population(read_json(paths["pcb_netlist"]), plan)
     facts = {f["id"]: f["value"] for f in spec["facts"] if f["status"] == "confirmed"}
     (rail,) = spec["rails"]

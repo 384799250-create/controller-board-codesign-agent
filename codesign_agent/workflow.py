@@ -39,6 +39,7 @@ AREAS = {
     'firmware': ('程序行为', {'firmware', 'agent_test'}),
     'models': ('仿真模型/验收场景', {'agent_test'}),
     'electrical': ('电路工况/边界条件', {'electrical'}),
+    'bench': ('测点/验收方法', {'bench'}),
     'documentation': ('仅说明文字', set()),
 }
 STATUSES = {'pending', 'in_progress', 'awaiting_user', 'blocked', 'completed', 'not_applicable', 'stale'}
@@ -78,14 +79,16 @@ def configuration(delivery, firmware):
 
 
 def stages_for(state):
-    if state.get("workflow_version") != "0.3":
+    if state.get("workflow_version") not in ("0.3", "0.4"):
         return STAGES
     from .workflow_circuit import STAGE
-    return [*STAGES[:8], STAGE, *STAGES[8:]]
+    from .workflow_bench import STAGE as PLAN
+    extra = [STAGE, PLAN] if state["workflow_version"] == "0.4" else [STAGE]
+    return [*STAGES[:8], *extra, *STAGES[8:]]
 
 
 def applicable(stage, state):
-    if stage == "electrical":
+    if stage in ("electrical", "bench"):
         return state["delivery"]["custom_pcb"] and test_scope(state)=="target_pcb"
     if stage in ('pcb', 'manufacturing') and not state['delivery']['custom_pcb']: return False
     if stage == 'firmware' and not state['firmware']['generate']: return False
@@ -111,13 +114,14 @@ def dependency_graph(state):
             graph["manufacturing"].append("electrical")
     else:
         graph["physical"] = [prerequisite]
+    if "bench" in graph:
+        graph["physical"].append("bench")
     return graph
 
 
 def areas_for(state):
-    if 'electrical' in dependency_graph(state):
-        return AREAS
-    return {key: value for key, value in AREAS.items() if key != "electrical"}
+    graph = dependency_graph(state)
+    return {key: value for key, value in AREAS.items() if key not in ("electrical", "bench") or key in graph}
 
 
 def affected_stages(state, roots):
@@ -306,7 +310,7 @@ def _check_target(state, by_id, base):
                if d.get("pcb_test_version") == "0.1" and d.get("status") == "pcb_connectivity_checks_passed"]
     reports = [d for d in _stage_documents(agent, base) if "acceptance_target" in d]
     needs_report = state["firmware"]["runnable"] and (
-        state["workflow_version"] in ("0.2", "0.3") or user["status"] == "completed")
+        state["workflow_version"] in ("0.2", "0.3", "0.4") or user["status"] == "completed")
     if needs_report or reports:
         need(len(reports) == 1, "Target feedback needs a bound agent simulation report")
         need(len(sources) == 1 and isinstance(sources[0], dict) and
@@ -355,7 +359,7 @@ def _check_target(state, by_id, base):
 
 def validate(state, base, *, _checked=None):
     checked = {} if _checked is None else _checked
-    need(state['workflow_version'] in ('0.1', '0.2', '0.3'), 'Unsupported workflow version')
+    need(state['workflow_version'] in ('0.1', '0.2', '0.3', '0.4'), 'Unsupported workflow version')
     fields(state['project'], ['id', 'title'], 'project')
     identifier(state['project']['id'], 'project ID'); string(state['project']['title'], 'project title')
     configuration(state['delivery'], state['firmware'])
@@ -392,6 +396,9 @@ def validate(state, base, *, _checked=None):
     if 'electrical' in by_id:
         from .workflow_circuit import validate_stage
         validate_stage(state, base, by_id['electrical'], checked)
+    if 'bench' in by_id:
+        from .workflow_bench import validate_stage as validate_plan
+        validate_plan(state, base, by_id['bench'], checked)
     if state['delivery']['form'] == 'development_board' and by_id['solution']['status'] == 'completed':
         need(any(p.get('revision') and p['id'] == 'controller' for p in state['delivery']['purchased']),
              'Completed development board solution requires controller model and hardware revision')
@@ -485,6 +492,10 @@ class Store:
                 result = read_json(identify(row,self.root)[".json"])
                 row['study'] = dict(review=result["review"], cases=len(result["cases"]),
                                     pcb=result["basis"]["pcb_uuid"])
+            if key == 'bench' and row['status']=='completed':
+                from .workflow_bench import sources
+                from .bench_archive import receipt
+                row['plan'] = receipt(read_json(sources(row,self.root)["plan.json"]))
             stages.append(row)
         return dict(state=state, stages=stages, forms=FORMS,
             areas={k:v[0] for k,v in areas_for(state).items()},
@@ -506,6 +517,7 @@ class Store:
         with self.lock:
             fields(observation,['base_revision','stage','status','note','blockers','evidence'],'host stage record')
             old=self.load(); need(observation['base_revision']==old['revision'],'Revision conflict: reload before recording')
+            need(observation['stage']!="bench", "Use workflow import-bench with the actual board")
             need(observation['stage']!="electrical", "Use workflow import-circuit with the actual traces")
             need(observation['stage'] in STAGE_IDS and observation['status'] in STATUSES-{'stale','not_applicable'}, 'Invalid host result')
             state=deepcopy(old); row=next(s for s in state['stages'] if s['id']==observation['stage'])
@@ -524,6 +536,10 @@ class Store:
             # A newly replaced result invalidates dependent results even when the
             # host did not first submit a UI request. Old proof remains visible.
             affected=affected_stages(state, {row['id']}) - {row['id']}
+            if row['id'] == 'manufacturing' and state["workflow_version"] == "0.4":
+                from .workflow_bench import review_changed
+                if review_changed(state, self.root):
+                    affected |= affected_stages(state, {"bench"})
             for child in state['stages']:
                 if child['id'] in affected and applicable(child['id'],state) and child['status']!='pending':
                     child.update(status='stale',stale_reason='上游阶段导入了新结果，需要复核此阶段。')

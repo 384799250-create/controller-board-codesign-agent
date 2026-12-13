@@ -13,3 +13,5 @@
 0.14：在完整仓库根执行 `python -X utf8 examples/behavior/native-revision/workflow.py --artifacts artifacts/behavior/2026-12-13-native-revision --output work/native-flow-01` 将真实改版证据重放成 12 个历史版本。另有独立的流程快照可配套便携包查看。新版本 J2 保持锁定，内部 GPIO 改为 6/5/4/7；Agent 数字自测通过、用户待反馈，制造和交付仍阻断，实板未测。
 
 0.15：在仓库根或便携包 runtime 执行 `python -X utf8 examples/behavior/devkit-temperature/workflow.py --output work/kit-flow-01`。v1 是 0x48，v2 请求换地址，v3～12 导入当版结果。顶部定位待办，旧版只读。检查准确采购板版本、原生 PCB 和当版镜像后再记录；缺少 Wokwi 实跑时 Agent 受阻，用户 pending。
+
+0.17～0.18：按[工具入口](tooling.md)导入本版局部电路和测点计划。使用跳转阶段定位“测点与验收计划”，按排针查看实际位置、同网端点和对应压力工况。只改方法标记计划、实板与交付待复核；板、适用镜像或送审 IPC 变更后必须重新核验。未导入的历史版不展示新版计划。

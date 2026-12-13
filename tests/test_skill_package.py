@@ -203,7 +203,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.17')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.18')
 
     def test_transient_replay_includes_both_boards_without_a_solver(self):
         arc=self.bundle/"runtime/artifacts/behavior/2026-12-13-pcb-electrical"
@@ -230,6 +230,22 @@ class SkillPackageTests(unittest.TestCase):
             checked = self.run_tool("workflow","check",output)
             self.assertEqual(checked.returncode,0,checked.stderr)
             self.assertEqual(json.loads(checked.stdout)["stages"]["manufacturing"],"blocked")
+
+    def test_bench_includes_real_ipc_and_prepares_outside_repository(self):
+        runtime = self.bundle / "runtime"
+        ipc = runtime / "artifacts/behavior/2026-12-13-native-revision/pcb/release/ipc356.ipc"
+        self.assertEqual(hashlib.sha256(ipc.read_bytes()).hexdigest(),
+                         "6d80f76a0dfb55d2c36ec3d278eb0af36b52cb00ad7a026298cc83e5b3c1cf87")
+        folder = self.caller / "physical plan"
+        script = runtime / "examples/behavior/pcb-bench/prepare.py"
+        result = subprocess.run([sys.executable, str(script), "kit", "--output", str(folder)],
+                                cwd=self.caller, env=self.env, capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((folder/"index.html").is_file())
+        replay = self.run_tool("bench", "verify", folder)
+        self.assertEqual(replay.returncode, 0, replay.stderr)
+        report = json.loads(replay.stdout)
+        self.assertEqual((report["steps"], report["pads"], report["physical"]), (7, 18, "not_run"))
 
     def test_native_revision_replays_from_portable_files(self):
         case = self.bundle / 'runtime/examples/behavior/native-revision'

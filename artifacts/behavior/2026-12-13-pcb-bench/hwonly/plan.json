@@ -1,0 +1,1039 @@
+{
+  "schema": "jlc-probe-plan/1",
+  "project": "kit_short",
+  "basis": {
+    "design_sha256": "a1bf7a2abc71f2698519396cbcd2c64eec47c16bb6217c9b34ad30731c0f75d4",
+    "manifest_sha256": "dd04c2b085fd10b6d2f192dad2fd98557159fcf01778ae1a35c14d243b29e068",
+    "profile": "devkit-lm75b-4.1.126",
+    "pcb_uuid": "db4572c840d5a419",
+    "source_files_sha256": {
+      "pcb_native": "8554eb4a6bf1cb19af7c5c59c925282f25da1dda0950c37b57449d177b8829c9",
+      "pcb_readback": "58a4fe8d3f778c588a789f1b28ace0f422a8e5c6805ec4127528418d1be83c76",
+      "pcb_netlist": "d8c90d6d6bc134da9daf40d6ef83d510658f646f075e82195667806cecff24ce",
+      "fabrication": "85bc3c1f22356f7a4b045c944b604b066ff0f9e7ace3073faf3bdc7a9c9a89b9",
+      "gerber": "3fded1a1e3b32ba24078b7753becee4d0452566d124184c44c7d6fcbfcbf02e2"
+    },
+    "parts": {
+      "C1": {
+        "mpn": "CC0603KRX7R9BB104",
+        "lcsc": "C14663",
+        "device": "5a8cedb3c99d8d18",
+        "footprint": "657c61cd32cfe2ea",
+        "pads": {
+          "1": "VDD33",
+          "2": "GND"
+        },
+        "value": "100nF",
+        "nominal_si": 1e-07,
+        "tolerance_pct": 10,
+        "dielectric": "X7R"
+      },
+      "J1": {
+        "mpn": "PZ254V-11-04P",
+        "lcsc": "C492403",
+        "device": "87e7fb930f3efca3",
+        "footprint": "c7530311d67a1e7e",
+        "pads": {
+          "1": "VDD33",
+          "2": "SDA",
+          "3": "SCL",
+          "4": "GND"
+        }
+      },
+      "R1": {
+        "mpn": "0603WAF4701T5E",
+        "lcsc": "C23162",
+        "device": "543ffc333fec6e02",
+        "footprint": "60ef8a3ff05fd7d9",
+        "pads": {
+          "1": "VDD33",
+          "2": "SDA"
+        },
+        "value": "4.7kΩ",
+        "nominal_si": 4700,
+        "tolerance_pct": 1
+      },
+      "R2": {
+        "mpn": "0603WAF4701T5E",
+        "lcsc": "C23162",
+        "device": "543ffc333fec6e02",
+        "footprint": "60ef8a3ff05fd7d9",
+        "pads": {
+          "1": "VDD33",
+          "2": "SCL"
+        },
+        "value": "4.7kΩ",
+        "nominal_si": 4700,
+        "tolerance_pct": 1
+      },
+      "U1": {
+        "mpn": "LM75BD,118",
+        "lcsc": "C34565",
+        "device": "01f220559d6f9ca0",
+        "footprint": "3402ea70fef656eb",
+        "pads": {
+          "1": "SDA",
+          "2": "SCL",
+          "4": "GND",
+          "5": "GND",
+          "6": "GND",
+          "7": "VDD33",
+          "8": "VDD33"
+        }
+      }
+    },
+    "nets": {
+      "GND": [
+        "C1.2",
+        "J1.4",
+        "U1.4",
+        "U1.5",
+        "U1.6"
+      ],
+      "SCL": [
+        "J1.3",
+        "R2.2",
+        "U1.2"
+      ],
+      "SDA": [
+        "J1.2",
+        "R1.2",
+        "U1.1"
+      ],
+      "VDD33": [
+        "C1.1",
+        "J1.1",
+        "R1.1",
+        "R2.1",
+        "U1.7",
+        "U1.8"
+      ]
+    },
+    "rail_v": {
+      "min_v": 3.2,
+      "max_v": 3.4
+    },
+    "allocation_ma": 3,
+    "i2c": {
+      "sda": 8,
+      "scl": 9,
+      "address": 73,
+      "frequency_hz": 100000,
+      "line_pf": 150,
+      "sample_ms": 1000,
+      "settle_ms": 250,
+      "pull_ohm": 4700,
+      "internal_pullups": false,
+      "budget": {
+        "r_min_ohm": 4653.0,
+        "r_max_ohm": 4747.0,
+        "rise_30_70_ns": 603.32,
+        "sink_at_vol_0_4_ma": 0.644745,
+        "both_low_plus_sensor_ma": 1.761423,
+        "high_margin_v": 0.593036,
+        "sensor_low_margin_v": 0.4,
+        "limits": [
+          "Declared pF, rail, leakage and load envelope; not an LDO or transient measurement.",
+          "Measure rise/fall, LOW/HIGH widths, setup/hold, sink VOL, cable and loaded 3V3 on hardware."
+        ]
+      }
+    },
+    "cable_mm": 75,
+    "kit": "ESP32-S3-DevKitC-1-N16R8",
+    "revision": "v1.1",
+    "harness": {
+      "1": {
+        "devkit": "J1.1",
+        "net": "VDD33"
+      },
+      "2": {
+        "devkit": "J1.12",
+        "gpio": 8,
+        "net": "SDA"
+      },
+      "3": {
+        "devkit": "J1.15",
+        "gpio": 9,
+        "net": "SCL"
+      },
+      "4": {
+        "devkit": "J1.22",
+        "net": "GND"
+      }
+    }
+  },
+  "firmware": null,
+  "contact_audit": {
+    "probe_records": 22,
+    "unique_pads": 18,
+    "isolated_alias": {
+      "U1.3": "NET_1"
+    },
+    "ipc_pads": 18,
+    "ipc_vias": 7,
+    "ipc_scope": "Contact net, location, access and drills; no trace or aperture interpretation.",
+    "physical_probe": "not_run",
+    "probe_sha256": "c8c4e71c007d23161b6d075d63caad9ebdf3e335a5ed6314660417f9a590045a",
+    "ipc_sha256": "294d4b2e9fd855dfe827e85ac06fa6453ac745531c623b85d7db308534564fae"
+  },
+  "wiring": {
+    "VDD33": {
+      "header": "J1.1",
+      "peer": "DevKit J1.1"
+    },
+    "SDA": {
+      "header": "J1.2",
+      "peer": "DevKit J1.12",
+      "gpio": 8
+    },
+    "SCL": {
+      "header": "J1.3",
+      "peer": "DevKit J1.15",
+      "gpio": 9
+    },
+    "GND": {
+      "header": "J1.4",
+      "peer": "DevKit J1.22"
+    }
+  },
+  "geometry": {
+    "bounds": [
+      0,
+      0,
+      900,
+      850
+    ],
+    "unit": "mil",
+    "points": [
+      {
+        "label": "C1.2",
+        "pin": "C1.2",
+        "ref": "C1",
+        "access": "smd",
+        "uid": "6b241fbf74bafbbae14",
+        "net": "GND",
+        "alias": null,
+        "x": 272.44,
+        "y": 611.5,
+        "shape": "RECT",
+        "width": 31.496,
+        "height": 35.433,
+        "angle": 180,
+        "drill": 0,
+        "probe": [
+          2
+        ],
+        "ipc": 18
+      },
+      {
+        "label": "C1.1",
+        "pin": "C1.1",
+        "ref": "C1",
+        "access": "smd",
+        "uid": "6b241fbf74bafbbae15",
+        "net": "VDD33",
+        "alias": null,
+        "x": 327.56,
+        "y": 611.5,
+        "shape": "RECT",
+        "width": 31.496,
+        "height": 35.433,
+        "angle": 180,
+        "drill": 0,
+        "probe": [
+          1
+        ],
+        "ipc": 19
+      },
+      {
+        "label": "J1.1",
+        "pin": "J1.1",
+        "ref": "J1",
+        "access": "header",
+        "uid": "08d6924d75c12dfce11",
+        "net": "VDD33",
+        "alias": null,
+        "x": 300.0,
+        "y": 125.0,
+        "shape": "RECT",
+        "width": 66.929,
+        "height": 66.929,
+        "angle": 0,
+        "drill": 43.308,
+        "probe": [
+          3,
+          4
+        ],
+        "ipc": 20
+      },
+      {
+        "label": "J1.2",
+        "pin": "J1.2",
+        "ref": "J1",
+        "access": "header",
+        "uid": "08d6924d75c12dfce12",
+        "net": "SDA",
+        "alias": null,
+        "x": 400.0,
+        "y": 125.0,
+        "shape": "ELLIPSE",
+        "width": 66.929,
+        "height": 66.929,
+        "angle": 0,
+        "drill": 43.308,
+        "probe": [
+          5,
+          6
+        ],
+        "ipc": 21
+      },
+      {
+        "label": "J1.3",
+        "pin": "J1.3",
+        "ref": "J1",
+        "access": "header",
+        "uid": "08d6924d75c12dfce13",
+        "net": "SCL",
+        "alias": null,
+        "x": 500.0,
+        "y": 125.0,
+        "shape": "ELLIPSE",
+        "width": 66.929,
+        "height": 66.929,
+        "angle": 0,
+        "drill": 43.308,
+        "probe": [
+          7,
+          8
+        ],
+        "ipc": 22
+      },
+      {
+        "label": "J1.4",
+        "pin": "J1.4",
+        "ref": "J1",
+        "access": "header",
+        "uid": "08d6924d75c12dfce14",
+        "net": "GND",
+        "alias": null,
+        "x": 600.0,
+        "y": 125.0,
+        "shape": "ELLIPSE",
+        "width": 66.929,
+        "height": 66.929,
+        "angle": 0,
+        "drill": 43.308,
+        "probe": [
+          9,
+          10
+        ],
+        "ipc": 23
+      },
+      {
+        "label": "R1.2",
+        "pin": "R1.2",
+        "ref": "R1",
+        "access": "smd",
+        "uid": "2f03a597d7ee9ef9e7",
+        "net": "SDA",
+        "alias": null,
+        "x": 354.66,
+        "y": 255.0,
+        "shape": "RECT",
+        "width": 31.751,
+        "height": 34.016,
+        "angle": 0,
+        "drill": 0,
+        "probe": [
+          12
+        ],
+        "ipc": 24
+      },
+      {
+        "label": "R1.1",
+        "pin": "R1.1",
+        "ref": "R1",
+        "access": "smd",
+        "uid": "2f03a597d7ee9ef9e8",
+        "net": "VDD33",
+        "alias": null,
+        "x": 295.34,
+        "y": 255.0,
+        "shape": "RECT",
+        "width": 31.751,
+        "height": 34.016,
+        "angle": 0,
+        "drill": 0,
+        "probe": [
+          11
+        ],
+        "ipc": 25
+      },
+      {
+        "label": "R2.2",
+        "pin": "R2.2",
+        "ref": "R2",
+        "access": "smd",
+        "uid": "c6491925448bf54ee7",
+        "net": "SCL",
+        "alias": null,
+        "x": 595.34,
+        "y": 255.0,
+        "shape": "RECT",
+        "width": 31.751,
+        "height": 34.016,
+        "angle": 180,
+        "drill": 0,
+        "probe": [
+          14
+        ],
+        "ipc": 26
+      },
+      {
+        "label": "R2.1",
+        "pin": "R2.1",
+        "ref": "R2",
+        "access": "smd",
+        "uid": "c6491925448bf54ee8",
+        "net": "VDD33",
+        "alias": null,
+        "x": 654.66,
+        "y": 255.0,
+        "shape": "RECT",
+        "width": 31.751,
+        "height": 34.016,
+        "angle": 180,
+        "drill": 0,
+        "probe": [
+          13
+        ],
+        "ipc": 27
+      },
+      {
+        "label": "U1.1",
+        "pin": "U1.1",
+        "ref": "U1",
+        "access": "smd",
+        "uid": "679301d945e1a93be22",
+        "net": "SDA",
+        "alias": null,
+        "x": 425.0,
+        "y": 398.5,
+        "shape": "OVAL",
+        "width": 22.378,
+        "height": 76.78,
+        "angle": 0,
+        "drill": 0,
+        "probe": [
+          15
+        ],
+        "ipc": 28
+      },
+      {
+        "label": "U1.2",
+        "pin": "U1.2",
+        "ref": "U1",
+        "access": "smd",
+        "uid": "679301d945e1a93be23",
+        "net": "SCL",
+        "alias": null,
+        "x": 475.0,
+        "y": 398.5,
+        "shape": "OVAL",
+        "width": 22.378,
+        "height": 76.78,
+        "angle": 0,
+        "drill": 0,
+        "probe": [
+          16
+        ],
+        "ipc": 29
+      },
+      {
+        "label": "U1.3",
+        "pin": "U1.3",
+        "ref": "U1",
+        "access": "floating",
+        "uid": "679301d945e1a93be24",
+        "net": "",
+        "alias": "NET_1",
+        "x": 525.0,
+        "y": 398.5,
+        "shape": "OVAL",
+        "width": 22.378,
+        "height": 76.78,
+        "angle": 0,
+        "drill": 0,
+        "probe": [
+          17
+        ],
+        "ipc": 30
+      },
+      {
+        "label": "U1.4",
+        "pin": "U1.4",
+        "ref": "U1",
+        "access": "smd",
+        "uid": "679301d945e1a93be25",
+        "net": "GND",
+        "alias": null,
+        "x": 575.0,
+        "y": 398.5,
+        "shape": "OVAL",
+        "width": 22.378,
+        "height": 76.78,
+        "angle": 0,
+        "drill": 0,
+        "probe": [
+          18
+        ],
+        "ipc": 31
+      },
+      {
+        "label": "U1.8",
+        "pin": "U1.8",
+        "ref": "U1",
+        "access": "smd",
+        "uid": "679301d945e1a93be26",
+        "net": "VDD33",
+        "alias": null,
+        "x": 425.0,
+        "y": 611.5,
+        "shape": "OVAL",
+        "width": 22.378,
+        "height": 76.78,
+        "angle": 0,
+        "drill": 0,
+        "probe": [
+          22
+        ],
+        "ipc": 32
+      },
+      {
+        "label": "U1.7",
+        "pin": "U1.7",
+        "ref": "U1",
+        "access": "smd",
+        "uid": "679301d945e1a93be27",
+        "net": "VDD33",
+        "alias": null,
+        "x": 475.0,
+        "y": 611.5,
+        "shape": "OVAL",
+        "width": 22.378,
+        "height": 76.78,
+        "angle": 0,
+        "drill": 0,
+        "probe": [
+          21
+        ],
+        "ipc": 33
+      },
+      {
+        "label": "U1.6",
+        "pin": "U1.6",
+        "ref": "U1",
+        "access": "smd",
+        "uid": "679301d945e1a93be28",
+        "net": "GND",
+        "alias": null,
+        "x": 525.0,
+        "y": 611.5,
+        "shape": "OVAL",
+        "width": 22.378,
+        "height": 76.78,
+        "angle": 0,
+        "drill": 0,
+        "probe": [
+          20
+        ],
+        "ipc": 34
+      },
+      {
+        "label": "U1.5",
+        "pin": "U1.5",
+        "ref": "U1",
+        "access": "smd",
+        "uid": "679301d945e1a93be29",
+        "net": "GND",
+        "alias": null,
+        "x": 575.0,
+        "y": 611.5,
+        "shape": "OVAL",
+        "width": 22.378,
+        "height": 76.78,
+        "angle": 0,
+        "drill": 0,
+        "probe": [
+          19
+        ],
+        "ipc": 35
+      },
+      {
+        "label": "V01",
+        "pin": null,
+        "ref": null,
+        "access": "via",
+        "uid": "28e1bd887ed6af0c",
+        "net": "GND",
+        "alias": null,
+        "x": 630,
+        "y": 611.5,
+        "shape": "ELLIPSE",
+        "width": 26,
+        "height": 26,
+        "angle": 0,
+        "drill": 12,
+        "probe": [],
+        "ipc": 36
+      },
+      {
+        "label": "V02",
+        "pin": null,
+        "ref": null,
+        "access": "via",
+        "uid": "e972c754d46b3705",
+        "net": "GND",
+        "alias": null,
+        "x": 630,
+        "y": 398.5,
+        "shape": "ELLIPSE",
+        "width": 26,
+        "height": 26,
+        "angle": 0,
+        "drill": 12,
+        "probe": [],
+        "ipc": 37
+      },
+      {
+        "label": "V03",
+        "pin": null,
+        "ref": null,
+        "access": "via",
+        "uid": "f87fadf1661edcd7",
+        "net": "GND",
+        "alias": null,
+        "x": 220,
+        "y": 611.5,
+        "shape": "ELLIPSE",
+        "width": 26,
+        "height": 26,
+        "angle": 0,
+        "drill": 12,
+        "probe": [],
+        "ipc": 38
+      },
+      {
+        "label": "V04",
+        "pin": null,
+        "ref": null,
+        "access": "via",
+        "uid": "41eb594ad6c8859f",
+        "net": "GND",
+        "alias": null,
+        "x": 65,
+        "y": 200,
+        "shape": "ELLIPSE",
+        "width": 26,
+        "height": 26,
+        "angle": 0,
+        "drill": 12,
+        "probe": [],
+        "ipc": 39
+      },
+      {
+        "label": "V05",
+        "pin": null,
+        "ref": null,
+        "access": "via",
+        "uid": "2cd44ecdacca3e11",
+        "net": "GND",
+        "alias": null,
+        "x": 835,
+        "y": 200,
+        "shape": "ELLIPSE",
+        "width": 26,
+        "height": 26,
+        "angle": 0,
+        "drill": 12,
+        "probe": [],
+        "ipc": 40
+      },
+      {
+        "label": "V06",
+        "pin": null,
+        "ref": null,
+        "access": "via",
+        "uid": "9bd3fe9b8bb6736e",
+        "net": "GND",
+        "alias": null,
+        "x": 65,
+        "y": 690,
+        "shape": "ELLIPSE",
+        "width": 26,
+        "height": 26,
+        "angle": 0,
+        "drill": 12,
+        "probe": [],
+        "ipc": 41
+      },
+      {
+        "label": "V07",
+        "pin": null,
+        "ref": null,
+        "access": "via",
+        "uid": "12baa974abd69490",
+        "net": "GND",
+        "alias": null,
+        "x": 835,
+        "y": 690,
+        "shape": "ELLIPSE",
+        "width": 26,
+        "height": 26,
+        "angle": 0,
+        "drill": 12,
+        "probe": [],
+        "ipc": 42
+      }
+    ],
+    "tracks": [
+      {
+        "netName": "SDA",
+        "layerId": 1,
+        "width": 10,
+        "startX": 400,
+        "startY": 285,
+        "endX": 425,
+        "endY": 310
+      },
+      {
+        "netName": "SDA",
+        "layerId": 1,
+        "width": 10,
+        "startX": 425,
+        "startY": 310,
+        "endX": 425,
+        "endY": 398.5
+      },
+      {
+        "netName": "SDA",
+        "layerId": 1,
+        "width": 10,
+        "startX": 354.7,
+        "startY": 255,
+        "endX": 400,
+        "endY": 255
+      },
+      {
+        "netName": "SDA",
+        "layerId": 1,
+        "width": 10,
+        "startX": 400,
+        "startY": 125,
+        "endX": 400,
+        "endY": 255
+      },
+      {
+        "netName": "SDA",
+        "layerId": 1,
+        "width": 10,
+        "startX": 400,
+        "startY": 255,
+        "endX": 400,
+        "endY": 285
+      },
+      {
+        "netName": "SCL",
+        "layerId": 1,
+        "width": 10,
+        "startX": 500,
+        "startY": 285,
+        "endX": 475,
+        "endY": 310
+      },
+      {
+        "netName": "SCL",
+        "layerId": 1,
+        "width": 10,
+        "startX": 475,
+        "startY": 310,
+        "endX": 475,
+        "endY": 398.5
+      },
+      {
+        "netName": "SCL",
+        "layerId": 1,
+        "width": 10,
+        "startX": 595.3,
+        "startY": 255,
+        "endX": 500,
+        "endY": 255
+      },
+      {
+        "netName": "SCL",
+        "layerId": 1,
+        "width": 10,
+        "startX": 500,
+        "startY": 125,
+        "endX": 500,
+        "endY": 255
+      },
+      {
+        "netName": "SCL",
+        "layerId": 1,
+        "width": 10,
+        "startX": 500,
+        "startY": 255,
+        "endX": 500,
+        "endY": 285
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 300,
+        "startY": 125,
+        "endX": 295.3,
+        "endY": 129.7
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 295.3,
+        "startY": 129.7,
+        "endX": 295.3,
+        "endY": 255
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 295.3,
+        "startY": 255,
+        "endX": 295.3,
+        "endY": 499.2
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 295.3,
+        "startY": 499.2,
+        "endX": 327.6,
+        "endY": 531.5
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 327.6,
+        "startY": 531.5,
+        "endX": 327.6,
+        "endY": 611.5
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 327.6,
+        "startY": 611.5,
+        "endX": 425,
+        "endY": 611.5
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 300,
+        "startY": 125,
+        "endX": 300,
+        "endY": 85
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 300,
+        "startY": 85,
+        "endX": 331,
+        "endY": 54
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 331,
+        "startY": 54,
+        "endX": 690,
+        "endY": 54
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 690,
+        "startY": 54,
+        "endX": 715,
+        "endY": 79
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 715,
+        "startY": 79,
+        "endX": 715,
+        "endY": 220
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 715,
+        "startY": 220,
+        "endX": 680,
+        "endY": 255
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 16,
+        "startX": 680,
+        "startY": 255,
+        "endX": 654.7,
+        "endY": 255
+      },
+      {
+        "netName": "GND",
+        "layerId": 1,
+        "width": 14,
+        "startX": 525,
+        "startY": 611.5,
+        "endX": 575,
+        "endY": 611.5
+      },
+      {
+        "netName": "GND",
+        "layerId": 1,
+        "width": 14,
+        "startX": 575,
+        "startY": 611.5,
+        "endX": 630,
+        "endY": 611.5
+      },
+      {
+        "netName": "GND",
+        "layerId": 1,
+        "width": 14,
+        "startX": 575,
+        "startY": 398.5,
+        "endX": 630,
+        "endY": 398.5
+      },
+      {
+        "netName": "GND",
+        "layerId": 1,
+        "width": 14,
+        "startX": 272.4,
+        "startY": 611.5,
+        "endX": 220,
+        "endY": 611.5
+      },
+      {
+        "netName": "VDD33",
+        "layerId": 1,
+        "width": 10,
+        "startX": 475,
+        "startY": 611.5,
+        "endX": 425,
+        "endY": 611.5
+      }
+    ]
+  },
+  "access": {
+    "header": "排针候选点，先核方向、净空与线束占用",
+    "smd": "贴片焊点，需确认装配后可达和相邻短接风险",
+    "covered": "模组底部接地焊盘，装配后不可从正面直接探测",
+    "floating": "悬空脚，独立核对隔离，不接线、不作参考地",
+    "via": "过孔定位，未确认阻焊开窗，不作默认测点"
+  },
+  "steps": [
+    {
+      "id": "K01",
+      "title": "确认板卡、方向与线束",
+      "points": [
+        "J1.1",
+        "J1.2",
+        "J1.3",
+        "J1.4",
+        "U1.1"
+      ],
+      "action": "断电。确认 ESP32-S3-DevKitC-1-N16R8 v1.1、SO8 方向和针脚配合。用 75 mm 独立四线连接，勿叠插或带电插拔。两板均有 J1，方焊盘为扩展板 1 脚。",
+      "expect": "DevKit J1.1 → 扩展板 J1.1 / VDD33；DevKit J1.12 → 扩展板 J1.2 / SDA；DevKit J1.15 → 扩展板 J1.3 / SCL；DevKit J1.22 → 扩展板 J1.4 / GND。保持 USB、天线和夹持空间；核实防反插及线束固定。",
+      "record": "板卡版本、正反面照片、两端针脚和线长",
+      "cases": [],
+      "status": "not_run"
+    },
+    {
+      "id": "K02",
+      "title": "检查地址与开路",
+      "points": [
+        "U1.7",
+        "U1.5",
+        "U1.6",
+        "U1.3",
+        "J1.1",
+        "J1.4"
+      ],
+      "action": "断开电源和线束，检查 VDD33 与地无短接，排针到 IC 各脚连续。核对 R1、R2 各 4.7 kΩ 上拉及 C1 位置。并联支路可能影响表读数。",
+      "expect": "U1.7 / A0 接 VDD33，U1.6 / A1、U1.5 / A2 接地。7 位地址 0x49，U1.3 / OS 悬空。地址绑带不符或总线地址冲突时停止配对。",
+      "record": "断电通断和阻值、焊点近照、总线设备表",
+      "cases": [],
+      "status": "not_run"
+    },
+    {
+      "id": "K03",
+      "title": "检查板端供电",
+      "points": [
+        "J1.1",
+        "J1.4",
+        "C1.1",
+        "C1.2",
+        "U1.8"
+      ],
+      "action": "确认供电审核和测试条件后，仅从开发板 USB 转串口口供电。扩展板接 3V3，禁止 5 V。记录空闲及采样时板端与 C1 近端电压，探头就近接地。",
+      "expect": "工作区间 3.2～3.4 V，分配给扩展板的预算 3 mA。记录纹波、启动瞬态、稳压器余量；超限或异常发热先断电。",
+      "record": "板端电压、电流和纹波原始波形，探头负担、源阻抗",
+      "cases": [
+        "rail-weak",
+        "rail-nom"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "K04",
+      "title": "检查开漏总线时序",
+      "points": [
+        "J1.2",
+        "J1.3",
+        "J1.4",
+        "U1.1",
+        "U1.2"
+      ],
+      "action": "在实际线束和负载下观察 SDA / GPIO8 与 SCL / GPIO9。对比主机驱动和传感器应答段，记录两端电平、建立与保持时间及 VOL。探头电容计入总负载。",
+      "expect": "标准模式 100 kHz：上升 30%→70% ≤1000 ns，下降 70%→30% ≤300 ns；SCL 高 ≥4.0 µs、低 ≥4.7 µs。150 pF 是预算；180 pF 压力假设下要特别看高脉宽，不能只查上升时间。",
+      "record": "两线和 VDD33 同步波形、采样率、阈值及总线电容依据",
+      "cases": [
+        "bus-width",
+        "bus-heavy",
+        "bus-weak"
+      ],
+      "status": "not_run"
+    }
+  ],
+  "status": "plan_prepared",
+  "physical": "not_run",
+  "approvals": "none",
+  "plan_sha256": "ede33440aa35d4a6ed74d7cd77db86eff69741b64b9dcd730257d059e30afb39"
+}

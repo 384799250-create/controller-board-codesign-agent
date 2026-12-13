@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实板验收计划 · 嘉立创 EDA</title>
+<style>:root{color-scheme:light;--text:#202e28;--green:#225c48;--soft:#e7f1e8;--line:#d5dcd3;--dim:#56655c;--paper:#f6f5f0;--face:#fffefa;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--text);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd{margin:0}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:4px}
+button,select{cursor:pointer;min-height:38px;border:1px solid #becbc0;border-radius:6px;color:var(--text);background:var(--face);font:inherit;padding:5px 12px}
+button:hover,select:hover{background:#edf4ee;border-color:#759081}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid #528667;outline-offset:3px}
+.wrap{width:min(1360px,94%);margin:auto}
+header{border-bottom:1px solid var(--line);background:var(--face)}
+.top,.brand,nav,.intro,.toolbar,.section,.caption,.legend,.search,.zoom,#downloads{display:flex;align-items:center;gap:14px}
+.top{min-height:68px}
+.brand{font-size:17px;font-weight:650;gap:10px}
+.brand svg{color:var(--green)}
+#origin,.view-label,.hint,.caption,.intro p,.procedure>p,.sources>p,dt,.minor{color:var(--dim);font-size:13px}
+#origin{padding-left:16px;border-left:1px solid var(--line)}
+nav,.zoom{margin-left:auto}
+nav a,.section a{font-size:14px}
+#print{background:var(--green);border-color:var(--green);color:white;padding:7px 16px}
+#print:hover{background:#144534}
+#load{padding:40px 0}
+.intro,.section,.caption,.search{justify-content:space-between}
+.intro{padding:26px 0 22px}
+h1{font-size:clamp(23px,2.1vw,30px);letter-spacing:-.02em;line-height:1.35}
+.intro p{margin-top:5px;font-size:14px}
+.state{display:flex;align-items:center;gap:10px;color:#784817;white-space:nowrap;font-size:14px}
+.state i{border-radius:50%;background:#a96a25;width:7px;height:7px}
+.state span{color:var(--dim);padding-left:10px;border-left:1px solid var(--line)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(365px,1fr);background:var(--face);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.drawing,aside{min-width:0;padding:20px 24px}
+.drawing{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+h2{font-size:18px;font-weight:650}
+.toolbar{margin-bottom:14px}
+.zoom{gap:0}
+.zoom button{min-height:34px;border-radius:0;padding:1px 10px;font-size:18px}
+.zoom button:first-child{border-radius:6px 0 0 6px}
+.zoom button:last-child{border-radius:0 6px 6px 0}
+#reset{border-width:1px 0;font:13px Consolas,monospace;min-width:62px}
+#viewport{flex:auto;min-height:455px;position:relative;background:#e8ede7;border:1px solid #d5dfd6;border-radius:7px;overflow:hidden}
+#map{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:pan-y}
+#map.magnified{touch-action:none;cursor:grab}
+#map.drag{cursor:grabbing}
+.substrate{fill:#1e463c;stroke:#0e352b;stroke-width:3}
+.track{stroke:#467363;stroke-linecap:round;opacity:.8}
+.track.bottom{stroke:#6f9884;stroke-dasharray:13 14}
+.track.match{stroke:#fbc257;opacity:1}
+.site{cursor:pointer;fill:#d7e3cc;stroke:#204836;stroke-width:1.2}
+.site.floating{fill:#86a597}
+.site.covered{fill:#96ae9a}
+.site.via{fill:#7aa090}
+.site.match{fill:#fece61}
+.site .hole{fill:#172e28;stroke:none}
+.site .ring{fill:none;stroke:#fff8db;stroke-width:2;vector-effect:non-scaling-stroke;opacity:0}
+.site:hover .ring,.site.selected .ring{opacity:1}
+.site .hit{fill:transparent;stroke:none;pointer-events:all}
+.mark{fill:#ecf0dd;stroke:none;font-family:Consolas,monospace;font-weight:600;text-anchor:middle;pointer-events:none}
+.mark.highlight{fill:#ffd875}
+.caption{margin:12px 0 6px;font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{content:"";width:10px;height:10px;border-radius:2px;background:#d7e3cc;border:1px solid #8a9b87}
+.legend span:first-child:before{background:#fece61;border-color:#b48732}
+.legend span:last-child:before{background:#7aa090;box-shadow:inset 0 0 0 3px #315846;border-color:#315846;border-radius:50%}
+.hint{font-size:12px}
+
+#quick>div{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));align-items:center;gap:6px;margin-top:8px}
+#quick b{font:600 14px Consolas,monospace}
+#quick button{padding:5px 2px;display:grid;gap:4px;justify-items:center;font:600 13px Consolas,monospace}
+#quick small{font-size:12px;color:var(--dim);font-weight:400}
+#quick button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+#quick button[aria-pressed=true] small{color:white}
+.search{padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+#point{width:75%;min-width:0;padding:4px 8px;font-variant-numeric:tabular-nums}
+#info{margin-top:16px;overflow-wrap:anywhere}
+#info h3{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font:600 24px/1.35 Consolas,monospace}
+#info h3 span{color:var(--green);font-size:19px}
+#info .connect{font-size:14px;margin:5px 0;color:var(--green);font-weight:600}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 16px;font-size:14px;margin:12px 0;align-items:baseline}
+dd{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.advice{font-size:13px;background:var(--soft);border-left:3px solid #64947a;padding:8px 10px}
+.advice.caution{background:#fbf0d9;border-color:#bc8b42;color:#744717}
+#related{margin-top:16px}
+#related button,.picks button{font-size:13px;margin:5px 6px 0 0;padding:4px 10px;min-height:34px}
+#related button:first-of-type{background:var(--soft);border-color:#90b49f}
+.procedure,.sources{margin:28px 0 34px}
+.section{flex-wrap:wrap;gap:12px}
+.section button{font-size:14px}
+.procedure>p,.sources>p{margin-top:7px}
+#steps{margin-top:18px;border-top:1px solid #bfcbc2}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:15px;cursor:pointer;padding:14px 0;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary code{color:var(--green)}
+summary span{margin-left:auto;color:var(--dim);font-size:13px;font-weight:400;white-space:nowrap}
+summary:after{content:"＋";font-size:16px;color:var(--green)}
+details[open] summary:after{content:"−"}
+details[open] summary{color:var(--green)}
+.instruction{padding:0 40px 20px;max-width:950px}
+.instruction p{margin:10px 0 0;line-height:1.75}
+.instruction p b,.picks b{margin-right:12px;font-size:14px}
+.case-links{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;margin-top:12px;font-size:14px}
+#hashes dd{font:13px/1.6 Consolas,monospace;word-break:break-all}
+#paper,.write-in,#folio,.notes{display:none}
+@media(max-width:980px){
+ .workspace{grid-template-columns:minmax(0,1fr) minmax(338px,.9fr)}
+ .drawing,aside{padding:16px}
+ #origin{display:none}
+ #viewport{min-height:380px}
+ .legend{gap:9px}
+}
+@media(max-width:780px){
+ .workspace{display:block}
+ .wrap{width:92%}
+ .top{flex-wrap:wrap;gap:6px 12px;padding:12px 0;min-height:0}
+ .brand{font-size:15px;gap:6px}
+ .brand svg{width:24px}
+ nav{gap:10px}
+ nav a,#print{font-size:13px}
+ #print{padding:6px 10px}
+ .intro{padding:18px 0 14px;align-items:flex-start;gap:7px;flex-direction:column}
+ .intro p{font-size:13px}
+ h2{font-size:16px}
+ .toolbar{gap:8px}
+ .drawing{border:0;border-bottom:1px solid var(--line)}
+ #viewport{flex:none;min-height:0;height:clamp(280px,81vw,470px)}
+ .caption{font-size:12px}
+ .view-label{font-size:12px}
+ .instruction{padding:0 0 16px}
+ #info h3{font-size:22px}
+ #info,details,.state{font-size:14px}
+ summary{gap:8px}
+ #downloads{gap:12px;flex-wrap:wrap}
+ .procedure,.sources{margin:22px 0}
+}
+@media(max-width:430px){
+ .drawing,aside{padding:12px}
+ #quick>div{gap:4px;grid-template-columns:23px repeat(4,minmax(0,1fr))}
+ #quick small{font-size:11px}
+ .search{gap:8px}
+ .zoom button{padding:2px 8px}
+ .legend{gap:8px}
+}
+@page{size:A4;margin:16mm 14mm 15mm;@bottom-right{content:counter(page)" / "counter(pages);font:9pt Consolas,monospace}}
+@media print{
+ :root{font:10pt/1.5 "Microsoft YaHei",sans-serif;background:white;color:black}
+ header,.workspace,#downloads,#all,.case-links,summary:after{display:none!important}
+ .wrap{width:100%}
+ .intro{padding:0 0 12pt}
+ .state{color:black}
+ h1{font-size:16pt}
+ h2{font-size:13pt}
+ #paper,.write-in{display:block}
+ #folio{display:block;font:9pt "Microsoft YaHei",sans-serif;padding-bottom:1.6mm}
+ .notes{display:block;break-inside:avoid}
+ .notes p{font-size:9pt;line-height:8.5mm;border-bottom:1px solid #aaa}
+ table{width:100%;margin:12pt 0;border-collapse:collapse;font-size:9pt}
+ td,th{border:1px solid #777;padding:3pt;text-align:left}
+ details,.sources{break-inside:avoid}
+ summary{padding:8pt 0 4pt}
+ .picks button{font:inherit;border:0;padding:0;min-height:0;background:none;margin:0 5pt 0 0}
+ .instruction{padding:0 0 8pt}
+ .instruction p{margin-top:5pt}
+ .procedure,.sources{margin:10pt 0}
+ #hashes dd{font-size:8pt}
+}
+
+.mark.ref{paint-order:stroke;stroke:#1e463c;stroke-width:6px;stroke-linejoin:round}
+.pin-one{fill:#fffedc;pointer-events:none}
+@media print{
+ .workspace{display:block!important;border:none}
+ aside,.zoom,.legend{display:none}
+ .drawing{border:none;padding:0;break-inside:avoid}
+ #viewport{height:74mm;min-height:0;flex:none;border:none}
+ #map{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .caption{margin:0}
+ .hint{font-size:8pt}
+ .toolbar{margin-bottom:3pt}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="4"/><circle cx="11" cy="11" r="3"/><circle cx="21" cy="21" r="3"/><path d="M11 14v7h7M21 18V8M7 25h5"/></svg>主控板协同设计</div>
+  <span id="origin">嘉立创 EDA · PCB2</span>
+  <nav><a id="back" hidden>← 返回开发流程</a><button type="button" id="print" disabled>打印验收单</button></nav>
+</div></header>
+<div id="folio"></div>
+<main class="wrap">
+<p id="load" role="status">正在核对本版测点…</p>
+<div id="app" hidden>
+  <div class="intro"><div><h1 id="name"></h1><p id="subtitle"></p></div><div class="state"><i></i>待实测<span id="count"></span></div></div>
+  <div class="workspace">
+    <section class="drawing" aria-labelledby="drawing-title">
+      <div class="toolbar">
+        <h2 id="drawing-title">板面定位</h2>
+        <span class="view-label">元件面俯视</span>
+        <div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="reset" title="恢复全板" aria-label="恢复全板">100%</button><button id="plus" aria-label="放大">+</button></div>
+      </div>
+      <div id="viewport" tabindex="0" aria-label="板面图。放大后拖动，或用方向键移动。可用位置列表选点。"><svg id="map" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="drawing-title"></svg></div>
+      <div class="caption"><div class="legend"><span>选中网络</span><span>其他焊盘</span><span>过孔</span></div><span id="dims"></span></div>
+      <p class="hint">排针方焊盘、U1 圆点标示 1 脚。位号为定位标注。显示原生走线，底层用虚线；未绘铺铜与阻焊，不能据此判断开路或探针可达性。</p>
+    </section>
+    <aside aria-label="测点详情">
+      <div class="quick"><h2>排针速查</h2><div id="quick"></div></div>
+      <div class="search"><label for="point">全部位置</label><select id="point"></select></div>
+      <div id="info" aria-live="polite"></div>
+      <div id="related"></div>
+    </aside>
+  </div>
+  <div id="paper"></div>
+  <section class="procedure" aria-labelledby="procedure-title">
+    <div class="section"><h2 id="procedure-title">实板验收单</h2><button id="all">展开全部步骤</button></div>
+    <p>计划仅供核对。取得实物并确认测试条件后执行，保留原始读数和异常。文件核验不表示飞针、上电、用户或制造验收通过。</p>
+    <div id="steps"></div>
+  </section>
+  <section class="sources">
+    <div class="section"><h2>工程与数据来源</h2><div id="downloads"></div></div>
+    <p id="stats"></p><dl id="hashes"></dl>
+  </section>
+  <section class="notes">
+    <h2>异常与复测记录</h2>
+    <p>板号 / 批次　　　　　　　　　步骤编号　　　　　　　　　时间 / 执行人</p>
+    <p>测量条件与仪器设置</p><p>实测值、单位及不确定度</p><p>异常现象与影响</p>
+    <p>原始记录编号及存放位置</p><p>返修或更改内容</p><p>复测条件及新证据编号</p>
+    <p>复测结论与待办</p>
+  </section>
+</div>
+</main>
+<script type="application/json" id="snapshot">{"schema":"jlc-probe-plan/1","project":"mixed_ctrl","basis":{"design_sha256":"847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5","manifest_sha256":"5f03b5733c5c618c1cd89f085f2df4fcf792aed55eead25b13e4d7ab0b54e89b","profile":"mixed-controller-4.1.126","pcb_uuid":"fc726fcad029e211","source_files_sha256":{"pcb_native":"0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067","pcb_readback":"400b8ede6bd3b0da9be587ad5f56aa097f3e94a6fae75c2d3d104ad1bc49aaf3","pcb_netlist":"8bb35092f90db8f772d950e618f01ff1330d00bb94b62ef7625b5b5e92b511ba","fabrication":"25c6e3d93d3083e987dc5d37e4708171b508a7d0df7722fab54f08642f6bce58","gerber":"9ca306008978adcf4355515913c51baca7f4e9f70e0d1719aed19d4a71e0d6ca"},"parts":{"C1":{"mpn":"CL21A106KAYNNNE","lcsc":"C15850","device":"2abf18ba3f666d53","footprint":"5a0cf3137084b339","pads":{"1":"VDD33","2":"GND"},"value":"10uF","nominal_si":1e-05,"tolerance_pct":10,"dielectric":"X5R"},"C2":{"mpn":"CC0603KRX7R9BB104","lcsc":"C14663","device":"6dada06a9df02786","footprint":"c6d569b2076af09d","pads":{"1":"VDD33","2":"GND"},"value":"100nF","nominal_si":1e-07,"tolerance_pct":10,"dielectric":"X7R"},"C3":{"mpn":"CL10A105KB8NNNC","lcsc":"C15849","device":"b154a335db759dfc","footprint":"c6d569b2076af09d","pads":{"1":"EN","2":"GND"},"value":"1uF","nominal_si":1e-06,"tolerance_pct":10,"dielectric":"X5R"},"J1":{"mpn":"PZ254V-11-04P","lcsc":"C492403","device":"95f4cddbef74477b","footprint":"21429a7b99fb8fe4","pads":{"1":"VDD33","2":"GND","3":"EN","4":"BOOT"}},"J2":{"mpn":"PZ254V-11-04P","lcsc":"C492403","device":"95f4cddbef74477b","footprint":"21429a7b99fb8fe4","pads":{"1":"OUT_1","2":"OUT_2","3":"OUT_3","4":"OUT_4"}},"J3":{"mpn":"PZ254V-11-04P","lcsc":"C492403","device":"95f4cddbef74477b","footprint":"21429a7b99fb8fe4","pads":{"1":"VDD33","2":"GND","3":"UART_TX","4":"UART_RX"}},"R1":{"mpn":"0603WAF1002T5E","lcsc":"C25804","device":"f7d0279f0f93d4ca","footprint":"9fbc58ff27deef03","pads":{"1":"VDD33","2":"EN"},"value":"10kΩ","nominal_si":10000,"tolerance_pct":1},"R2":{"mpn":"0603WAF1002T5E","lcsc":"C25804","device":"f7d0279f0f93d4ca","footprint":"9fbc58ff27deef03","pads":{"1":"VDD33","2":"BOOT"},"value":"10kΩ","nominal_si":10000,"tolerance_pct":1},"R3":{"mpn":"0603WAF1002T5E","lcsc":"C25804","device":"f7d0279f0f93d4ca","footprint":"9fbc58ff27deef03","pads":{"1":"OUT_1","2":"GND"},"value":"10kΩ","nominal_si":10000,"tolerance_pct":1},"R4":{"mpn":"0603WAF1002T5E","lcsc":"C25804","device":"f7d0279f0f93d4ca","footprint":"9fbc58ff27deef03","pads":{"1":"OUT_2","2":"GND"},"value":"10kΩ","nominal_si":10000,"tolerance_pct":1},"R5":{"mpn":"0603WAF1002T5E","lcsc":"C25804","device":"f7d0279f0f93d4ca","footprint":"9fbc58ff27deef03","pads":{"1":"OUT_3","2":"GND"},"value":"10kΩ","nominal_si":10000,"tolerance_pct":1},"R6":{"mpn":"0603WAF1002T5E","lcsc":"C25804","device":"f7d0279f0f93d4ca","footprint":"9fbc58ff27deef03","pads":{"1":"OUT_4","2":"GND"},"value":"10kΩ","nominal_si":10000,"tolerance_pct":1},"U1":{"mpn":"ESP32-S3-WROOM-1-N8R8","lcsc":"C2913201","device":"c4108c300b678ae5","footprint":"a3c35290e5696e2e","pads":{"1":"GND","2":"VDD33","3":"EN","4":"OUT_3","5":"OUT_2","6":"OUT_1","7":"OUT_4","27":"BOOT","36":"UART_RX","37":"UART_TX","40":"GND","41":"GND"}}},"nets":{"BOOT":["J1.4","R2.2","U1.27"],"EN":["C3.1","J1.3","R1.2","U1.3"],"GND":["C1.2","C2.2","C3.2","J1.2","J3.2","R3.2","R4.2","R5.2","R6.2","U1.1","U1.40","U1.41"],"OUT_1":["J2.1","R3.1","U1.6"],"OUT_2":["J2.2","R4.1","U1.5"],"OUT_3":["J2.3","R5.1","U1.4"],"OUT_4":["J2.4","R6.1","U1.7"],"UART_RX":["J3.4","U1.36"],"UART_TX":["J3.3","U1.37"],"VDD33":["C1.1","C2.1","J1.1","J3.1","R1.1","R2.1","U1.2"]},"rail_v":{"min_v":3.2,"max_v":3.4},"allocation_ma":600,"controller_ma":500},"firmware":{"app_sha256":"fdb2b7a5e6056a7aa9192a6f7195fff813cc347fa25da55fdd484c0b12832b1f","elf_sha256":"23801b357b776b7959fc8f03515fa58799e6e1922db6c5ef459637dc66190a99","gpio_table_address":"0x3c026178","outputs":[6,5,4,7],"app_bytes":217472,"version":"0.3.1","project":"mixed_controller","merged_sha256":"1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"},"contact_audit":{"probe_records":91,"unique_pads":79,"isolated_alias":{"U1.8":"NET_1","U1.9":"NET_2","U1.10":"NET_3","U1.11":"NET_4","U1.12":"NET_5","U1.13":"NET_6","U1.14":"NET_7","U1.15":"NET_8","U1.16":"NET_9","U1.17":"NET_10","U1.18":"NET_11","U1.19":"NET_12","U1.20":"NET_13","U1.21":"NET_14","U1.22":"NET_15","U1.23":"NET_16","U1.24":"NET_17","U1.25":"NET_18","U1.26":"NET_19","U1.28":"NET_20","U1.29":"NET_21","U1.30":"NET_22","U1.31":"NET_23","U1.32":"NET_24","U1.33":"NET_25","U1.34":"NET_26","U1.35":"NET_27","U1.38":"NET_28","U1.39":"NET_29"},"ipc_pads":79,"ipc_vias":58,"ipc_scope":"Contact net, location, access and drills; no trace or aperture interpretation.","physical_probe":"not_run","probe_sha256":"675bedaea5024291871ae6c54cf91af7f34eeec0339fbb5409fda1d6ee53c0dc","ipc_sha256":"6d80f76a0dfb55d2c36ec3d278eb0af36b52cb00ad7a026298cc83e5b3c1cf87"},"wiring":{"OUT_1":{"header":"J2.1","peer":"U1.6","gpio":6},"OUT_2":{"header":"J2.2","peer":"U1.5","gpio":5},"OUT_3":{"header":"J2.3","peer":"U1.4","gpio":4},"OUT_4":{"header":"J2.4","peer":"U1.7","gpio":7},"UART_TX":{"header":"J3.3","peer":"U1.37","gpio":43,"direction":"output"},"UART_RX":{"header":"J3.4","peer":"U1.36","gpio":44,"direction":"input"}},"geometry":{"bounds":[0,-1100,2000,700],"unit":"mil","points":[{"label":"C1.2","pin":"C1.2","ref":"C1","access":"smd","uid":"8b433c1b58e3aa29e15","net":"GND","alias":null,"x":419.37,"y":630.0,"shape":"RECT","width":55.512,"height":53.15,"angle":0,"drill":0,"probe":[2],"ipc":18},{"label":"C1.1","pin":"C1.1","ref":"C1","access":"smd","uid":"8b433c1b58e3aa29e16","net":"VDD33","alias":null,"x":340.63,"y":630.0,"shape":"RECT","width":55.512,"height":53.15,"angle":0,"drill":0,"probe":[1],"ipc":19},{"label":"C2.2","pin":"C2.2","ref":"C2","access":"smd","uid":"7fa069f8fe85e0f4e14","net":"GND","alias":null,"x":527.44,"y":600.0,"shape":"RECT","width":31.496,"height":35.433,"angle":180,"drill":0,"probe":[4],"ipc":20},{"label":"C2.1","pin":"C2.1","ref":"C2","access":"smd","uid":"7fa069f8fe85e0f4e15","net":"VDD33","alias":null,"x":582.56,"y":600.0,"shape":"RECT","width":31.496,"height":35.433,"angle":180,"drill":0,"probe":[3],"ipc":21},{"label":"C3.2","pin":"C3.2","ref":"C3","access":"smd","uid":"27fe93b3a164d6dbe14","net":"GND","alias":null,"x":517.44,"y":470.0,"shape":"RECT","width":31.496,"height":35.433,"angle":180,"drill":0,"probe":[6],"ipc":22},{"label":"C3.1","pin":"C3.1","ref":"C3","access":"smd","uid":"27fe93b3a164d6dbe15","net":"EN","alias":null,"x":572.56,"y":470.0,"shape":"RECT","width":31.496,"height":35.433,"angle":180,"drill":0,"probe":[5],"ipc":23},{"label":"J1.1","pin":"J1.1","ref":"J1","access":"header","uid":"fe110928231ac59ae11","net":"VDD33","alias":null,"x":200.0,"y":-900.0,"shape":"RECT","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[7,8],"ipc":24},{"label":"J1.2","pin":"J1.2","ref":"J1","access":"header","uid":"fe110928231ac59ae12","net":"GND","alias":null,"x":300.0,"y":-900.0,"shape":"ELLIPSE","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[9,10],"ipc":25},{"label":"J1.3","pin":"J1.3","ref":"J1","access":"header","uid":"fe110928231ac59ae13","net":"EN","alias":null,"x":400.0,"y":-900.0,"shape":"ELLIPSE","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[11,12],"ipc":26},{"label":"J1.4","pin":"J1.4","ref":"J1","access":"header","uid":"fe110928231ac59ae14","net":"BOOT","alias":null,"x":500.0,"y":-900.0,"shape":"ELLIPSE","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[13,14],"ipc":27},{"label":"J2.1","pin":"J2.1","ref":"J2","access":"header","uid":"fa05847d0ca009b8e11","net":"OUT_1","alias":null,"x":850.0,"y":-900.0,"shape":"RECT","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[15,16],"ipc":28},{"label":"J2.2","pin":"J2.2","ref":"J2","access":"header","uid":"fa05847d0ca009b8e12","net":"OUT_2","alias":null,"x":950.0,"y":-900.0,"shape":"ELLIPSE","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[17,18],"ipc":29},{"label":"J2.3","pin":"J2.3","ref":"J2","access":"header","uid":"fa05847d0ca009b8e13","net":"OUT_3","alias":null,"x":1050.0,"y":-900.0,"shape":"ELLIPSE","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[19,20],"ipc":30},{"label":"J2.4","pin":"J2.4","ref":"J2","access":"header","uid":"fa05847d0ca009b8e14","net":"OUT_4","alias":null,"x":1150.0,"y":-900.0,"shape":"ELLIPSE","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[21,22],"ipc":31},{"label":"J3.1","pin":"J3.1","ref":"J3","access":"header","uid":"427956b17b5debdee11","net":"VDD33","alias":null,"x":1550.0,"y":-900.0,"shape":"RECT","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[23,24],"ipc":32},{"label":"J3.2","pin":"J3.2","ref":"J3","access":"header","uid":"427956b17b5debdee12","net":"GND","alias":null,"x":1650.0,"y":-900.0,"shape":"ELLIPSE","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[25,26],"ipc":33},{"label":"J3.3","pin":"J3.3","ref":"J3","access":"header","uid":"427956b17b5debdee13","net":"UART_TX","alias":null,"x":1750.0,"y":-900.0,"shape":"ELLIPSE","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[27,28],"ipc":34},{"label":"J3.4","pin":"J3.4","ref":"J3","access":"header","uid":"427956b17b5debdee14","net":"UART_RX","alias":null,"x":1850.0,"y":-900.0,"shape":"ELLIPSE","width":66.929,"height":66.929,"angle":0,"drill":43.308,"probe":[29,30],"ipc":35},{"label":"R1.2","pin":"R1.2","ref":"R1","access":"smd","uid":"af9babf480e5dd04e7","net":"EN","alias":null,"x":574.66,"y":540.0,"shape":"RECT","width":31.751,"height":34.016,"angle":0,"drill":0,"probe":[32],"ipc":36},{"label":"R1.1","pin":"R1.1","ref":"R1","access":"smd","uid":"af9babf480e5dd04e8","net":"VDD33","alias":null,"x":515.34,"y":540.0,"shape":"RECT","width":31.751,"height":34.016,"angle":0,"drill":0,"probe":[31],"ipc":37},{"label":"R2.2","pin":"R2.2","ref":"R2","access":"smd","uid":"ef92a799e27f4938e7","net":"BOOT","alias":null,"x":1450.0,"y":59.66,"shape":"RECT","width":31.751,"height":34.016,"angle":90,"drill":0,"probe":[34],"ipc":38},{"label":"R2.1","pin":"R2.1","ref":"R2","access":"smd","uid":"ef92a799e27f4938e8","net":"VDD33","alias":null,"x":1450.0,"y":0.34,"shape":"RECT","width":31.751,"height":34.016,"angle":90,"drill":0,"probe":[33],"ipc":39},{"label":"R3.2","pin":"R3.2","ref":"R3","access":"smd","uid":"8795c3960b139991e7","net":"GND","alias":null,"x":850.0,"y":-650.34,"shape":"RECT","width":31.751,"height":34.016,"angle":90,"drill":0,"probe":[36],"ipc":40},{"label":"R3.1","pin":"R3.1","ref":"R3","access":"smd","uid":"8795c3960b139991e8","net":"OUT_1","alias":null,"x":850.0,"y":-709.66,"shape":"RECT","width":31.751,"height":34.016,"angle":90,"drill":0,"probe":[35],"ipc":41},{"label":"R4.2","pin":"R4.2","ref":"R4","access":"smd","uid":"0d4666f0d6d1599de7","net":"GND","alias":null,"x":950.0,"y":-650.34,"shape":"RECT","width":31.751,"height":34.016,"angle":90,"drill":0,"probe":[38],"ipc":42},{"label":"R4.1","pin":"R4.1","ref":"R4","access":"smd","uid":"0d4666f0d6d1599de8","net":"OUT_2","alias":null,"x":950.0,"y":-709.66,"shape":"RECT","width":31.751,"height":34.016,"angle":90,"drill":0,"probe":[37],"ipc":43},{"label":"R5.2","pin":"R5.2","ref":"R5","access":"smd","uid":"3b74b6264225a56be7","net":"GND","alias":null,"x":1050.0,"y":-650.34,"shape":"RECT","width":31.751,"height":34.016,"angle":90,"drill":0,"probe":[40],"ipc":44},{"label":"R5.1","pin":"R5.1","ref":"R5","access":"smd","uid":"3b74b6264225a56be8","net":"OUT_3","alias":null,"x":1050.0,"y":-709.66,"shape":"RECT","width":31.751,"height":34.016,"angle":90,"drill":0,"probe":[39],"ipc":45},{"label":"R6.2","pin":"R6.2","ref":"R6","access":"smd","uid":"ebe93cf06ecdd667e7","net":"GND","alias":null,"x":1150.0,"y":-650.34,"shape":"RECT","width":31.751,"height":34.016,"angle":90,"drill":0,"probe":[42],"ipc":46},{"label":"R6.1","pin":"R6.1","ref":"R6","access":"smd","uid":"ebe93cf06ecdd667e8","net":"OUT_4","alias":null,"x":1150.0,"y":-709.66,"shape":"RECT","width":31.751,"height":34.016,"angle":90,"drill":0,"probe":[41],"ipc":47},{"label":"U1.1","pin":"U1.1","ref":"U1","access":"smd","uid":"1347bd1a939cdda0e54","net":"GND","alias":null,"x":655.51,"y":650.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[43],"ipc":48},{"label":"U1.2","pin":"U1.2","ref":"U1","access":"smd","uid":"1347bd1a939cdda0e55","net":"VDD33","alias":null,"x":655.51,"y":600.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[44],"ipc":49},{"label":"U1.3","pin":"U1.3","ref":"U1","access":"smd","uid":"1347bd1a939cdda0e56","net":"EN","alias":null,"x":655.51,"y":550.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[45],"ipc":50},{"label":"U1.4","pin":"U1.4","ref":"U1","access":"smd","uid":"1347bd1a939cdda0e57","net":"OUT_3","alias":null,"x":655.51,"y":500.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[46],"ipc":51},{"label":"U1.5","pin":"U1.5","ref":"U1","access":"smd","uid":"1347bd1a939cdda0e58","net":"OUT_2","alias":null,"x":655.51,"y":450.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[47],"ipc":52},{"label":"U1.6","pin":"U1.6","ref":"U1","access":"smd","uid":"1347bd1a939cdda0e59","net":"OUT_1","alias":null,"x":655.51,"y":400.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[48],"ipc":53},{"label":"U1.7","pin":"U1.7","ref":"U1","access":"smd","uid":"1347bd1a939cdda0e60","net":"OUT_4","alias":null,"x":655.51,"y":350.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[49],"ipc":54},{"label":"U1.8","pin":"U1.8","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e61","net":"","alias":"NET_1","x":655.51,"y":300.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[50],"ipc":55},{"label":"U1.9","pin":"U1.9","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e62","net":"","alias":"NET_2","x":655.51,"y":250.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[51],"ipc":56},{"label":"U1.10","pin":"U1.10","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e63","net":"","alias":"NET_3","x":655.51,"y":200.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[52],"ipc":57},{"label":"U1.11","pin":"U1.11","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e64","net":"","alias":"NET_4","x":655.51,"y":150.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[53],"ipc":58},{"label":"U1.12","pin":"U1.12","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e65","net":"","alias":"NET_5","x":655.51,"y":100.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[54],"ipc":59},{"label":"U1.13","pin":"U1.13","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e66","net":"","alias":"NET_6","x":655.51,"y":50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[55],"ipc":60},{"label":"U1.14","pin":"U1.14","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e67","net":"","alias":"NET_7","x":655.51,"y":0.195,"shape":"RECT","width":59.055,"height":35.433,"angle":0,"drill":0,"probe":[56],"ipc":61},{"label":"U1.15","pin":"U1.15","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e68","net":"","alias":"NET_8","x":725.0,"y":-50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[57],"ipc":62},{"label":"U1.16","pin":"U1.16","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e69","net":"","alias":"NET_9","x":775.0,"y":-50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[58],"ipc":63},{"label":"U1.17","pin":"U1.17","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e70","net":"","alias":"NET_10","x":825.0,"y":-50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[59],"ipc":64},{"label":"U1.18","pin":"U1.18","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e71","net":"","alias":"NET_11","x":875.0,"y":-50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[60],"ipc":65},{"label":"U1.19","pin":"U1.19","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e72","net":"","alias":"NET_12","x":925.0,"y":-50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[61],"ipc":66},{"label":"U1.20","pin":"U1.20","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e73","net":"","alias":"NET_13","x":975.0,"y":-50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[62],"ipc":67},{"label":"U1.21","pin":"U1.21","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e74","net":"","alias":"NET_14","x":1025.0,"y":-50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[63],"ipc":68},{"label":"U1.22","pin":"U1.22","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e75","net":"","alias":"NET_15","x":1075.0,"y":-50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[64],"ipc":69},{"label":"U1.23","pin":"U1.23","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e76","net":"","alias":"NET_16","x":1125.0,"y":-50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[65],"ipc":70},{"label":"U1.24","pin":"U1.24","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e77","net":"","alias":"NET_17","x":1175.0,"y":-50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[66],"ipc":71},{"label":"U1.25","pin":"U1.25","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e78","net":"","alias":"NET_18","x":1225.0,"y":-50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[67],"ipc":72},{"label":"U1.26","pin":"U1.26","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e79","net":"","alias":"NET_19","x":1275.0,"y":-49.015,"shape":"RECT","width":59.055,"height":35.433,"angle":90,"drill":0,"probe":[68],"ipc":73},{"label":"U1.27","pin":"U1.27","ref":"U1","access":"smd","uid":"1347bd1a939cdda0e80","net":"BOOT","alias":null,"x":1344.49,"y":0.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[69],"ipc":74},{"label":"U1.28","pin":"U1.28","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e81","net":"","alias":"NET_20","x":1344.49,"y":50.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[70],"ipc":75},{"label":"U1.29","pin":"U1.29","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e82","net":"","alias":"NET_21","x":1344.49,"y":100.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[71],"ipc":76},{"label":"U1.30","pin":"U1.30","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e83","net":"","alias":"NET_22","x":1344.49,"y":150.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[72],"ipc":77},{"label":"U1.31","pin":"U1.31","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e84","net":"","alias":"NET_23","x":1344.49,"y":200.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[73],"ipc":78},{"label":"U1.32","pin":"U1.32","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e85","net":"","alias":"NET_24","x":1344.49,"y":250.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[74],"ipc":79},{"label":"U1.33","pin":"U1.33","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e86","net":"","alias":"NET_25","x":1344.49,"y":300.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[75],"ipc":80},{"label":"U1.34","pin":"U1.34","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e87","net":"","alias":"NET_26","x":1344.49,"y":350.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[76],"ipc":81},{"label":"U1.35","pin":"U1.35","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e88","net":"","alias":"NET_27","x":1344.49,"y":400.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[77],"ipc":82},{"label":"U1.36","pin":"U1.36","ref":"U1","access":"smd","uid":"1347bd1a939cdda0e89","net":"UART_RX","alias":null,"x":1344.49,"y":450.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[78],"ipc":83},{"label":"U1.37","pin":"U1.37","ref":"U1","access":"smd","uid":"1347bd1a939cdda0e90","net":"UART_TX","alias":null,"x":1344.49,"y":500.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[79],"ipc":84},{"label":"U1.38","pin":"U1.38","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e91","net":"","alias":"NET_28","x":1344.49,"y":550.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[80],"ipc":85},{"label":"U1.39","pin":"U1.39","ref":"U1","access":"floating","uid":"1347bd1a939cdda0e92","net":"","alias":"NET_29","x":1344.49,"y":600.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[81],"ipc":86},{"label":"U1.40","pin":"U1.40","ref":"U1","access":"smd","uid":"1347bd1a939cdda0e93","net":"GND","alias":null,"x":1344.49,"y":650.195,"shape":"RECT","width":59.055,"height":35.433,"angle":180,"drill":0,"probe":[82],"ipc":87},{"label":"U1.41#1","pin":"U1.41","ref":"U1","access":"covered","uid":"1347bd1a939cdda0e94","net":"GND","alias":null,"x":996.06,"y":291.135,"shape":"RECT","width":35.433,"height":35.433,"angle":90,"drill":0,"probe":[83],"ipc":88},{"label":"U1.41#2","pin":"U1.41","ref":"U1","access":"covered","uid":"1347bd1a939cdda0e95","net":"GND","alias":null,"x":940.94,"y":291.135,"shape":"RECT","width":35.433,"height":35.433,"angle":90,"drill":0,"probe":[84],"ipc":89},{"label":"U1.41#3","pin":"U1.41","ref":"U1","access":"covered","uid":"1347bd1a939cdda0e96","net":"GND","alias":null,"x":885.82,"y":291.135,"shape":"RECT","width":35.433,"height":35.433,"angle":90,"drill":0,"probe":[85],"ipc":90},{"label":"U1.41#4","pin":"U1.41","ref":"U1","access":"covered","uid":"1347bd1a939cdda0e97","net":"GND","alias":null,"x":885.82,"y":401.375,"shape":"RECT","width":35.433,"height":35.433,"angle":90,"drill":0,"probe":[86],"ipc":91},{"label":"U1.41#5","pin":"U1.41","ref":"U1","access":"covered","uid":"1347bd1a939cdda0e98","net":"GND","alias":null,"x":940.94,"y":401.375,"shape":"RECT","width":35.433,"height":35.433,"angle":90,"drill":0,"probe":[87],"ipc":92},{"label":"U1.41#6","pin":"U1.41","ref":"U1","access":"covered","uid":"1347bd1a939cdda0e99","net":"GND","alias":null,"x":996.06,"y":401.375,"shape":"RECT","width":35.433,"height":35.433,"angle":90,"drill":0,"probe":[88],"ipc":93},{"label":"U1.41#7","pin":"U1.41","ref":"U1","access":"covered","uid":"1347bd1a939cdda0e100","net":"GND","alias":null,"x":996.06,"y":346.255,"shape":"RECT","width":35.433,"height":35.433,"angle":90,"drill":0,"probe":[89],"ipc":94},{"label":"U1.41#8","pin":"U1.41","ref":"U1","access":"covered","uid":"1347bd1a939cdda0e101","net":"GND","alias":null,"x":885.82,"y":346.255,"shape":"RECT","width":35.433,"height":35.433,"angle":90,"drill":0,"probe":[90],"ipc":95},{"label":"U1.41#9","pin":"U1.41","ref":"U1","access":"covered","uid":"1347bd1a939cdda0e102","net":"GND","alias":null,"x":940.94,"y":346.255,"shape":"RECT","width":35.433,"height":35.433,"angle":90,"drill":0,"probe":[91],"ipc":96},{"label":"V01","pin":null,"ref":null,"access":"via","uid":"3585a502a1306052","net":"GND","alias":null,"x":480,"y":640,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":97},{"label":"V02","pin":null,"ref":null,"access":"via","uid":"3c796219106365d9","net":"GND","alias":null,"x":480,"y":600,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":98},{"label":"V03","pin":null,"ref":null,"access":"via","uid":"00198d9ff6e7c7aa","net":"GND","alias":null,"x":480,"y":470,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":99},{"label":"V04","pin":null,"ref":null,"access":"via","uid":"dfbb13f85825ff7e","net":"GND","alias":null,"x":700,"y":675,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":100},{"label":"V05","pin":null,"ref":null,"access":"via","uid":"a34f4356510460f4","net":"GND","alias":null,"x":1295,"y":675,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":101},{"label":"V06","pin":null,"ref":null,"access":"via","uid":"4ffd62cbb9015336","net":"GND","alias":null,"x":858.26,"y":263.575,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":102},{"label":"V07","pin":null,"ref":null,"access":"via","uid":"0e3207340755bc27","net":"GND","alias":null,"x":858.26,"y":318.695,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":103},{"label":"V08","pin":null,"ref":null,"access":"via","uid":"5972dfe435e84f3f","net":"GND","alias":null,"x":858.26,"y":373.815,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":104},{"label":"V09","pin":null,"ref":null,"access":"via","uid":"bd70c79d1f2f44ba","net":"GND","alias":null,"x":858.26,"y":428.935,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":105},{"label":"V10","pin":null,"ref":null,"access":"via","uid":"6a2600bcef9565da","net":"GND","alias":null,"x":913.38,"y":263.575,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":106},{"label":"V11","pin":null,"ref":null,"access":"via","uid":"14e952f28f1e3d4a","net":"GND","alias":null,"x":913.38,"y":318.695,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":107},{"label":"V12","pin":null,"ref":null,"access":"via","uid":"09d5e9cb186771f5","net":"GND","alias":null,"x":913.38,"y":373.815,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":108},{"label":"V13","pin":null,"ref":null,"access":"via","uid":"e3d5f58af232731b","net":"GND","alias":null,"x":913.38,"y":428.935,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":109},{"label":"V14","pin":null,"ref":null,"access":"via","uid":"05f811a0ba970885","net":"GND","alias":null,"x":968.5,"y":263.575,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":110},{"label":"V15","pin":null,"ref":null,"access":"via","uid":"3f84dfeaed917179","net":"GND","alias":null,"x":968.5,"y":318.695,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":111},{"label":"V16","pin":null,"ref":null,"access":"via","uid":"bf10f4d08c287f32","net":"GND","alias":null,"x":968.5,"y":373.815,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":112},{"label":"V17","pin":null,"ref":null,"access":"via","uid":"ffc47b213349cf08","net":"GND","alias":null,"x":968.5,"y":428.935,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":113},{"label":"V18","pin":null,"ref":null,"access":"via","uid":"be2097afe82d59ab","net":"GND","alias":null,"x":1023.62,"y":263.575,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":114},{"label":"V19","pin":null,"ref":null,"access":"via","uid":"cbe1f733b679ba5e","net":"GND","alias":null,"x":1023.62,"y":318.695,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":115},{"label":"V20","pin":null,"ref":null,"access":"via","uid":"c9087d2101c6ddb8","net":"GND","alias":null,"x":1023.62,"y":373.815,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":116},{"label":"V21","pin":null,"ref":null,"access":"via","uid":"9aaef139038f16ec","net":"GND","alias":null,"x":1023.62,"y":428.935,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":117},{"label":"V22","pin":null,"ref":null,"access":"via","uid":"4a10c60ad97c660d","net":"GND","alias":null,"x":850,"y":-600,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":118},{"label":"V23","pin":null,"ref":null,"access":"via","uid":"8a032c0bd625a231","net":"GND","alias":null,"x":950,"y":-600,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":119},{"label":"V24","pin":null,"ref":null,"access":"via","uid":"3be58712f0eb2e58","net":"GND","alias":null,"x":1050,"y":-600,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":120},{"label":"V25","pin":null,"ref":null,"access":"via","uid":"79f8f51d3946ec53","net":"GND","alias":null,"x":1150,"y":-600,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":121},{"label":"V26","pin":null,"ref":null,"access":"via","uid":"470e042a7c65e684","net":"GND","alias":null,"x":60,"y":-1040,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":122},{"label":"V27","pin":null,"ref":null,"access":"via","uid":"2044e8f8bb4a1361","net":"GND","alias":null,"x":60,"y":-600,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":123},{"label":"V28","pin":null,"ref":null,"access":"via","uid":"1e33d77fd257acb7","net":"GND","alias":null,"x":60,"y":-200,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":124},{"label":"V29","pin":null,"ref":null,"access":"via","uid":"99b64ee9a44ddd8a","net":"GND","alias":null,"x":60,"y":200,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":125},{"label":"V30","pin":null,"ref":null,"access":"via","uid":"130de16df8c6fc82","net":"GND","alias":null,"x":60,"y":600,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":126},{"label":"V31","pin":null,"ref":null,"access":"via","uid":"398feada95f0dde6","net":"GND","alias":null,"x":1940,"y":-1040,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":127},{"label":"V32","pin":null,"ref":null,"access":"via","uid":"ae2455ead6e92993","net":"GND","alias":null,"x":1940,"y":-600,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":128},{"label":"V33","pin":null,"ref":null,"access":"via","uid":"64f70dadee060469","net":"GND","alias":null,"x":1940,"y":-200,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":129},{"label":"V34","pin":null,"ref":null,"access":"via","uid":"e472b55df328fc7e","net":"GND","alias":null,"x":1940,"y":200,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":130},{"label":"V35","pin":null,"ref":null,"access":"via","uid":"0a8c8f2909de72c2","net":"GND","alias":null,"x":1940,"y":600,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":131},{"label":"V36","pin":null,"ref":null,"access":"via","uid":"a2ccca37aaad2123","net":"GND","alias":null,"x":300,"y":-1040,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":132},{"label":"V37","pin":null,"ref":null,"access":"via","uid":"c5a9e3b48c21c9ff","net":"GND","alias":null,"x":700,"y":-1040,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":133},{"label":"V38","pin":null,"ref":null,"access":"via","uid":"493ca9768281ea24","net":"GND","alias":null,"x":1100,"y":-1040,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":134},{"label":"V39","pin":null,"ref":null,"access":"via","uid":"7cdfd8406da9046c","net":"GND","alias":null,"x":1500,"y":-1040,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":135},{"label":"V40","pin":null,"ref":null,"access":"via","uid":"896c66fc6f2b37db","net":"GND","alias":null,"x":1800,"y":-1040,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":136},{"label":"V41","pin":null,"ref":null,"access":"via","uid":"ccd08194456256b3","net":"BOOT","alias":null,"x":1390,"y":5.2,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":137},{"label":"V42","pin":null,"ref":null,"access":"via","uid":"e177a7d7ae91172f","net":"BOOT","alias":null,"x":1480,"y":30.2,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":138},{"label":"V43","pin":null,"ref":null,"access":"via","uid":"6a6e59421fec158e","net":"BOOT","alias":null,"x":790,"y":-469.8,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":139},{"label":"V44","pin":null,"ref":null,"access":"via","uid":"af2cc401080cbed3","net":"GND","alias":null,"x":1435,"y":-1039.8,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":140},{"label":"V45","pin":null,"ref":null,"access":"via","uid":"1154a2150cc9787f","net":"GND","alias":null,"x":1860,"y":-1039.8,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":141},{"label":"V46","pin":null,"ref":null,"access":"via","uid":"55ec8541c4b2320f","net":"GND","alias":null,"x":1430,"y":605.2,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":142},{"label":"V47","pin":null,"ref":null,"access":"via","uid":"45b1d2fadac589ba","net":"OUT_1","alias":null,"x":800,"y":375.2,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":143},{"label":"V48","pin":null,"ref":null,"access":"via","uid":"9edde0c3190e0375","net":"OUT_1","alias":null,"x":805,"y":-439.8,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":144},{"label":"V49","pin":null,"ref":null,"access":"via","uid":"eb7042aa86af06d3","net":"OUT_2","alias":null,"x":610,"y":-324.8,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":145},{"label":"V50","pin":null,"ref":null,"access":"via","uid":"bcd327942088d3b2","net":"OUT_2","alias":null,"x":915,"y":-629.8,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":146},{"label":"V51","pin":null,"ref":null,"access":"via","uid":"7c219aef370f0ae7","net":"OUT_3","alias":null,"x":835,"y":0.2,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":147},{"label":"V52","pin":null,"ref":null,"access":"via","uid":"9f9f4adc98cc28f3","net":"OUT_3","alias":null,"x":1030,"y":-194.8,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":148},{"label":"V53","pin":null,"ref":null,"access":"via","uid":"13918ebe0d820775","net":"OUT_4","alias":null,"x":810,"y":20.2,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":149},{"label":"V54","pin":null,"ref":null,"access":"via","uid":"dd74b1159faab052","net":"OUT_4","alias":null,"x":1055,"y":-289.8,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":150},{"label":"V55","pin":null,"ref":null,"access":"via","uid":"d5cfe95ca5f18473","net":"UART_RX","alias":null,"x":1550,"y":-599.8,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":151},{"label":"V56","pin":null,"ref":null,"access":"via","uid":"5b07dab6c52b1733","net":"VDD33","alias":null,"x":1505,"y":-844.8,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":152},{"label":"V57","pin":null,"ref":null,"access":"via","uid":"f0696a0abfb2d18e","net":"VDD33","alias":null,"x":840,"y":460.2,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":153},{"label":"V58","pin":null,"ref":null,"access":"via","uid":"229a9ad79e40bab3","net":"VDD33","alias":null,"x":1410,"y":90.2,"shape":"ELLIPSE","width":24,"height":24,"angle":0,"drill":12,"probe":[],"ipc":154}],"tracks":[{"netName":"VDD33","layerId":1,"width":20,"startX":340.6,"startY":630,"endX":340.6,"endY":675},{"netName":"VDD33","layerId":1,"width":20,"startX":340.6,"startY":675,"endX":600,"endY":675},{"netName":"VDD33","layerId":1,"width":20,"startX":600,"startY":600.2,"endX":655.5,"endY":600.2},{"netName":"VDD33","layerId":1,"width":20,"startX":582.6,"startY":600,"endX":600,"endY":600.2},{"netName":"VDD33","layerId":1,"width":20,"startX":340.6,"startY":630,"endX":340.6,"endY":540},{"netName":"VDD33","layerId":1,"width":20,"startX":340.6,"startY":540,"endX":515.3,"endY":540},{"netName":"EN","layerId":1,"width":10,"startX":600,"startY":550.2,"endX":655.5,"endY":550.2},{"netName":"EN","layerId":1,"width":10,"startX":574.7,"startY":540,"endX":600,"endY":540},{"netName":"EN","layerId":1,"width":10,"startX":600,"startY":470,"endX":600,"endY":540},{"netName":"EN","layerId":1,"width":10,"startX":600,"startY":540,"endX":600,"endY":550.2},{"netName":"GND","layerId":1,"width":20,"startX":419.4,"startY":630,"endX":480,"endY":640},{"netName":"GND","layerId":1,"width":20,"startX":527.4,"startY":600,"endX":480,"endY":600},{"netName":"GND","layerId":1,"width":20,"startX":517.4,"startY":470,"endX":480,"endY":470},{"netName":"GND","layerId":1,"width":20,"startX":655.5,"startY":650.2,"endX":700,"endY":675},{"netName":"GND","layerId":1,"width":20,"startX":1344.5,"startY":650.2,"endX":1295,"endY":675},{"netName":"GND","layerId":1,"width":15,"startX":850,"startY":-650.3,"endX":850,"endY":-600},{"netName":"GND","layerId":1,"width":15,"startX":950,"startY":-650.3,"endX":950,"endY":-600},{"netName":"GND","layerId":1,"width":15,"startX":1050,"startY":-650.3,"endX":1050,"endY":-600},{"netName":"VDD33","layerId":1,"width":20,"startX":600,"startY":675,"endX":600,"endY":600.2},{"netName":"BOOT","layerId":1,"width":10,"startX":1344.5,"startY":0.2,"endX":1385,"endY":0.2},{"netName":"BOOT","layerId":1,"width":10,"startX":1385,"startY":0.2,"endX":1390,"endY":5.2},{"netName":"BOOT","layerId":2,"width":10,"startX":1415,"startY":30.2,"endX":1390,"endY":5.2},{"netName":"BOOT","layerId":2,"width":10,"startX":1390,"startY":5.2,"endX":915,"endY":-469.8},{"netName":"BOOT","layerId":2,"width":10,"startX":1415,"startY":30.2,"endX":1480,"endY":30.2},{"netName":"BOOT","layerId":1,"width":10,"startX":1480,"startY":30.2,"endX":1450,"endY":60.2},{"netName":"BOOT","layerId":1,"width":10,"startX":1450,"startY":60.2,"endX":1450,"endY":59.7},{"netName":"BOOT","layerId":1,"width":10,"startX":500,"startY":-900,"endX":500,"endY":-899.8},{"netName":"BOOT","layerId":1,"width":10,"startX":500,"startY":-899.8,"endX":790,"endY":-609.8},{"netName":"BOOT","layerId":1,"width":10,"startX":790,"startY":-609.8,"endX":790,"endY":-469.8},{"netName":"BOOT","layerId":2,"width":10,"startX":790,"startY":-469.8,"endX":915,"endY":-469.8},{"netName":"EN","layerId":1,"width":10,"startX":400,"startY":-900,"endX":400,"endY":-899.8},{"netName":"EN","layerId":1,"width":10,"startX":400,"startY":-899.8,"endX":545,"endY":-754.8},{"netName":"EN","layerId":1,"width":10,"startX":545,"startY":-754.8,"endX":545,"endY":440.2},{"netName":"EN","layerId":1,"width":10,"startX":545,"startY":440.2,"endX":574.8,"endY":470},{"netName":"EN","layerId":1,"width":10,"startX":574.8,"startY":470,"endX":575,"endY":470.2},{"netName":"EN","layerId":1,"width":10,"startX":572.6,"startY":470,"endX":574.8,"endY":470},{"netName":"EN","layerId":1,"width":10,"startX":574.8,"startY":470,"endX":600,"endY":470},{"netName":"EN","layerId":1,"width":10,"startX":575,"startY":470.2,"endX":572.6,"endY":470},{"netName":"GND","layerId":2,"width":20,"startX":60,"startY":-1040,"endX":60,"endY":-1039.8},{"netName":"GND","layerId":2,"width":20,"startX":60,"startY":-1039.8,"endX":300,"endY":-1039.8},{"netName":"GND","layerId":2,"width":20,"startX":300,"startY":-1039.8,"endX":300,"endY":-1040},{"netName":"GND","layerId":2,"width":20,"startX":1940,"startY":-1040,"endX":1940,"endY":-1039.8},{"netName":"GND","layerId":2,"width":20,"startX":1940,"startY":-1039.8,"endX":1860,"endY":-1039.8},{"netName":"GND","layerId":2,"width":20,"startX":1860,"startY":-1039.8,"endX":1800,"endY":-1039.8},{"netName":"GND","layerId":2,"width":20,"startX":1800,"startY":-1039.8,"endX":1800,"endY":-1040},{"netName":"GND","layerId":1,"width":20,"startX":1940,"startY":600,"endX":1940,"endY":200},{"netName":"GND","layerId":1,"width":20,"startX":1940,"startY":200,"endX":1940,"endY":-200},{"netName":"GND","layerId":1,"width":20,"startX":1940,"startY":-200,"endX":1940,"endY":-600},{"netName":"GND","layerId":1,"width":20,"startX":1940,"startY":-600,"endX":1940,"endY":-959.8},{"netName":"GND","layerId":1,"width":20,"startX":480,"startY":640,"endX":480,"endY":600},{"netName":"GND","layerId":1,"width":20,"startX":850,"startY":-600,"endX":850,"endY":-599.8},{"netName":"GND","layerId":1,"width":20,"startX":850,"startY":-599.8,"endX":950,"endY":-599.8},{"netName":"GND","layerId":1,"width":20,"startX":950,"startY":-599.8,"endX":950,"endY":-600},{"netName":"GND","layerId":1,"width":20,"startX":996.1,"startY":291.1,"endX":995,"endY":290.2},{"netName":"GND","layerId":1,"width":20,"startX":995,"startY":290.2,"endX":995,"endY":345.2},{"netName":"GND","layerId":1,"width":20,"startX":995,"startY":345.2,"endX":996.1,"endY":346.3},{"netName":"GND","layerId":1,"width":20,"startX":940.9,"startY":291.1,"endX":940,"endY":290.2},{"netName":"GND","layerId":1,"width":20,"startX":940,"startY":290.2,"endX":995,"endY":290.2},{"netName":"GND","layerId":1,"width":20,"startX":885.8,"startY":291.1,"endX":885,"endY":290.2},{"netName":"GND","layerId":1,"width":20,"startX":885,"startY":290.2,"endX":940,"endY":290.2},{"netName":"GND","layerId":1,"width":20,"startX":885.8,"startY":401.4,"endX":885,"endY":400.2},{"netName":"GND","layerId":1,"width":20,"startX":885,"startY":400.2,"endX":940,"endY":400.2},{"netName":"GND","layerId":1,"width":20,"startX":940,"startY":400.2,"endX":940.9,"endY":401.4},{"netName":"GND","layerId":1,"width":20,"startX":996.1,"startY":401.4,"endX":995,"endY":400.2},{"netName":"GND","layerId":1,"width":20,"startX":995,"startY":400.2,"endX":995,"endY":345.2},{"netName":"GND","layerId":1,"width":20,"startX":885.8,"startY":346.3,"endX":885,"endY":345.2},{"netName":"GND","layerId":1,"width":20,"startX":885,"startY":345.2,"endX":940,"endY":345.2},{"netName":"GND","layerId":1,"width":20,"startX":940,"startY":345.2,"endX":940.9,"endY":346.3},{"netName":"GND","layerId":2,"width":20,"startX":1050,"startY":-600,"endX":1050,"endY":-599.8},{"netName":"GND","layerId":2,"width":20,"startX":1050,"startY":-599.8,"endX":1150,"endY":-599.8},{"netName":"GND","layerId":2,"width":20,"startX":1150,"startY":-599.8,"endX":1150,"endY":-600},{"netName":"GND","layerId":1,"width":20,"startX":300,"startY":-900,"endX":300,"endY":-1040},{"netName":"GND","layerId":1,"width":20,"startX":885,"startY":400.2,"endX":885,"endY":345.2},{"netName":"GND","layerId":1,"width":20,"startX":940,"startY":400.2,"endX":995,"endY":400.2},{"netName":"GND","layerId":2,"width":20,"startX":950,"startY":-600,"endX":950,"endY":-599.8},{"netName":"GND","layerId":2,"width":20,"startX":950,"startY":-599.8,"endX":1050,"endY":-599.8},{"netName":"GND","layerId":1,"width":20,"startX":60,"startY":-1040,"endX":60,"endY":-600},{"netName":"GND","layerId":1,"width":20,"startX":60,"startY":-600,"endX":60,"endY":-200},{"netName":"GND","layerId":1,"width":20,"startX":60,"startY":-200,"endX":60,"endY":200},{"netName":"GND","layerId":1,"width":20,"startX":60,"startY":200,"endX":60,"endY":600},{"netName":"GND","layerId":2,"width":20,"startX":700,"startY":-1040,"endX":700,"endY":-1039.8},{"netName":"GND","layerId":2,"width":20,"startX":700,"startY":-1039.8,"endX":1100,"endY":-1039.8},{"netName":"GND","layerId":2,"width":20,"startX":1100,"startY":-1039.8,"endX":1100,"endY":-1040},{"netName":"GND","layerId":2,"width":20,"startX":1500,"startY":-1040,"endX":1500,"endY":-1039.8},{"netName":"GND","layerId":2,"width":20,"startX":1500,"startY":-1039.8,"endX":1590,"endY":-949.8},{"netName":"GND","layerId":2,"width":10,"startX":1590,"startY":-949.8,"endX":1600,"endY":-939.8},{"netName":"GND","layerId":2,"width":20,"startX":1600,"startY":-939.8,"endX":1605,"endY":-934.8},{"netName":"GND","layerId":2,"width":20,"startX":1605,"startY":-934.8,"endX":1615,"endY":-934.8},{"netName":"GND","layerId":2,"width":20,"startX":1615,"startY":-934.8,"endX":1650,"endY":-899.8},{"netName":"GND","layerId":2,"width":20,"startX":1650,"startY":-899.8,"endX":1650,"endY":-900},{"netName":"GND","layerId":2,"width":20,"startX":700,"startY":675,"endX":700,"endY":675.2},{"netName":"GND","layerId":2,"width":20,"startX":700,"startY":675.2,"endX":515,"endY":675.2},{"netName":"GND","layerId":2,"width":20,"startX":515,"startY":675.2,"endX":480,"endY":640.2},{"netName":"GND","layerId":2,"width":20,"startX":480,"startY":640.2,"endX":480,"endY":640},{"netName":"GND","layerId":1,"width":20,"startX":1295,"startY":675,"endX":1295,"endY":675.2},{"netName":"GND","layerId":1,"width":20,"startX":1295,"startY":675.2,"endX":1050,"endY":430.2},{"netName":"GND","layerId":1,"width":20,"startX":1050,"startY":430.2,"endX":1025,"endY":430.2},{"netName":"GND","layerId":1,"width":20,"startX":1025,"startY":430.2,"endX":995,"endY":400.2},{"netName":"GND","layerId":2,"width":20,"startX":480,"startY":470,"endX":480,"endY":600},{"netName":"GND","layerId":2,"width":20,"startX":1800,"startY":-1039.8,"endX":1695,"endY":-934.8},{"netName":"GND","layerId":2,"width":20,"startX":1695,"startY":-934.8,"endX":1685,"endY":-934.8},{"netName":"GND","layerId":2,"width":20,"startX":1685,"startY":-934.8,"endX":1650,"endY":-899.8},{"netName":"GND","layerId":2,"width":20,"startX":1500,"startY":-1039.8,"endX":1435,"endY":-1039.8},{"netName":"GND","layerId":2,"width":20,"startX":1435,"startY":-1039.8,"endX":1100,"endY":-1039.8},{"netName":"GND","layerId":1,"width":20,"startX":1150,"startY":-650.3,"endX":1150,"endY":-649.8},{"netName":"GND","layerId":1,"width":15,"startX":1150,"startY":-649.8,"endX":1150,"endY":-600},{"netName":"GND","layerId":1,"width":20,"startX":1150,"startY":-649.8,"endX":1435,"endY":-934.8},{"netName":"GND","layerId":1,"width":20,"startX":1435,"startY":-934.8,"endX":1435,"endY":-1039.8},{"netName":"GND","layerId":2,"width":20,"startX":700,"startY":-1039.8,"endX":300,"endY":-1039.8},{"netName":"GND","layerId":1,"width":20,"startX":700,"startY":675,"endX":700,"endY":640.2},{"netName":"GND","layerId":1,"width":20,"startX":700,"startY":640.2,"endX":885,"endY":455.2},{"netName":"GND","layerId":1,"width":20,"startX":885,"startY":455.2,"endX":885,"endY":400.2},{"netName":"GND","layerId":1,"width":20,"startX":1940,"startY":-959.8,"endX":1860,"endY":-1039.8},{"netName":"GND","layerId":1,"width":20,"startX":1344.5,"startY":650.2,"endX":1385,"endY":650.2},{"netName":"GND","layerId":1,"width":20,"startX":1385,"startY":650.2,"endX":1430,"endY":605.2},{"netName":"GND","layerId":2,"width":20,"startX":1430,"startY":605.2,"endX":1935,"endY":605.2},{"netName":"GND","layerId":2,"width":20,"startX":1935,"startY":605.2,"endX":1940,"endY":600.2},{"netName":"GND","layerId":2,"width":20,"startX":1940,"startY":600.2,"endX":1940,"endY":600},{"netName":"OUT_1","layerId":2,"width":10,"startX":800,"startY":375.2,"endX":800,"endY":85.2},{"netName":"OUT_1","layerId":2,"width":10,"startX":800,"startY":85.2,"endX":785,"endY":70.2},{"netName":"OUT_1","layerId":2,"width":10,"startX":785,"startY":70.2,"endX":785,"endY":-419.8},{"netName":"OUT_1","layerId":2,"width":10,"startX":785,"startY":-419.8,"endX":805,"endY":-439.8},{"netName":"OUT_1","layerId":1,"width":10,"startX":805,"startY":-439.8,"endX":830,"endY":-464.8},{"netName":"OUT_1","layerId":1,"width":10,"startX":830,"startY":-464.8,"endX":830,"endY":-584.8},{"netName":"OUT_1","layerId":1,"width":10,"startX":830,"startY":-584.8,"endX":825,"endY":-589.8},{"netName":"OUT_1","layerId":1,"width":10,"startX":825,"startY":-589.8,"endX":825,"endY":-624.8},{"netName":"OUT_1","layerId":1,"width":10,"startX":825,"startY":-624.8,"endX":820,"endY":-629.8},{"netName":"OUT_1","layerId":1,"width":10,"startX":820,"startY":-629.8,"endX":820,"endY":-679.8},{"netName":"OUT_1","layerId":1,"width":10,"startX":820,"startY":-679.8,"endX":850,"endY":-709.8},{"netName":"OUT_1","layerId":1,"width":10,"startX":850,"startY":-900,"endX":850,"endY":-709.8},{"netName":"OUT_1","layerId":1,"width":10,"startX":850,"startY":-709.8,"endX":850,"endY":-709.7},{"netName":"OUT_2","layerId":1,"width":10,"startX":655.5,"startY":450.2,"endX":615,"endY":450.2},{"netName":"OUT_2","layerId":1,"width":10,"startX":615,"startY":450.2,"endX":610,"endY":445.2},{"netName":"OUT_2","layerId":1,"width":10,"startX":610,"startY":445.2,"endX":610,"endY":-324.8},{"netName":"OUT_2","layerId":2,"width":10,"startX":610,"startY":-324.8,"endX":915,"endY":-629.8},{"netName":"OUT_2","layerId":1,"width":10,"startX":915,"startY":-629.8,"endX":915,"endY":-674.8},{"netName":"OUT_2","layerId":1,"width":10,"startX":915,"startY":-674.8,"endX":950,"endY":-709.8},{"netName":"OUT_2","layerId":1,"width":10,"startX":950,"startY":-900,"endX":950,"endY":-709.8},{"netName":"OUT_2","layerId":1,"width":10,"startX":950,"startY":-709.8,"endX":950,"endY":-709.7},{"netName":"OUT_3","layerId":2,"width":10,"startX":835,"startY":0.2,"endX":1030,"endY":-194.8},{"netName":"OUT_3","layerId":1,"width":10,"startX":1030,"startY":-194.8,"endX":1030,"endY":-584.8},{"netName":"OUT_3","layerId":1,"width":10,"startX":1030,"startY":-584.8,"endX":1025,"endY":-589.8},{"netName":"OUT_3","layerId":1,"width":10,"startX":1025,"startY":-589.8,"endX":1025,"endY":-624.8},{"netName":"OUT_3","layerId":1,"width":10,"startX":1025,"startY":-624.8,"endX":1020,"endY":-629.8},{"netName":"OUT_3","layerId":1,"width":10,"startX":1020,"startY":-629.8,"endX":1020,"endY":-679.8},{"netName":"OUT_3","layerId":1,"width":10,"startX":1020,"startY":-679.8,"endX":1050,"endY":-709.8},{"netName":"OUT_3","layerId":1,"width":10,"startX":1050,"startY":-900,"endX":1050,"endY":-709.8},{"netName":"OUT_3","layerId":1,"width":10,"startX":1050,"startY":-709.8,"endX":1050,"endY":-709.7},{"netName":"OUT_4","layerId":1,"width":10,"startX":655.5,"startY":350.2,"endX":700,"endY":350.2},{"netName":"OUT_4","layerId":1,"width":10,"startX":700,"startY":350.2,"endX":815,"endY":235.2},{"netName":"OUT_4","layerId":1,"width":10,"startX":815,"startY":235.2,"endX":815,"endY":25.2},{"netName":"OUT_4","layerId":1,"width":10,"startX":815,"startY":25.2,"endX":810,"endY":20.2},{"netName":"OUT_4","layerId":2,"width":10,"startX":810,"startY":20.2,"endX":810,"endY":-44.8},{"netName":"OUT_4","layerId":2,"width":10,"startX":810,"startY":-44.8,"endX":1055,"endY":-289.8},{"netName":"OUT_4","layerId":1,"width":10,"startX":1055,"startY":-289.8,"endX":1055,"endY":-569.8},{"netName":"OUT_4","layerId":1,"width":10,"startX":1055,"startY":-569.8,"endX":1120,"endY":-634.8},{"netName":"OUT_4","layerId":1,"width":10,"startX":1120,"startY":-634.8,"endX":1120,"endY":-679.8},{"netName":"OUT_4","layerId":1,"width":10,"startX":1120,"startY":-679.8,"endX":1150,"endY":-709.8},{"netName":"OUT_4","layerId":1,"width":10,"startX":1150,"startY":-900,"endX":1150,"endY":-709.8},{"netName":"OUT_4","layerId":1,"width":10,"startX":1150,"startY":-709.8,"endX":1150,"endY":-709.7},{"netName":"UART_RX","layerId":1,"width":10,"startX":1344.5,"startY":450.2,"endX":1385,"endY":450.2},{"netName":"UART_RX","layerId":1,"width":10,"startX":1385,"startY":450.2,"endX":1550,"endY":285.2},{"netName":"UART_RX","layerId":1,"width":10,"startX":1550,"startY":285.2,"endX":1550,"endY":-599.8},{"netName":"UART_RX","layerId":2,"width":10,"startX":1550,"startY":-599.8,"endX":1850,"endY":-899.8},{"netName":"UART_RX","layerId":2,"width":10,"startX":1850,"startY":-899.8,"endX":1850,"endY":-900},{"netName":"UART_TX","layerId":1,"width":10,"startX":1344.5,"startY":500.2,"endX":1385,"endY":500.2},{"netName":"UART_TX","layerId":1,"width":10,"startX":1385,"startY":500.2,"endX":1715,"endY":170.2},{"netName":"UART_TX","layerId":1,"width":10,"startX":1715,"startY":170.2,"endX":1715,"endY":-864.8},{"netName":"UART_TX","layerId":1,"width":10,"startX":1715,"startY":-864.8,"endX":1750,"endY":-899.8},{"netName":"UART_TX","layerId":1,"width":10,"startX":1750,"startY":-899.8,"endX":1750,"endY":-900},{"netName":"VDD33","layerId":1,"width":24,"startX":1505,"startY":-54.8,"endX":1449.93,"endY":0.27},{"netName":"VDD33","layerId":1,"width":24,"startX":1449.93,"startY":0.27,"endX":1410,"endY":40.2},{"netName":"VDD33","layerId":1,"width":24,"startX":1505,"startY":-54.8,"endX":1505,"endY":-854.8},{"netName":"VDD33","layerId":1,"width":24,"startX":1505,"startY":-854.8,"endX":1550,"endY":-899.8},{"netName":"VDD33","layerId":1,"width":24,"startX":1550,"startY":-899.8,"endX":1550,"endY":-900},{"netName":"VDD33","layerId":2,"width":24,"startX":200,"startY":-900,"endX":200,"endY":-899.8},{"netName":"VDD33","layerId":2,"width":24,"startX":200,"startY":-899.8,"endX":255,"endY":-844.8},{"netName":"VDD33","layerId":2,"width":24,"startX":255,"startY":-844.8,"endX":1505,"endY":-844.8},{"netName":"VDD33","layerId":1,"width":24,"startX":655.5,"startY":600.2,"endX":700,"endY":600.2},{"netName":"VDD33","layerId":1,"width":24,"startX":700,"startY":600.2,"endX":840,"endY":460.2},{"netName":"VDD33","layerId":2,"width":24,"startX":840,"startY":460.2,"endX":1040,"endY":460.2},{"netName":"VDD33","layerId":2,"width":24,"startX":1040,"startY":460.2,"endX":1410,"endY":90.2},{"netName":"VDD33","layerId":1,"width":24,"startX":1410,"startY":90.2,"endX":1410,"endY":40.2},{"netName":"OUT_1","layerId":1,"width":10,"startX":655.5,"startY":400.2,"endX":775,"endY":400.2},{"netName":"OUT_1","layerId":1,"width":10,"startX":775,"startY":400.2,"endX":800,"endY":375.2},{"netName":"OUT_3","layerId":1,"width":10,"startX":655.5,"startY":500.2,"endX":730,"endY":500.2},{"netName":"OUT_3","layerId":1,"width":10,"startX":730,"startY":500.2,"endX":835,"endY":395.2},{"netName":"OUT_3","layerId":1,"width":10,"startX":835,"startY":395.2,"endX":835,"endY":0.2}]},"access":{"header":"排针候选点，先核方向、净空与线束占用","smd":"贴片焊点，需确认装配后可达和相邻短接风险","covered":"模组底部接地焊盘，装配后不可从正面直接探测","floating":"悬空脚，独立核对隔离，不接线、不作参考地","via":"过孔定位，未确认阻焊开窗，不作默认测点"},"steps":[{"id":"P01","title":"核实装配与天线净空","points":["J1.1","J2.1","J3.1","U1.1","U1.41#1"],"action":"对照原生 BOM、坐标、板框和合并 PTH 钻孔核对装配，检查极性、桥连和模组底部接地焊接；外观无法确认时需其他检验手段。","expect":"50.8 × 45.72 mm，12 个排针孔、58 个过孔。模组 C2913201，三组排针 C492403。天线外伸，按装机条件复核至少 15 mm 净空。","record":"尺寸、批次、方向及焊点照片、模组底部检查依据","cases":[],"status":"not_run"},{"id":"P02","title":"断电核对输出顺序","points":["J2.1","J2.2","J2.3","J2.4","J1.1","J1.2","J1.3","J1.4"],"action":"断开电源和串口，确认 3V3 与地无短接，排针到对应模组脚及 R3～R6 连续。核对 EN、BOOT 上拉和 C3。阻值受并联支路影响。","expect":"J2.1～4 依次为 GPIO6、GPIO5、GPIO4、GPIO7，各有 10 kΩ 下拉。J1.1 与 J3.1 同网。按本版网络核对，勿按 GPIO 数字递增接线。","record":"通断、阻值、排针方向和板号","cases":[],"status":"not_run"},{"id":"P03","title":"检查供电与去耦","points":["J1.1","J1.2","J3.1","C1.1","C2.1","U1.2"],"action":"审核通过并具备测试条件后，用单路限流稳压电源供电，能力 ≥600 mA。J3.1 不接第二路电源，避免串口回灌，禁止接 5 V。检查模组近端与输入端。","expect":"工作时 3.2～3.4 V，记录启动和负载瞬态、纹波、峰值电流。超流、越界或异常发热先断电。","record":"C1 / C2 近端与输入端波形、供电设置、温升","cases":["rail-weak","rail-nom"],"status":"not_run"},{"id":"P04","title":"核对 EN 和 BOOT 时序","points":["J1.3","J1.4","J1.1","J1.2","C3.1","U1.3"],"action":"同步观察 VDD33 和 EN，保留 BOOT 电平。记录正常上电、慢爬升、短时断电恢复、外部复位。复核实际放电和反向供电，先评估钳位与允许范围。","expect":"按本案保守判据，供电稳定后 EN ≤0.25 VDD 至少 50 µs，再记录到达 ≥0.75 VDD 的时刻；外部复位低区也要 ≥50 µs。50 ms 爬升及 100 µs 复位是待复核假设，不是推荐激励。","record":"供电稳定定义、同步波形、残压、复位器阻抗与低脉宽","cases":["start-slow","restart-short","restart-long","reset-short"],"status":"not_run"},{"id":"P05","title":"观察复位与掉电输出","points":["J2.1","J2.2","J2.3","J2.4","J1.3","J1.2"],"action":"用 ≥1 MΩ 高阻探头记录上电、EN 保持低、复位和掉电期间的四路状态。不得接电机、舵机或其他功率负载。","expect":"检查下拉的实际效果、异常脉冲及接口回灌。应用启动后的低电平不能证明复位期间状态；按外设可接受毛刺范围另行判断。","record":"各路最坏电平、脉宽、相对 EN 和供电的时间关系","cases":[],"status":"not_run"},{"id":"P06","title":"核实串口与启动","points":["J3.3","J3.4","J3.2","J3.1","J1.4"],"action":"确认实际运行镜像；3.3 V TTL，共地。适配器 RX 接 J3.3 / TX，TX 接 J3.4 / RX，J3.1 留空。115200 8N1，无流控。","expect":"正常启动后 READY 0000、PSRAM 8388608；核对 8 MiB Flash、Octal PSRAM 初始化和实际容量。","record":"实际镜像摘要、启动到应用完整串口日志和接线照片","cases":[],"status":"not_run"},{"id":"D01","title":"单路输出 · J2.1 / GPIO6","points":["J2.1","U1.6","R3.1","J1.2"],"action":"四路同时接高阻测量端。依次发送 ALL 0、SET 1 1、GET、SET 1 0，每行以 LF 结束，间隔小于 5 秒。","expect":"只允许 J2.1 拉高，依次 OK 0000、OK 1000、STATE 1000、OK 0000。高 ≥0.8 VDD，低 ≤0.2 VDD，只适用于本案高阻基准。","record":"四路电平、VDD33 及串口同一时间轴的原始记录","cases":[],"status":"not_run"},{"id":"D02","title":"单路输出 · J2.2 / GPIO5","points":["J2.2","U1.5","R4.1","J1.2"],"action":"四路同时接高阻测量端。依次发送 ALL 0、SET 2 1、GET、SET 2 0，每行以 LF 结束，间隔小于 5 秒。","expect":"只允许 J2.2 拉高，依次 OK 0000、OK 0100、STATE 0100、OK 0000。高 ≥0.8 VDD，低 ≤0.2 VDD，只适用于本案高阻基准。","record":"四路电平、VDD33 及串口同一时间轴的原始记录","cases":[],"status":"not_run"},{"id":"D03","title":"单路输出 · J2.3 / GPIO4","points":["J2.3","U1.4","R5.1","J1.2"],"action":"四路同时接高阻测量端。依次发送 ALL 0、SET 3 1、GET、SET 3 0，每行以 LF 结束，间隔小于 5 秒。","expect":"只允许 J2.3 拉高，依次 OK 0000、OK 0010、STATE 0010、OK 0000。高 ≥0.8 VDD，低 ≤0.2 VDD，只适用于本案高阻基准。","record":"四路电平、VDD33 及串口同一时间轴的原始记录","cases":[],"status":"not_run"},{"id":"D04","title":"单路输出 · J2.4 / GPIO7","points":["J2.4","U1.7","R6.1","J1.2"],"action":"四路同时接高阻测量端。依次发送 ALL 0、SET 4 1、GET、SET 4 0，每行以 LF 结束，间隔小于 5 秒。","expect":"只允许 J2.4 拉高，依次 OK 0000、OK 0001、STATE 0001、OK 0000。高 ≥0.8 VDD，低 ≤0.2 VDD，只适用于本案高阻基准。","record":"四路电平、VDD33 及串口同一时间轴的原始记录","cases":[],"status":"not_run"},{"id":"P07","title":"异常输入与失联清零","points":["J2.2","J3.3","J3.4","J1.2"],"action":"从 ALL 0 开始，发 SET 2 1，然后分别试 GET、非法 SET 5 1、断开通信和持续 PING。对照有效命令的处理时间，复测 LF、CRLF、分片与连续帧。","expect":"GET 返回 STATE 0100，非法帧 ERR 0100，均不续期；SET、ALL 0、PING 续期。无续期时 5000 ms 前不误清零，本案目标 5100 ms 内 TIMEOUT 0000、四路全低。","record":"原始帧、设备时间和输出波形，区分主机延迟与设备延迟","cases":[],"status":"not_run"},{"id":"P08","title":"整机与射频复核","points":["U1.1","J1.1","J1.2"],"action":"复核装机净空、峰值电流和发热。若需验证无线性能，另行核对诊断程序、环境和恢复记录。","expect":"固定信道、距离与姿态对比裸板和装机后的信号、吞吐及丢包，按整机目标判断。当前逻辑功能测试不覆盖 RF、EMC 或寿命。","record":"装机布置、条件、原始无线记录和诊断镜像身份","cases":[],"status":"not_run"}],"status":"plan_prepared","physical":"not_run","approvals":"none","plan_sha256":"c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451"}</script><script>'use strict';
+const $ = id => document.getElementById(id);
+function el(tag, text, cls) {
+  const item = document.createElement(tag);
+  if (text !== undefined) item.textContent = text;
+  if (cls) item.className = cls;
+  return item;
+}
+function button(text, fn) {
+  const item = el('button', text);
+  item.type = 'button';
+  item.addEventListener('click', fn);
+  return item;
+}
+function link(text, href, filename) {
+  const item = el('a', text);
+  item.href = href;
+  if (filename) item.download = filename;
+  return item;
+}
+function svg(tag, attributes, parent, text) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k,v] of Object.entries(attributes)) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+const mm = n => (n * .0254).toFixed(3);
+function drawing(geometry, choose) {
+  const map = $('map');
+  const [left, bottom, right, top] = geometry.bounds;
+  const w = right-left, h = top-bottom;
+  const gap = w*.05;
+  const base = {x:left-gap, y:-top-gap, w:w+2*gap, h:h+2*gap};
+  let view = {...base}, zoom = 1, focus, drag;
+  const siteNodes = new Map(), traces = [], captions = [];
+  function frame() {
+    view.x = Math.min(base.x+base.w-view.w, Math.max(base.x,view.x));
+    view.y = Math.min(base.y+base.h-view.h, Math.max(base.y,view.y));
+    map.setAttribute('viewBox', [view.x,view.y,view.w,view.h].join(' '));
+    map.classList.toggle('magnified', zoom>1);
+    $('reset').textContent = Math.round(100*zoom)+'%';
+    $('minus').disabled = zoom===1;
+    $('plus').disabled = zoom===8;
+  }
+  function center() {
+    view.w = base.w / zoom;
+    view.h = base.h / zoom;
+    view.x = focus.x-view.w/2;
+    view.y = -focus.y-view.h/2;
+    frame();
+  }
+  $('plus').onclick = () => { zoom=Math.min(8,zoom*2); center(); };
+  $('minus').onclick = () => { zoom=Math.max(1,zoom/2); center(); };
+  $('reset').onclick = () => { zoom=1; center(); };
+  $('viewport').addEventListener('keydown', e => {
+    const dir = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+    if (!dir || zoom===1) return;
+    e.preventDefault();
+    view.x+=dir[0]*view.w/5; view.y+=dir[1]*view.h/5;
+    frame();
+  });
+  map.addEventListener('pointerdown', e => {
+    if (e.button!==0 || !e.isPrimary) return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,
+          point:e.target.closest('.site')?.dataset.point,moved:false};
+    if (zoom>1) map.setPointerCapture(e.pointerId);
+  });
+  map.addEventListener('pointermove', e => {
+    if (drag?.id!==e.pointerId) return;
+    const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if (Math.hypot(dx,dy)>5) drag.moved=true;
+    if (!drag.moved || zoom===1) return;
+    map.classList.add('drag');
+    const scale=map.getScreenCTM().a;
+    view.x=drag.vx-dx/scale; view.y=drag.vy-dy/scale;
+    frame();
+  });
+  function end(e) {
+    if (drag?.id!==e.pointerId) return;
+    const tap = e.type==='pointerup' && !drag.moved && drag.point;
+    drag=null;
+    map.classList.remove('drag');
+    if (tap) choose(tap);
+  }
+  for(const name of ['pointerup','pointercancel','lostpointercapture']) map.addEventListener(name,end);
+  svg('rect',{x:left,y:-top,width:w,height:h,class:'substrate'},map);
+  for (const t of [...geometry.tracks].sort((a,b)=>b.layerId-a.layerId)) {
+    const line=svg('line',{x1:t.startX,y1:-t.startY,x2:t.endX,y2:-t.endY,
+      'stroke-width':t.width,class:'track'+(t.layerId===2?' bottom':'')},map);
+    traces.push([line,t.netName]);
+  }
+  const headers=new Map();
+  for(const p of geometry.points) {
+    const group=svg('g',{class:'site '+p.access,'data-point':p.label,
+      transform:'translate('+p.x+' '+(-p.y)+') rotate('+(-p.angle)+')'},map);
+    svg('title',{},group,p.label+' · '+(p.net||'悬空'));
+    const rect={x:-p.width/2,y:-p.height/2,width:p.width,height:p.height};
+    if(p.shape!=='RECT')rect.rx=Math.min(p.width,p.height)/2;
+    svg('rect',rect,group);
+    if(p.drill)svg('circle',{r:p.drill/2,class:'hole'},group);
+    svg('circle',{r:Math.max(p.width,p.height)/2+w*.006,class:'ring'},group);
+    svg('rect',{x:rect.x-5,y:rect.y-5,width:p.width+10,height:p.height+10,class:'hit'},group);
+    siteNodes.set(p,group);
+    if(p.access==='header'){
+      if(!headers.has(p.ref)) headers.set(p.ref,[]);
+      headers.get(p.ref).push(p);
+    }
+  }
+
+  for(const [ref,pins] of headers) {
+    const x=pins.reduce((total,p)=>total+p.x,0)/pins.length, y=-pins[0].y;
+    svg('text',{x,y:y-58,class:'mark','font-size':Math.max(28,w*.026)},map,ref);
+    for(const p of pins) {
+      const label=svg('text',{x:p.x,y:y+78,class:'mark','font-size':Math.max(24,w*.021)},map,p.pin.split('.')[1]);
+      captions.push([p,label]);
+    }
+  }
+  // Overlay references relative to the measured pad groups. These are
+  // navigation labels, not a reconstruction of the manufactured silkscreen.
+  const refs = new Set(geometry.points.filter(p=>p.ref && p.access!=='header').map(p=>p.ref));
+  const size=Math.max(26,w*.022);
+  for(const ref of refs){
+    const members=geometry.points.filter(p=>p.ref===ref);
+    const xs=members.map(p=>p.x), ys=members.map(p=>-p.y);
+    const xmin=Math.min(...xs), xmax=Math.max(...xs), ymin=Math.min(...ys), ymax=Math.max(...ys);
+    let x=(xmin+xmax)/2, y=ymin-size*1.35;
+    if(ref==='U1'){
+      y=ymax-(ymax-ymin)*(xs.length>8 ? .23 : .46);
+      const one=members.find(p=>p.pin==='U1.1');
+      svg('circle',{cx:one.x+(xs.length>8?58:-31),cy:-one.y,r:size*.16,class:'pin-one'},map);
+    }else if(xmin===xmax && ref==='R2'){
+      x=xmin+size*1.8;y=(ymin+ymax)/2;
+    }else if(xmin!==xmax){
+      x=xmin-size*(ref==='C1'?2.15:1.75);
+      if(ref==='R2')x=xmax+size*1.75;
+      if(ref==='R1'&&xs.length===2&&w>1500)x=xmin-size*2.35;
+      y=(ymin+ymax)/2+size*.3;
+      if(ref==='C2'){x=xmin-size*2.35;y+=size*.34;}
+      if(ref==='C1' && w<1500){x=(xmin+xmax)/2;y=ymin-size*1.35;}
+    }
+    const label=svg('text',{x,y,class:'mark ref','font-size':size},map,ref);
+    captions.push([{ref},label]);
+  }
+  $('dims').textContent = Number(mm(w))+' × '+Number(mm(h))+' mm';
+  let printZoom;
+  window.addEventListener('beforeprint',()=>{printZoom??=zoom;zoom=1;center();});
+  window.addEventListener('afterprint',()=>{zoom=printZoom||1;printZoom=undefined;center();});
+  frame();
+  return p => {
+    focus=p;
+    for(const [line,net] of traces) line.classList.toggle('match',!!p.net && p.net===net);
+    for(const [q,group] of siteNodes) {
+      group.classList.toggle('selected',p===q);
+      group.classList.toggle('match',q===p || !!p.net && p.net===q.net);
+    }
+    for(const [q,node] of captions)node.classList.toggle('highlight',q===p || (!q.label && q.ref===p.ref));
+    if(zoom>1) center();
+  };
+}
+
+function show(r, source) {
+  const b=r.basis, g=r.geometry, [left,bottom]=g.bounds;
+  const kit=!!b.i2c;
+  const name=kit?'LM75B 温度扩展板':'N8R8 四路控制底板';
+  const address=kit?'0x'+b.i2c.address.toString(16).toUpperCase():'';
+  const title=name+' · 实板验收计划';
+  document.title=title+' | 嘉立创 EDA';
+  $('name').textContent=title;
+  $('folio').textContent=name+'  /  PCB2 '+b.pcb_uuid+'  /  计划 '+r.plan_sha256.slice(0,16)+'  /  待实测';
+  // Print the board identity in the page margin, outside the step flow.
+  if ('CSSMarginRule' in window) {
+    const sheet=document.styleSheets[0];
+    const label=JSON.stringify($('folio').textContent);
+    sheet.insertRule('@page{@top-left{content:'+label+';font:9pt "Microsoft YaHei",sans-serif}}',sheet.cssRules.length);
+    $('folio').hidden=true;
+  }
+  $('count').textContent=r.steps.length+' 项检查';
+  $('subtitle').textContent=kit?b.kit+' '+b.revision+'  /  '+address+'  /  '+b.cable_mm+' mm 线束':
+    b.parts.U1.mpn+'  /  J2.1～4：'+[1,2,3,4].map(n=>'GPIO'+r.wiring['OUT_'+n].gpio).join('、');
+  const src=source.revision;
+  if(src) {
+    $('origin').textContent=(source.historical?'历史快照':'工程快照')+' v'+src+' · 嘉立创 EDA / PCB2';
+    $('back').hidden=false;
+    $('back').href='/?revision='+src+'&stage=bench';
+  }
+  for(const [file,text] of [['points.csv','全部位置 CSV'],['checklist.md','验收单'],['plan.json','计划 JSON'],['sources.zip','复核输入']]){
+    $('downloads').append(link(text,src?'/bench/'+src+'/'+file:file,file));
+  }
+  const a=r.contact_audit;
+  $('stats').textContent=a.ipc_pads+' 个焊盘、'+a.ipc_vias+' 个过孔与 IPC-D-356A 接触记录一致。飞针导出 '+a.probe_records+' 条，排针每脚两条。图中 V 编号仅为本版过孔索引。';
+  const reviews={matched:'与本版制造审核清单中的 IPC 文件一致，文件核对不代表制造批准。',
+    not_listed:'本版制造审核清单未单列单板 IPC，当前仅核对单板导出。',
+    no_current_review:'当前没有可关联的制造审核清单。'};
+  $('stats').textContent+=' '+(reviews[source.review_ipc]||'独立计划未关联制造审核清单。');
+  function pair(dl,k,v){dl.append(el('dt',k),el('dd',v));}
+  for(const [k,v] of [['PCB2',b.pcb_uuid],['原生 PCB',b.source_files_sha256.pcb_native],['飞针文件',a.probe_sha256],['IPC 文件',a.ipc_sha256],['BIN',r.firmware?.merged_sha256||'仅硬件'],['计划 SHA256',r.plan_sha256]])pair($('hashes'),k,v);
+  const items = new Map(g.points.map(p=>[p.label,p]));
+  const opt = $('point'), pads = new Map(), groups=new Map();
+  const order={header:'排针',smd:'贴片焊点',covered:'模组底部',floating:'独立空脚',via:'过孔'};
+  const names = p => [p.label,p.net||'悬空',p.alias,...(r.wiring[p.net]?.gpio!==undefined?['GPIO'+r.wiring[p.net].gpio]:[])].filter(Boolean).join(' · ');
+  for(const [type,label] of Object.entries(order)){
+    const list=g.points.filter(p=>p.access===type).sort((a,b)=>a.label.localeCompare(b.label,'en',{numeric:true}));
+    if(!list.length)continue;
+    const group=el('optgroup');group.label=label+' · '+list.length;
+    for(const p of list) {
+      group.append(new Option(names(p),p.label));
+      if(type==='header'){
+        if(!groups.has(p.ref)){
+          const div=el('div');div.append(el('b',p.ref));groups.set(p.ref,div);$('quick').append(div);
+        }
+        const item=button(p.pin.split('.')[1],()=>choose(p.label));
+        item.append(el('small',p.net));
+        item.setAttribute('aria-label',names(p));
+        groups.get(p.ref).append(item);
+        pads.set(p.label,item);
+      }
+    }
+    opt.append(group);
+  }
+  const highlight=drawing(g,choose);
+  opt.onchange=()=>choose(opt.value);
+  const sections=new Map();
+  function openStep(s) {
+    const target=sections.get(s.id);
+    target.open=true;
+    target.querySelector('summary').focus({preventScroll:true});
+    target.scrollIntoView({block:'center'});
+  }
+
+  function choose(label) {
+    const p=items.get(label);
+    if(!p)throw new Error('该位置不属于本版 PCB');
+    highlight(p);
+    for(const [key,item] of pads) item.setAttribute('aria-pressed',String(key===label));
+    opt.value=label;
+    const info=$('info'), title=el('h3',label), dl=el('dl');
+    title.append(el('span',p.net||'悬空 / '+p.alias));
+    info.replaceChildren(title);
+    const c=r.wiring[p.net];
+    if(c){
+      const ends=[c.header,c.peer];
+      if(c.gpio!==undefined)ends.push('GPIO'+c.gpio);
+      if(kit && c.gpio!==undefined)ends.push(address);
+      if(c.direction)ends.push(c.direction==='output'?'板端发送':'板端接收');
+      info.append(el('p',ends.join('  ·  '),'connect'));
+    }
+    const part=b.parts[p.ref];
+    if(part)pair(dl,'器件',[part.mpn,part.lcsc,part.value].filter(Boolean).join(' / '));
+    pair(dl,'距左 / 底',mm(p.x-left)+' / '+mm(p.y-bottom)+' mm');
+    pair(dl,'原生 X / Y',p.x+' / '+p.y+' mil');
+    pair(dl,'来源',(p.probe.length?'飞针 #'+p.probe.join('、')+' · ':'')+'IPC 第 '+p.ipc+' 行');
+    if(p.net)pair(dl,'同网端点',b.nets[p.net].join('、'));
+    info.append(dl,el('p',r.access[p.access],'advice'+(p.access==='header'?'':' caution')));
+    const direct=r.steps.filter(s=>s.points.includes(label));
+    const related=$('related');
+    const netSteps=p.net?r.steps.filter(s=>!direct.includes(s)&&s.points.some(a=>items.get(a).net===p.net)):[];
+    const relevant=direct.length?direct:netSteps;
+    related.replaceChildren(el('p',direct.length?'关联步骤':relevant.length?'同网检查 · 优先使用步骤中的指定点':'无直接测量步骤，核对位置与隔离','minor'));
+    for(const s of relevant)related.append(button(s.id+' '+s.title,()=>openStep(s)));
+    const hash='#'+encodeURIComponent(p.label);
+    if(location.hash!==hash)history.replaceState(null,'',hash);
+  }
+  for(const s of r.steps) {
+    const row=el('details'), summary=el('summary'), body=el('div',undefined,'instruction');
+    sections.set(s.id,row);
+    const picks=el('div',undefined,'picks');
+    picks.append(el('b','定位'));
+    for(const p of s.points)picks.append(button(p,()=>{
+      choose(p);
+      $('viewport').focus({preventScroll:true});
+      $('viewport').scrollIntoView({block:'center'});
+    }));
+    summary.append(el('code',s.id),document.createTextNode(s.title),el('span','待测'));
+    body.append(picks);
+    for(const [k,v] of [['操作',s.action],['判据',s.expect],['留存',s.record]]){
+      const line=el('p');line.append(el('b',k),document.createTextNode(v));body.append(line);
+    }
+    if(src && source.cases && s.cases.length) {
+      const links=el('div',undefined,'case-links');
+      links.append(el('b','对照局部仿真'));
+      for(const id of s.cases)if(source.cases[id])links.append(link(source.cases[id],'/circuit/'+src+'/#'+encodeURIComponent(id)));
+      if(links.children.length>1)body.append(links);
+    }
+    body.append(el('p','实测及单位 __________________　判定 __________　原始证据编号 ______________','write-in'));
+    row.append(summary,body);
+    $('steps').append(row);
+  }
+  const all=[...sections.values()];
+  function update(){ $('all').textContent=all.every(e=>e.open)?'收起全部步骤':'展开全部步骤'; }
+  for(const d of all)d.addEventListener('toggle',update);
+  $('all').onclick=()=>{const open=!all.every(e=>e.open);for(const d of all)d.open=open;update();};
+  const sheet=$('paper'), table=el('table'), cols=el('tr');
+  sheet.append(el('p','板号 ______　批次 / 返修 ______　实测镜像 ______　仪器 / 校准 ______　日期 / 执行人 ______'));
+  for(const heading of ['排针','网络','对应端','GPIO','距板左 / 底 (mm)'])cols.append(el('th',heading));
+  table.append(cols);
+  for(const label of pads.keys()){
+    const p=items.get(label),c=r.wiring[p.net],tr=el('tr');
+    const peer=c?.peer||b.nets[p.net].filter(k=>k.startsWith('U1.')).join('、');
+    for(const v of [label,p.net,peer,c?.gpio===undefined?'':'GPIO'+c.gpio,mm(p.x-left)+' / '+mm(p.y-bottom)])tr.append(el('td',v));
+    table.append(tr);
+  }
+  sheet.append(table);
+  let restore;
+  window.addEventListener('beforeprint',()=>{restore??=all.filter(d=>!d.open);for(const d of all)d.open=true;});
+  window.addEventListener('afterprint',()=>{for(const d of restore||[])d.open=false;restore=null;});
+  $('print').onclick=()=>window.print();
+  $('print').disabled=false;
+  const initial=location.hash?decodeURIComponent(location.hash.slice(1)):(kit?'J1.3':'J2.1');
+  choose(initial);
+  $('load').hidden=true;
+  $('app').hidden=false;
+}
+(async function() {
+  try {
+    const offline=$('snapshot');
+    if(offline){show(JSON.parse(offline.textContent),{});return;}
+    const {revision,plan}=document.body.dataset;
+    const response=await fetch('/api/bench/'+revision);
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'资料不可用');
+    if(data.revision!==Number(revision)||data.report.plan_sha256!==plan)throw new Error('版本已更新，请从工作流重新打开');
+    show(data.report,data);
+  } catch(e) {
+    $('load').hidden=false;
+    $('load').textContent='无法显示测点：'+e.message;
+  }
+})();
+</script>
+</body>
+</html>
