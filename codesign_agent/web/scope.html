@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>波形与测点读数 · 主控板协同设计</title>
+  <link rel="stylesheet" href="/scope.css"><script type="module" src="/scope.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <strong>主控板协同设计</strong><span id="rev"></span>
+    <nav><a id="board">板面测点</a><a id="back">返回开发流程</a></nav>
+  </div></header>
+  <main class="wrap">
+    <p id="load" role="status">正在核对本版 PCB 和波形记录…</p>
+    <div id="app" hidden>
+      <section class="intro">
+        <div><h1>波形与测点读数</h1><p id="project"></p></div>
+        <div><strong id="summary"></strong><p id="limits">局部信号筛查 · 实板验收单独记录</p></div>
+      </section>
+      <section class="panel" aria-label="波形记录">
+        <aside>
+          <div class="filters">
+            <label class="step">验收步骤<select id="step"><option value="">全部步骤</option></select></label>
+            <label>来源<select id="source"><option value="">全部来源</option></select></label>
+            <label>筛查<select id="filter"><option value="">全部结果</option></select></label>
+          </div>
+          <div id="list"></div>
+          <label class="mobile">选择波形<select id="choose"></select></label>
+        </aside>
+        <article>
+          <div id="busy" role="status" hidden></div>
+          <div id="content" hidden>
+            <div class="heading"><div><p id="tag"></p><h2 id="name"></h2></div><b id="verdict"></b></div>
+            <div id="findings" aria-live="polite"></div>
+            <div class="toolbar"><div id="pins"></div><button id="whole" type="button">全波形</button></div>
+            <div class="plot">
+              <div id="legend"></div>
+              <canvas id="wave" tabindex="0" aria-label="波形。移动指针或按左右键逐点查看原始电压"></canvas>
+              <output id="cursor"></output>
+            </div>
+            <div class="foot"><span id="thresholds"></span><span id="detail"></span></div>
+            <div class="metrics-title"><h3>测量窗口</h3><span>选择读数，放大对应区间</span></div>
+            <div id="readings"></div>
+            <details id="more"><summary>采集条件、版本与复核依据</summary>
+              <dl id="facts"></dl>
+            </details>
+            <div id="links"></div>
+          </div>
+        </article>
+      </section>
+      <section id="progress"><h2>实板检查记录</h2><p id="coverage"></p><div id="steps"></div></section>
+      <footer>嘉立创 EDA 原生工程 · 未核实的仪器声明与模拟数据均不能替代实板、用户或制造验收。</footer>
+    </div>
+  </main>
+</body></html>

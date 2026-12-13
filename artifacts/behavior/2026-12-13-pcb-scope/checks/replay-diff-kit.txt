@@ -1,0 +1,20 @@
+bus-heavy
+Trace results differ from the captured samples
+--- created
+
++++ replayed
+
+@@ -167,9 +167,9 @@
+
+   "approvals": "none",
+   "samples_sha256": "133455a505257cd624c8f76669e0d5c0662c53be2dbc5b752904d196734cbb3f",
+   "files_sha256": {
+-    "trace.csv": "d24cae21e8e0a7ea9c5b202294601d42ecc042d8a0199faeb683d59c5e73a6c8",
+     "curve.dat.gz": "08287af1b3cb1267e29edf9c86ca406a8fdd907294fdb2815c9aad6bafebf5da",
+-    "study.json": "317e60cefa5352ce30aa51cc0fe7ec20ba71d64b9b977008dd1fb7f8833fd7e9"
++    "study.json": "317e60cefa5352ce30aa51cc0fe7ec20ba71d64b9b977008dd1fb7f8833fd7e9",
++    "trace.csv": "d24cae21e8e0a7ea9c5b202294601d42ecc042d8a0199faeb683d59c5e73a6c8"
+   },
+   "capture_sha256": "2c0fb3e7306c715a6e4b572e3d256db2f561a25da62748ed8aedf7e162f77c08"
+ }
+report hash unchanged: True

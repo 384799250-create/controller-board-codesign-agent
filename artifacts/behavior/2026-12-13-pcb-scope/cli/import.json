@@ -1,0 +1,49 @@
+{
+  "argv": [
+    "workflow",
+    "import-scope",
+    "work\\continuous-20261213\\measure\\fixture-run\\flow",
+    "--capture",
+    "work\\continuous-20261213\\measure\\fixture-run\\capture",
+    "--base-revision",
+    "16"
+  ],
+  "exit": 0,
+  "stdout": {
+    "status": "scope_saved",
+    "revision": 17,
+    "event": {
+      "kind": "scope_import",
+      "stage": "bench",
+      "note": "新增 1 份参考、0 份仪器声明。波形筛查不签发实板结论。",
+      "affected": [],
+      "captures": [
+        "25b4a12e5df0745978f8ef56b3e5be7526feb195f5b09700422a83b61fe37cad"
+      ],
+      "counts": {
+        "total": 1,
+        "instrument": 0,
+        "reference": 1,
+        "review": 1,
+        "insufficient": 0,
+        "samples": 61
+      }
+    },
+    "stages": {
+      "inventory": "completed",
+      "requirements": "completed",
+      "solution": "completed",
+      "circuit": "completed",
+      "firmware": "completed",
+      "agent_test": "blocked",
+      "user_test": "pending",
+      "pcb": "completed",
+      "manufacturing": "blocked",
+      "physical": "pending",
+      "delivery": "blocked",
+      "electrical": "blocked",
+      "bench": "completed"
+    }
+  },
+  "stderr": ""
+}

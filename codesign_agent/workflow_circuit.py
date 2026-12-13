@@ -419,7 +419,7 @@ def _save_study(store, old, manifest, design, study, supplied, started=None):
             row.update(
                 **describe(report), evidence=store._copy_evidence(proofs, Path(tmp)), stale_reason=""
             )
-            if state["workflow_version"] != "0.4":
+            if state["workflow_version"] not in ("0.4", "0.5"):
                 state["workflow_version"] = "0.3"
             affected = affected_stages(state, {"electrical"}) - {"electrical"}
             changed = []

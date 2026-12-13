@@ -121,3 +121,9 @@ workflow_study.py 只提供对应版本的数据和三种逐工况原始文件�
 devkit_probe.audit 从两套已知的嘉立创 4.1.126 导出匹配原生图元、飞针行、IPC 接触记录。bench 用同一份 circuit_basis 约束规格和实际物料，以物理端点连接排针、主控和编译表。bench_steps 只对支持的条件生成待测步骤。bench_archive 只打包 8 或 10 个明确输入，从临时目录重算；bench_report 输出独立 HTML、CSV、JSON 和 Markdown。
 
 workflow_bench 首次成功导入才启用 workflow_version 0.4。计划依赖 PCB 及适用构建，实板依赖制造和计划。工作流只读检查复用已记录的 CAM 结果，重读并验证原生板、网表、回读、源文件身份与逐点输出；完整 check-bench 再计算 CAM。服务端从本地模板提供界面，不执行归档 HTML。制造审核中单列的 IPC 另核摘要，记录的真伪仍需实际参与方确认。[验证记录](verification/2026-12-13-pcb-bench.md)。
+
+## 0.19 测点电压与原始证据
+
+scope_csv 只解析有明确单位的同步采样。scope 将列名、参考地和脚号匹配到 bench 的原生网络、物理焊盘 UID、IPC 行和飞针行，同时锁定规格、计划、PCB 和适用镜像。scope_metrics 只读取时间、电压与显式稳定时刻，不读取驱动日程。scope_replay 单独复查已有电路工况和原始曲线，导出带 SIM 标识的参考样本。scope_archive 将原始样本、对应声明或回放材料和报告一同保留，再从原始样本复算。
+
+workflow_scope 在成功导入后启用 workflow_version 0.5。记录按批次追加，计划和仿真各有有效起点。重复样本禁止改名重贴；同工况新求解后允许再次复算相同模拟样本，历史与当前分列。workflow_capture 只向本地页面提供对应版本的记录、数据与指定下载文件。网页不能确认接线、认证仪器或签发实板结论。[实现与复验](verification/2026-12-13-pcb-scope.md)。

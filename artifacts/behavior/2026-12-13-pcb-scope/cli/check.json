@@ -1,0 +1,103 @@
+{
+  "argv": [
+    "workflow",
+    "check-scope",
+    "work\\continuous-20261213\\measure\\fixture-run\\flow"
+  ],
+  "exit": 0,
+  "stdout": {
+    "status": "scope_records_verified",
+    "revision": 17,
+    "counts": {
+      "total": 11,
+      "instrument": 0,
+      "reference": 11,
+      "review": 5,
+      "insufficient": 0,
+      "samples": 39479
+    },
+    "superseded": 0,
+    "cases": [
+      {
+        "step": "K04",
+        "case": "bus-nom",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "b92f294cccba1267f30b43f79ec08a148a725035673e44cb46972d871928fc43"
+      },
+      {
+        "step": "K04",
+        "case": "bus-high-r",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "e06e450ca93790000c5e281e36c7720e75ed936ae034f7db10a978ba3a31dcf7"
+      },
+      {
+        "step": "K04",
+        "case": "bus-leak",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "275c473eabb3d7a035ea616347bf3de3126fdd03dc47b56fa820cecc385c1197"
+      },
+      {
+        "step": "K04",
+        "case": "bus-sink",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "5c82c9d5cfbb641d3d833e395119139785bbe056310ee7e093b6ca49f4d1479e"
+      },
+      {
+        "step": "K04",
+        "case": "bus-width",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "2859430daddfa52d311b3b8dc69482b211151399f8374c760da0e98960807f51"
+      },
+      {
+        "step": "K04",
+        "case": "bus-heavy",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "2c0fb3e7306c715a6e4b572e3d256db2f561a25da62748ed8aedf7e162f77c08"
+      },
+      {
+        "step": "K04",
+        "case": "bus-weak",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "2125bafff2796df4f125a19c9052c202d76b121dcf6210701bc7469b1de6d59f"
+      },
+      {
+        "step": "K03",
+        "case": "rail-nom",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "87728c3a156b682877df096c9bf60cc9554826dc97fbfa60894734a1466dc1c5"
+      },
+      {
+        "step": "K03",
+        "case": "rail-derated",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "25ba785be2275941f6c975d1bd6c4d2977f94271e5d68cd79fd1e72e82dbb030"
+      },
+      {
+        "step": "K03",
+        "case": "rail-weak",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "6f55ef5d4c9231c5ddbf8fec9250e5e0cf834876b6740f0101243439a6bd53fa"
+      },
+      {
+        "step": "K03",
+        "case": null,
+        "source": "fixture",
+        "screening": "review",
+        "capture_sha256": "25b4a12e5df0745978f8ef56b3e5be7526feb195f5b09700422a83b61fe37cad"
+      }
+    ],
+    "physical_acceptance": "pending",
+    "approvals": "none"
+  },
+  "stderr": ""
+}

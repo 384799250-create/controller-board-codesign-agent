@@ -1,0 +1,30 @@
+{
+  "board": "en",
+  "samples": 51241,
+  "review": [
+    "start-slow",
+    "restart-short",
+    "restart-long",
+    "reset-short",
+    "rail-weak"
+  ],
+  "captures": 12,
+  "instrument": 0,
+  "approvals": "none",
+  "revision": 16,
+  "stages": {
+    "inventory": "completed",
+    "requirements": "completed",
+    "solution": "completed",
+    "circuit": "completed",
+    "firmware": "completed",
+    "agent_test": "completed",
+    "user_test": "awaiting_user",
+    "pcb": "completed",
+    "manufacturing": "blocked",
+    "physical": "pending",
+    "delivery": "blocked",
+    "electrical": "blocked",
+    "bench": "completed"
+  }
+}

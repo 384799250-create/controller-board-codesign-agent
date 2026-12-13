@@ -1,0 +1,214 @@
+{
+  "head": {
+    "revision": 16,
+    "sha256": "3e5676a0bccd0d682d3acd4686c7de84bada969702911365c909037ed2a81029"
+  },
+  "study": "8137b32cd9080f8737516fa2761f3ddf6465ce1d9e02a95eb577f1e41c01f182",
+  "before": {
+    "revision": 15,
+    "sha256": "4c4ed9b2de3052f044ca3d293fa8ac8f885cc51acb8d4a173a4460e17f370b63"
+  },
+  "event": {
+    "kind": "scope_import",
+    "stage": "bench",
+    "note": "新增 12 份参考、0 份仪器声明。波形筛查不签发实板结论。",
+    "affected": [],
+    "captures": [
+      "dc14ed4882e3638a7339e1006e0536b6774920d144b56abccafda8d92ea8e3ec",
+      "53af6c034a071fb424260e2f261ea1a049213af1c06861131ff0cdfd8830e119",
+      "5fc082661d47bbbad59afd5588579c2295e56f63d94253417bff206c4ed66d97",
+      "3d673264df480570b24f9e7416d964c649b2f7b807b193ac38e6186abc8a5871",
+      "a650fc3a174dc2af92b0405b98fec017d30cee932461b5f8ca658fe586dcf0db",
+      "a4c35ac3c3643c4c9f91134def852824c6a5a69df674ca2bc33b94787ad8b823",
+      "439d4e3cf17087045c42b5ad6d263686c2cb7dc394797752eeb6329a71b0d097",
+      "fb865d2a601e27e8d8b92f4940e7554f2e9771518fa06494438b7df0bb96ca4a",
+      "dbdded8f74a7ea04ab556d0aafae329bda7c00f3fbf787ed085ac811d6c765a8",
+      "bdced89dc4b3ee8ab7991728a61f0302b198099fe50158fdb2c10f2f30307262",
+      "3f4dddc8a94c163c268532a02a5a228f80a4ad260efec2752a229aad472ee6d9",
+      "2fe3f33bcdef2b36b1d57aa911e0173af9cba8c6f63d8bdce3f793fe3af73ffd"
+    ],
+    "counts": {
+      "total": 12,
+      "instrument": 0,
+      "reference": 12,
+      "review": 5,
+      "insufficient": 0,
+      "samples": 51241
+    }
+  },
+  "check": {
+    "status": "scope_records_verified",
+    "revision": 16,
+    "counts": {
+      "total": 12,
+      "instrument": 0,
+      "reference": 12,
+      "review": 5,
+      "insufficient": 0,
+      "samples": 51241
+    },
+    "superseded": 0,
+    "cases": [
+      {
+        "step": "P04",
+        "case": "start-nom",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "dc14ed4882e3638a7339e1006e0536b6774920d144b56abccafda8d92ea8e3ec"
+      },
+      {
+        "step": "P04",
+        "case": "start-fast",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "53af6c034a071fb424260e2f261ea1a049213af1c06861131ff0cdfd8830e119"
+      },
+      {
+        "step": "P04",
+        "case": "start-large",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "5fc082661d47bbbad59afd5588579c2295e56f63d94253417bff206c4ed66d97"
+      },
+      {
+        "step": "P04",
+        "case": "start-derated",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "3d673264df480570b24f9e7416d964c649b2f7b807b193ac38e6186abc8a5871"
+      },
+      {
+        "step": "P04",
+        "case": "start-slow",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "a650fc3a174dc2af92b0405b98fec017d30cee932461b5f8ca658fe586dcf0db"
+      },
+      {
+        "step": "P04",
+        "case": "restart-short",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "a4c35ac3c3643c4c9f91134def852824c6a5a69df674ca2bc33b94787ad8b823"
+      },
+      {
+        "step": "P04",
+        "case": "restart-long",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "439d4e3cf17087045c42b5ad6d263686c2cb7dc394797752eeb6329a71b0d097"
+      },
+      {
+        "step": "P04",
+        "case": "reset-long",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "fb865d2a601e27e8d8b92f4940e7554f2e9771518fa06494438b7df0bb96ca4a"
+      },
+      {
+        "step": "P04",
+        "case": "reset-short",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "dbdded8f74a7ea04ab556d0aafae329bda7c00f3fbf787ed085ac811d6c765a8"
+      },
+      {
+        "step": "P03",
+        "case": "rail-nom",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "bdced89dc4b3ee8ab7991728a61f0302b198099fe50158fdb2c10f2f30307262"
+      },
+      {
+        "step": "P03",
+        "case": "rail-derated",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "3f4dddc8a94c163c268532a02a5a228f80a4ad260efec2752a229aad472ee6d9"
+      },
+      {
+        "step": "P03",
+        "case": "rail-weak",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "2fe3f33bcdef2b36b1d57aa911e0173af9cba8c6f63d8bdce3f793fe3af73ffd"
+      }
+    ],
+    "physical_acceptance": "pending",
+    "approvals": "none"
+  },
+  "captures": [
+    {
+      "case": "start-nom",
+      "sha256": "1d538c27ca331e9990bdb4fdf9e75bc2e3e36c7d2941f49f3d5fc2d1ca77d01e",
+      "capture_sha256": "dc14ed4882e3638a7339e1006e0536b6774920d144b56abccafda8d92ea8e3ec",
+      "samples_sha256": "0eb56ba37bd8aae1364b504bb3b594ee502dfc96ba1bbd64d720910ef585cb0d"
+    },
+    {
+      "case": "start-fast",
+      "sha256": "6fb4424f4043eb712131f4ecae2a70dc07aebe6020cb2acd56dc74260c723c14",
+      "capture_sha256": "53af6c034a071fb424260e2f261ea1a049213af1c06861131ff0cdfd8830e119",
+      "samples_sha256": "ab19823d64d29e909a3dee89d3d6b880f1f1f756ac2867399ffeefe26cc16c53"
+    },
+    {
+      "case": "start-large",
+      "sha256": "a369193dab733f9bd17ff5b15c8589aa28eeb402360b3e2856f433ebdddd4b51",
+      "capture_sha256": "5fc082661d47bbbad59afd5588579c2295e56f63d94253417bff206c4ed66d97",
+      "samples_sha256": "2ddc2be704d7ae3e67463c7f0a8af08e223fb35c261f2323988fbf6dccd78383"
+    },
+    {
+      "case": "start-derated",
+      "sha256": "99d361f8de65622d6d284c307f954b10117635530781627e5a597cb364d5420a",
+      "capture_sha256": "3d673264df480570b24f9e7416d964c649b2f7b807b193ac38e6186abc8a5871",
+      "samples_sha256": "4abc2fdb5396b97237b06270d4942224042212fb012ed61e4c5b1fb0026c014d"
+    },
+    {
+      "case": "start-slow",
+      "sha256": "4e3e6ed3637b5ead9d02901010516c13c6a7e7df07e223fa5d780c29050786f3",
+      "capture_sha256": "a650fc3a174dc2af92b0405b98fec017d30cee932461b5f8ca658fe586dcf0db",
+      "samples_sha256": "bad9ef1fc233afac7de85ec05eaef7f6fa03e46036d3839b8ca2a7900d46a00f"
+    },
+    {
+      "case": "restart-short",
+      "sha256": "1821a754ced6bc1d66df13b4fc65c097448d0a5d6d7d9aefb94d5d0694bf25bf",
+      "capture_sha256": "a4c35ac3c3643c4c9f91134def852824c6a5a69df674ca2bc33b94787ad8b823",
+      "samples_sha256": "516bd59b6b641e54fea2b5b2740ec0f51fa8a37d1ac9377d2b1a239dfa3894f5"
+    },
+    {
+      "case": "restart-long",
+      "sha256": "f586519211864469dffc7922fccbbe460c1724f0ddecdcf0cc6ac4df46f60181",
+      "capture_sha256": "439d4e3cf17087045c42b5ad6d263686c2cb7dc394797752eeb6329a71b0d097",
+      "samples_sha256": "5aedb815212b502cfa703f67bbab23add7e61ce3a44aca54c26edf02aac22562"
+    },
+    {
+      "case": "reset-long",
+      "sha256": "6c8f1182321f9219b36598f2de7b7dee5ec739c983e7056c10f4a4dcac2b3b4f",
+      "capture_sha256": "fb865d2a601e27e8d8b92f4940e7554f2e9771518fa06494438b7df0bb96ca4a",
+      "samples_sha256": "4f1fb60618105e439cdcef67cbfe9cd86cd7356a49584380daf727ae20d8bc66"
+    },
+    {
+      "case": "reset-short",
+      "sha256": "3017ad4d88400ac7ccecc791f39f785341fa7b15ec0533ccff3d6ba069b4a278",
+      "capture_sha256": "dbdded8f74a7ea04ab556d0aafae329bda7c00f3fbf787ed085ac811d6c765a8",
+      "samples_sha256": "4377cb49a0a578375d82b9dd81b663682c6f0007a8199c7a3519c63b76a06ce5"
+    },
+    {
+      "case": "rail-nom",
+      "sha256": "e869f56d931f748b43019526b3b9157f429c143a0340dc33914e2ff078fadb2f",
+      "capture_sha256": "bdced89dc4b3ee8ab7991728a61f0302b198099fe50158fdb2c10f2f30307262",
+      "samples_sha256": "f95b603881d9d8a4b02132258b794cab33b88ab20a1d907704340a356ade25a6"
+    },
+    {
+      "case": "rail-derated",
+      "sha256": "0c77a85f9c50c8d17481bd4ae2d2f62bffec170a9fc883704183cd332d9d020f",
+      "capture_sha256": "3f4dddc8a94c163c268532a02a5a228f80a4ad260efec2752a229aad472ee6d9",
+      "samples_sha256": "08a9e6506c3af8ee874bfc9f49c24d331b831ee6da6d9d6cb92cfb4cb225f9cd"
+    },
+    {
+      "case": "rail-weak",
+      "sha256": "5ca1874527c10b6f7c233cfe777c9658fabc4c265cf73ff98999b1a3a634f55e",
+      "capture_sha256": "2fe3f33bcdef2b36b1d57aa911e0173af9cba8c6f63d8bdce3f793fe3af73ffd",
+      "samples_sha256": "cb76c3da40bd6ade07900f7dc436ca365fabd7d41a3d16824e2b556d6bb9088f"
+    }
+  ]
+}

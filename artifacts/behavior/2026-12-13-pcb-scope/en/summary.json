@@ -1,0 +1,502 @@
+{
+  "board": "en",
+  "samples": 51241,
+  "review": [
+    "start-slow",
+    "restart-short",
+    "restart-long",
+    "reset-short",
+    "rail-weak"
+  ],
+  "captures": 12,
+  "instrument": 0,
+  "approvals": "none",
+  "revision": 16,
+  "stages": {
+    "inventory": "completed",
+    "requirements": "completed",
+    "solution": "completed",
+    "circuit": "completed",
+    "firmware": "completed",
+    "agent_test": "completed",
+    "user_test": "awaiting_user",
+    "pcb": "completed",
+    "manufacturing": "blocked",
+    "physical": "pending",
+    "delivery": "blocked",
+    "electrical": "blocked",
+    "bench": "completed"
+  },
+  "records": [
+    {
+      "case": "start-nom",
+      "capture_sha256": "dc14ed4882e3638a7339e1006e0536b6774920d144b56abccafda8d92ea8e3ec",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "within_window",
+      "issues": [],
+      "flags": [],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P04",
+      "samples": 3330,
+      "metrics": {
+        "VDD33": {
+          "min_v": 3.3,
+          "max_v": 3.3,
+          "min_at_s": 0.001,
+          "max_at_s": 0.001,
+          "peak_to_peak_mv": 0.0,
+          "drop_from_first_mv": 0.0
+        },
+        "EN": {
+          "stable_s": 0.001,
+          "en_at_stable_v": 0.15963455897343,
+          "high_at_stable": false,
+          "guaranteed_low_us": 2380.988849733628,
+          "low_end_s": 0.0033809888497336278,
+          "high_at_s": 0.014367110452078067,
+          "max_en_above_supply_v": 0.0
+        }
+      }
+    },
+    {
+      "case": "start-fast",
+      "capture_sha256": "53af6c034a071fb424260e2f261ea1a049213af1c06861131ff0cdfd8830e119",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "within_window",
+      "issues": [],
+      "flags": [],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P04",
+      "samples": 3250,
+      "metrics": {
+        "VDD33": {
+          "min_v": 3.3,
+          "max_v": 3.3,
+          "min_at_s": 0.0001,
+          "max_at_s": 0.0001,
+          "peak_to_peak_mv": 0.0,
+          "drop_from_first_mv": 0.0
+        },
+        "EN": {
+          "stable_s": 0.0001,
+          "en_at_stable_v": 0.01844926916554,
+          "high_at_stable": false,
+          "guaranteed_low_us": 2513.295577895344,
+          "low_end_s": 0.002613295577895344,
+          "high_at_s": 0.012401930059407573,
+          "max_en_above_supply_v": 0.0
+        }
+      }
+    },
+    {
+      "case": "start-large",
+      "capture_sha256": "5fc082661d47bbbad59afd5588579c2295e56f63d94253417bff206c4ed66d97",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "within_window",
+      "issues": [],
+      "flags": [],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P04",
+      "samples": 3329,
+      "metrics": {
+        "VDD33": {
+          "min_v": 3.3,
+          "max_v": 3.3,
+          "min_at_s": 0.001,
+          "max_at_s": 0.001,
+          "peak_to_peak_mv": 0.0,
+          "drop_from_first_mv": 0.0
+        },
+        "EN": {
+          "stable_s": 0.001,
+          "en_at_stable_v": 0.14415725534147,
+          "high_at_stable": false,
+          "guaranteed_low_us": 2699.8996189091035,
+          "low_end_s": 0.0036998996189091036,
+          "high_at_s": 0.01590548040307587,
+          "max_en_above_supply_v": 0.0
+        }
+      }
+    },
+    {
+      "case": "start-derated",
+      "capture_sha256": "3d673264df480570b24f9e7416d964c649b2f7b807b193ac38e6186abc8a5871",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "within_window",
+      "issues": [],
+      "flags": [],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P04",
+      "samples": 3334,
+      "metrics": {
+        "VDD33": {
+          "min_v": 3.3,
+          "max_v": 3.3,
+          "min_at_s": 0.001,
+          "max_at_s": 0.001,
+          "peak_to_peak_mv": 0.0,
+          "drop_from_first_mv": 0.0
+        },
+        "EN": {
+          "stable_s": 0.001,
+          "en_at_stable_v": 0.34414518747732,
+          "high_at_stable": false,
+          "guaranteed_low_us": 790.9765495956618,
+          "low_end_s": 0.0017909765495956618,
+          "high_at_s": 0.006685289857059453,
+          "max_en_above_supply_v": 0.0
+        }
+      }
+    },
+    {
+      "case": "start-slow",
+      "capture_sha256": "a650fc3a174dc2af92b0405b98fec017d30cee932461b5f8ca658fe586dcf0db",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "review",
+      "issues": [],
+      "flags": [
+        "EN_EARLY_HIGH",
+        "EN_LOW_WINDOW"
+      ],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P04",
+      "samples": 8220,
+      "metrics": {
+        "VDD33": {
+          "min_v": 3.3,
+          "max_v": 3.3,
+          "min_at_s": 0.05,
+          "max_at_s": 0.05,
+          "peak_to_peak_mv": 0.0,
+          "drop_from_first_mv": 0.0
+        },
+        "EN": {
+          "stable_s": 0.05,
+          "en_at_stable_v": 2.7140893298944,
+          "high_at_stable": true,
+          "guaranteed_low_us": 0,
+          "low_end_s": null,
+          "high_at_s": null,
+          "max_en_above_supply_v": 0.0
+        }
+      }
+    },
+    {
+      "case": "restart-short",
+      "capture_sha256": "a4c35ac3c3643c4c9f91134def852824c6a5a69df674ca2bc33b94787ad8b823",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "review",
+      "issues": [],
+      "flags": [
+        "EN_EARLY_HIGH",
+        "EN_EXCURSION",
+        "EN_LOW_WINDOW",
+        "OFF_RAIL_CLAMP_UNKNOWN"
+      ],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P04",
+      "samples": 3427,
+      "metrics": {
+        "VDD33": {
+          "min_v": 3.3,
+          "max_v": 3.3,
+          "min_at_s": 0.0021000000000000003,
+          "max_at_s": 0.0021000000000000003,
+          "peak_to_peak_mv": 0.0,
+          "drop_from_first_mv": 0.0
+        },
+        "EN": {
+          "stable_s": 0.0021000000000000003,
+          "en_at_stable_v": 2.8881319405963,
+          "high_at_stable": true,
+          "guaranteed_low_us": 0,
+          "low_end_s": null,
+          "high_at_s": null,
+          "max_en_above_supply_v": 3.2851931335005
+        }
+      }
+    },
+    {
+      "case": "restart-long",
+      "capture_sha256": "439d4e3cf17087045c42b5ad6d263686c2cb7dc394797752eeb6329a71b0d097",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "review",
+      "issues": [],
+      "flags": [
+        "EN_EXCURSION",
+        "OFF_RAIL_CLAMP_UNKNOWN"
+      ],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P04",
+      "samples": 8328,
+      "metrics": {
+        "VDD33": {
+          "min_v": 3.3,
+          "max_v": 3.3,
+          "min_at_s": 0.051100000000000007,
+          "max_at_s": 0.051100000000000007,
+          "peak_to_peak_mv": 0.0,
+          "drop_from_first_mv": 0.0
+        },
+        "EN": {
+          "stable_s": 0.051100000000000007,
+          "en_at_stable_v": 0.17749616883168196,
+          "high_at_stable": false,
+          "guaranteed_low_us": 2581.906993668129,
+          "low_end_s": 0.053681906993668135,
+          "high_at_s": 0.06588748857630153,
+          "max_en_above_supply_v": 3.2851931335005
+        }
+      }
+    },
+    {
+      "case": "reset-long",
+      "capture_sha256": "fb865d2a601e27e8d8b92f4940e7554f2e9771518fa06494438b7df0bb96ca4a",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "within_window",
+      "issues": [],
+      "flags": [],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P04",
+      "samples": 4488,
+      "metrics": {
+        "VDD33": {
+          "min_v": 3.3,
+          "max_v": 3.3,
+          "min_at_s": 0.0,
+          "max_at_s": 0.0,
+          "peak_to_peak_mv": 0.0,
+          "drop_from_first_mv": 0.0
+        },
+        "EN": {
+          "min_en_v": 0.033335380441243,
+          "low_us": {
+            "value": 3867.9720410738687,
+            "from_s": 0.00025431964793457305,
+            "to_s": 0.004122291689008442,
+            "count": 1
+          },
+          "pulses": 1,
+          "high_at_s": 0.0160861794627005
+        }
+      }
+    },
+    {
+      "case": "reset-short",
+      "capture_sha256": "dbdded8f74a7ea04ab556d0aafae329bda7c00f3fbf787ed085ac811d6c765a8",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "review",
+      "issues": [
+        "EN_RECROSS",
+        "RESET_MISSING"
+      ],
+      "flags": [
+        "RESET_LOW_WINDOW"
+      ],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P04",
+      "samples": 4475,
+      "metrics": {
+        "VDD33": {
+          "min_v": 3.3,
+          "max_v": 3.3,
+          "min_at_s": 0.0,
+          "max_at_s": 0.0,
+          "peak_to_peak_mv": 0.0,
+          "drop_from_first_mv": 0.0
+        },
+        "EN": {
+          "min_en_v": 1.3370840642957,
+          "low_us": null,
+          "pulses": 0,
+          "high_at_s": null
+        }
+      }
+    },
+    {
+      "case": "rail-nom",
+      "capture_sha256": "bdced89dc4b3ee8ab7991728a61f0302b198099fe50158fdb2c10f2f30307262",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "within_window",
+      "issues": [],
+      "flags": [],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P03",
+      "samples": 3020,
+      "metrics": {
+        "VDD33": {
+          "min_v": 3.2400153254416,
+          "max_v": 3.294,
+          "min_at_s": 1.2e-05,
+          "max_at_s": 0.0,
+          "peak_to_peak_mv": 53.98467455840006,
+          "drop_from_first_mv": 53.98467455840006
+        }
+      }
+    },
+    {
+      "case": "rail-derated",
+      "capture_sha256": "3f4dddc8a94c163c268532a02a5a228f80a4ad260efec2752a229aad472ee6d9",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "within_window",
+      "issues": [],
+      "flags": [],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P03",
+      "samples": 3020,
+      "metrics": {
+        "VDD33": {
+          "min_v": 3.2400000007102,
+          "max_v": 3.294,
+          "min_at_s": 1.2e-05,
+          "max_at_s": 0.0,
+          "peak_to_peak_mv": 53.99999928979993,
+          "drop_from_first_mv": 53.99999928979993
+        }
+      }
+    },
+    {
+      "case": "rail-weak",
+      "capture_sha256": "2fe3f33bcdef2b36b1d57aa911e0173af9cba8c6f63d8bdce3f793fe3af73ffd",
+      "board": {
+        "project": "mixed_ctrl",
+        "plan_sha256": "c6748eea50cd45d151cfaee6c3e0f3f5e924354f9af49b81b8a84e68b15a4451",
+        "pcb_uuid": "fc726fcad029e211",
+        "pcb_sha256": "0fb41575ae1835ecf0718037f5dfcef3b88706c9e510ab7d3cafa2dbc10c5067",
+        "design_sha256": "847596cc4941087dc6c7726c3bf3f1f152ebfc44e21450a1fce187b7e600fdc5",
+        "merged_sha256": "1af26c8a39902494429321daa9247a3a593fc6a65e17362bb40e9e0a6ab74c57"
+      },
+      "screening": "review",
+      "issues": [],
+      "flags": [
+        "VDD_LOW"
+      ],
+      "observation": "reference_only",
+      "physical_acceptance": "pending",
+      "approvals": "none",
+      "source": "simulation",
+      "step": "P03",
+      "samples": 3020,
+      "metrics": {
+        "VDD33": {
+          "min_v": 2.9640086918283,
+          "max_v": 3.265,
+          "min_at_s": 1.2007e-05,
+          "max_at_s": 0.0,
+          "peak_to_peak_mv": 300.9913081716999,
+          "drop_from_first_mv": 300.9913081716999
+        }
+      }
+    }
+  ]
+}

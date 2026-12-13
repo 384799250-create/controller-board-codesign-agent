@@ -148,6 +148,11 @@ function renderDetail(){
     html+=`<div class="study-link"><a href="/bench/${state.revision}/">${label} <span aria-hidden="true">→</span></a>
       <small>${plan.pads} 个焊盘 · ${plan.vias} 个过孔 · ${plan.steps} 项计划，非实测记录</small></div>`;
   }
+  const records=data.stages.find(r=>r.id==='bench')?.scope;
+  if(plan&&records?.total&&['electrical','bench','physical','pcb'].includes(selected)){
+    html+=`<div class="study-link"><a href="/scope/${state.revision}/">查看波形与测点读数 <span aria-hidden="true">→</span></a>
+      <small>参考 ${records.reference} 份 · 仪器声明 ${records.instrument} 份 · 待复核 ${records.review} 份 · 资料不足 ${records.insufficient} 份</small></div>`;
+  }
   if(s.study){
     const href='/circuit/'+state.revision+'/';
     const where=state.revision===data.current_revision?'查看交互波形':'查看历史波形';
@@ -290,7 +295,7 @@ setInterval(async()=>{
   catch{$('connection').textContent='连接中断 · 请启动本地服务';}
 },5000);
 $('stage-content').addEventListener('click',event=>{
-  if(edited&&event.target.closest('a[href^="/circuit/"],a[href^="/bench/"]')){
+  if(edited&&event.target.closest('a[href^="/circuit/"],a[href^="/bench/"],a[href^="/scope/"]')){
     event.preventDefault();notice('有未保存的修改。请先保存，或刷新记录放弃草稿。');$('form-error').textContent='有未保存的修改，请先保存或放弃草稿。';
   }
 });

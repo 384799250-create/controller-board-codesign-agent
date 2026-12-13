@@ -1,0 +1,58 @@
+test_cannot_infer_short_pulses_from_sparse_or_truncated_samples (test_scope.TraceTests.test_cannot_infer_short_pulses_from_sparse_or_truncated_samples) ... ok
+test_chatter_short_transitions_weak_low_and_missing_clock (test_scope.TraceTests.test_chatter_short_transitions_weak_low_and_missing_clock) ... ok
+test_explicit_units_and_negative_pretrigger (test_scope.TraceTests.test_explicit_units_and_negative_pretrigger) ... ok
+test_rail_reference_excursions_must_not_look_normal (test_scope.TraceTests.test_rail_reference_excursions_must_not_look_normal) ... ok
+test_reject_ambiguous_units_and_bad_samples (test_scope.TraceTests.test_reject_ambiguous_units_and_bad_samples) ... ok
+test_startup_cannot_hide_overshoot_or_early_release_before_stable (test_scope.TraceTests.test_startup_cannot_hide_overshoot_or_early_release_before_stable) ... 
+  test_startup_cannot_hide_overshoot_or_early_release_before_stable (test_scope.TraceTests.test_startup_cannot_hide_overshoot_or_early_release_before_stable) (value=4.1) ... FAIL
+  test_startup_cannot_hide_overshoot_or_early_release_before_stable (test_scope.TraceTests.test_startup_cannot_hide_overshoot_or_early_release_before_stable) (value=-0.5) ... FAIL
+  test_startup_cannot_hide_overshoot_or_early_release_before_stable (test_scope.TraceTests.test_startup_cannot_hide_overshoot_or_early_release_before_stable) (value=-0.5) ... FAIL
+  test_startup_cannot_hide_overshoot_or_early_release_before_stable (test_scope.TraceTests.test_startup_cannot_hide_overshoot_or_early_release_before_stable) (value=3.2) ... FAIL
+test_supply_tracking_and_explicit_start_instant (test_scope.TraceTests.test_supply_tracking_and_explicit_start_instant) ... ok
+test_unresolved_en_edges_are_insufficient_even_if_apparent_width_passes (test_scope.TraceTests.test_unresolved_en_edges_are_insufficient_even_if_apparent_width_passes) ... FAIL
+test_worst_later_cycle_and_threshold_interpolation (test_scope.TraceTests.test_worst_later_cycle_and_threshold_interpolation) ... ok
+
+======================================================================
+FAIL: test_startup_cannot_hide_overshoot_or_early_release_before_stable (test_scope.TraceTests.test_startup_cannot_hide_overshoot_or_early_release_before_stable) (value=4.1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_scope.py", line 167, in test_startup_cannot_hide_overshoot_or_early_release_before_stable
+    self.assertIn(flag, result["flags"])
+AssertionError: 'VDD_HIGH' not found in []
+
+======================================================================
+FAIL: test_startup_cannot_hide_overshoot_or_early_release_before_stable (test_scope.TraceTests.test_startup_cannot_hide_overshoot_or_early_release_before_stable) (value=-0.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_scope.py", line 167, in test_startup_cannot_hide_overshoot_or_early_release_before_stable
+    self.assertIn(flag, result["flags"])
+AssertionError: 'VDD_LOW' not found in ['EN_EXCURSION']
+
+======================================================================
+FAIL: test_startup_cannot_hide_overshoot_or_early_release_before_stable (test_scope.TraceTests.test_startup_cannot_hide_overshoot_or_early_release_before_stable) (value=-0.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_scope.py", line 167, in test_startup_cannot_hide_overshoot_or_early_release_before_stable
+    self.assertIn(flag, result["flags"])
+AssertionError: 'EN_EXCURSION' not found in []
+
+======================================================================
+FAIL: test_startup_cannot_hide_overshoot_or_early_release_before_stable (test_scope.TraceTests.test_startup_cannot_hide_overshoot_or_early_release_before_stable) (value=3.2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_scope.py", line 167, in test_startup_cannot_hide_overshoot_or_early_release_before_stable
+    self.assertIn(flag, result["flags"])
+AssertionError: 'EN_EARLY_HIGH' not found in []
+
+======================================================================
+FAIL: test_unresolved_en_edges_are_insufficient_even_if_apparent_width_passes (test_scope.TraceTests.test_unresolved_en_edges_are_insufficient_even_if_apparent_width_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_scope.py", line 176, in test_unresolved_en_edges_are_insufficient_even_if_apparent_width_passes
+    self.assertIn("EN_UNDERRESOLVED", result["issues"])
+AssertionError: 'EN_UNDERRESOLVED' not found in []
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.062s
+
+FAILED (failures=5)

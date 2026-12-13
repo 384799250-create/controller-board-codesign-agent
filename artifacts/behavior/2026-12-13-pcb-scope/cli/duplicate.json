@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "workflow",
+    "import-scope",
+    "work\\continuous-20261213\\measure\\fixture-run\\flow",
+    "--capture",
+    "work\\continuous-20261213\\measure\\fixture-run\\capture",
+    "--base-revision",
+    "17"
+  ],
+  "exit": 2,
+  "stdout": null,
+  "stderr": "规格检查失败：Existing samples cannot be re-labelled as a new capture\n"
+}

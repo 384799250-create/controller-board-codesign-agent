@@ -1,0 +1,20 @@
+rail-derated
+Trace results differ from the captured samples
+--- created
+
++++ replayed
+
+@@ -83,9 +83,9 @@
+
+   "approvals": "none",
+   "samples_sha256": "08a9e6506c3af8ee874bfc9f49c24d331b831ee6da6d9d6cb92cfb4cb225f9cd",
+   "files_sha256": {
+-    "trace.csv": "bea9b6a6c27fc5600fa1372071c7d49d1fbd4786620868ae75cca928dce4ffe8",
+     "curve.dat.gz": "93cc690ae747cbba27d5ba1de3c3c5408fb6c0d8c818805538e29b645d533cdd",
+-    "study.json": "87d7a104e1d145636fe20f834cc596e95f9921ed76daa2267353267ab1095401"
++    "study.json": "87d7a104e1d145636fe20f834cc596e95f9921ed76daa2267353267ab1095401",
++    "trace.csv": "bea9b6a6c27fc5600fa1372071c7d49d1fbd4786620868ae75cca928dce4ffe8"
+   },
+   "capture_sha256": "3f4dddc8a94c163c268532a02a5a228f80a4ad260efec2752a229aad472ee6d9"
+ }
+report hash unchanged: True

@@ -106,3 +106,9 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 先读 runtime/examples/behavior/pcb-bench/README.md。宿主用 `bench prepare MANIFEST --design SPEC --ipc IPC [--image MERGED --elf ELF] --output NEW`，再用 `bench verify NEW` 从输入复算。限指定嘉立创 PCB 导出和已核实行为；有运行镜像时核对实际编译表与版本，仅硬件无适用镜像时不附加程序验收。
 
 `workflow import-bench PROJECT --plan NEW --base-revision N` 成功后用 `workflow check-bench PROJECT [--revision N]` 核对所选版。查看 review_ipc 和实板状态，不能用 plan_verified 代替实测。独立图、坐标、清单和复核输入一起交付，完整嘉立创 EDA 原生工程另存。
+
+## 0.19 测点电压与复验
+
+先看 runtime/examples/behavior/pcb-scope/README.md。按当版计划执行 `scope capture CSV --plan PLAN --source scope ...`，真实板号、探头、接线、采集时间、运行镜像与工况由宿主核实。合成数据用 fixture，已有仿真用 `scope replay --plan PLAN --study STUDY --case CASE --output NEW`，不能改成仪器来源。
+
+用 `scope verify NEW --plan PLAN` 复算。查 screening / flags / issues；退出 0 不表示合格。按需 `workflow import-scope FLOW --capture NEW --base-revision N`，再 `workflow check-scope FLOW [--revision N]`。保留原始导出与接线记录，实板另交独立测试报告。

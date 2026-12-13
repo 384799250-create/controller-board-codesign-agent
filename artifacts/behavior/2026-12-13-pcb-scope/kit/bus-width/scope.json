@@ -1,0 +1,173 @@
+{
+  "schema": "pcb-scope-v1",
+  "board": {
+    "project": "kit_temp",
+    "plan_sha256": "eef351254ee4f369649edb7de07974ac12b7afeb171b3d314651eef30d915ec6",
+    "pcb_uuid": "db4572c840d5a419",
+    "pcb_sha256": "8554eb4a6bf1cb19af7c5c59c925282f25da1dda0950c37b57449d177b8829c9",
+    "design_sha256": "0591757e8c6c1cd86c2e83643c04c7817621ca153563696521afcd056587bdfb",
+    "merged_sha256": "496becfb046fdd54d0c6a28a743ec6e62e00853fc7fcdcbf78692dbd5a03c1f0"
+  },
+  "acquisition": {
+    "source": "simulation",
+    "step": "K04",
+    "mode": "bus",
+    "ground": "J1.4",
+    "channels": {
+      "SIMVDD33": {
+        "net": "VDD33",
+        "pin": "J1.1"
+      },
+      "SIMSDA": {
+        "net": "SDA",
+        "pin": "J1.2"
+      },
+      "SIMSCL": {
+        "net": "SCL",
+        "pin": "J1.3"
+      }
+    },
+    "conditions": "线电容增加 20%",
+    "stable_s": null,
+    "stable_basis": null,
+    "origin": {
+      "case": "bus-width",
+      "study_sha256": "5f5787c839483f4f0ab7df8b506c2c37ce7e31cb89aa638eaec8c980f1000f60",
+      "trace_sha256": "74126167e2cbf48993ae1fb5085f0a3a7f40ac2965fc546001fe2d7ddb9e9f42"
+    }
+  },
+  "sites": {
+    "reference": {
+      "label": "J1.4",
+      "net": "GND",
+      "uid": "08d6924d75c12dfce14",
+      "ipc": 23,
+      "probe": [
+        9,
+        10
+      ]
+    },
+    "signals": {
+      "VDD33": {
+        "channel": "SIMVDD33",
+        "label": "J1.1",
+        "net": "VDD33",
+        "uid": "08d6924d75c12dfce11",
+        "ipc": 20,
+        "probe": [
+          3,
+          4
+        ]
+      },
+      "SDA": {
+        "channel": "SIMSDA",
+        "label": "J1.2",
+        "net": "SDA",
+        "uid": "08d6924d75c12dfce12",
+        "ipc": 21,
+        "probe": [
+          5,
+          6
+        ]
+      },
+      "SCL": {
+        "channel": "SIMSCL",
+        "label": "J1.3",
+        "net": "SCL",
+        "uid": "08d6924d75c12dfce13",
+        "ipc": 22,
+        "probe": [
+          7,
+          8
+        ]
+      }
+    }
+  },
+  "sampling": {
+    "samples": 4373,
+    "first_s": 0.0,
+    "last_s": 2e-05,
+    "min_step_s": 3.874999974351869e-14,
+    "max_step_s": 5.000000001000298e-09,
+    "units": {
+      "time": "s",
+      "SIMVDD33": "V",
+      "SIMSDA": "V",
+      "SIMSCL": "V"
+    },
+    "required_max_step_s": 1e-08
+  },
+  "metrics": {
+    "VDD33": {
+      "min_v": 3.2,
+      "max_v": 3.2,
+      "min_at_s": 0.0,
+      "max_at_s": 0.0,
+      "peak_to_peak_mv": 0.0,
+      "drop_from_first_mv": 0.0
+    },
+    "SCL": {
+      "min_v": 0.064844976273984,
+      "max_v": 3.1341858603202,
+      "rise_ns": {
+        "value": 754.2383333106591,
+        "from_s": 5.293616458225873e-06,
+        "to_s": 6.047854791536532e-06,
+        "count": 2
+      },
+      "fall_ns": {
+        "value": 15.648318886965942,
+        "from_s": 1.0006071657733485e-05,
+        "to_s": 1.0021719976620451e-05,
+        "count": 1
+      },
+      "weakest_high_v": 3.1341858574437,
+      "high_us": {
+        "value": 3.9582168661969535,
+        "from_s": 6.047854791536532e-06,
+        "to_s": 1.0006071657733485e-05,
+        "count": 1
+      },
+      "weakest_low_v": 0.064844976273984,
+      "low_us": {
+        "value": 5.27189691114696,
+        "from_s": 1.0021719976620451e-05,
+        "to_s": 1.529361688776741e-05,
+        "count": 1
+      }
+    },
+    "SDA": {
+      "min_v": 0.064844976273984,
+      "max_v": 3.1430105400132,
+      "rise_ns": {
+        "value": 754.2370176823293,
+        "from_s": 2.293616887767455e-06,
+        "to_s": 3.0478539054497843e-06,
+        "count": 1
+      },
+      "fall_ns": {
+        "value": 15.648437570489984,
+        "from_s": 1.200612282434062e-05,
+        "to_s": 1.202177126191111e-05,
+        "count": 1
+      },
+      "weakest_high_v": 3.1430105400132,
+      "weakest_low_v": null
+    }
+  },
+  "issues": [],
+  "flags": [
+    "SCL_HIGH"
+  ],
+  "screening": "review",
+  "observation": "reference_only",
+  "physical_acceptance": "pending",
+  "approvals": "none",
+  "samples_sha256": "1be0fd8fb9abde47910ff927530650776a10b49ec82ca80dba7f6fe2a728a5e9",
+  "files_sha256": {
+    "curve.dat.gz": "74126167e2cbf48993ae1fb5085f0a3a7f40ac2965fc546001fe2d7ddb9e9f42",
+    "study.json": "317e60cefa5352ce30aa51cc0fe7ec20ba71d64b9b977008dd1fb7f8833fd7e9",
+    "trace.csv": "13d8f576a2a4d759643393c0f1dbbf012323a7a05bcc2c73e56698190cd80eb0"
+  },
+  "capture_sha256": "2859430daddfa52d311b3b8dc69482b211151399f8374c760da0e98960807f51"
+}

@@ -10,7 +10,7 @@
 
 ## 当前状态
 
-**2026-12-13：源便携包 0.18，本机安装 0.7。** [PCB 测点与实板验收单](docs/verification/2026-12-13-pcb-bench.md) · [电路分析与工程版本](docs/verification/2026-12-13-workflow-circuit.md) · [两块嘉立创 PCB 的局部电路求解](docs/verification/2026-12-13-pcb-electrical.md) · [成品板与嘉立创温度扩展板实测](docs/verification/2026-12-13-devkit-temperature.md) · [原生工程改版实测](docs/verification/2026-12-13-native-revision.md) · [改版一致性与真实验证](docs/verification/2026-12-13-consistency.md) · [0.12 复评基线](docs/verification/2026-12-12-reassessment.md) · [目标验收表](docs/acceptance.md) · [横向工作流](docs/workflow-web.md)。以下使用仓库源码。用户只需描述目标、已有硬件或两者，示例中的结构化输入由宿主整理。
+**2026-12-13：源便携包 0.19，本机安装 0.7。** [板上测点与波形复核](docs/verification/2026-12-13-pcb-scope.md) · [PCB 测点与实板验收单](docs/verification/2026-12-13-pcb-bench.md) · [电路分析与工程版本](docs/verification/2026-12-13-workflow-circuit.md) · [两块嘉立创 PCB 的局部电路求解](docs/verification/2026-12-13-pcb-electrical.md) · [成品板与嘉立创温度扩展板实测](docs/verification/2026-12-13-devkit-temperature.md) · [原生工程改版实测](docs/verification/2026-12-13-native-revision.md) · [改版一致性与真实验证](docs/verification/2026-12-13-consistency.md) · [0.12 复评基线](docs/verification/2026-12-12-reassessment.md) · [目标验收表](docs/acceptance.md) · [横向工作流](docs/workflow-web.md)。以下使用仓库源码。用户只需描述目标、已有硬件或两者，示例中的结构化输入由宿主整理。
 
 - **可重复验证**：34 个 ESP32 模组可参与目录选型；S3-WROOM-1 的 N8R8、N16R8、N8R2 有真实原理图生成记录。模组底板配方采用外供电、GPIO4～7、1～4 路逻辑输出。两路案例已在嘉立创 EDA 重新生成并核对图面说明。
 - **模组 + 自设计主控底板**：[mixed-controller](examples/behavior/mixed-controller/README.md) 包含嘉立创 EDA 原生可编辑原理图与 PCB、原生 BOM、立创 C 编号、贴片坐标、制造文件及配套固件。目标 PCB 文件和铜连接可重算。Wokwi 只验证配套数字行为，用户反馈仍待收集，制造审核未通过，实板未测。
@@ -19,6 +19,7 @@
 - **从目标 PCB 分析局部电路**：[案例与用法](examples/behavior/pcb-electrical/README.md) 从实际位号、C 编号、网表和 CAM 出发，使用 ngspice 分析 EN、掉电重启、去耦和开漏总线。两块板 22 个工况，9 个压力工况需复核。运行 `python -X utf8 examples/behavior/pcb-electrical/verify.py` 可离线复核 90,659 个采样点与同版固件。不是整板物理仿真或实测放行。
 - **从横向画布看同版证据**：[工作流实测](docs/verification/2026-12-13-workflow-circuit.md) 把 PCB 检查、局部电路分析和数字自测关联起来。选择“局部电路分析”可按工况打开波形、核对求解日志和实板测点。历史版本只读，更新 PCB 后原波形不再代表新版。
 - **定位实际板上的检查位置**：[生成测点和验收单](examples/behavior/pcb-bench/README.md)。按原生 PCB、Gerber 飞针导出、IPC-D-356A 和适用固件核对。四路底板 137 个位置、12 项待测；温度扩展板 25 个位置、7 项待测。支持离线图和 A4 打印；未执行实物飞针或上电。
+- **把采样点对应到 PCB**：[波形与测点读数](examples/behavior/pcb-scope/README.md)。按对应计划接收同步电压 CSV，复核供电、EN、I²C，保留失败及复测。已用 22 组仿真波形回放，0 份实测。参考、仪器声明与实板结论分别记录。
 - **边界**：三种硬件组合均可规划，裸芯片主板尚无同等工程实证。现有配方可拦截 UART 引脚错配、锁定排针换序和旧验收沿用；改版须提供真实基线。横向画布按依赖预览变更，工程操作由宿主执行。
 
 ## 打开温度探头工程
@@ -31,10 +32,12 @@ python -X utf8 examples/behavior/pcb-electrical/workflow.py kit --output work/ki
 python -X utf8 -m codesign_agent workflow check-circuit work/kit-circuit-01
 python -X utf8 examples/behavior/pcb-bench/prepare.py kit --output work/kit-plan-01 --workflow work/kit-circuit-01 --base-revision 13
 python -X utf8 -m codesign_agent workflow check-bench work/kit-circuit-01
+python -X utf8 examples/behavior/pcb-scope/replay.py kit --output work/kit-traces-01 --workflow work/kit-circuit-01 --base-revision 14
+python -X utf8 -m codesign_agent workflow check-scope work/kit-circuit-01
 python -X utf8 -m codesign_agent workflow serve work/kit-circuit-01 --port 8765
 ```
 
-完整复核需要 Python、Shapely 与 Node；去掉 `--full` 仅用标准库核对归档和版本。重建流程与电路复核需要 Shapely，无需安装 ngspice。打开本机 [测点与验收计划](http://127.0.0.1:8765/?stage=bench)，从“查看板面测点与验收单”依次选 J1.3 → K04 → 线电容增加 20%。v1～12 是原改版记录，v13 导入电路，v14 加入计划。随交付工作流多一次真实求解，所以计划是 v15。[温度板测点](artifacts/behavior/2026-12-13-pcb-bench/web/kit.png) · [四路底板测点](artifacts/behavior/2026-12-13-pcb-bench/web/en.png)。将 `kit` 改为 `en` 并换新目录可重建四路底板。查看[横向画布](artifacts/behavior/2026-12-13-workflow-circuit/web/overview.png)及[波形读数](artifacts/behavior/2026-12-13-workflow-circuit/web/kit.png)。
+完整复核需要 Python、Shapely 与 Node；去掉 `--full` 仅用标准库核对归档和版本。重建流程与电路复核需要 Shapely，无需安装 ngspice。打开本机 [测点与验收计划](http://127.0.0.1:8765/?stage=bench)，从“查看板面测点与验收单”依次选 J1.3 → K04 → 线电容增加 20%。也可点“查看波形与测点读数”，选择该工况的 SCL 最短高电平，放大 3.9582 µs 区间，点 J1.3 返回板图。v1～12 是原改版记录，v13 导入电路，v14 加入计划，v15 加入回放。交付工作流另有一次真实求解，所以计划是 v15、回放是 v16。[测点波形页](artifacts/behavior/2026-12-13-pcb-scope/web/kit.png) · [温度板测点](artifacts/behavior/2026-12-13-pcb-bench/web/kit.png) · [四路底板测点](artifacts/behavior/2026-12-13-pcb-bench/web/en.png)。将 `kit` 改为 `en` 并换新目录可重建四路底板。查看[横向画布](artifacts/behavior/2026-12-13-workflow-circuit/web/overview.png)及[波形读数](artifacts/behavior/2026-12-13-workflow-circuit/web/kit.png)。
 
 ## 三个可运行案例
 

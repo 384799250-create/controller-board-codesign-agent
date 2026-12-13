@@ -203,7 +203,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.18')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.19')
 
     def test_transient_replay_includes_both_boards_without_a_solver(self):
         arc=self.bundle/"runtime/artifacts/behavior/2026-12-13-pcb-electrical"
@@ -246,6 +246,29 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(replay.returncode, 0, replay.stderr)
         report = json.loads(replay.stdout)
         self.assertEqual((report["steps"], report["pads"], report["physical"]), (7, 18, "not_run"))
+
+    def test_scope_replays_reviewable_scl_pulse_outside_checkout_without_signoff(self):
+        runtime = self.bundle / "runtime"
+        plan = self.caller / "kit scope plan"
+        capture = self.caller / "SCL short"
+        prepare = runtime / "examples/behavior/pcb-bench/prepare.py"
+        study = runtime / "artifacts/behavior/2026-12-13-pcb-electrical/kit"
+        result = subprocess.run([sys.executable, str(prepare), "kit", "--output", str(plan)],
+                                cwd=self.caller, env=self.env, capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = self.run_tool("scope", "replay", "--plan", plan, "--study", study,
+                               "--case", "bus-width", "--output", capture)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        checked = self.run_tool("scope", "verify", capture, "--plan", plan)
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+        report = json.loads(checked.stdout)
+        self.assertEqual(json.loads(result.stdout), report)
+        self.assertEqual((report["source"], report["step"], report["flags"]),
+                         ("simulation", "K04", ["SCL_HIGH"]))
+        self.assertAlmostEqual(report["metrics"]["SCL"]["high_us"]["value"], 3.958217, places=5)
+        self.assertEqual((report["physical_acceptance"], report["approvals"]), ("pending", "none"))
+        for name in ("scope.html", "scope.css", "scope.js", "scope-plot.js"):
+            self.assertTrue((runtime / "codesign_agent/web" / name).is_file())
 
     def test_native_revision_replays_from_portable_files(self):
         case = self.bundle / 'runtime/examples/behavior/native-revision'

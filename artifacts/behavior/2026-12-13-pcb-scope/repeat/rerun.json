@@ -1,0 +1,11 @@
+{
+  "kind": "circuit_run",
+  "started_at": "2026-12-13T10:22:43.164758+00:00",
+  "base_revision": 16,
+  "same_study_as_previous": true,
+  "solver_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+  "stage": "electrical",
+  "note": "重新求解（结果相同）。ngspice 47 · 10 个工况，4 个需复核。只分析本版局部电路，未执行实板测量。",
+  "affected": [],
+  "study_sha256": "5f5787c839483f4f0ab7df8b506c2c37ce7e31cb89aa638eaec8c980f1000f60"
+}

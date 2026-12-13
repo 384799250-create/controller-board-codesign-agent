@@ -1,0 +1,186 @@
+{
+  "head": {
+    "revision": 16,
+    "sha256": "ea8d76fc93929cce8d6edd8b8d5829847d2fcc8b7296c942872da605d1c8a1d5"
+  },
+  "study": "5f5787c839483f4f0ab7df8b506c2c37ce7e31cb89aa638eaec8c980f1000f60",
+  "before": {
+    "revision": 15,
+    "sha256": "a080d24bc2fcc4e5a6f91641f8b3691285ca7c346bb77696f453162d91da94ce"
+  },
+  "event": {
+    "kind": "scope_import",
+    "stage": "bench",
+    "note": "新增 10 份参考、0 份仪器声明。波形筛查不签发实板结论。",
+    "affected": [],
+    "captures": [
+      "b92f294cccba1267f30b43f79ec08a148a725035673e44cb46972d871928fc43",
+      "e06e450ca93790000c5e281e36c7720e75ed936ae034f7db10a978ba3a31dcf7",
+      "275c473eabb3d7a035ea616347bf3de3126fdd03dc47b56fa820cecc385c1197",
+      "5c82c9d5cfbb641d3d833e395119139785bbe056310ee7e093b6ca49f4d1479e",
+      "2859430daddfa52d311b3b8dc69482b211151399f8374c760da0e98960807f51",
+      "2c0fb3e7306c715a6e4b572e3d256db2f561a25da62748ed8aedf7e162f77c08",
+      "2125bafff2796df4f125a19c9052c202d76b121dcf6210701bc7469b1de6d59f",
+      "87728c3a156b682877df096c9bf60cc9554826dc97fbfa60894734a1466dc1c5",
+      "25ba785be2275941f6c975d1bd6c4d2977f94271e5d68cd79fd1e72e82dbb030",
+      "6f55ef5d4c9231c5ddbf8fec9250e5e0cf834876b6740f0101243439a6bd53fa"
+    ],
+    "counts": {
+      "total": 10,
+      "instrument": 0,
+      "reference": 10,
+      "review": 4,
+      "insufficient": 0,
+      "samples": 39418
+    }
+  },
+  "check": {
+    "status": "scope_records_verified",
+    "revision": 16,
+    "counts": {
+      "total": 10,
+      "instrument": 0,
+      "reference": 10,
+      "review": 4,
+      "insufficient": 0,
+      "samples": 39418
+    },
+    "superseded": 0,
+    "cases": [
+      {
+        "step": "K04",
+        "case": "bus-nom",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "b92f294cccba1267f30b43f79ec08a148a725035673e44cb46972d871928fc43"
+      },
+      {
+        "step": "K04",
+        "case": "bus-high-r",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "e06e450ca93790000c5e281e36c7720e75ed936ae034f7db10a978ba3a31dcf7"
+      },
+      {
+        "step": "K04",
+        "case": "bus-leak",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "275c473eabb3d7a035ea616347bf3de3126fdd03dc47b56fa820cecc385c1197"
+      },
+      {
+        "step": "K04",
+        "case": "bus-sink",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "5c82c9d5cfbb641d3d833e395119139785bbe056310ee7e093b6ca49f4d1479e"
+      },
+      {
+        "step": "K04",
+        "case": "bus-width",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "2859430daddfa52d311b3b8dc69482b211151399f8374c760da0e98960807f51"
+      },
+      {
+        "step": "K04",
+        "case": "bus-heavy",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "2c0fb3e7306c715a6e4b572e3d256db2f561a25da62748ed8aedf7e162f77c08"
+      },
+      {
+        "step": "K04",
+        "case": "bus-weak",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "2125bafff2796df4f125a19c9052c202d76b121dcf6210701bc7469b1de6d59f"
+      },
+      {
+        "step": "K03",
+        "case": "rail-nom",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "87728c3a156b682877df096c9bf60cc9554826dc97fbfa60894734a1466dc1c5"
+      },
+      {
+        "step": "K03",
+        "case": "rail-derated",
+        "source": "simulation",
+        "screening": "within_window",
+        "capture_sha256": "25ba785be2275941f6c975d1bd6c4d2977f94271e5d68cd79fd1e72e82dbb030"
+      },
+      {
+        "step": "K03",
+        "case": "rail-weak",
+        "source": "simulation",
+        "screening": "review",
+        "capture_sha256": "6f55ef5d4c9231c5ddbf8fec9250e5e0cf834876b6740f0101243439a6bd53fa"
+      }
+    ],
+    "physical_acceptance": "pending",
+    "approvals": "none"
+  },
+  "captures": [
+    {
+      "case": "bus-nom",
+      "sha256": "4ba9339fbc63ba02395f6725c64edecbec8b569dcf4d2ea9d47557d1dd51edc5",
+      "capture_sha256": "b92f294cccba1267f30b43f79ec08a148a725035673e44cb46972d871928fc43",
+      "samples_sha256": "53d7f11e392f3c0d4203920a8a86b7092b4d6b354fbc2789c5a32c16e4b34cda"
+    },
+    {
+      "case": "bus-high-r",
+      "sha256": "80a80b183244941ff6f065239d958d871f1dbb1f1bb9734dcbc9c17a2040d382",
+      "capture_sha256": "e06e450ca93790000c5e281e36c7720e75ed936ae034f7db10a978ba3a31dcf7",
+      "samples_sha256": "b68b7cfc8aaa52ab123ce9f76b47f60a17c75dbf8fa53700b81ff5571111076e"
+    },
+    {
+      "case": "bus-leak",
+      "sha256": "081a320c944e9d489797b9e847e6f7a9792da63053dbb56bdb1a571637f7b681",
+      "capture_sha256": "275c473eabb3d7a035ea616347bf3de3126fdd03dc47b56fa820cecc385c1197",
+      "samples_sha256": "1004c7a8f4805b0eb3bbf7eef84d98fcf1d2a514738f7119eeb6b2ff93db18ad"
+    },
+    {
+      "case": "bus-sink",
+      "sha256": "7899f46241116d4cb22d167ce7566dfcd2fd0f2039dd4eee204487a8440dac45",
+      "capture_sha256": "5c82c9d5cfbb641d3d833e395119139785bbe056310ee7e093b6ca49f4d1479e",
+      "samples_sha256": "caf61eb4be815adb9984047cdd87f40499a33ec1b1519a25c20e5eaf3d74aeba"
+    },
+    {
+      "case": "bus-width",
+      "sha256": "3de188a4d3e4f09f08a6c7015efdfdb3513540cb73189d1e5c68aa5e04f8ed99",
+      "capture_sha256": "2859430daddfa52d311b3b8dc69482b211151399f8374c760da0e98960807f51",
+      "samples_sha256": "1be0fd8fb9abde47910ff927530650776a10b49ec82ca80dba7f6fe2a728a5e9"
+    },
+    {
+      "case": "bus-heavy",
+      "sha256": "7f3d234bbf079c5a96b463e7fbe944009c83cf9e3d9de1201b6581c30ad8c680",
+      "capture_sha256": "2c0fb3e7306c715a6e4b572e3d256db2f561a25da62748ed8aedf7e162f77c08",
+      "samples_sha256": "133455a505257cd624c8f76669e0d5c0662c53be2dbc5b752904d196734cbb3f"
+    },
+    {
+      "case": "bus-weak",
+      "sha256": "3a5216d0f61092d9d881a9860414fde9d54ba984f9753075a2c3a4bce7b5569f",
+      "capture_sha256": "2125bafff2796df4f125a19c9052c202d76b121dcf6210701bc7469b1de6d59f",
+      "samples_sha256": "1071f584fc112c88df3badc3856ad28808f87c78040f2f4152417383cc389d42"
+    },
+    {
+      "case": "rail-nom",
+      "sha256": "7e7d2484030621c5e4f323005ef9d4fa9ba0badd4bce0fe3302f5b5a8bcd5a02",
+      "capture_sha256": "87728c3a156b682877df096c9bf60cc9554826dc97fbfa60894734a1466dc1c5",
+      "samples_sha256": "d89d6cef6e98a91562194cd5559b422b1a96eb89f2711805c01fb62e6bbe9cb7"
+    },
+    {
+      "case": "rail-derated",
+      "sha256": "7056c10a610d56a33a77964480c9e76f3f5641f6bc95191931d0ff4eaea13afb",
+      "capture_sha256": "25ba785be2275941f6c975d1bd6c4d2977f94271e5d68cd79fd1e72e82dbb030",
+      "samples_sha256": "b3d3b4b125e6d3f3b3f5a93a649ce8cce2fcd854b5cca3bd252c39bfb456a4c1"
+    },
+    {
+      "case": "rail-weak",
+      "sha256": "87c8cd7f50ce217c109c9c3ba8348730c1ece2faf6f9a078bd6c4aa86d5b858d",
+      "capture_sha256": "6f55ef5d4c9231c5ddbf8fec9250e5e0cf834876b6740f0101243439a6bd53fa",
+      "samples_sha256": "de9ea4b59b163ae955a3ba5868eb7a4c90185452ff8fbd67528ea99ccc2504b4"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "scope",
+    "capture",
+    "examples\\behavior\\pcb-scope\\fixture-rail.csv",
+    "--plan",
+    "work\\continuous-20261213\\measure\\release\\kit\\analysis\\plan",
+    "--source",
+    "fixture",
+    "--step",
+    "K03",
+    "--mode",
+    "rail",
+    "--conditions",
+    "合成供电跌落，仅测试",
+    "--channel",
+    "CH1=VDD33@C1.1",
+    "--output",
+    "work\\continuous-20261213\\measure\\fixture-run\\capture",
+    "--ground",
+    "J1.2"
+  ],
+  "exit": 2,
+  "stdout": null,
+  "stderr": "规格检查失败：Ground does not match the selected PCB and procedure\n"
+}

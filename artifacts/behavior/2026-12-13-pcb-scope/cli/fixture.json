@@ -1,0 +1,57 @@
+{
+  "argv": [
+    "scope",
+    "capture",
+    "examples\\behavior\\pcb-scope\\fixture-rail.csv",
+    "--plan",
+    "work\\continuous-20261213\\measure\\release\\kit\\analysis\\plan",
+    "--source",
+    "fixture",
+    "--step",
+    "K03",
+    "--mode",
+    "rail",
+    "--conditions",
+    "合成供电跌落，仅测试",
+    "--channel",
+    "CH1=VDD33@C1.1",
+    "--output",
+    "work\\continuous-20261213\\measure\\fixture-run\\capture",
+    "--ground",
+    "J1.4"
+  ],
+  "exit": 0,
+  "stdout": {
+    "capture_sha256": "25b4a12e5df0745978f8ef56b3e5be7526feb195f5b09700422a83b61fe37cad",
+    "board": {
+      "project": "kit_temp",
+      "plan_sha256": "eef351254ee4f369649edb7de07974ac12b7afeb171b3d314651eef30d915ec6",
+      "pcb_uuid": "db4572c840d5a419",
+      "pcb_sha256": "8554eb4a6bf1cb19af7c5c59c925282f25da1dda0950c37b57449d177b8829c9",
+      "design_sha256": "0591757e8c6c1cd86c2e83643c04c7817621ca153563696521afcd056587bdfb",
+      "merged_sha256": "496becfb046fdd54d0c6a28a743ec6e62e00853fc7fcdcbf78692dbd5a03c1f0"
+    },
+    "screening": "review",
+    "issues": [],
+    "flags": [
+      "VDD_LOW"
+    ],
+    "observation": "reference_only",
+    "physical_acceptance": "pending",
+    "approvals": "none",
+    "source": "fixture",
+    "step": "K03",
+    "samples": 61,
+    "metrics": {
+      "VDD33": {
+        "min_v": 3.17,
+        "max_v": 3.3000000000000003,
+        "min_at_s": 4.0000000000000003e-07,
+        "max_at_s": -2.0000000000000002e-07,
+        "peak_to_peak_mv": 130.00000000000034,
+        "drop_from_first_mv": 130.00000000000034
+      }
+    }
+  },
+  "stderr": ""
+}

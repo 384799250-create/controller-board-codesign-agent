@@ -79,11 +79,11 @@ def configuration(delivery, firmware):
 
 
 def stages_for(state):
-    if state.get("workflow_version") not in ("0.3", "0.4"):
+    if state.get("workflow_version") not in ("0.3", "0.4", "0.5"):
         return STAGES
     from .workflow_circuit import STAGE
     from .workflow_bench import STAGE as PLAN
-    extra = [STAGE, PLAN] if state["workflow_version"] == "0.4" else [STAGE]
+    extra = [STAGE, PLAN] if state["workflow_version"] in ("0.4", "0.5") else [STAGE]
     return [*STAGES[:8], *extra, *STAGES[8:]]
 
 
@@ -310,7 +310,7 @@ def _check_target(state, by_id, base):
                if d.get("pcb_test_version") == "0.1" and d.get("status") == "pcb_connectivity_checks_passed"]
     reports = [d for d in _stage_documents(agent, base) if "acceptance_target" in d]
     needs_report = state["firmware"]["runnable"] and (
-        state["workflow_version"] in ("0.2", "0.3", "0.4") or user["status"] == "completed")
+        state["workflow_version"] in ("0.2", "0.3", "0.4", "0.5") or user["status"] == "completed")
     if needs_report or reports:
         need(len(reports) == 1, "Target feedback needs a bound agent simulation report")
         need(len(sources) == 1 and isinstance(sources[0], dict) and
@@ -359,7 +359,7 @@ def _check_target(state, by_id, base):
 
 def validate(state, base, *, _checked=None):
     checked = {} if _checked is None else _checked
-    need(state['workflow_version'] in ('0.1', '0.2', '0.3', '0.4'), 'Unsupported workflow version')
+    need(state['workflow_version'] in ('0.1', '0.2', '0.3', '0.4', '0.5'), 'Unsupported workflow version')
     fields(state['project'], ['id', 'title'], 'project')
     identifier(state['project']['id'], 'project ID'); string(state['project']['title'], 'project title')
     configuration(state['delivery'], state['firmware'])
@@ -399,6 +399,8 @@ def validate(state, base, *, _checked=None):
     if 'bench' in by_id:
         from .workflow_bench import validate_stage as validate_plan
         validate_plan(state, base, by_id['bench'], checked)
+    from .workflow_scope import validate as validate_scope
+    validate_scope(state, base, checked)
     if state['delivery']['form'] == 'development_board' and by_id['solution']['status'] == 'completed':
         need(any(p.get('revision') and p['id'] == 'controller' for p in state['delivery']['purchased']),
              'Completed development board solution requires controller model and hardware revision')
@@ -462,6 +464,8 @@ class Store:
         return validate(state, self.root, _checked=checked)
 
     def _save(self,state):
+        from .workflow_scope import expire
+        expire(state)
         validate(state,self.root)
         path=self.root/'revisions'/f"{state['revision']:06d}.json"
         with path.open('x',encoding='utf-8') as handle:
@@ -496,6 +500,8 @@ class Store:
                 from .workflow_bench import sources
                 from .bench_archive import receipt
                 row['plan'] = receipt(read_json(sources(row,self.root)["plan.json"]))
+                from .workflow_scope import rows_for, counts
+                row['scope'] = counts(rows_for(state,self.root))
             stages.append(row)
         return dict(state=state, stages=stages, forms=FORMS,
             areas={k:v[0] for k,v in areas_for(state).items()},
@@ -536,7 +542,7 @@ class Store:
             # A newly replaced result invalidates dependent results even when the
             # host did not first submit a UI request. Old proof remains visible.
             affected=affected_stages(state, {row['id']}) - {row['id']}
-            if row['id'] == 'manufacturing' and state["workflow_version"] == "0.4":
+            if row['id'] == 'manufacturing' and state["workflow_version"] in ("0.4", "0.5"):
                 from .workflow_bench import review_changed
                 if review_changed(state, self.root):
                     affected |= affected_stages(state, {"bench"})

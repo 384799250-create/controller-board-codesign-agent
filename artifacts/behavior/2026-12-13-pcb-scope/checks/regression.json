@@ -1,0 +1,24 @@
+{
+  "python": {
+    "args": "python -X utf8 -m unittest discover -s tests",
+    "sha256": "0aa00b197e2995ad874cc6e330ceffc8261e866e93cd2cf4d599ce21778b6ff3",
+    "result": [
+      "Ran 369 tests in 235.178s",
+      "OK"
+    ]
+  },
+  "node": {
+    "args": "node --test tests/test_eda_library.cjs tests/test_runtime_match.cjs",
+    "sha256": "2777cd4a4f88f27f431f82d63c7abebefa724963309c4700637d7c7c14421932",
+    "result": [
+      "ℹ tests 13",
+      "ℹ suites 0",
+      "ℹ pass 13",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 146.7965"
+    ]
+  }
+}

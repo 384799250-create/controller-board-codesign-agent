@@ -1,0 +1,7 @@
+{
+  "error": "Existing samples cannot be re-labelled as a new capture",
+  "head": {
+    "revision": 17,
+    "sha256": "ed49f4791394277087ce6239030507b4ac2789c777eae87933f421aa4868c423"
+  }
+}

@@ -96,13 +96,16 @@ def check_measurement(state, root, plan):
         if p["kind"] != "physical_measurement":
             continue
         need(p["sha256"] not in other, "Existing workflow evidence is not a physical measurement")
+        need(Path(p["path"]).suffix.lower() not in (".csv",".zip",".gz",".dat"),
+             "A raw trace or archive is not a physical measurement record; submit a separate report")
         if p["path"].endswith(".json"):
             from .bench import SCHEMA
+            from .scope import SCHEMA as SCOPE
 
             doc = read_json(root / p["path"])
             need(
-                not isinstance(doc, dict) or doc.get("schema") != SCHEMA,
-                "A bench plan is not a physical measurement",
+                not isinstance(doc, dict) or doc.get("schema") not in (SCHEMA, SCOPE, "pcb-circuit-v1"),
+                "A bench plan or scope report is not a physical measurement",
             )
         need(plan["status"] == "completed", "Physical observations require a current bench plan")
 
@@ -206,7 +209,8 @@ def import_plan(store, folder, revision):
             )
         if "bench" not in rows:
             state["stages"].append({"id": "bench"})
-        state["workflow_version"] = "0.4"
+        if state["workflow_version"] != "0.5":
+            state["workflow_version"] = "0.4"
         bench = next(s for s in state["stages"] if s["id"] == "bench")
         proofs = [
             {"path": name, "sha256": sha(folder / name), "kind": "tool_execution", "description": desc}
