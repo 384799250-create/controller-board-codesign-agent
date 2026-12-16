@@ -125,6 +125,7 @@ def package(output, archive=None):
     copy_tree(ROOT / "skills/controller-board-codesign", output, {".md", ".yaml", ".py"})
     runtime = output / "runtime"
     copy_tree(ROOT / "codesign_agent", runtime / "codesign_agent", {".py", ".json", ".js", ".html", ".css"})
+    shutil.copyfile(ROOT / "codesign_agent/web/studio-licenses.txt",runtime / "codesign_agent/web/studio-licenses.txt")
     (runtime / "docs").mkdir(parents=True)
     for name in ("specification.md", "jlc-delivery.md", "architecture.md", "scope.md", "acceptance.md", "module-selection.md", "runtime-matching.md", "schematic-generation.md", "changes.md", "pcb-delivery.md", "production-review.md", "simulation.md", "pcb-testing.md", "workflow-web.md", "hardware-delivery.md"):
         shutil.copyfile(ROOT / "docs" / name, runtime / "docs" / name)
@@ -160,7 +161,7 @@ def package(output, archive=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / case["report"], target)
     files = {p.relative_to(output).as_posix(): sha256(p) for p in sorted(output.rglob("*")) if p.is_file()}
-    manifest = {"skill": "controller-board-codesign", "package_version": "0.20",
+    manifest = {"skill": "controller-board-codesign", "package_version": "0.21",
                 "core_base_commit": base_commit, "source_worktree_modified": dirty,
                 "identity_note": "Base commit identifies source history; file hashes identify actual packaged bytes, including uncommitted changes. Manifest excludes itself.",
                 "historical_evidence": "Referenced generation reports and bounded replay inputs included; full logs and manufacturing history remain in repository.",

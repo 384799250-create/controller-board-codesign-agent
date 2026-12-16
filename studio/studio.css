@@ -1,0 +1,772 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    14px/1.5 'Segoe UI',
+    'Microsoft YaHei UI',
+    sans-serif;
+  color: #172e31;
+  --green: #006f5b;
+  --muted: #586d70;
+  --line: #d9e2e1;
+  --shadow: 0 3px 8px #18312d08, 0 8px 26px #18312d0c, 0 1px 2px #18312d0a;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  overflow: hidden;
+  background: #f4f7f7;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+a {
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+button {
+  border: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 7px;
+  border-radius: 8px;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+button:hover:not(:disabled),
+button.on {
+  color: #005a49;
+  background: #ecf5f2;
+}
+button.active {
+  background: #d6f1e8;
+  color: var(--green);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.primary {
+  color: white;
+  background: var(--green);
+  padding: 9px 14px;
+}
+button.primary:hover:not(:disabled) {
+  background: #005949;
+  color: white;
+}
+:focus-visible {
+  outline: 2px solid #129578;
+  outline-offset: 3px;
+}
+h1 {
+  font-size: 16px;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+  margin: 6px 0 14px;
+  overflow-wrap: anywhere;
+}
+h3 {
+  font-size: 14px;
+  margin: 22px 0 10px;
+}
+small,
+.hint,
+.subtitle {
+  font-size: 12px;
+  color: var(--muted);
+}
+code,
+output {
+  font:
+    12px/1.3 Consolas,
+    monospace;
+}
+.space,
+.loading {
+  height: 100dvh;
+  width: 100%;
+  position: relative;
+}
+.empty {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  max-width: 320px;
+  pointer-events: none;
+}
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--muted);
+}
+.glass,
+.space .react-flow__minimap {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.glass {
+  position: absolute;
+  z-index: 7;
+}
+.top,
+.identity,
+.actions,
+.tabs,
+.subtitle,
+.zoom,
+.composer,
+.hint,
+.feedback,
+.drawer header,
+.dialog footer,
+.composer header,
+.folder > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: #fffffff7;
+  z-index: 6;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+  padding: 0 22px;
+}
+.identity {
+  gap: 12px;
+  min-width: 0;
+}
+.identity > div {
+  min-width: 0;
+  max-width: 22vw;
+}
+.logo {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: white;
+  border-radius: 11px;
+  background: var(--green);
+}
+.version,
+select {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  background: white;
+  border-radius: 7px;
+}
+.tabs {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #eff3f3;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 11px;
+}
+.tabs button {
+  padding: 8px 17px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.tabs .current {
+  color: var(--green);
+  background: white;
+  box-shadow: 0 1px 4px #0e312122;
+}
+.actions small {
+  margin-right: 8px;
+}
+.subtitle {
+  position: absolute;
+  top: 88px;
+  left: 24px;
+  gap: 14px;
+  background: #f4f7f7de;
+  padding: 5px 8px;
+  border-radius: 8px;
+}
+.subtitle b {
+  font-size: 14px;
+  color: #294143;
+}
+.done {
+  color: var(--green);
+}
+.tools {
+  top: 50%;
+  transform: translateY(-50%);
+  left: 20px;
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+}
+.tools button {
+  width: 38px;
+  height: 38px;
+}
+hr {
+  margin: 3px auto;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  width: 80%;
+}
+.zoom {
+  bottom: 22px;
+  right: 20px;
+  padding: 4px;
+  gap: 1px;
+}
+.zoom output {
+  width: 46px;
+  text-align: center;
+}
+.hint {
+  position: absolute;
+  bottom: 32px;
+  left: 24px;
+  background: #f4f7f7de;
+  padding: 4px;
+}
+.space .react-flow__minimap {
+  margin: 0 20px 76px 0;
+  overflow: hidden;
+  padding: 4px;
+}
+.space .react-flow__minimap svg {
+  width: 156px;
+  height: 92px;
+}
+.react-flow__attribution {
+  font-size: 10px;
+}
+.react-flow__node-card > section {
+  height: 100%;
+  width: 100%;
+  background: white;
+  box-shadow: var(--shadow);
+  border: 1.4px solid #c9d6d6;
+  border-radius: 14px;
+  position: relative;
+}
+.react-flow__node-card > section:hover {
+  border-color: #6b9992;
+}
+.react-flow__node-card.selected > section {
+  outline: 2px solid #06826b;
+  outline-offset: 2px;
+}
+.react-flow__node-card.faded {
+  opacity: 0.34;
+}
+.react-flow__node-card .react-flow__handle {
+  width: 12px;
+  height: 12px;
+  background: white;
+  border: 2px solid #70928e;
+}
+.react-flow__handle.connectable:hover {
+  background: #00896d;
+  border-color: #00896d;
+}
+.react-flow__node-card .pin .react-flow__handle {
+  width: 8px;
+  height: 8px;
+  background: #9bb4b0;
+  border: 1px solid white;
+  pointer-events: none;
+}
+.react-flow__node-card .pin.focused .react-flow__handle {
+  background: var(--green);
+}
+.task,
+.part,
+.sticky {
+  padding: 14px 16px;
+}
+.task header,
+.part header,
+.state,
+.task footer,
+.task footer small,
+.sticky b {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.task header,
+.part header {
+  font-size: 17px;
+}
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #e1f3eb;
+  color: #02725d;
+  font-size: 23px;
+}
+.firmware .glyph,
+.agent_test .glyph,
+.electrical .glyph,
+.bench .glyph {
+  background: #e8f0fa;
+  color: #386895;
+}
+.user_test .glyph,
+.manufacturing .glyph,
+.assembly .glyph {
+  color: #986420;
+  background: #fcf1d9;
+}
+.task p,
+.part > b,
+.pin code,
+.folder strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.task p {
+  margin: 9px 0;
+  color: #516466;
+  font-size: 14px;
+}
+.task footer,
+.pin,
+.drawer header,
+.folder > div {
+  justify-content: space-between;
+}
+.task footer small {
+  gap: 3px;
+}
+.state {
+  font-weight: 550;
+  font-size: 13px;
+  gap: 5px;
+  color: var(--muted);
+}
+.completed {
+  color: var(--green);
+}
+.blocked,
+.stale,
+.warn,
+.awaiting_user {
+  color: #9e5508 !important;
+}
+.task img {
+  display: block;
+  width: 100%;
+  height: 102px;
+  object-fit: cover;
+  object-position: center;
+  margin: 8px auto 0;
+  border-radius: 6px;
+  background: #f2f4ef;
+}
+.task.pcb img {
+  object-fit: contain;
+}
+.part > b {
+  display: block;
+  margin: 7px 0 4px;
+  font-size: 14px;
+}
+.part header code {
+  margin-left: auto;
+  color: var(--muted);
+}
+.pin {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  gap: 12px;
+}
+.pin button {
+  font:
+    600 13px Consolas,
+    monospace;
+  min-height: 23px;
+  padding: 3px;
+  color: var(--green);
+}
+.pin code {
+  color: var(--muted);
+  font-size: 13px;
+}
+.pin.focused {
+  background: #d7f0e8;
+}
+.react-flow__node-card .sticky {
+  background: #fff5cb;
+  border-color: #e8d494;
+}
+.sticky p {
+  margin-top: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.react-flow__node-card .folder {
+  background: #c9e6df66;
+  box-shadow: none;
+  border: 1px dashed #6ba497;
+  padding: 8px 16px;
+  color: #165c50;
+}
+.folder strong {
+  max-width: 60%;
+}
+.folder strong + small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.folder button {
+  background: #fff;
+}
+.folder:has(.react-flow__handle) {
+  background: #e6f4f1;
+  padding-top: 20px;
+}
+.composer {
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  width: min(510px, calc(100% - 32px));
+  padding: 10px 12px 10px 18px;
+  gap: 12px;
+  border-radius: 18px;
+}
+.composer > svg {
+  color: var(--green);
+  flex: none;
+}
+.composer input:not([type='checkbox']) {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 9px 0;
+}
+.composer:focus-within {
+  border-color: #298b7b;
+}
+.composer .primary {
+  font-size: 16px;
+  min-height: 38px;
+}
+.composer:has(fieldset) {
+  display: block;
+  max-height: 76dvh;
+  overflow: auto;
+  padding: 20px;
+  z-index: 12;
+}
+.composer header {
+  justify-content: space-between;
+}
+.composer p,
+.drawer p,
+.dialog p {
+  margin: 12px 0;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #40565a;
+}
+fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  gap: 10px;
+  margin: 15px 0;
+  padding: 16px;
+  border-radius: 9px;
+}
+fieldset label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 13px;
+}
+input {
+  accent-color: var(--green);
+}
+.drawer {
+  right: 16px;
+  top: 86px;
+  width: min(380px, calc(100% - 32px));
+  max-height: calc(100% - 106px);
+  overflow: auto;
+  z-index: 9;
+}
+.drawer header {
+  padding: 10px 16px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+}
+.body {
+  padding: 18px 20px;
+}
+.body img {
+  display: block;
+  max-width: 100%;
+  max-height: 285px;
+  margin: auto;
+}
+.body input,
+textarea {
+  width: 100%;
+  border: 1px solid #ccd5d5;
+  border-radius: 8px;
+  padding: 11px;
+  margin-bottom: 12px;
+  resize: vertical;
+}
+.jump,
+.file,
+.netrow,
+.row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 11px 6px;
+  gap: 9px;
+  text-decoration: none;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  justify-content: space-between;
+}
+.jump {
+  background: #e6f4ef;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 7px 0;
+  font-weight: 600;
+}
+.row,
+.file {
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--line);
+  align-items: flex-start;
+}
+.file svg,
+.row strong {
+  flex: none;
+}
+.file small,
+.row small {
+  display: block;
+  margin-top: 5px;
+}
+.netrow span {
+  color: var(--muted);
+}
+.feedback {
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px 8px 18px;
+  z-index: 14;
+  max-width: 90%;
+}
+.shade {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #10272730;
+  z-index: 20;
+}
+.dialog {
+  width: min(420px, 90%);
+  padding: 22px;
+}
+.dialog footer {
+  justify-content: flex-end;
+}
+@media (max-width: 1050px) {
+  .hint,
+  .actions small,
+  .explain {
+    display: none;
+  }
+  .composer {
+    width: 46vw;
+  }
+  .actions {
+    gap: 1px;
+  }
+  .tabs button {
+    padding: 8px 11px;
+  }
+  .identity {
+    max-width: 33%;
+  }
+}
+@media (max-width: 800px) {
+  .top {
+    padding: 0 12px;
+    height: 62px;
+  }
+  .actions .primary,
+  .actions button[aria-label='版本历史'] {
+    display: none;
+  }
+  .identity {
+    max-width: 71%;
+  }
+  .identity > div {
+    max-width: 40vw;
+  }
+  .tabs {
+    top: 71px;
+    box-shadow: var(--shadow);
+  }
+  .subtitle {
+    top: 119px;
+    left: 0;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    background: #f4f7f7;
+  }
+  .space:before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 125px;
+    z-index: 1;
+    pointer-events: none;
+    background: #f4f7f7;
+  }
+  .subtitle {
+    z-index: 2;
+  }
+  .zoom {
+    bottom: 88px;
+    right: 12px;
+  }
+  .tools {
+    left: 10px;
+    top: 52%;
+    gap: 2px;
+    padding: 4px;
+  }
+  .tools button {
+    width: 32px;
+    height: 32px;
+  }
+  .composer {
+    width: calc(100% - 24px);
+    bottom: 17px;
+  }
+  .space .react-flow__minimap {
+    display: none;
+  }
+  .drawer {
+    top: 70px;
+    max-height: calc(100% - 158px);
+    right: 10px;
+  }
+  .feedback {
+    width: 92%;
+    top: 70px;
+  }
+  .identity {
+    gap: 6px;
+  }
+  .version {
+    font-size: 11px;
+  }
+  .actions button {
+    padding: 5px;
+  }
+  .identity small {
+    font-size: 10px;
+  }
+  .logo {
+    width: 32px;
+    height: 32px;
+  }
+  .tabs {
+    white-space: nowrap;
+  }
+}
+@media (max-height: 650px) {
+  .tools {
+    display: flex;
+    top: auto;
+    bottom: 80px;
+    transform: none;
+  }
+  .tools hr,
+  .space .react-flow__minimap,
+  .hint {
+    display: none;
+  }
+  .zoom {
+    bottom: 18px;
+  }
+  .composer {
+    left: 12px;
+    transform: none;
+    width: min(52vw, 490px);
+  }
+  .subtitle {
+    display: none;
+  }
+  .drawer {
+    top: 8px;
+    max-height: calc(100% - 16px);
+  }
+}

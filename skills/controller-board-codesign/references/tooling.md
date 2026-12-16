@@ -114,3 +114,5 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 用 `scope verify NEW --plan PLAN` 复算。查 screening / flags / issues；退出 0 不表示合格。按需 `workflow import-scope FLOW --capture NEW --base-revision N`，再 `workflow check-scope FLOW [--revision N]`。保留原始导出与接线记录，实板另交独立测试报告。
 
 装配：`assembly inspect MANIFEST --design DESIGN --ipc IPC --bom BOM --cpl CPL --review REVIEW --output FOLDER`；用 `assembly verify FOLDER` 重放，`workflow import-assembly FLOW --inspection FOLDER --base-revision N` 导入。仅适用已核对的四路底板与温度扩展板提案。
+
+0.21 本地画布：用已有 workflow serve 入口。首页切换“工作流 / 硬件架构”，/records 打开阶段记录与参数。点网络查同版端点；成品采购板与自设计扩展板分开。便签和虚线只存布局，不能据此改网表或验收。用户确认修改请求后读取该版 event 和 affected，按实际授权实施，重新核对嘉立创 EDA 原生可编辑工程和相关固件、验证与制造资料，再导入新证据。

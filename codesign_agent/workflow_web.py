@@ -35,8 +35,17 @@ def server(project,port=8765):
                 if route.path=='/api/state':
                     revision=parse_qs(route.query).get('revision',[None])[0]
                     return self.respond(store.view(int(revision) if revision else None))
-                if route.path=='/':
-                    return self.respond((assets/'workflow.html').read_text(encoding='utf-8').replace('__CSRF__',token),'text/html; charset=utf-8')
+                if route.path=='/api/studio':
+                    from .workflow_canvas import view as studio_view
+                    rev=parse_qs(route.query).get('revision',[None])[0]
+                    return self.respond(studio_view(store,int(rev) if rev else None))
+                if route.path in ('/','/records'):
+                    page='studio.html' if route.path=='/' else 'workflow.html'
+                    return self.respond((assets/page).read_text(encoding='utf-8').replace('__CSRF__',token),'text/html; charset=utf-8')
+                if route.path in ('/studio.js','/studio.css','/studio-licenses.txt'):
+                    path=assets/route.path[1:]
+                    kind={'.js':'text/javascript','.css':'text/css','.txt':'text/plain'}[path.suffix]
+                    return self.respond(path.read_bytes(),kind+'; charset=utf-8')
                 if route.path.startswith('/api/assembly/'):
                     from .workflow_assembly import data
                     _,_,_,revision=route.path.split('/')
@@ -106,9 +115,13 @@ def server(project,port=8765):
                 return self.respond({'error':'Invalid local request origin/token'},status=403)
             try:
                 length=int(self.headers.get('Content-Length','0'))
-                if not 0<length<=32000: return self.respond({'error':'Request must be 1..32000 bytes'},status=413)
+                limit=180000 if self.path=='/api/layout' else 32000
+                if not 0<length<=limit: return self.respond({'error':f'Request must be 1..{limit} bytes'},status=413)
                 from .__main__ import _object
                 data=json.loads(self.rfile.read(length).decode('utf-8'),object_pairs_hook=_object)
+                if self.path=='/api/layout':
+                    from .workflow_canvas import save_layout
+                    return self.respond(save_layout(store,data))
                 if self.path=='/api/preview':
                     _,affected=preview(store.load(),data)
                     return self.respond({'affected':affected})

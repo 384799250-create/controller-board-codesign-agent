@@ -203,7 +203,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.20')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.21')
 
     def test_transient_replay_includes_both_boards_without_a_solver(self):
         arc=self.bundle/"runtime/artifacts/behavior/2026-12-13-pcb-electrical"
@@ -352,7 +352,7 @@ class SkillPackageTests(unittest.TestCase):
 
     def test_workflow_assets_and_records_are_portable_without_model_service(self):
         ready=self.bundle/'runtime/examples/workflow-project/ready'
-        for name in ('workflow.html','workflow.css','workflow.js','assembly.html','assembly.css','assembly.js'):
+        for name in ('workflow.html','workflow.css','workflow.js','assembly.html','assembly.css','assembly.js','studio.js','studio.css','studio.html','studio-licenses.txt'):
             self.assertTrue((self.bundle/'runtime/codesign_agent/web'/name).is_file(),name)
         self.assertTrue((self.bundle/'runtime/docs/hardware-delivery.md').is_file())
         result=self.run_tool('workflow','check',ready)

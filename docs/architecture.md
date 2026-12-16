@@ -131,3 +131,11 @@ workflow_scope 在成功导入后启用 workflow_version 0.5。记录按批次�
 ## 0.20 装配提案复核
 
 assembly_archive 固定两版候选、原生导出和目标板输入。assembly_native / cam / delta 分别复算钢网来源、开口轮廓和新旧电气连接。工作流 0.6 导入时复算，浏览时核指纹。PCB 和制造提案共同绑定，单改固件不使不含程序的几何核对失效。
+
+## 0.21 协同设计画布
+
+首页使用 React Flow 和 Dagre，在本机读取 `/api/studio`。工作流依赖来自 Store.view；硬件视图从已完成的 PCB 检查记录投影原生网表，仅在 PCB UUID、源文件摘要及网络一致时采用同版装配、测点或局部电路的器件和线束资料。PCB 失效就停止展示该网表。显示用连线不参与后端依赖计算。
+
+`POST /api/layout` 限回环同源，检查版本、布局序号和结构，写入时锁定并原子替换独立文件。设计变更仍用 preview / change，生成 pending_host_execution；宿主操作嘉立创 EDA 原生可编辑工程并导入证据。网页可选，CLI 和 Skill 可以独立工作。
+
+修改前端时在仓库 studio 目录执行 `npm ci --ignore-scripts`、`npm test`、`npm run build`，一并更新 web 目录下 studio.js、studio.css 和 studio-licenses.txt。运行时使用包内资源。

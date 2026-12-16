@@ -128,9 +128,9 @@ class WorkflowHTTPTests(unittest.TestCase):
         r=c.getresponse();result=(r.status,r.read(),dict(r.getheaders()));c.close();return result
     def test_local_page_assets_and_snapshot(self):
         status,body,headers=self.request('/')
-        self.assertEqual(status,200);self.assertIn(b'workflow.js',body)
+        self.assertEqual(status,200);self.assertIn(b'studio.js',body)
         self.assertIn("frame-ancestors 'none'",headers['Content-Security-Policy'])
-        for path in ['/workflow.js','/workflow.css','/api/state']:
+        for path in ['/workflow.js','/workflow.css','/records','/api/state','/api/studio','/studio.js','/studio.css','/studio-licenses.txt']:
             self.assertEqual(self.request(path)[0],200)
         status,body,_=self.request('/artifact/1/agent_test/0')
         self.assertEqual(status,200);self.assertIn(b'FIXTURE COMPLETE',body)

@@ -105,7 +105,7 @@ function syncLocation(){
   const url=new URL(location.href);
   if(data.state.revision===data.current_revision)url.searchParams.delete('revision');
   else url.searchParams.set('revision',String(data.state.revision));
-  if(['electrical','bench','physical','pcb','assembly','manufacturing'].includes(selected)&&!$('detail').hidden)url.searchParams.set('stage',selected);
+  if(data.stages.some(r=>r.id===selected)&&!$('detail').hidden)url.searchParams.set('stage',selected);
   else url.searchParams.delete('stage');
   if(url.href!==location.href)history.replaceState(null,'',url);
 }
@@ -139,6 +139,7 @@ function evidenceLink(e,i,rev,stage){
   return `<li><a href="/artifact/${rev}/${stage}/${i}"${download}>${esc(e.description)}${fileType?' · 下载 '+fileType:''}</a><small>v${rev} · SHA256 ${esc(e.sha256.slice(0,12))}…</small></li>`;
 }
 function renderDetail(){
+  $('studio-back').href='/?revision='+data.state.revision+'&stage='+encodeURIComponent(selected||'');
   const s=data.stages.find(r=>r.id===selected);const state=data.state;
   let html=`<span class="status-tag ${s.status}">${labels[s.status]}</span><h2>${esc(s.title)}</h2><p class="note">${esc(s.note)}</p>`;
   if(s.stale_reason)html+=`<p class="error">${esc(s.stale_reason)}</p>`;
@@ -226,7 +227,7 @@ async function load(revision){
     const snapshot=await request('/api/state'+(revision?'?revision='+revision:''));
     if(ticket!==loading)return;
     if(edited){$('revision').value=data.state.revision;return;}
-    const returning=!data&&['electrical','bench','pcb','physical','assembly','manufacturing'].includes(selected);
+    const returning=!data&&snapshot.stages.some(r=>r.id===selected);
     data=snapshot;render();
     if(returning){showDetail();locateStage();}
     notice(revision&&revision!==data.current_revision?'正在查看历史版本，修改请切换到当前版本。':'');
@@ -306,5 +307,5 @@ $('stage-content').addEventListener('click',event=>{
   }
 });
 const route=new URLSearchParams(location.search);
-if(['electrical','bench','physical','pcb','assembly','manufacturing'].includes(route.get('stage')))selected=route.get('stage');
+selected=route.get('stage');
 load(Number(route.get('revision'))||undefined);
