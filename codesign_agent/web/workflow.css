@@ -45,3 +45,5 @@
 .study-items a{display:inline-block;font-size:14px;font-weight:600;margin-bottom:3px}
 
 .flow-column:has(> :nth-child(3)){gap:64px}
+
+.flow-column:has(> :nth-child(4)){gap:24px}

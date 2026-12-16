@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "examples/behavior/pcb-assembly/inspect_board.py", line 50, in <module>
+    state = workflow_assembly.import_assembly(Store(args.workflow), args.output, args.base_revision)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "codesign_agent/workflow_assembly.py", line 225, in import_assembly
+    return store._save(state)
+           ^^^^^^^^^^^^^^^^^^
+  File "codesign_agent/workflow.py", line 477, in _save
+    validate(state,self.root)
+  File "codesign_agent/workflow.py", line 409, in validate
+    validate_assembly(state, base, checked)
+  File "codesign_agent/workflow_assembly.py", line 79, in validate
+    _validate(state, root, checked)
+  File "codesign_agent/workflow_assembly.py", line 125, in _validate
+    need(paths[name].read_bytes() == raw, "Assembly evidence differs: " + name)
+  File "codesign_agent/production.py", line 30, in need
+    raise ValueError(message)
+ValueError: Assembly evidence differs: review.md

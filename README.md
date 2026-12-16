@@ -10,7 +10,7 @@
 
 ## 当前状态
 
-**2026-12-13：源便携包 0.19，本机安装 0.7。** [板上测点与波形复核](docs/verification/2026-12-13-pcb-scope.md) · [PCB 测点与实板验收单](docs/verification/2026-12-13-pcb-bench.md) · [电路分析与工程版本](docs/verification/2026-12-13-workflow-circuit.md) · [两块嘉立创 PCB 的局部电路求解](docs/verification/2026-12-13-pcb-electrical.md) · [成品板与嘉立创温度扩展板实测](docs/verification/2026-12-13-devkit-temperature.md) · [原生工程改版实测](docs/verification/2026-12-13-native-revision.md) · [改版一致性与真实验证](docs/verification/2026-12-13-consistency.md) · [0.12 复评基线](docs/verification/2026-12-12-reassessment.md) · [目标验收表](docs/acceptance.md) · [横向工作流](docs/workflow-web.md)。以下使用仓库源码。用户只需描述目标、已有硬件或两者，示例中的结构化输入由宿主整理。
+**2026-12-16：源便携包 0.20，本机安装 0.7。** [装配与改版比对](docs/verification/2026-12-16-pcb-assembly.md) · [板上测点与波形复核](docs/verification/2026-12-13-pcb-scope.md) · [PCB 测点与实板验收单](docs/verification/2026-12-13-pcb-bench.md) · [电路分析与工程版本](docs/verification/2026-12-13-workflow-circuit.md) · [两块嘉立创 PCB 的局部电路求解](docs/verification/2026-12-13-pcb-electrical.md) · [成品板与嘉立创温度扩展板实测](docs/verification/2026-12-13-devkit-temperature.md) · [原生工程改版实测](docs/verification/2026-12-13-native-revision.md) · [改版一致性与真实验证](docs/verification/2026-12-13-consistency.md) · [0.12 复评基线](docs/verification/2026-12-12-reassessment.md) · [目标验收表](docs/acceptance.md) · [横向工作流](docs/workflow-web.md)。以下使用仓库源码。用户只需描述目标、已有硬件或两者，示例中的结构化输入由宿主整理。
 
 - **可重复验证**：34 个 ESP32 模组可参与目录选型；S3-WROOM-1 的 N8R8、N16R8、N8R2 有真实原理图生成记录。模组底板配方采用外供电、GPIO4～7、1～4 路逻辑输出。两路案例已在嘉立创 EDA 重新生成并核对图面说明。
 - **模组 + 自设计主控底板**：[mixed-controller](examples/behavior/mixed-controller/README.md) 包含嘉立创 EDA 原生可编辑原理图与 PCB、原生 BOM、立创 C 编号、贴片坐标、制造文件及配套固件。目标 PCB 文件和铜连接可重算。Wokwi 只验证配套数字行为，用户反馈仍待收集，制造审核未通过，实板未测。

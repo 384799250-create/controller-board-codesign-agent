@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>装配复核 · 嘉立创 EDA</title>
+  <link rel="stylesheet" href="/assembly.css">
+  <script defer src="/assembly.js"></script>
+</head>
+<body data-revision="__REV__" data-identity="__IDENTITY__">
+<header>
+  <a id="back" href="/?revision=__REV__&amp;stage=assembly">← 工程流程</a>
+  <span id="board">嘉立创 EDA</span>
+  <span id="version"></span>
+  <span class="hold">工艺待确认 · 未放行</span>
+</header>
+<p id="error" role="alert" hidden></p>
+<main hidden>
+  <section class="summary">
+    <div><h1>装配复核</h1><p id="subtitle"></p></div>
+    <div class="metrics" id="metrics"></div>
+  </section>
+  <div class="desk">
+    <aside class="picker">
+      <h2>原生 BOM <span id="part-count"></span></h2>
+      <input type="search" id="query" placeholder="位号 / C 编号 / 型号" aria-label="搜索位号、C 编号或型号">
+      <div id="parts" aria-label="选择器件"></div>
+    </aside>
+    <section class="viewer">
+      <div class="toolbar">
+        <div class="switch" id="frame" aria-label="坐标系">
+          <button id="native" aria-pressed="true">单板</button><button id="proposal" aria-pressed="false">载框</button>
+        </div>
+        <span id="dims"></span>
+        <button id="delta" aria-pressed="false">改版差异</button>
+        <div class="buttons">
+          <button id="minus" aria-label="缩小">−</button>
+          <button id="plus" aria-label="放大">＋</button>
+          <button id="focus">定位</button><button id="fit">全图</button>
+        </div>
+      </div>
+      <div id="workspace">
+        <svg id="map" role="img" aria-label="原生焊盘与制造图层叠加，顶视图"></svg>
+        <div id="legend" hidden><span>新增顶铜</span><span>移除顶铜</span></div>
+        <span id="axes">↑ Y　→ X　/　mm</span><output id="pointer"></output>
+      </div>
+      <div class="layers" id="layers" aria-label="显示图层"></div>
+    </section>
+    <section class="detail">
+      <div class="detail-head"><h2 id="ident"></h2><select id="pad" aria-label="查看焊盘"></select></div>
+      <p id="model"></p>
+      <div id="loupe">
+        <svg id="closeup" role="img" aria-label="当前焊盘的名义焊盘、阻焊、顶铜和钢网局部放大图"></svg>
+        <span id="flag"></span>
+      </div>
+      <div class="compare">
+        <label for="outside">标出钢网超出</label>
+        <select id="outside"><option value="mask">阻焊开窗</option><option value="copper">实际顶铜</option><option value="pad">名义焊盘</option></select>
+      </div>
+      <dl id="detail"></dl>
+      <details><summary>封装、坐标与来源</summary><dl id="more"></dl></details>
+    </section>
+  </div>
+  <section class="review">
+    <h2>改版识别</h2>
+    <div id="revision-note"></div>
+    <h2>待确认位置</h2>
+    <div id="issues"></div>
+    <p id="limits"></p>
+    <details><summary id="review-count"></summary><ul id="questions"></ul></details>
+    <details><summary>本版依据与复算范围</summary><dl id="trace"></dl></details>
+  </section>
+  <footer>
+    <strong>复核资料</strong>
+    <a download href="review.md">中文复核单</a><a download href="pads.csv">逐焊盘 CSV</a>
+    <a download href="assembly.json">装配记录</a><a download href="assembly-inputs.zip">原始输入 ZIP</a>
+  </footer>
+</main>
+</body></html>

@@ -96,7 +96,7 @@ def verify_row(root, plan, item, checked):
 
 def expire(state):
     """Call before saving a revision. Re-importing identical inputs does not revive old readings."""
-    if state.get("workflow_version") != VERSION:
+    if state.get("workflow_version") not in (VERSION,"0.6") or "captures" not in state:
         return
     rows = {r["id"]: r["status"] for r in state["stages"]}
     revision = state["revision"]
@@ -164,7 +164,12 @@ def validate(state, root, checked):
 
 
 def _validate(state, root, checked):
-    if state["workflow_version"] != VERSION:
+    if state["workflow_version"]=="0.6" and "captures" not in state:
+        prev=read_json(root/"revisions"/f"{state['revision']-1:06d}.json")
+        need("captures" not in prev and "scope_from" not in state and state["event"]["kind"]!="scope_import",
+             "Assembly cannot discard capture history")
+        return
+    if state["workflow_version"] not in (VERSION,"0.6"):
         need(
             "captures" not in state
             and "scope_from" not in state
@@ -270,7 +275,7 @@ def import_captures(store, folders, revision):
             f"新增 {tally['reference']} 份参考、{tally['instrument']} 份仪器声明。波形筛查不签发实板结论。"
         )
         state.update(
-            workflow_version=VERSION,
+            workflow_version="0.6" if old["workflow_version"]=="0.6" else VERSION,
             revision=revision + 1,
             created_at=now(),
             event={

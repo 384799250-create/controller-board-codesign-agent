@@ -104,7 +104,7 @@ def check_measurement(state, root, plan):
 
             doc = read_json(root / p["path"])
             need(
-                not isinstance(doc, dict) or doc.get("schema") not in (SCHEMA, SCOPE, "pcb-circuit-v1"),
+                not isinstance(doc, dict) or doc.get("schema") not in (SCHEMA, SCOPE, "pcb-circuit-v1", "jlc-assembly-v1"),
                 "A bench plan or scope report is not a physical measurement",
             )
         need(plan["status"] == "completed", "Physical observations require a current bench plan")
@@ -209,7 +209,7 @@ def import_plan(store, folder, revision):
             )
         if "bench" not in rows:
             state["stages"].append({"id": "bench"})
-        if state["workflow_version"] != "0.5":
+        if state["workflow_version"] not in ("0.5","0.6"):
             state["workflow_version"] = "0.4"
         bench = next(s for s in state["stages"] if s["id"] == "bench")
         proofs = [

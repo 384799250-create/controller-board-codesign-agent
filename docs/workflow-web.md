@@ -9,7 +9,7 @@ python <skill>/scripts/run_tool.py workflow check <工作流目录>
 python <skill>/scripts/run_tool.py workflow serve <工作流目录> --port 8765
 ```
 
-打开输出的`http://127.0.0.1:8765`。服务只绑定本机回环，不对局域网开放，不是云端发布。关闭终端或Ctrl+C停止。网页需此本地服务，不能双击HTML代替；保留原CLI无界面使用方式。本机安装版仍0.7，使用0.19便携包时传其明确路径。
+打开输出的`http://127.0.0.1:8765`。服务只绑定本机回环，不对局域网开放，不是云端发布。关闭终端或Ctrl+C停止。网页需此本地服务，不能双击HTML代替；保留原CLI无界面使用方式。本机安装版仍0.7，使用0.20便携包时传其明确路径。
 
 真实案例只读种子位于`runtime/examples/workflow-project/ready`；先整体复制到自己的项目目录再运行，避免更改样例。其状态来自实际mixed-controller记录，未重新执行EDA/构建：用户pending、工厂D01～D04 open、实板未做、完整整板物理仿真未实现。历史日期为本地初始化时间，原工程日期/范围见证据。
 
@@ -145,3 +145,7 @@ python -X utf8 -m codesign_agent workflow serve work/en-flow-01 --port 8765
 首次成功导入启用流程格式 0.5。用 [scope capture 与 import-scope](../examples/behavior/pcb-scope/README.md) 追加实际导出，假设和仪器信息由宿主核实。修改板、计划或适用镜像使旧记录只留历史；只更新电路工况会使旧仿真过期，保留仍适用的仪器声明。新仪器声明会让已完成的实板和交付结论待复核。回放不修改阶段状态。无对应波形的版本不会显示入口。
 
 快速复现 v15 与交付包的 v16 都是回放记录。交付包 v14 多一次真实求解，v15 为计划。打开交付包请用实际版本，不再重复导入。详见[验证记录](verification/2026-12-13-pcb-scope.md)。
+
+## 装配复核
+
+`python -m codesign_agent workflow import-assembly FLOW --inspection FOLDER --base-revision N` 升级到工作流 0.6。打开装配节点可选位号、物理焊盘、送审坐标和顶铜增减，下载复核单或原始输入。`workflow check-assembly FLOW --revision N` 可重放已有记录。

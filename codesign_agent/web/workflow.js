@@ -66,7 +66,7 @@ function renderGraph(){
   const ordered=[...columns.flat(),...inactive];
   $('stage-jump').innerHTML=ordered.map(s=>`<option value="${s.id}">${esc(s.title)} · ${labels[s.status]}</option>`).join('');
   $('stage-jump').value=selected;
-  const badge=s=>s.plan?`${s.plan.pads} 个焊盘 · ${s.plan.steps} 项待测`:s.study?`${s.study.cases} 个工况 · ${s.study.review.length} 个待复核`:labels[s.status];
+  const badge=s=>s.assembly?`${s.assembly.parts} 个位号 · 工艺待确认`:s.plan?`${s.plan.pads} 个焊盘 · ${s.plan.steps} 项待测`:s.study?`${s.study.cases} 个工况 · ${s.study.review.length} 个待复核`:labels[s.status];
   const button=s=>`<button type="button" class="node ${s.status}${s.id===selected?' selected':''}" data-stage="${s.id}" aria-pressed="${s.id===selected}"><span>${esc(s.title)}</span><span class="state">${badge(s)}</span></button>`;
   $('nodes').innerHTML=columns.map(col=>`<div class="flow-column">${col.map(button).join('')}</div>`).join('');
   $('inactive').hidden=!inactive.length;
@@ -83,7 +83,7 @@ function renderGraph(){
       const a=node(dep),b=node(stage.id);
       const ax=a.offsetLeft+a.offsetWidth,ay=a.offsetTop+a.offsetHeight/2,bx=b.offsetLeft-8;
       const long=levels.get(stage.id)-levels.get(dep)>1;
-      const port=parents.length===1?0:(parents.indexOf(dep)===0?-14:14);
+      const port=(parents.indexOf(dep)-(parents.length-1)/2)*(parents.length>2?20:28);
       const by=b.offsetTop+b.offsetHeight/2+port;
       const lane=ay>=240?447:33;
       const clear=long&&columns.slice(levels.get(dep)+1,levels.get(stage.id)).flat().every(r=>{
@@ -105,7 +105,7 @@ function syncLocation(){
   const url=new URL(location.href);
   if(data.state.revision===data.current_revision)url.searchParams.delete('revision');
   else url.searchParams.set('revision',String(data.state.revision));
-  if(['electrical','bench','physical','pcb'].includes(selected)&&!$('detail').hidden)url.searchParams.set('stage',selected);
+  if(['electrical','bench','physical','pcb','assembly','manufacturing'].includes(selected)&&!$('detail').hidden)url.searchParams.set('stage',selected);
   else url.searchParams.delete('stage');
   if(url.href!==location.href)history.replaceState(null,'',url);
 }
@@ -134,7 +134,7 @@ function locateStage(){
 }
 function evidenceLink(e,i,rev,stage){
   const suffix=e.path.split('.').pop().toLowerCase();
-  const fileType=new Map(Object.entries({bin:'BIN',elf:'ELF',zip:'ZIP',epcb2:'PCB',tsv:'TSV',eprj3:'EPRJ3',ipc:'IPC'})).get(suffix);
+  const fileType=new Map(Object.entries({bin:'BIN',elf:'ELF',zip:'ZIP',csv:'CSV',epcb2:'PCB',tsv:'TSV',eprj3:'EPRJ3',ipc:'IPC'})).get(suffix);
   const download=fileType?' download="v'+rev+'-'+stage+'-'+e.sha256.slice(0,12)+'.'+suffix+'"':' target="_blank" rel="noopener"';
   return `<li><a href="/artifact/${rev}/${stage}/${i}"${download}>${esc(e.description)}${fileType?' · 下载 '+fileType:''}</a><small>v${rev} · SHA256 ${esc(e.sha256.slice(0,12))}…</small></li>`;
 }
@@ -142,6 +142,12 @@ function renderDetail(){
   const s=data.stages.find(r=>r.id===selected);const state=data.state;
   let html=`<span class="status-tag ${s.status}">${labels[s.status]}</span><h2>${esc(s.title)}</h2><p class="note">${esc(s.note)}</p>`;
   if(s.stale_reason)html+=`<p class="error">${esc(s.stale_reason)}</p>`;
+  const assembly=data.stages.find(r=>r.id==='assembly')?.assembly;
+  if(assembly&&['pcb','assembly','manufacturing'].includes(selected)){
+    const label=state.revision===data.current_revision?'查看装配与钢网':'查看历史装配与钢网';
+    html+=`<div class="study-link"><a href="/assembly/${state.revision}/">${label} <span aria-hidden="true">→</span></a>
+      <small>${assembly.smd} SMD + ${assembly.tht} THT · ${assembly.paste_beyond_mask} 个钢网开口超出阻焊</small></div>`;
+  }
   const plan=data.stages.find(r=>r.id==='bench')?.plan;
   if(plan&&['pcb','bench','electrical','physical'].includes(selected)){
     const label=state.revision===data.current_revision?'查看板面测点与验收单':'查看历史测点与验收单';
@@ -204,7 +210,7 @@ function render(){
   $('hardware-summary').textContent=state.delivery.custom_pcb?data.forms[state.delivery.form].title:'直接集成成品开发板';
   $('firmware-summary').textContent=`${state.firmware.generate?'生成固件':'不生成固件'} / ${state.firmware.reference?'参考源码':'无参考源码'} / ${{unspecified:'未约定（只读）',forbidden:'只读',allowed:'允许修改',not_applicable:'不适用'}[state.firmware.modification]}`;
   const next=data.stages.find(s=>['awaiting_user','blocked','stale'].includes(s.status))||data.stages.find(s=>s.status==='pending');
-  if(['electrical','bench'].includes(selected)&&!data.stages.some(s=>s.id===selected))selected='pcb';
+  if(['electrical','bench','assembly'].includes(selected)&&!data.stages.some(s=>s.id===selected))selected='pcb';
   if(!data.stages.some(s=>s.id===selected))selected=next?.id||'delivery';
   $('next-action').textContent=next?next.title+' · '+labels[next.status]:'当前记录已完成';
   $('next-action').disabled=!next;
@@ -220,7 +226,7 @@ async function load(revision){
     const snapshot=await request('/api/state'+(revision?'?revision='+revision:''));
     if(ticket!==loading)return;
     if(edited){$('revision').value=data.state.revision;return;}
-    const returning=!data&&['electrical','bench','pcb','physical'].includes(selected);
+    const returning=!data&&['electrical','bench','pcb','physical','assembly','manufacturing'].includes(selected);
     data=snapshot;render();
     if(returning){showDetail();locateStage();}
     notice(revision&&revision!==data.current_revision?'正在查看历史版本，修改请切换到当前版本。':'');
@@ -295,10 +301,10 @@ setInterval(async()=>{
   catch{$('connection').textContent='连接中断 · 请启动本地服务';}
 },5000);
 $('stage-content').addEventListener('click',event=>{
-  if(edited&&event.target.closest('a[href^="/circuit/"],a[href^="/bench/"],a[href^="/scope/"]')){
+  if(edited&&event.target.closest('a[href^="/circuit/"],a[href^="/bench/"],a[href^="/scope/"],a[href^="/assembly/"]')){
     event.preventDefault();notice('有未保存的修改。请先保存，或刷新记录放弃草稿。');$('form-error').textContent='有未保存的修改，请先保存或放弃草稿。';
   }
 });
 const route=new URLSearchParams(location.search);
-if(['electrical','bench','physical','pcb'].includes(route.get('stage')))selected=route.get('stage');
+if(['electrical','bench','physical','pcb','assembly','manufacturing'].includes(route.get('stage')))selected=route.get('stage');
 load(Number(route.get('revision'))||undefined);

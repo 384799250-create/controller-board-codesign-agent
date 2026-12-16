@@ -127,3 +127,7 @@ workflow_bench 首次成功导入才启用 workflow_version 0.4。计划依赖 P
 scope_csv 只解析有明确单位的同步采样。scope 将列名、参考地和脚号匹配到 bench 的原生网络、物理焊盘 UID、IPC 行和飞针行，同时锁定规格、计划、PCB 和适用镜像。scope_metrics 只读取时间、电压与显式稳定时刻，不读取驱动日程。scope_replay 单独复查已有电路工况和原始曲线，导出带 SIM 标识的参考样本。scope_archive 将原始样本、对应声明或回放材料和报告一同保留，再从原始样本复算。
 
 workflow_scope 在成功导入后启用 workflow_version 0.5。记录按批次追加，计划和仿真各有有效起点。重复样本禁止改名重贴；同工况新求解后允许再次复算相同模拟样本，历史与当前分列。workflow_capture 只向本地页面提供对应版本的记录、数据与指定下载文件。网页不能确认接线、认证仪器或签发实板结论。[实现与复验](verification/2026-12-13-pcb-scope.md)。
+
+## 0.20 装配提案复核
+
+assembly_archive 固定两版候选、原生导出和目标板输入。assembly_native / cam / delta 分别复算钢网来源、开口轮廓和新旧电气连接。工作流 0.6 导入时复算，浏览时核指纹。PCB 和制造提案共同绑定，单改固件不使不含程序的几何核对失效。

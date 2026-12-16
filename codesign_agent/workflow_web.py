@@ -37,6 +37,16 @@ def server(project,port=8765):
                     return self.respond(store.view(int(revision) if revision else None))
                 if route.path=='/':
                     return self.respond((assets/'workflow.html').read_text(encoding='utf-8').replace('__CSRF__',token),'text/html; charset=utf-8')
+                if route.path.startswith('/api/assembly/'):
+                    from .workflow_assembly import data
+                    _,_,_,revision=route.path.split('/')
+                    return self.respond(data(store,int(revision)))
+                if route.path.startswith('/assembly/'):
+                    from .workflow_assembly import view,download
+                    _,_,revision,name=route.path.split('/')
+                    if not name:
+                        return self.respond(view(store,int(revision)),'text/html; charset=utf-8')
+                    return self.respond(*download(store,int(revision),name))
                 if route.path.startswith('/api/scope/'):
                     from .workflow_capture import listing,data
                     _,_,_,revision,*parts=route.path.split('/')
@@ -75,7 +85,7 @@ def server(project,port=8765):
                     return self.respond({'error':'Unknown circuit path'},status=404)
                 if route.path in ('/workflow.css','/workflow.js','/circuit.js','/circuit.css',
                                   '/workflow-study.js','/workflow-study.css','/bench.js','/bench.css',
-                                  '/scope.js','/scope.css','/scope-plot.js'):
+                                  '/scope.js','/scope.css','/scope-plot.js','/assembly.js','/assembly.css'):
                     path=assets/route.path[1:]
                     return self.respond(path.read_bytes(),'text/css; charset=utf-8' if path.suffix=='.css' else 'text/javascript; charset=utf-8')
                 if route.path.startswith('/artifact/'):

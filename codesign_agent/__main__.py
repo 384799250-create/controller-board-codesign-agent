@@ -154,7 +154,8 @@ def main(argv=None):
         else:
             task.add_argument("--study", type=Path, required=True)
 
-    from . import scope_cli
+    from . import scope_cli, assembly_cli
+    assembly_cli.options(commands)
     scope_cli.options(commands)
     bench = commands.add_parser("bench", help="从实际嘉立创 PCB、飞针导出、IPC 及适用固件准备实板验收单")
     plans = bench.add_subparsers(dest="bench_action", required=True)
@@ -170,7 +171,7 @@ def main(argv=None):
         command.add_argument("--baseline", type=Path, help="先比较实际基线并阻断锁定冲突，再执行本命令")
     flow = commands.add_parser('workflow', help='硬件组合、工程阶段/产物/版本及可选本地网页流程图')
     actions = flow.add_subparsers(dest='workflow_action', required=True)
-    for action in ('prepare', 'check', 'record', 'serve', 'import-simulation', 'import-circuit', 'run-circuit', 'check-circuit', 'import-bench', 'check-bench', 'import-scope', 'check-scope'):
+    for action in ('prepare', 'check', 'record', 'serve', 'import-simulation', 'import-circuit', 'run-circuit', 'check-circuit', 'import-bench', 'check-bench', 'import-scope', 'check-scope', 'import-assembly', 'check-assembly'):
         command = actions.add_parser(action)
         command.add_argument('spec', type=Path, help='prepare用宿主清单，其余用工作流目录')
         if action == 'prepare': command.add_argument('--output', type=Path, required=True)
@@ -191,7 +192,10 @@ def main(argv=None):
         if action == 'import-scope':
             command.add_argument('--capture',type=Path,required=True,action="append")
             command.add_argument('--base-revision',type=int,required=True)
-        if action in ('check-circuit','check-bench','check-scope'):
+        if action == 'import-assembly':
+            command.add_argument('--inspection',type=Path,required=True)
+            command.add_argument('--base-revision',type=int,required=True)
+        if action in ('check-circuit','check-bench','check-scope','check-assembly'):
             command.add_argument('--revision',type=int)
         if action == 'import-simulation':
             command.add_argument('--session', type=Path, required=True)
@@ -199,6 +203,9 @@ def main(argv=None):
             command.add_argument('--base-revision', type=int, required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "assembly" or (args.command == "workflow" and args.workflow_action in ("import-assembly","check-assembly")):
+            print(json.dumps(assembly_cli.execute(args),ensure_ascii=False,indent=2))
+            return 0
         if args.command == "scope" or (args.command == "workflow" and args.workflow_action in ("import-scope","check-scope")):
             print(json.dumps(scope_cli.execute(args),ensure_ascii=False,indent=2))
             return 0

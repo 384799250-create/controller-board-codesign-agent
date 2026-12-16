@@ -30,7 +30,7 @@ def _envelope(text):
     )
 
 
-def copper(text):
+def copper(text, *, separate=False):
     _envelope(text)
     need("%FSLAX45Y45*%" in text and "%MOMM*%" in text, "Unsupported Gerber units/coordinate format")
     aps = {}
@@ -146,7 +146,7 @@ def copper(text):
                 pieces.append(LineString(points).buffer(ap[1] / 2, quad_segs=32))
         cur = end
     need(not region, "Unclosed region")
-    return unary_union(pieces)
+    return pieces if separate else unary_union(pieces)
 
 
 def drills(text, *, plated=None):

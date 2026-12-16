@@ -112,3 +112,5 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 先看 runtime/examples/behavior/pcb-scope/README.md。按当版计划执行 `scope capture CSV --plan PLAN --source scope ...`，真实板号、探头、接线、采集时间、运行镜像与工况由宿主核实。合成数据用 fixture，已有仿真用 `scope replay --plan PLAN --study STUDY --case CASE --output NEW`，不能改成仪器来源。
 
 用 `scope verify NEW --plan PLAN` 复算。查 screening / flags / issues；退出 0 不表示合格。按需 `workflow import-scope FLOW --capture NEW --base-revision N`，再 `workflow check-scope FLOW [--revision N]`。保留原始导出与接线记录，实板另交独立测试报告。
+
+装配：`assembly inspect MANIFEST --design DESIGN --ipc IPC --bom BOM --cpl CPL --review REVIEW --output FOLDER`；用 `assembly verify FOLDER` 重放，`workflow import-assembly FLOW --inspection FOLDER --base-revision N` 导入。仅适用已核对的四路底板与温度扩展板提案。

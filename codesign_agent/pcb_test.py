@@ -13,22 +13,34 @@ import zipfile
 from .production import fields, need, read_json, sha, write_json
 
 
-def decode_native(path):
-    """Decode the PCB document and footprint pads directly from saved epcb2 bytes."""
-    decoder = json.JSONDecoder(); document = None; footprints = {}; rows = []
-    for line in path.read_text(encoding='utf-8-sig').splitlines():
-        need('||' in line, 'Unsupported native PCB record encoding')
-        header_text, body = line.split('||', 1)
+def native_records(path):
+    """Shared record stream for board connectivity and embedded library artwork."""
+    decoder = json.JSONDecoder()
+    document = None
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        need("||" in line, "Unsupported native PCB record encoding")
+        header_text, body = line.split("||", 1)
         header = json.loads(header_text)
-        if body.startswith('|'):
+        if body.startswith("|"):
+            need(body == "|", "Unknown native tombstone")
             value = None
         else:
             value, end = decoder.raw_decode(body)
-            need(body[end:].strip('|') == '', 'Unexpected native record suffix')
-        if header['type'] == 'DOCHEAD':
+            need(body[end:].strip("|") == "", "Unexpected native record suffix")
+        if header["type"] == "DOCHEAD":
             document = value
-            if document['docType'] == 'FOOTPRINT': footprints[document['uuid']] = []
-        need(document is not None, 'Native file has no document header')
+        need(document is not None, "Native file has no document header")
+        yield document, header, value
+
+
+def decode_native(path):
+    """Decode the PCB document and footprint pads directly from saved epcb2 bytes."""
+    footprints = {}
+    rows = []
+    for document, header, value in native_records(path):
+        if header["type"] == "DOCHEAD" and document["docType"] == "FOOTPRINT":
+            need(document["uuid"] not in footprints, "Duplicate embedded footprint")
+            footprints[document["uuid"]] = []
         if document['docType'] == 'FOOTPRINT' and header['type'] == 'PAD':
             footprints[document['uuid']].append((header['id'], value))
         if document['docType'] == 'PCB' and value is not None: rows.append((header, value))

@@ -203,7 +203,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.19')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.20')
 
     def test_transient_replay_includes_both_boards_without_a_solver(self):
         arc=self.bundle/"runtime/artifacts/behavior/2026-12-13-pcb-electrical"
@@ -336,9 +336,23 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(report['cam_connectivity']['nets'],10)
         self.assertEqual(report['whole_board_simulation'],'not_available_in_wokwi')
 
+    def test_portable_assembly_input_replay(self):
+        target = self.caller / 'kit-inspection'
+        runtime = self.bundle / 'runtime'
+        example = runtime / 'examples/behavior/pcb-assembly/inspect_board.py'
+        result = subprocess.run([sys.executable, str(example), 'kit', '--output', str(target)],
+                                cwd=self.caller, env=self.env, capture_output=True, encoding='utf-8')
+        self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+        checked = self.run_tool('assembly', 'verify', target)
+        self.assertEqual(checked.returncode, 0, checked.stdout+checked.stderr)
+        result = json.loads(checked.stdout)
+        self.assertTrue(result['verified'])
+        self.assertEqual(result['paste_beyond_mask'], 4)
+        self.assertFalse(result['manufacturing_release'])
+
     def test_workflow_assets_and_records_are_portable_without_model_service(self):
         ready=self.bundle/'runtime/examples/workflow-project/ready'
-        for name in ('workflow.html','workflow.css','workflow.js'):
+        for name in ('workflow.html','workflow.css','workflow.js','assembly.html','assembly.css','assembly.js'):
             self.assertTrue((self.bundle/'runtime/codesign_agent/web'/name).is_file(),name)
         self.assertTrue((self.bundle/'runtime/docs/hardware-delivery.md').is_file())
         result=self.run_tool('workflow','check',ready)

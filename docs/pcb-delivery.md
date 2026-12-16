@@ -26,3 +26,5 @@
 ## 独立小板交付
 
 [成品板 + 温度扩展板](../examples/behavior/devkit-temperature/README.md)走 `generate → expansion-board → revise --pcb`。首次生成布局与改版均保留输入原件，单板导出目录含原生 BOM、坐标、板级网表、IPC-D-356A 和原始 Gerber。制造检查集去掉重复的 Via 钻孔子集，不能把两个包叠加加工。与 N8R8 不同，采购板没有出现在这块小板的贴片清单内，载框是否需要也要单独判断。打开嘉立创原生工程时复制完整目录。
+
+装配前按[复算说明](verification/2026-12-16-pcb-assembly.md)核对物理 1 脚、上下阻焊、钢网和改版标识。区分同版封装导出一致与适合量产。

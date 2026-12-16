@@ -1,0 +1,46 @@
+{
+  "en": {
+    "head_after_failure": {
+      "revision": 16,
+      "sha256": "3e5676a0bccd0d682d3acd4686c7de84bada969702911365c909037ed2a81029"
+    },
+    "head_before": {
+      "revision": 16,
+      "sha256": "3e5676a0bccd0d682d3acd4686c7de84bada969702911365c909037ed2a81029"
+    },
+    "before_sha256": "add612c4f97f5c57530a0ddbd3d71366110455cd216a6eaf627223bee8dde57f",
+    "readback_sha256": "db28fd4e5c355f05f179a8646402a871b3ff74af0c3eae47d40309c8c3714f4d",
+    "diff": [
+      "--- ",
+      "+++ ",
+      "@@ -28,4 +28,4 @@",
+      " - J2.3：原连 U1.6 → 本版连 U1.4。",
+      "+- 产品范围 .GBL：新增 0.0 mm²，移除 0.0 mm²。",
+      " - 产品范围 .GTL：新增 0.371697136 mm²，移除 8.982129757 mm²。",
+      "-- 产品范围 .GBL：新增 0.0 mm²，移除 0.0 mm²。",
+      " "
+    ]
+  },
+  "kit": {
+    "head_after_failure": {
+      "revision": 16,
+      "sha256": "ea8d76fc93929cce8d6edd8b8d5829847d2fcc8b7296c942872da605d1c8a1d5"
+    },
+    "head_before": {
+      "revision": 16,
+      "sha256": "ea8d76fc93929cce8d6edd8b8d5829847d2fcc8b7296c942872da605d1c8a1d5"
+    },
+    "before_sha256": "e9e90ae190ac4426bcc11e44c975a118b6c35cbb8ed2d1d368af2edf97d9da0f",
+    "readback_sha256": "a63d4d133d6a6ecdc8067f23ec3cf01e6bc3469e89ced0dc996dfcf32642cb58",
+    "diff": [
+      "--- ",
+      "+++ ",
+      "@@ -25,4 +25,4 @@",
+      " - U1.7：原连 J1.4 → 本版连 J1.1。",
+      "+- 产品范围 .GBL：新增 0.0 mm²，移除 0.0 mm²。",
+      " - 产品范围 .GTL：新增 0.1782064 mm²，移除 0.310973197 mm²。",
+      "-- 产品范围 .GBL：新增 0.0 mm²，移除 0.0 mm²。",
+      " "
+    ]
+  }
+}
