@@ -36,9 +36,10 @@ import {
   FloppyDisk,
   SpinnerGap,
 } from '@phosphor-icons/react';
-import { project, visible, arrange } from './graph.mjs';
+import { project, visible, arrange, expandView } from './graph.mjs';
 import { Card, Details } from './cards.jsx';
-import { Proposal, api } from './request.jsx';
+import { api } from './request.jsx';
+import { Discussion, useDiscussion } from './discussion.jsx';
 import { useLayout } from './layout.jsx';
 const types = { card: Card };
 const route = new URLSearchParams(location.search);
@@ -60,7 +61,7 @@ function Zoom() {
   const { zoom } = useViewport();
   return <output>{Math.round(zoom * 100)}%</output>;
 }
-function Canvas({ snap, mode, switchMode, text, write }) {
+function Canvas({ snap, mode, switchMode }) {
   const rev = snap.state.revision,
     hw = mode === 'hardware';
   const graph = useMemo(() => project(snap, mode), [snap, mode]);
@@ -72,14 +73,102 @@ function Canvas({ snap, mode, switchMode, text, write }) {
   const [filter, setFilter] = useState('');
   const [search, query] = useState('');
   const [message, notify] = useState(route.has('saved') ? '修改请求已保存，等待宿主执行。' : '');
+  useEffect(() => {
+    if (!message.startsWith('修改请求已保存')) return;
+    const url = new URL(location.href);
+    url.searchParams.delete('saved');
+    history.replaceState(null, '', url);
+    const timer = setTimeout(() => notify(''), 3800);
+    return () => clearTimeout(timer);
+  }, [message]);
+  const original = React.useRef(null),
+    reveal = React.useRef(null);
   const { layout, edit, move, undo, viewport, flush, locked, status, canUndo, canRedo } = useLayout(
     snap,
     mode,
     graph,
     notify,
     flow,
+    original,
   );
-  const shown = useMemo(() => visible(graph, layout, filter), [graph, layout, filter]);
+  const [opened, expand] = useState([]),
+    [pinned, pin] = useState([]),
+    [solo, zoomInto] = useState(null);
+  const [size, resize] = useState({ width: innerWidth, height: innerHeight });
+  const discussion = useDiscussion(snap, notify);
+  const base = useMemo(() => visible(graph, layout, filter), [graph, layout, filter]);
+  const shown = useMemo(() => expandView(base, opened, size), [base, opened, size]);
+  useEffect(() => {
+    const update = () => {
+      reveal.current = solo || opened.at(-1);
+      resize({ width: innerWidth, height: innerHeight });
+    };
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [opened, solo]);
+  function inspect(id) {
+    if (!base.nodes.find((n) => n.id === id)?.stage) {
+      open(id);
+      return;
+    }
+    open(null);
+    select([id]);
+    if (solo && solo !== id) zoomInto(null);
+    if (opened.includes(id)) return;
+    if (!opened.length) original.current = flow.getViewport();
+    reveal.current = id;
+    expand((old) => [...old, id]);
+  }
+  function closeCards(ids) {
+    const keep = opened.filter((id) => !ids.includes(id));
+    expand(keep);
+    pin(pinned.filter((id) => keep.includes(id)));
+    if (ids.includes(solo)) zoomInto(null);
+    if (keep.length && keep.length !== opened.length) reveal.current = keep.at(-1);
+    if (!keep.length && original.current) {
+      flow.setViewport(original.current);
+      original.current = null;
+    }
+  }
+  function spotlight(id) {
+    zoomInto(solo === id ? null : id);
+    reveal.current = id;
+  }
+  useEffect(() => {
+    const id = reveal.current;
+    const node = shown.nodes.find((n) => n.id === id);
+    if (!node) return;
+    reveal.current = null;
+    const mobile = size.width <= 800;
+    const room = size.height - (mobile ? 284 : 228);
+    // Keep nearby open cards together when the text can stay readable.
+    const cards = shown.nodes.filter((n) => n.expanded);
+    if (!mobile && !solo && cards.length > 1) {
+      const left = Math.min(...cards.map((n) => n.x));
+      const top = Math.min(...cards.map((n) => n.y));
+      const width = Math.max(...cards.map((n) => n.x + n.width)) - left;
+      const height = Math.max(...cards.map((n) => n.y + n.height)) - top;
+      const zoom = Math.min(1, (size.width - 144) / width, room / height);
+      if (zoom >= 0.85) {
+        flow.setViewport({
+          x: size.width / 2 + 32 - (left + width / 2) * zoom,
+          y: size.height / 2 + 8 - (top + height / 2) * zoom,
+          zoom,
+        });
+        return;
+      }
+    }
+    const zoom = Math.max(
+      0.35,
+      Math.min(solo ? 1.38 : 1, (size.width - (mobile ? 82 : 196)) / node.width, room / node.height),
+    );
+    flow.setViewport({
+      x: size.width / 2 + (mobile ? 18 : 0) - (node.x + node.width / 2) * zoom,
+      y: size.height / 2 + (mobile ? 18 : 8) - (node.y + node.height / 2) * zoom,
+      zoom,
+    });
+  }, [opened, solo, shown, size]);
+  const context = { ...discussion, mode, snap, locked, flush, feedback: notify };
   const chosen = shown.nodes.filter((n) => selection.includes(n.id));
   const inspected = shown.nodes.find((n) => n.id === side);
   const grouping = chosen.filter(
@@ -108,14 +197,14 @@ function Canvas({ snap, mode, switchMode, text, write }) {
       zoom,
     };
     flow.setViewport(v);
-    if (save) viewport(v);
+    if (save && !opened.length) viewport(v);
   };
   function initial() {
     const selected = route.get('stage');
     if (selected && target(selected)) {
-      open(selected);
-      select([selected]);
-      fit([selected], false, false);
+      if (layout.viewport) flow.setViewport(layout.viewport);
+      else fit([], false, false);
+      inspect(selected);
       route.delete('stage');
       return;
     }
@@ -165,6 +254,7 @@ function Canvas({ snap, mode, switchMode, text, write }) {
     }
   }
   function toggle(id) {
+    closeCards(layout.groups.find((g) => g.id === id).members);
     edit({ groups: layout.groups.map((g) => (g.id === id ? { ...g, collapsed: !g.collapsed } : g)) });
     select([id]);
     open(null);
@@ -227,6 +317,7 @@ function Canvas({ snap, mode, switchMode, text, write }) {
     notify('已添加虚线提议。点击虚线可删除；不会改变真实连线或执行顺序。');
   }
   function tidy() {
+    closeCards(opened);
     const all = [...graph.nodes, ...layout.notes.map((n) => ({ ...n, width: 220, height: 136 }))];
     const positions = arrange(all, [...graph.edges, ...layout.links], layout.groups);
     edit({ positions, groups: layout.groups.map((g) => ({ ...g, collapsed: false })), viewport: null });
@@ -236,7 +327,7 @@ function Canvas({ snap, mode, switchMode, text, write }) {
     requestAnimationFrame(() =>
       flow
         .fitView({ padding: 0.15, minZoom: 0.08, maxZoom: 1 })
-        .then(() => viewport(flow.getViewport())),
+        .then(() => !original.current && viewport(flow.getViewport())),
     );
   }
   function change(changes) {
@@ -254,11 +345,23 @@ function Canvas({ snap, mode, switchMode, text, write }) {
     id: n.id,
     position: { x: n.x, y: n.y },
     type: 'card',
-    data: { ...n, filter, focus, toggle, locked },
+    data: {
+      ...n,
+      filter,
+      focus,
+      toggle,
+      locked,
+      ctx: context,
+      pinned: pinned.includes(n.id),
+      solo: solo === n.id,
+      spotlight: () => spotlight(n.id),
+      close: () => closeCards([n.id]),
+      pin: () => pin((old) => (old.includes(n.id) ? old.filter((x) => x !== n.id) : [...old, n.id])),
+    },
     selected: selection.includes(n.id),
     width: n.width,
     height: n.height,
-    zIndex: n.group && !n.collapsed ? -2 : 1,
+    zIndex: n.expanded ? 4 : n.group && !n.collapsed ? -2 : 1,
     ariaLabel: n.title,
     className:
       (n.group ? 'frame ' : '') +
@@ -286,6 +389,10 @@ function Canvas({ snap, mode, switchMode, text, write }) {
   useEffect(() => {
     function key(e) {
       if (e.key === 'Escape') {
+        if (!modal && !side) {
+          if (solo) spotlight(solo);
+          else closeCards(opened.filter((id) => !pinned.includes(id)));
+        }
         ask(null);
         open(null);
         notify('');
@@ -300,7 +407,7 @@ function Canvas({ snap, mode, switchMode, text, write }) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
         e.preventDefault();
         if (!locked) {
-          viewport(flow.getViewport());
+          viewport(original.current || flow.getViewport());
           nav(() => notify('布局已保存'));
         }
         return;
@@ -308,7 +415,7 @@ function Canvas({ snap, mode, switchMode, text, write }) {
       if (e.key === '1') fit([], true);
       if (e.key === 'v') setTool('pointer');
       if (e.key === 'h') setTool('pan');
-      if (e.key === 'Enter' && chosen.length === 1) open(chosen[0].id);
+      if (e.key === 'Enter' && chosen.length === 1) inspect(chosen[0].id);
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
@@ -327,7 +434,7 @@ function Canvas({ snap, mode, switchMode, text, write }) {
         minZoom={0.08}
         maxZoom={2.6}
         onMoveEnd={(e, v) => {
-          if (e) viewport(v);
+          if (e && !opened.length) viewport(v);
         }}
         onConnect={connect}
         onEdgeClick={(_, e) => {
@@ -337,10 +444,11 @@ function Canvas({ snap, mode, switchMode, text, write }) {
         onNodeClick={(e, n) => {
           if (!e.shiftKey && !e.ctrlKey && !e.metaKey) {
             select([n.id]);
-            open(n.id);
+            inspect(n.id);
           }
         }}
         onPaneClick={() => {
+          closeCards(opened.filter((id) => !pinned.includes(id)));
           open(null);
           select([]);
           notify('');
@@ -477,7 +585,7 @@ function Canvas({ snap, mode, switchMode, text, write }) {
           name="保存布局"
           disabled={locked}
           onClick={() => {
-            viewport(flow.getViewport());
+            viewport(original.current || flow.getViewport());
             nav(() => notify('布局已保存'));
           }}
         />
@@ -487,13 +595,13 @@ function Canvas({ snap, mode, switchMode, text, write }) {
         <Tool
           icon={Minus}
           name="缩小"
-          onClick={() => flow.zoomOut().then(() => viewport(flow.getViewport()))}
+          onClick={() => flow.zoomOut().then(() => !original.current && viewport(flow.getViewport()))}
         />
         <Zoom />
         <Tool
           icon={Plus}
           name="放大"
-          onClick={() => flow.zoomIn().then(() => viewport(flow.getViewport()))}
+          onClick={() => flow.zoomIn().then(() => !original.current && viewport(flow.getViewport()))}
         />
         <Tool icon={ArrowsOut} name="适应画布 (1)" onClick={() => fit([], true)} />
       </div>
@@ -501,15 +609,7 @@ function Canvas({ snap, mode, switchMode, text, write }) {
         <Stack size={16} />
         {chosen.length ? '已选 ' + chosen.length + ' 项 · Shift 加选' : '空格拖动 · 滚轮缩放 · 框选节点'}
       </div>
-      <Proposal
-        text={text}
-        setText={write}
-        snap={snap}
-        items={chosen}
-        feedback={notify}
-        flush={flush}
-        locked={locked}
-      />
+      <Discussion ctx={context} selected={chosen.filter((n) => n.stage)} />
       {step && (
         <aside className="drawer glass" aria-label="画布详情">
           <header>
@@ -593,7 +693,7 @@ function Canvas({ snap, mode, switchMode, text, write }) {
                 <h2>画布操作</h2>
                 <p>V 选择，H 平移。按住空格或鼠标中键拖动，滚轮缩放。按 1 查看全图。手机可双指缩放。</p>
                 <p>
-                  点击节点查看工程资料，Shift
+                  点击节点原地展开，双击展开的标题专注查看。图钉固定，点击空白收起未固定节点。Shift
                   加选或从空白处框选。选中至少两项后按左侧分组按钮。双向箭头折叠或展开组。
                 </p>
                 <p>
@@ -602,7 +702,7 @@ function Canvas({ snap, mode, switchMode, text, write }) {
                 </p>
                 <p>
                   Ctrl+Z 撤销布局，Ctrl+Shift+Z
-                  重做。布局按视图和工程版本保存。选择节点并在底部输入要求，可以预览影响并创建待宿主处理的工程版本。
+                  重做。布局按视图和工程版本保存。在节点或底部全局输入框中，回车发送异步讨论，Shift+回车换行。点“修改”预览影响并确认后才创建待宿主处理的工程版本。多选阶段或器件后，底部“联合修改”会带上所选对象，发送讨论仍在全局。
                 </p>
                 <a className="jump" href={'/records?revision=' + rev}>
                   工程记录与参数
@@ -647,7 +747,6 @@ function Canvas({ snap, mode, switchMode, text, write }) {
   );
 }
 function Studio() {
-  const [text, write] = useState('');
   const [snap, update] = useState(null),
     [error, fail] = useState(null);
   const [mode, choose] = useState(route.get('mode') === 'hardware' ? 'hardware' : 'flow');
@@ -686,7 +785,7 @@ function Studio() {
   }
   return (
     <ReactFlowProvider key={mode}>
-      <Canvas text={text} write={write} snap={snap} mode={mode} switchMode={switchMode} />
+      <Canvas snap={snap} mode={mode} switchMode={switchMode} />
     </ReactFlowProvider>
   );
 }

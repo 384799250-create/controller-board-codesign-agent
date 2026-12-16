@@ -207,3 +207,68 @@ export function visible(graph, layout, filter = '') {
   }
   return { nodes: [...boxes, ...base.filter((n) => !representatives.has(n.id))], edges };
 }
+
+// Temporary geometry only: never write these offsets to layout.positions.
+export function expandView(view, opened, viewport) {
+  if (!opened.length) return view;
+  const cards = view.nodes.filter((n) => !n.group || n.collapsed).map((n) => ({ ...n }));
+  const sizes = new Map();
+  for (const id of opened) {
+    const n = cards.find((n) => n.id === id);
+    if (!n || !n.stage) continue;
+    const wide = ['pcb', 'firmware', 'circuit'].includes(id) && !n.ref;
+    const width = Math.min(wide ? 570 : 362, Math.max(300, viewport.width - 86));
+    const height = Math.min(
+      wide ? 632 : 566,
+      Math.max(426, viewport.height - (viewport.width < 800 ? 274 : 235)),
+    );
+    sizes.set(id, { width, height, wide });
+  }
+  // Apply each expansion as a pair of stretches around the original card.
+  for (const [id, size] of sizes) {
+    const a = cards.find((n) => n.id === id);
+    const dx = (size.width - a.width) / 2,
+      dy = size.wide ? (size.height - a.height) / 2 : 0;
+    const down = size.height - a.height - dy;
+    for (const b of cards) {
+      if (b === a) continue;
+      if (b.x >= a.x + a.width) b.x += dx;
+      else if (b.x + b.width <= a.x) b.x -= dx;
+      else if (b.y >= a.y + a.height) b.y += down;
+      else if (b.y + b.height <= a.y) b.y -= dy;
+      else b.y = a.y + a.height + down + 32;
+    }
+    Object.assign(a, { ...size, x: a.x - dx, y: a.y - dy, expanded: true });
+  }
+  // Resolve secondary overlaps (e.g. diagonally offset cards in a hand-built layout).
+  const placed = [];
+  for (const a of [...cards].sort((a, b) => Number(!!b.expanded) - Number(!!a.expanded) || a.y - b.y)) {
+    for (;;) {
+      const other = placed.find(
+        (b) =>
+          a.x < b.x + b.width + 16 &&
+          a.x + a.width + 16 > b.x &&
+          a.y < b.y + b.height + 16 &&
+          a.y + a.height + 16 > b.y,
+      );
+      if (!other) break;
+      a.y = other.y + other.height + 20;
+    }
+    placed.push(a);
+  }
+  const frames = view.nodes
+    .filter((n) => n.group && !n.collapsed)
+    .map((frame) => {
+      const members = cards.filter((n) => frame.members.includes(n.id));
+      const x = Math.min(...members.map((n) => n.x)) - 22,
+        y = Math.min(...members.map((n) => n.y)) - 52;
+      return {
+        ...frame,
+        x,
+        y,
+        width: Math.max(...members.map((n) => n.x + n.width)) - x + 22,
+        height: Math.max(...members.map((n) => n.y + n.height)) - y + 22,
+      };
+    });
+  return { ...view, nodes: [...frames, ...cards] };
+}

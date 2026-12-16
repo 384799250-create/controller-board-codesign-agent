@@ -203,7 +203,7 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)['status'],'test_fixture_records_complete')
         self.assertTrue((self.bundle/'runtime/docs/production-review.md').is_file())
-        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.21')
+        self.assertEqual(json.loads((self.bundle/'package-manifest.json').read_text())['package_version'],'0.22')
 
     def test_transient_replay_includes_both_boards_without_a_solver(self):
         arc=self.bundle/"runtime/artifacts/behavior/2026-12-13-pcb-electrical"

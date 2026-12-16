@@ -171,11 +171,18 @@ def main(argv=None):
         command.add_argument("--baseline", type=Path, help="先比较实际基线并阻断锁定冲突，再执行本命令")
     flow = commands.add_parser('workflow', help='硬件组合、工程阶段/产物/版本及可选本地网页流程图')
     actions = flow.add_subparsers(dest='workflow_action', required=True)
-    for action in ('prepare', 'check', 'record', 'serve', 'import-simulation', 'import-circuit', 'run-circuit', 'check-circuit', 'import-bench', 'check-bench', 'import-scope', 'check-scope', 'import-assembly', 'check-assembly'):
+    for action in ('prepare', 'check', 'record', 'serve', 'inbox', 'reply', 'import-simulation', 'import-circuit', 'run-circuit', 'check-circuit', 'import-bench', 'check-bench', 'import-scope', 'check-scope', 'import-assembly', 'check-assembly'):
         command = actions.add_parser(action)
         command.add_argument('spec', type=Path, help='prepare用宿主清单，其余用工作流目录')
         if action == 'prepare': command.add_argument('--output', type=Path, required=True)
         if action == 'record': command.add_argument('--observation', type=Path, required=True)
+        if action == 'inbox': command.add_argument('--revision',type=int)
+        if action == 'reply':
+            command.add_argument('--revision',type=int,required=True)
+            command.add_argument('--topic',required=True)
+            command.add_argument('--after',type=int,required=True)
+            command.add_argument('--reply-to',type=int,required=True)
+            command.add_argument('--text',required=True)
         if action == 'serve': command.add_argument('--port', type=int, default=8765)
         if action in ('import-circuit','run-circuit'):
             command.add_argument('--manifest',type=Path,required=True)
@@ -263,6 +270,13 @@ def main(argv=None):
                 except (KeyError, TypeError, IndexError, StopIteration) as error:
                     raise ValueError("Invalid simulation record: " + str(error)) from error
                 result = {'status':'simulation_record_saved', 'actor':args.actor, 'revision':state['revision']}
+            elif args.workflow_action == 'inbox':
+                from .workflow_discussion import inbox
+                result=inbox(Store(args.spec),args.revision)
+            elif args.workflow_action == 'reply':
+                from .workflow_discussion import post
+                result=post(Store(args.spec),dict(revision=args.revision,topic=args.topic,
+                    after=args.after,reply_to=args.reply_to,text=args.text),host=True)[-1]
             elif args.workflow_action == 'record':
                 observation, _ = read_spec(args.observation)
                 state = Store(args.spec).record(observation, args.observation.resolve().parent)

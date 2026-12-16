@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { api } from './request.jsx';
 import { arrange } from './graph.mjs';
 
-export function useLayout(snap, mode, graph, feedback, flow) {
+export function useLayout(snap, mode, graph, feedback, flow, original) {
   const revision = snap.state.revision,
     locked = revision !== snap.current_revision;
   const source = snap.layouts[mode];
@@ -67,7 +67,7 @@ export function useLayout(snap, mode, graph, feedback, flow) {
     ref.current = value;
     setLayout(value);
     if (!commit || locked) return;
-    if (value.viewport === null) value = { ...value, viewport: flow.getViewport() };
+    if (value.viewport === null) value = { ...value, viewport: original.current || flow.getViewport() };
     job.pending = value;
     setStatus('保存中');
     clearTimeout(job.timer);
@@ -109,7 +109,13 @@ export function useLayout(snap, mode, graph, feedback, flow) {
       }
     }
     for (const c of changes)
-      if (c.position && !moved.has(c.id) && Object.hasOwn(pos, c.id)) pos[c.id] = c.position;
+      if (c.position && !moved.has(c.id) && Object.hasOwn(pos, c.id)) {
+        const n = initial.find((n) => n.id === c.id);
+        pos[c.id] = {
+          x: before.positions[c.id].x + c.position.x - n.x,
+          y: before.positions[c.id].y + c.position.y - n.y,
+        };
+      }
     const done = !changes.some((c) => c.dragging === true);
     if (done) {
       remember(before);

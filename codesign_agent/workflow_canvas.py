@@ -1,5 +1,6 @@
 """Presentation-only layouts and a read-only projection of the active JLCEDA evidence."""
 
+import hashlib
 import os
 import re
 from contextlib import contextmanager
@@ -63,6 +64,7 @@ def board(snapshot, root):
 
 def view(store, revision):
     snap = store.view(revision)
+    snap["draft_key"] = hashlib.sha256(str(store.root).encode()).hexdigest()[:20]
     snap["board"] = board(snap, store.root)
     snap["layouts"] = {
         key: load_layout(store, key, snap["state"]["revision"])

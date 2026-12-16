@@ -139,3 +139,9 @@ assembly_archive 固定两版候选、原生导出和目标板输入。assembly_
 `POST /api/layout` 限回环同源，检查版本、布局序号和结构，写入时锁定并原子替换独立文件。设计变更仍用 preview / change，生成 pending_host_execution；宿主操作嘉立创 EDA 原生可编辑工程并导入证据。网页可选，CLI 和 Skill 可以独立工作。
 
 修改前端时在仓库 studio 目录执行 `npm ci --ignore-scripts`、`npm test`、`npm run build`，一并更新 web 目录下 studio.js、studio.css 和 studio-licenses.txt。运行时使用包内资源。
+
+## 0.22 节点详情与异步讨论
+
+expandView 仅投影临时尺寸、避让和分组边框。拖动按位移更新基础位置，展开、专注与收起不把临时视角写回。工作流、硬件和全局分别用 flow:阶段、hardware:位号或采购件标识、global 定位话题。
+
+GET /api/discussion?revision=N 读取讨论，POST 仅添加用户消息。宿主用 workflow inbox / reply。每版 discussion-NNNNNN.json 在画布写锁下原子替换，按话题最后消息号检测并发、按当前 HEAD 限制历史写入。消息不写入证据和工程版本，网页草稿保存在浏览器本地。修改请求独立走 preview / change，方案选项走同一套配置校验。

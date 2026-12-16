@@ -116,3 +116,5 @@ examples/behavior/reference-console-adapt保留真实Basic Console并新增board
 装配：`assembly inspect MANIFEST --design DESIGN --ipc IPC --bom BOM --cpl CPL --review REVIEW --output FOLDER`；用 `assembly verify FOLDER` 重放，`workflow import-assembly FLOW --inspection FOLDER --base-revision N` 导入。仅适用已核对的四路底板与温度扩展板提案。
 
 0.21 本地画布：用已有 workflow serve 入口。首页切换“工作流 / 硬件架构”，/records 打开阶段记录与参数。点网络查同版端点；成品采购板与自设计扩展板分开。便签和虚线只存布局，不能据此改网表或验收。用户确认修改请求后读取该版 event 和 affected，按实际授权实施，重新核对嘉立创 EDA 原生可编辑工程和相关固件、验证与制造资料，再导入新证据。
+
+0.22 节点对话：接续用户指定的本地画布时，运行 workflow inbox FLOW，结合 pending、messages 与对应版本工程证据处理待答问题。用 workflow reply FLOW --revision N --topic TOPIC --after LAST --reply-to ID --text "答复" 回填；LAST 是该话题最新编号，ID 是该话题尚未回复的用户消息。遇到冲突先重读。历史用 workflow inbox FLOW --revision N 只读查看。讨论与变更分开，回复不改变验收或授权；用户确认的请求另读 event 和 affected。方案节点取消参考再勾选后修改许可为 unspecified，按只读处理。

@@ -1,5 +1,8 @@
 import React from 'react';
-import { Handle, Position } from '@xyflow/react';
+import { FirmwareOptions } from './request.jsx';
+import { Discussion } from './discussion.jsx';
+import { PushPin, CaretUp, CornersOut } from '@phosphor-icons/react';
+import { Handle, Position, useUpdateNodeInternals } from '@xyflow/react';
 import {
   Cpu,
   Circuitry,
@@ -76,6 +79,51 @@ function Ports({ net, top, connect = false }) {
     </>
   );
 }
+function NetworkPorts({ item }) {
+  const marker = React.useRef(null);
+  const update = useUpdateNodeInternals();
+  const [offsets, setOffsets] = React.useState([]);
+  React.useLayoutEffect(() => {
+    const card = marker.current.parentElement;
+    const body = card.querySelector('.body');
+    const rows = [...body.querySelectorAll('.netrow')];
+    function measure() {
+      if (!body.clientHeight) return;
+      const top = body.offsetTop;
+      const next = rows.map(
+        (row) =>
+          top +
+          Math.max(
+            4,
+            Math.min(body.clientHeight - 4, row.offsetTop + row.offsetHeight / 2 - body.scrollTop),
+          ),
+      );
+      setOffsets((old) =>
+        old.length === next.length && old.every((y, i) => y === next[i]) ? old : next,
+      );
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(body);
+    rows.forEach((row) => observer.observe(row));
+    body.addEventListener('scroll', measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      body.removeEventListener('scroll', measure);
+    };
+  }, [item.id]);
+  React.useLayoutEffect(() => {
+    update(item.id);
+  }, [item.id, offsets, update]);
+  return (
+    <>
+      <span hidden ref={marker} />
+      {item.ports.map((p, i) => (
+        <Ports key={p.net} net={p.net} top={offsets[i] ?? 60} />
+      ))}
+    </>
+  );
+}
 export function Card({ data: d, selected }) {
   const Icon = symbols[d.id] || Cpu;
   if (d.group)
@@ -108,6 +156,54 @@ export function Card({ data: d, selected }) {
         </b>
         <p>{d.title}</p>
         <Ports connect={!d.locked} />
+      </section>
+    );
+  if (d.expanded)
+    return (
+      <section className={'expanded ' + (d.solo ? 'solo' : '')}>
+        <header onDoubleClick={() => d.spotlight()}>
+          <span className="glyph">
+            <Icon weight="duotone" />
+          </span>
+          <strong title={d.title}>{d.ref || d.title}</strong>
+          {d.ref && <code>{d.info}</code>}
+          <div
+            className="nodrag"
+            onClick={(e) => e.stopPropagation()}
+            onDoubleClick={(e) => e.stopPropagation()}
+          >
+            <button title={d.pinned ? '取消固定' : '固定展开'} onClick={d.pin}>
+              <PushPin weight={d.pinned ? 'fill' : 'regular'} />
+            </button>
+            <button title={d.solo ? '退出专注' : '专注查看'} onClick={d.spotlight}>
+              <CornersOut />
+            </button>
+            <button title="收起节点" onClick={d.close}>
+              <CaretUp />
+            </button>
+          </div>
+        </header>
+        <div className="inside nodrag nopan nowheel" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="body"
+            onClick={async (e) => {
+              const link = e.target.closest('a');
+              if (link && !link.target && !e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+                try {
+                  await d.ctx.flush();
+                  location.assign(link.href);
+                } catch {}
+              }
+            }}
+          >
+            {d.id === 'solution' && <FirmwareOptions ctx={d.ctx} item={d} />}
+            <Details item={d} snap={d.ctx.snap} filter={d.filter} focus={d.focus} locked={d.locked} />
+          </div>
+          <Discussion ctx={d.ctx} item={d} />
+        </div>
+        {d.ports?.length > 0 && <NetworkPorts item={d} />}
+        <Ports connect={!d.locked} top={d.ref ? 29 : undefined} />
       </section>
     );
   if (d.ref)
@@ -205,10 +301,8 @@ export function Details({ item, snap, filter, focus, change, remove, locked }) {
   return (
     <>
       {s && <State value={s.status} />}
-      <h2>
-        {item.ref ? item.ref + ' · ' : ''}
-        {item.title}
-      </h2>
+      {item.ref && <h2>{item.title}</h2>}
+      {item.info && !item.ref && item.info !== s?.note && <b className="summary">{item.info}</b>}
       {item.image && (
         <a href={item.image} target="_blank" rel="noreferrer">
           <img src={item.image} alt="查看完整图纸" />
@@ -216,9 +310,7 @@ export function Details({ item, snap, filter, focus, change, remove, locked }) {
       )}
       {item.ref && (
         <>
-          <p>
-            {item.info} {board?.parts[item.id]?.value}
-          </p>
+          <p>{board?.parts[item.id]?.value}</p>
           {item.ports?.map((p) => (
             <button
               key={p.net}

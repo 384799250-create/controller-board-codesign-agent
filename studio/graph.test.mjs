@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { project, arrange, visible } from './graph.mjs';
+import { project, arrange, visible, expandView } from './graph.mjs';
 
 const state = {
   revision: 17,
@@ -79,4 +79,33 @@ test('no custom board yields purchasing details and no fabricated PCB nets', () 
   );
   assert.deepEqual(result.edges, []);
   assert.deepEqual(arrange([], []), {});
+});
+
+test('multiple expanded nodes displace neighbours without changing stored positions or edges', () => {
+  const original = visible(graph, { ...grouped, groups: [] });
+  const copy = structuredClone(original);
+  const expanded = expandView(original, ['U1', 'J1'], { width: 1280, height: 800 });
+  for (const a of expanded.nodes)
+    for (const b of expanded.nodes)
+      if (a !== b) {
+        assert.ok(
+          a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y,
+        );
+      }
+  assert.equal(expanded.nodes.filter((n) => n.expanded).length, 2);
+  assert.deepEqual(expanded.edges, original.edges);
+  assert.deepEqual(expandView(original, [], {}), copy);
+});
+test('folded group keeps its endpoints; open group wraps resized members', () => {
+  const size = { width: 390, height: 844 };
+  const folded = expandView(visible(graph, grouped), ['U1'], size);
+  assert.ok(!folded.nodes.some((n) => n.id === 'U1'));
+  const result = expandView(
+    visible(graph, { ...grouped, groups: grouped.groups.map((g) => ({ ...g, collapsed: false })) }),
+    ['U1'],
+    size,
+  );
+  const box = result.nodes.find((n) => n.group),
+    part = result.nodes.find((n) => n.id === 'U1');
+  assert.ok(part.width <= 310 && box.y + box.height > part.y + part.height);
 });

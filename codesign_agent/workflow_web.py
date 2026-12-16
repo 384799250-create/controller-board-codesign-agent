@@ -35,6 +35,9 @@ def server(project,port=8765):
                 if route.path=='/api/state':
                     revision=parse_qs(route.query).get('revision',[None])[0]
                     return self.respond(store.view(int(revision) if revision else None))
+                if route.path=='/api/discussion':
+                    from .workflow_discussion import messages
+                    return self.respond(messages(store,int(parse_qs(route.query)['revision'][0])))
                 if route.path=='/api/studio':
                     from .workflow_canvas import view as studio_view
                     rev=parse_qs(route.query).get('revision',[None])[0]
@@ -119,6 +122,9 @@ def server(project,port=8765):
                 if not 0<length<=limit: return self.respond({'error':f'Request must be 1..{limit} bytes'},status=413)
                 from .__main__ import _object
                 data=json.loads(self.rfile.read(length).decode('utf-8'),object_pairs_hook=_object)
+                if self.path=='/api/discussion':
+                    from .workflow_discussion import post
+                    return self.respond(post(store,data))
                 if self.path=='/api/layout':
                     from .workflow_canvas import save_layout
                     return self.respond(save_layout(store,data))

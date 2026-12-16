@@ -176,3 +176,47 @@ class CanvasTests(unittest.TestCase):
                 conn.close()
                 httpd.shutdown()
                 thread.join()
+
+    def test_discussion_separate_topics_conflicts_and_read_only_history(self):
+        from codesign_agent.workflow_discussion import inbox, post
+
+        before = self.store.view()
+        question = {
+            "revision": 1,
+            "topic": "flow:pcb",
+            "text": "能缩小吗？",
+            "after": 0,
+            "reply_to": None,
+        }
+        self.assertEqual(post(self.store, question)[0]["role"], "user")
+        post(self.store, {**question, "topic": "global"})
+        for patch in (
+            {"topic": "flow:missing"},
+            {"role": "host"},
+            {"text": " "},
+            {},
+            {"reply_to": 1, "after": 1},
+        ):
+            with self.assertRaises(ValueError):
+                post(self.store, {**question, **patch})
+        reply = {**question, "reply_to": 1, "after": 1, "text": "请先确认结构尺寸"}
+        with self.assertRaises(ValueError):
+            post(self.store, {**reply, "topic": "global", "after": 2}, host=True)
+        self.assertEqual(post(self.store, reply, host=True)[-1]["role"], "host")
+        with self.assertRaises(ValueError):
+            post(self.store, {**reply, "after": 3}, host=True)
+        self.assertEqual(inbox(self.store)["pending"], [2])
+        self.assertEqual(self.store.view(), before)
+        self.store.change(
+            {
+                "base_revision": 1,
+                "stage": "pcb",
+                "areas": ["mechanical"],
+                "configuration": None,
+                "note": "新板框",
+            }
+        )
+        with self.assertRaisesRegex(ValueError, "Revision conflict"):
+            post(self.store, {**question, "after": 3})
+        self.assertEqual(inbox(self.store)["messages"], [])
+        self.assertEqual(len(inbox(self.store, 1)["messages"]), 3)

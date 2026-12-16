@@ -138,6 +138,20 @@ class WorkflowHTTPTests(unittest.TestCase):
         self.assertEqual(self.request('/api/state',headers={'Host':'evil.example'})[0],403)
         self.assertEqual(self.request('/api/change',b'{}')[0],403)
         self.assertEqual(Store(self.root).load()['revision'],1)
+    def test_discussion_round_trip_does_not_change_revision(self):
+        _, page, _ = self.request('/')
+        token = re.search(rb'name="workflow-token" content="([^"]+)"', page).group(1).decode()
+        headers = {'Origin': f'http://127.0.0.1:{self.port}', 'X-Workflow-Token': token,
+                   'Content-Type': 'application/json'}
+        message = dict(revision=1, topic='flow:pcb', text='板宽是多少？', after=0, reply_to=None)
+        status, body, _ = self.request('/api/discussion', json.dumps(message), headers)
+        self.assertEqual(status, 200)
+        saved = json.loads(body)
+        self.assertEqual(saved[0]['text'], message['text'])
+        self.assertEqual(saved[0]['role'], 'user')
+        self.assertEqual(self.request('/api/discussion', json.dumps(message), headers)[0], 409)
+        self.assertEqual(json.loads(self.request('/api/discussion?revision=1')[1]), saved)
+        self.assertEqual(Store(self.root).load()['revision'], 1)
     def test_save_preview_and_version_conflict(self):
         _,body,_=self.request('/');token=re.search(rb'name="workflow-token" content="([^"]+)"',body).group(1).decode()
         headers={'Origin':f'http://127.0.0.1:{self.port}','X-Workflow-Token':token,'Content-Type':'application/json'}
